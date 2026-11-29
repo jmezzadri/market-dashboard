@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-28T17:41:25Z",
+  "generated_at": "2026-11-29T01:27:49Z",
   "window": {
-    "from": "2026-11-21",
-    "to": "2027-02-06"
+    "from": "2026-11-22",
+    "to": "2027-02-07"
   },
   "counts": {
     "total": 70,
@@ -30,7 +30,7 @@
     "Consensus expectations are not shown \u2014 there is no free source for them (June 2026 decision: no paid vendor)."
   ],
   "problems": [
-    "NAR existing home sales: schedule ends 2026-12-09, window runs to 2027-02-06",
+    "NAR existing home sales: schedule ends 2026-12-09, window runs to 2027-02-07",
     "NASS calendar parsed to zero rows across the window"
   ],
   "events": [
