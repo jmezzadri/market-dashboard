@@ -963,15 +963,30 @@ function closeAt(rows, date) {
   return best;
 }
 
+/* A return window is a CALENDAR span, measured from the last close on or
+   before the same date one week / month / quarter / year earlier (health
+   sweep 2026-11-30). Counting sessions put "1 week" back to Thu Nov 19 in
+   Thanksgiving week, so on Mon Nov 30 the S&P read +1.7% for the week while
+   it had risen 5.6% Friday to Friday. Same rule as stock_facts (Watchlist). */
+function shiftIso(iso, { days = 0, months = 0, years = 0 }) {
+  const [y, m, d] = String(iso).slice(0, 10).split('-').map(Number);
+  const t = new Date(Date.UTC(y + years, m - 1 + months, 1));
+  const dim = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate();
+  t.setUTCDate(Math.min(d, dim));          // Mar 31 less a month is Feb 28/29, not Mar 3
+  t.setUTCDate(t.getUTCDate() - days);
+  return t.toISOString().slice(0, 10);
+}
+
 function perfTable(rows, benchRows) {
   const out = [];
   if (!rows.length) return out;
   const last = rows[rows.length - 1];
-  const windows = [['1 week', 5], ['1 month', 21], ['3 months', 63], ['YTD', null], ['1 year', 252]];
-  for (const [label, n] of windows) {
+  const windows = [['1 week', { days: 7 }], ['1 month', { months: -1 }], ['3 months', { months: -3 }], ['YTD', null], ['1 year', { years: -1 }]];
+  for (const [label, span] of windows) {
     let base = null;
     let baseDate = null;
     let rowLabel = label;
+    const n = span;
     if (n == null) {
       const y = String(last.date).slice(0, 4);
       const prevYear = rows.filter((r) => r.date < `${y}-01-01`);
@@ -981,10 +996,14 @@ function perfTable(rows, benchRows) {
         // the first close, and the row says so (2026-11-11, SPCX printed "—").
         base = rows[0]; baseDate = base.date; rowLabel = `Since listing (${fmtDateShort(base.date)})`;
       }
-    } else if (n === 252 && rows.length <= n) {
-      continue; // under a year of history: the since-listing row above covers it
-    } else if (rows.length > n) {
-      base = rows[rows.length - 1 - n]; baseDate = base.date;
+    } else {
+      const target = shiftIso(last.date, span);
+      // The stock must have a close on or before the target date; a stock
+      // listed inside the window has no such close and the row is skipped
+      // for a year (the since-listing row covers it) or left blank otherwise.
+      let idx = -1;
+      for (let i = rows.length - 1; i >= 0; i -= 1) { if (rows[i].date <= target) { idx = i; break; } }
+      if (idx < 0) { if (span.years) continue; } else { base = rows[idx]; baseDate = base.date; }
     }
     const ret = base ? (last.close / base.close) - 1 : null;
     let bench = null;

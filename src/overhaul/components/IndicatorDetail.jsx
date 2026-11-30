@@ -10,7 +10,7 @@ import BigHistoryChart from './BigHistoryChart';
 import PercentileBar from './PercentileBar';
 import FreshnessChip from './FreshnessChip';
 import IndexOverlayToggles from './IndexOverlayToggles';
-import { TAILS } from '../../data/indicatorRegistry';
+import { TAILS, tailWord } from '../../data/indicatorRegistry';
 import useEngineLevels, { engineZone } from '../lib/useEngineLevels';
 import { pctWindowDays, pctWindowLabel } from '../lib/pctWindow';
 
@@ -326,7 +326,7 @@ export default function IndicatorDetail({ ind, onClose, catalog = [], indexSerie
             {slicePct != null && TAILS[ind.id] && (slicePct >= 75 || slicePct <= 25) && (
               <b style={{ color: (slicePct >= 85 || slicePct <= 15) ? 'var(--mt-down)' : 'var(--mt-warn)',
                           letterSpacing: '0.06em', textTransform: 'uppercase', marginRight: 'var(--sp-6)' }}>
-                {slicePct <= 50 ? TAILS[ind.id][0] : TAILS[ind.id][1]}
+                {tailWord(ind.id, slicePct, ind.value)}
               </b>
             )}
             <b className="num">{slicePct != null ? slicePct : '—'}</b>{slicePct != null ? ordSuffix(slicePct) : ''} percentile

@@ -19,7 +19,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import useEngineLevels, { engineZone } from './useEngineLevels';
-import { IND, DIRECTION, TAILS } from '../../data/indicatorRegistry';
+import { IND, DIRECTION, TAILS, tailWord as tailWordFor } from '../../data/indicatorRegistry';
 import jsonOnce from './jsonOnce';
 import { pctWindowDays, pctWindowLabel, DEFAULT_PCT_WINDOW_DAYS } from './pctWindow';
 const FAMILY_LABEL = {
@@ -284,7 +284,7 @@ export default function useIndicators() {
       // Only shown when the row is flagged; a calm row stays a bare number.
       const tailWord = zone ? (zone === 'Risk On' ? null : zone)
         : (state === 'calm' || pct == null || !TAILS[id]) ? null
-        : (pct <= 50 ? TAILS[id][0] : TAILS[id][1]);
+        : tailWordFor(id, pct, value);
       const familyId = meta[2];
       const src = sourceFor[id] || {};
       // Manifest cadence wins for the displayed frequency + SLA lookup; the
