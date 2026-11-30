@@ -159,3 +159,6 @@ begin
   get diagnostics n = row_count;
   return n;
 end $function$;
+
+-- Rebuild once so the Watchlist reads the new windows straight away.
+select public.stock_facts_build();
