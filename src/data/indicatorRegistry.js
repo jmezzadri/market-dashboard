@@ -317,7 +317,7 @@ export const TAILS = {
   // ── rates: a yield is not "expensive", it is high or low ──
   ust_2y:['low','high'], ust_10y:['low','high'], ust_20y:['low','high'], ust_30y:['low','high'],
   real_rates:['low','high'], term_premium:['low','high'],
-  breakeven_10y:['deflation','inflation'],
+  breakeven_10y:['low','high'],         // 2.15% priced inflation is low, not "deflation" (2026-11-30)
   yield_curve:['inverted','steep'],
   move:['calm','volatile'],
   vix_ts:['contango','inverted'],
@@ -356,16 +356,24 @@ export const TAILS = {
 // A percentile says how unusual a reading is; it cannot make 0.9996 above 1
 // or a +25bp curve below zero. On the wrong side of the line the row reads
 // "flat" — unusual for its range, but not the thing the word claims.
+// Each entry: [the test the word needs, the word used when the test fails].
 const TAIL_FACT_LINES = {
-  yield_curve: { low: (v) => v < 0 },          // 'inverted' = 2s10s below zero
-  vix_ts: { low: (v) => v < 1, high: (v) => v > 1 },  // contango < 1 < inverted
+  yield_curve: { low: [(v) => v < 0, 'flat'] },                       // 'inverted' = 2s10s below zero
+  vix_ts: { low: [(v) => v < 1, 'flat'], high: [(v) => v > 1, 'flat'] },  // contango < 1 < inverted
+  ism: { low: [(v) => v < 50, 'soft'], high: [(v) => v > 50, 'firm'] },   // 50 divides contraction from expansion
+  cfnai: { low: [(v) => v < 0, 'soft'], high: [(v) => v > 0, 'firm'] },   // 0 = trend growth
+  cfnai_3ma: { low: [(v) => v < 0, 'soft'], high: [(v) => v > 0, 'firm'] },
+  m2_yoy: { low: [(v) => v < 0, 'slowing'] },                         // 'contracting' = falling year on year
+  bank_credit: { low: [(v) => v < 0, 'slowing'] },
+  credit_3y: { low: [(v) => v < 0, 'slowing'] },
+  fed_bs: { low: [(v) => v < 0, 'slowing'] },
 };
 export function tailWord(id, pct, value) {
   const words = TAILS[id];
   if (!words || pct == null) return null;
   const side = pct <= 50 ? 'low' : 'high';
   const word = side === 'low' ? words[0] : words[1];
-  const test = TAIL_FACT_LINES[id]?.[side];
-  if (test && Number.isFinite(value) && !test(value)) return 'flat';
+  const line = TAIL_FACT_LINES[id]?.[side];
+  if (line && Number.isFinite(value) && !line[0](value)) return line[1];
   return word;
 }
