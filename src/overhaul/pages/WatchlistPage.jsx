@@ -135,16 +135,16 @@ function buildColumns({ onRemove, onUpdate, paperDate, factorDate }) {
       ) },
     num('close', 'Price', 'Price and returns', 'While the US market is open: the live price, about a minute behind (a name without a live quote shows its last close, marked "close"). Otherwise the last close.', (v, r) => <>{usd(v)}{r.f?.live === false ? <span className="wl-mut"> close</span> : null}</>, { width: 96 }),
     signed('chg_1d', 'Day', 'Price and returns', 'While the market is open: today’s move from yesterday’s close. Otherwise the last trading day’s move, close to close.', { width: 80 }),
-    signed('ret_1w', '1 week', 'Price and returns', 'Price change over the last 5 trading days.', { width: 74, hidden: true }),
-    signed('ret_1m', '1 month', 'Price and returns', 'Price change over the last 21 trading days.', { width: 78 }),
-    signed('ret_3m', '3 months', 'Price and returns', 'Price change over the last 63 trading days.', { width: 84, hidden: true }),
+    signed('ret_1w', '1 week', 'Price and returns', 'Price change since the last close a week earlier (Friday to Friday in a normal week).', { width: 74, hidden: true }),
+    signed('ret_1m', '1 month', 'Price and returns', 'Price change since the last close on or before the same date a month earlier.', { width: 78 }),
+    signed('ret_3m', '3 months', 'Price and returns', 'Price change since the last close on or before the same date three months earlier.', { width: 84, hidden: true }),
     // A stock listed this year has no close at the end of last year; its YTD is
     // measured from its first close and marked † (health sweep 2026-11-16: SPCX
     // read "—" here while its own page showed "Since listing (Jun 12) -13.6%").
     num('ret_ytd', 'YTD', 'Price and returns', 'Price change since the last close of the previous calendar year. A stock listed this year, marked †, is measured from its first close.',
       (v, r) => (n(v) == null ? DASH : <>{pct(v)}{r.f?.ytd_from ? <span className="wl-mut" title={`Listed this year: change since its first close on ${day(r.f.ytd_from)}`}>†</span> : null}</>),
       { width: 72, cellClass: (r) => sign(r.f?.ret_ytd) }),
-    signed('ret_1y', '1 year', 'Price and returns', 'Price change over the last 252 trading days. Dividends are not included.', { width: 76, hidden: true }),
+    signed('ret_1y', '1 year', 'Price and returns', 'Price change since the last close on or before the same date a year earlier. Dividends are not included.', { width: 76, hidden: true }),
 
     signed('pct_from_high', 'From 52-wk high', 'Technicals', 'How far the last close sits below the highest price of the past year. Zero means it closed at the high.', { width: 118 }),
     signed('pct_from_low', 'From 52-wk low', 'Technicals', 'How far the last close sits above the lowest price of the past year.', { width: 114, hidden: true }),

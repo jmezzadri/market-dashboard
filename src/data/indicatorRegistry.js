@@ -348,3 +348,24 @@ export const TAILS = {
   anfci:['loose','tight'], stlfsi:['loose','tight'],
   cmdi:['calm','strained'], cpff:['calm','strained'],
 };
+
+// A tail word that names a FACT with a hard line is only printed when the
+// reading is on the right side of that line (health sweep 2026-11-30: the VIX
+// term structure read 0.9996 — VIX 23.81 under VIX3M 23.82, still contango —
+// and the row said INVERTED because the ratio sat at its 92nd percentile).
+// A percentile says how unusual a reading is; it cannot make 0.9996 above 1
+// or a +25bp curve below zero. On the wrong side of the line the row reads
+// "flat" — unusual for its range, but not the thing the word claims.
+const TAIL_FACT_LINES = {
+  yield_curve: { low: (v) => v < 0 },          // 'inverted' = 2s10s below zero
+  vix_ts: { low: (v) => v < 1, high: (v) => v > 1 },  // contango < 1 < inverted
+};
+export function tailWord(id, pct, value) {
+  const words = TAILS[id];
+  if (!words || pct == null) return null;
+  const side = pct <= 50 ? 'low' : 'high';
+  const word = side === 'low' ? words[0] : words[1];
+  const test = TAIL_FACT_LINES[id]?.[side];
+  if (test && Number.isFinite(value) && !test(value)) return 'flat';
+  return word;
+}

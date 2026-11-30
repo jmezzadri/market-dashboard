@@ -276,7 +276,7 @@ export default function MethodologyPage() {
               The flag word names the end of the 3-year range the reading sits in, read against the
               indicator's own definition — so a wide HY OAS reads CHEAP, and a low HY vs IG Ratio (the
               investment-grade fund price over the high-yield fund price, low when junk has outperformed quality)
-              reads RISK-ON. Then come its speculator positioning rows from the CFTC: each names where speculators&rsquo;
+              reads RISK-ON. A word that states a fact with a line in it is printed only on the right side of that line: the 2s10s curve reads INVERTED only below zero, and the VIX term structure INVERTED only when the VIX is above the 3-month VIX (CONTANGO only below it); an unusual reading on the wrong side reads FLAT. Then come its speculator positioning rows from the CFTC: each names where speculators&rsquo;
               net position sits in its own history &mdash; SHORT in the lower quarter, LONG in the upper quarter, NEUTRAL in
               between. On a phone the panels fold, one open at a time.
               Clicking any row opens the chart.
@@ -907,8 +907,9 @@ export default function MethodologyPage() {
             </h3>
             <p className="me-body-p">
               <b>Price and returns.</b> <b>Day</b> is the last close against the close before it. <b>1 week</b>,{' '}
-              <b>1 month</b>, <b>3 months</b> and <b>1 year</b> are the price change over the last 5, 21, 63 and
-              252 trading days; <b>YTD</b> is measured from the last close of the previous calendar year. These
+              <b>1 month</b>, <b>3 months</b> and <b>1 year</b> are the price change since the last close on or
+              before the same date one week, one month, three months and one year earlier — calendar spans, so a
+              holiday week is still Friday to Friday (the stock pages use the same rule); <b>YTD</b> is measured from the last close of the previous calendar year. These
               are price changes: dividends are not added back.
             </p>
             <p className="me-body-p">
