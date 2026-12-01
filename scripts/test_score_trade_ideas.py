@@ -294,6 +294,18 @@ class TestThesisReviewClose(unittest.TestCase):
             os.unlink(f.name)
         self.assertEqual(S.load_review_closes("/nonexistent/thesis_reviews.json"), {})
 
+    def test_a_monday_review_closes_at_its_own_marks_date_not_mondays_close(self):
+        # 2026-12-01: written pre-open Monday from Friday's marks; the verdict
+        # says "closed at Friday's close". Monday's close must not be used.
+        doc = {"latest": {"review_date": "2026-11-30", "marked_to": "2026-11-27",
+                          "calls": [{"id": "a", "verdict": "broken"}]}}
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump(doc, f)
+        try:
+            self.assertEqual(S.load_review_closes(f.name), {"a": "2026-11-27"})
+        finally:
+            os.unlink(f.name)
+
 
 class TestHorizonAndPath(unittest.TestCase):
     def test_closes_at_the_horizon_and_ignores_what_happened_after(self):
