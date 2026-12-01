@@ -19,6 +19,88 @@ Procedure: `PLAYBOOK.md`. Posts already read: `processed_posts.json`.
 
 ---
 
+## 2026-12-01 — back at the 200-day from below after a 10% correction: a place to sell, to buy, or neither? And a copper rebound that turned out to be a dollar call
+
+Two public posts since Nov 24 (Nov 28 and Nov 30, read through a summarising
+fetch), three newsletter issues and a prime-brokerage email read for the
+consensus (`letters_read.json`). A volatility brief of Nov 29 is gated and was
+not read. The two public posts of Nov 13-14 are still unread. Nothing from
+Praetorian or Greenhaven Road.
+
+**What their work does that ours does not.** The Nov 30 post refuses to buy a
+low on positioning alone: fast-money exposure can be at a five-year low and it
+still waits for trend and regime measures to turn, and it is mostly in cash
+while the street's 2027 targets sit 12-20% above the index. The Nov 28 post
+trades chart patterns to a measured-move target and trims as price nears it.
+We test levels of panic and the size of a fall; we had never tested the spot
+the S&P 500 is at this morning - 0.1% under its 200-day average after a 6%
+bounce from a 10% correction - nor asked whether any of our "after a big
+fall" results depends on a second variable the way their regime filter says.
+
+**The question that puts to us.** (A) When the S&P 500 gets back to within 1%
+of its 200-day from below after a 10% correction and a 4%+ bounce, do the
+next two weeks to six months favour the seller (their book), the buyer (the
+street), or neither - and does a rising two-year yield change it? (B) The
+day's closest candidate was a copper rebound after its worst month since
+2011. Does that rebound survive the regime question, or is it a bet on the
+dollar wearing a commodity label?
+
+**The test.** `copper_flush_and_200day_test.py`, output
+`results_2026-12-01.txt`. (A) SPY 1996-2026; signal as above, episodes 126
+sessions apart (14); 10, 21, 63 and 126 sessions against every start; stops
+of 5%, 7.5% and 10%; how often the prior 30-session low broke; the subset
+with the two-year up 25bp or more in the prior quarter. (B) Front-month
+copper 2000-2026, first close with a 21-session fall of 15% or more, episodes
+126 sessions apart (11; Nov 24 is the 12th); copper, Freeport-McMoRan and the
+metals-miner fund 126 sessions later; thresholds from 12% to 18%; stops of
+10%, 15% and 20%; and the correlation of each case's return with the dollar
+index's change over the same 126 sessions.
+
+**The result.** (A) Neither. 63 sessions later the S&P averaged +2.2% against
++2.0% for any start (higher in 8 of 14 against 68%); 126 sessions +5.6%
+against +4.0%; 10 and 21 sessions the same as any start. The low broke again
+in 5 of 14. With the two-year rising there are three cases (May 2008, March
+and November 2022) and all three were lower a quarter later, average -9.5% -
+three cases, so a note for the file and not a signal. (B) The rebound is real
+and it is a dollar call. Copper was higher six months later in 8 of 11,
+average +13.8% against +6.0% (both halves; stronger at every deeper
+threshold from 13% to 18%; +15.4% with a 15% stop hit once). Freeport
++38.7% against +10.4% (9 of 11; +40.8% with a 15% stop hit twice), the
+miners +18.9% against +6.2%. But the returns ran at -0.74 with the dollar
+over the hold (Freeport -0.73, miners -0.87): +22.3% across the 7 cases
+where the dollar fell, -1.0% across the 4 where it rose. Only 4 cases began
+with the dollar within 2% of a one-year high, as today: copper -36%, -3%,
++42%, +5%.
+
+**What changed in MacroTilt.** Nothing in the book. (1) No copper or
+Freeport note: fewer than five cases share today's dollar and the history
+depended on the dollar, so it fails the conditions test and its fallback
+(LESSONS 6.23, 6.26) - recorded in the Dec 1 skip, and drawn as the day's
+research chart with the dollar split on it. (2) The brief may not treat a
+return to the 200-day from below as a signal in either direction. (3) Every
+"after a big fall" candidate now gets the second-variable check before the
+stop replay, not after: split the cases by the factor the note would name
+and look at the correlation first.
+
+### Not yet tested — carried to the next read
+
+- Copper (and Freeport) after a 15% monthly fall, entered only once the
+  dollar index closes below its own 50-day average: does waiting for the
+  dollar keep the gain and lift the count of cases that share the entry
+  condition to five or more? (from this test)
+- After a 60-session range break in a commodity or currency fund, how often
+  does price travel the height of the range before returning to the break
+  level, against a random entry? (from the Nov 28 post)
+- A second dip of the VIX below 21-day realized volatility inside 30
+  sessions with the front of the curve inverted: is the next 10-session
+  S&P drawdown larger than usual? (from the gated Nov 29 teaser)
+- Platinum after a 20%+ quarterly fall: higher six months later in 8 of 9
+  (+11.4% against +4.0%) but a 20% stop leaves +5.4% - an entry rule is the
+  open question. (from the Dec 1 sweep)
+- Everything still listed under 2026-11-24 below is carried unchanged.
+
+---
+
 ## 2026-11-24 — after an 8% week, is the first bounce a sale, a purchase, or neither?
 
 One new letter since Nov 17 (a macro letter of Nov 23, read in full from the
