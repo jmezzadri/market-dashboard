@@ -2,7 +2,7 @@
   "date": "2026-12-01",
   "edition": "midday",
   "label": "Midday Update",
-  "written_at": "2026-12-01T11:34:41-05:00",
+  "written_at": "2026-12-01T11:36:40-05:00",
   "headline": "10y yield 5.05% at 11:18, +12bp on the day; Brent +4.6%; JOLTS and ISM both beat",
   "stance": "Yields and oil rose; stocks held gains, S&P 500 +0.7% at 11:33. Two strong data prints nine days before the Fed decision keep the 10y near 5%.",
   "trigger": {
@@ -38,7 +38,7 @@
     },
     {
       "head": "10y at 5%",
-      "body": "Monday close 4.93%. A close above 5% would be the level to carry into Thursday's jobs report."
+      "body": "Monday close 4.93%. A close above 5% would be the level to carry into Friday's jobs report."
     }
   ]
 }
