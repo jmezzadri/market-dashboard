@@ -14,10 +14,10 @@
   },
   "yield_regime": {
     "state": "Neutral",
-    "delta_y_3m_bp": 12.0,
-    "delta_y_3m_bp_live": 19.0,
-    "live_as_of": "2026-11-25",
-    "delta_y_3m_percentile_5y": 0.46,
+    "delta_y_3m_bp": 21.0,
+    "delta_y_3m_bp_live": 21.0,
+    "live_as_of": "2026-11-27",
+    "delta_y_3m_percentile_5y": 0.575,
     "inflationary_threshold_bp": 37.0,
     "deflationary_threshold_bp": -6.0,
     "trailing_window_weeks": 261
