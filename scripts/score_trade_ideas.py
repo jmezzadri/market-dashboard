@@ -367,6 +367,15 @@ def load_review_closes(path: str = REVIEWS_PATH) -> dict:
         rd = str(blk.get("review_date") or "")[:10]
         if not re.match(r"^\d{4}-\d{2}-\d{2}$", rd):
             continue
+        # 2026-12-01: the Monday review is written before the open from
+        # Friday's marks ("marks to" the Friday) and its verdict says the call
+        # closes at Friday's close. "Last close on or before the review date"
+        # picked Monday's close once Monday's marks landed, so the Scorecard
+        # showed XLE closed Nov 30 at -4.6% while the review and its email said
+        # Nov 27 at -5.5%. The close is the review's own marks date.
+        mt = str(blk.get("marked_to") or "")[:10]
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", mt) and mt < rd:
+            rd = mt
         for c in blk.get("calls") or []:
             if str(c.get("verdict", "")).lower() == "broken" and c.get("id"):
                 out[c["id"]] = min(out.get(c["id"], rd), rd)

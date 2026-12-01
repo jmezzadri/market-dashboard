@@ -1490,6 +1490,16 @@ They are not the same series and they are nowhere near each other:
 
 **Applies to:** Lead Developer, Senior Quant — every return window and every flag vocabulary.
 
+### 4.59 (2026-12-01, health sweep) — A freshness guard keyed on "built recently" lets an early build block the one that sees the data; and a close "on or before" a Monday review date is Monday's close
+
+**What happened:** (1) The Watchlist showed SPCX at Monday's $137.92 beside a 1-month return of −7.2% and a $1.81T market cap, while SPCX's own page said +2.4% and $1.87T; LUNR, AAPL and every other row carried the same one-session lag. `stock_facts` was built at 07:43 UTC by the earnings-calendar job, before the T+1 price panel landed at 09:33, and MASSIVE-DAILY's rebuild at 10:23 skipped because the stored build was "under 3 hours old". The page re-prices the stored figures at the newest close, so the 1-month window silently ran from Oct 27 instead of Oct 30 (SPCX fell 6% on Oct 30). (2) The Monday Thesis Review closed XLE "at Friday's price, 5.5% under entry" in the review and its email; the Scorecard showed it closed Nov 30 at −4.6%. The scorer closed a broken call at "the last close on or before the review date" — Monday's close, once Monday's marks existed — while the review is written before Monday's open from Friday's marks (`marked_to`) and its playbook promises Friday's close. (3) /paper labelled the 4:53 AM ET overnight broker sync "after-hours prices".
+
+**Fixes:** MASSIVE-DAILY rebuilds whenever SPY's newest `massive` row is newer than the stored `price_date`, whatever the build's age (rebuilt by hand this run: 12,674 rows on the Nov 30 close). `load_review_closes()` closes at the review's own `marked_to` date when it is earlier than the review date (test added; earlier closes unchanged because their `marked_to` equals their review date). A mark taken before 9:30 ET reads "pre-market prices".
+
+**Rule:** (1) A "built recently, skip" guard must also ask "built on the newest input?" — age is not currency. (2) A verdict's effective date is the date of the data it was judged on, never the date it was published. (3) The sweep's cross-check includes Watchlist 1-month return and market cap against the stock's own page for at least three rows.
+
+**Applies to:** Lead Developer, Senior Quant — every guarded rebuild and every reader of a dated verdict.
+
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 
 **What happened:** Joe received 7–8 paper-trading emails in one day instead of 2: the morning workflow deliberately fires every 30 minutes as insurance against late scheduling, and order submission was rerun-safe — but every fire re-sent its email.

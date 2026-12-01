@@ -790,6 +790,7 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
   //   in session, market now closed  → "prices at 3:50 PM ET · after-close snapshot not taken yet"
   //   in session on an earlier day   → "prices at Thu, Oct 29, 3:50 PM ET"
   //   taken after the session        → "after-hours prices · 8:51 PM ET" (+ the day when not today)
+  //   taken before the open          → "pre-market prices · 4:53 AM ET" (+ the day when not today)
   //   stamped exactly at the close   → "closing prices · Thu, Oct 29"
   // 2026-10-30 live check: an earlier day's 3:50 PM mark fell through to the
   // last state and read "after-hours prices · Thu, Oct 29, 3:50 PM ET" — a time
@@ -818,7 +819,11 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
           ? `prices at ${fmtTimeET(latestNav.created_at)} · after-close snapshot not taken yet`
           : markInSessionHours
             ? `prices at ${markDayET ? `${markDayET}, ` : ''}${fmtTimeET(latestNav.created_at)}`
-            : `after-hours prices · ${markIsToday ? '' : `${markDayET}, `}${fmtTimeET(latestNav.created_at)}`)
+            : markHM < '09:30'
+              // 2026-12-01 sweep: the 4:53 AM overnight sync read "after-hours
+              // prices". Before the 9:30 open it is the pre-market.
+              ? `pre-market prices · ${markIsToday ? '' : `${markDayET}, `}${fmtTimeET(latestNav.created_at)}`
+              : `after-hours prices · ${markIsToday ? '' : `${markDayET}, `}${fmtTimeET(latestNav.created_at)}`)
     : null;
 
   // 2026-11-23 weekly check (and 11-16): "LIVE PRICES · 9:50 AM" read at 9:52
