@@ -368,8 +368,12 @@ calling it a problem, and do not improvise a second submit, a deploy hook or a
 no-op commit to "kick" it — the merge is on `main`, the email workflow reads the
 committed file, and the site catches up on its own. (The `?cb=` query does not
 bust Vercel's edge cache for a static file — watch the `age` header instead;
-it resets to 0 when the new deployment is serving.) The email goes out in step
-5b, from the live file, once this step has confirmed it.
+it resets to 0 when the new deployment is serving.) The email does NOT wait for
+this step: send it (5b) as soon as the submit in step 4 returned a merge, then
+come back here and verify the site. (2026-12-01: on Nov 23, 25, 27 and Dec 1 the
+session ended minutes after its merge, before the deploy was live, and never
+sent; the SMTP fallback has been dead since Nov 11, so the health sweep sent the
+brief late each time.)
 
 **Asia closes beat Asia wires (2026-11-09).** The snapshot tape carries the
 Nikkei (and later the DAX) as a *Monday close* with its own % change. A wire
@@ -436,17 +440,18 @@ If the render genuinely fails after that, say so plainly, state what was
 verified from the JSON instead, and never describe the page as visually
 verified.
 
-**5b. Send the brief email through Gmail** — only after step 5 confirmed today's
-brief is live, never in TEST MODE, and only on a trading day.
+**5b. Send the brief email through Gmail** — as soon as step 4's submit
+returned a merge (do not wait for the deploy), never in TEST MODE, and only on a
+trading day. The email is rendered from the prepared file you submitted, which
+is byte-for-byte the committed brief.
 
 1. Claim today's send (Supabase MCP `execute_sql`, project yqaqqzseepebrocgibcw):
    `insert into brief_email_log (brief_date, sent_by) values ('<today, ET>', 'gmail-morning-session') on conflict do nothing returning brief_date;`
    No row back = today's email already went out. Stop here; report "already sent".
-2. Render it exactly as the SMTP path would:
-   `curl -s "https://macrotilt.com/daily_brief.json?cb=$RANDOM" -o /tmp/live_brief.json`
-   (its `date` must be today), then
-   `cd /tmp/md/scripts && python3 build_daily_brief.py --render-email /tmp/live_brief.json /tmp/email`
-   and require "rendered OK". It writes `subject.txt`, `email.html`, `email.txt`.
+2. Render it exactly as the SMTP path would, from the prepared file:
+   `cd /tmp/md/scripts && python3 build_daily_brief.py --render-email /tmp/brief.json /tmp/email`
+   (its `date` must be today) and require "rendered OK". It writes `subject.txt`,
+   `email.html`, `email.txt`.
 3. Load the Gmail send tool with ToolSearch (query "gmail send") and send ONE
    message: to josephmezzadri@gmail.com, subject = the text of `subject.txt`,
    HTML body = `email.html` exactly as rendered (plus `email.txt` as the plain
