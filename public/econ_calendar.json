@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-30T22:48:00Z",
+  "generated_at": "2026-12-01T05:45:15Z",
   "window": {
-    "from": "2026-11-23",
-    "to": "2027-02-08"
+    "from": "2026-11-24",
+    "to": "2027-02-09"
   },
   "counts": {
     "total": 70,
@@ -30,21 +30,10 @@
     "Consensus expectations are not shown \u2014 there is no free source for them (June 2026 decision: no paid vendor)."
   ],
   "problems": [
-    "NAR existing home sales: schedule ends 2026-12-09, window runs to 2027-02-08",
+    "NAR existing home sales: schedule ends 2026-12-09, window runs to 2027-02-09",
     "NASS calendar parsed to zero rows across the window"
   ],
   "events": [
-    {
-      "date": "2026-11-23",
-      "time_et": "8:30 AM",
-      "name": "Chicago Fed activity index",
-      "short": "CFNAI",
-      "tier": 3,
-      "category": "Growth",
-      "blurb": "An 85-indicator composite of national economic activity.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
     {
       "date": "2026-11-24",
       "time_et": "8:30 AM",
@@ -809,6 +798,17 @@
       "category": "Policy",
       "blurb": "European Central Bank rate decision and statement, with a 8:45 AM ET press conference.",
       "source": "ECB Governing Council calendar (ecb.europa.eu)",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-09",
+      "time_et": "6:00 AM",
+      "name": "Small business optimism (NFIB)",
+      "short": "NFIB",
+      "tier": 3,
+      "category": "Surveys",
+      "blurb": "Monthly survey of small-business owners \u2014 hiring plans, prices charged and outlook.",
+      "source": "NFIB published schedule (computed)",
       "time_source": "published release policy"
     }
   ]
