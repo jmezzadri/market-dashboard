@@ -261,30 +261,39 @@ BRENT_FRONT_DAYS = 10
 
 
 def brent_front_fix(pts, fetcher=None, today=None):
-    """Replace BZ=F's recent points with the explicit front contract's bars
-    for the same dates. Points older than BRENT_FRONT_DAYS are left alone
-    (history is the vendor's continuous series, as before). A contract that
-    cannot be fetched changes nothing."""
+    """Replace BZ=F's recent points with ONE named contract's bars: the
+    contract that is front on the NEWEST date. Points older than
+    BRENT_FRONT_DAYS are left alone (history is the vendor's continuous
+    series, as before). A contract that cannot be fetched changes nothing.
+
+    2026-12-02 (health sweep, LESSONS 4.61): the first version took each
+    date's OWN front contract, so across an expiry the last two points were
+    two contracts - Nov 30 the expiring January (95.66), Dec 1 February
+    (94.79) - and the tape, the brief and Macro printed Brent -0.9% on a day
+    crude rose about 5% (WTI +4.9%). The roll guard then hid WTI, the true
+    leg, as the larger move. Every one-session and one-week change inside the
+    window must compare one contract with itself."""
     import datetime as _dtm
     fetcher = fetcher or (lambda s: fetch(s)[0])
     today = today or _dtm.date.today()
     since = (today - _dtm.timedelta(days=BRENT_FRONT_DAYS)).isoformat()
     recent = [p for p in pts if str(p[0]) >= since]
+    if not recent:
+        return pts
+    sym = brent_front_symbol(max(str(p[0]) for p in recent))
     front = {}
-    for sym in sorted({brent_front_symbol(p[0]) for p in recent}):
-        try:
-            bars = fetcher(sym)
-        except Exception as e:  # noqa: BLE001 - keep the continuous series
-            print(f"  brent front month: {sym} unavailable ({e}); continuous series kept")
-            continue
-        for bd, bv in bars:
-            if str(bd) >= since and brent_front_symbol(bd) == sym:
+    try:
+        for bd, bv in fetcher(sym):
+            if str(bd) >= since:
                 front[str(bd)] = bv
+    except Exception as e:  # noqa: BLE001 - keep the continuous series
+        print(f"  brent front month: {sym} unavailable ({e}); continuous series kept")
+        return pts
     out = []
     for d, v in pts:
         f = front.get(str(d))
         if f is not None and v and abs(f / v - 1) > 0.002:
-            print(f"  brent front month: {d} {v} -> {f} ({brent_front_symbol(d)}; the continuous series had the next contract)")
+            print(f"  brent front month: {d} {v} -> {f} ({sym}, the contract that is front on the newest date)")
             v = f
         out.append([d, v])
     return out
@@ -978,6 +987,15 @@ def selftest():
     def _boom(s):
         raise RuntimeError("429")
     good &= brent_front_fix(_cont, fetcher=_boom, today=_dtb.date(2026, 11, 24)) == _cont
+    # Across the Jan-27 expiry (Mon Nov 30): Dec 1's front is BZG27, so Nov 27
+    # and Nov 30 are read from BZG27 too and the Dec 1 change is one contract.
+    _exp = [["2026-11-27", 95.44], ["2026-11-30", 95.66], ["2026-12-01", 94.79]]
+    _seen = []
+    def _g27(s):
+        _seen.append(s)
+        return [["2026-11-27", 88.10], ["2026-11-30", 88.40], ["2026-12-01", 94.79]]
+    _fx2 = brent_front_fix(_exp, fetcher=_g27, today=_dtb.date(2026, 12, 1))
+    good &= _seen == ["BZG27.NYM"] and _fx2 == [["2026-11-27", 88.10], ["2026-11-30", 88.40], ["2026-12-01", 94.79]]
     ok &= good
     print(f"  {'OK' if good else 'FAIL'} brent front month: {syms}; fixed {_fix[-2:]}")
     # merge guard
