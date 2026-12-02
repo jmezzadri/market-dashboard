@@ -47,7 +47,8 @@ const VENDOR_RULES = [
   { test: (s) => /^FRED\b/i.test(s),                vendor: "FRED" },
   { test: (s) => /^Yahoo\b/i.test(s),               vendor: "Yahoo Finance" },
   { test: (s) => /^ISM\b/i.test(s),                 vendor: "ISM" },
-  { test: (s) => /^NY Fed\b/i.test(s),              vendor: "New York Fed" },
+  // fetch_history.py stamps both New York Fed series with the bank's full name.
+  { test: (s) => /^(NY Fed|New York Fed|Federal Reserve Bank of New York)\b/i.test(s), vendor: "New York Fed" },
   { test: (s) => /^Fed Board\b/i.test(s),           vendor: "Federal Reserve Board" },
   { test: (s) => /^Shiller\b/i.test(s),             vendor: "Shiller dataset" },
   { test: (s) => /^CME\b/i.test(s),                 vendor: "CME" },
@@ -85,7 +86,7 @@ export const VENDOR_BLAST_RADIUS = {
   "ISM":
     "Manufacturing + Services PMI. Monthly. Powers the ISM Manufacturing and Services activity indicators.",
   "New York Fed":
-    "Corporate Market Distress Index (CMDI). Powers the Corporate Market Distress indicator.",
+    "Secured Overnight Financing Rate (SOFR), daily, and the Corporate Bond Market Distress Index, weekly. Powers the SOFR row in Rates and the corporate bond distress row in Credit on Macro Landscape.",
   "Federal Reserve Board":
     "Kansas City Financial Stress Index. Powers the Kansas City Financial Stress indicator.",
   "Shiller dataset":

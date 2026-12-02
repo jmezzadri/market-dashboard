@@ -95,6 +95,7 @@ DIRECTION = {
     "breakeven_10y":"hw","cfnai":"lw","cfnai_3ma":"lw","hy_ig_etf":"hw",
     "ust_10y":"hw","ust_2y":"hw","unrate":"hw","payrolls":"lw",  # 2026-06-05 data adds
     "ust_30y":"hw","ust_20y":"hw",                            # 2026-08-21 long end
+    "sofr":"hw",                                              # 2026-12-02 overnight rate
 }
 
 
@@ -149,6 +150,12 @@ DAILY_FRESHNESS_SLA = {
     "ust_2y":        1,  # Treasury.gov nominal 2Y (same-day)
     "ust_30y":       1,  # Treasury.gov nominal 30Y (same-day)
     "ust_20y":       1,  # Treasury.gov nominal 20Y (same-day)
+    # New York Fed SOFR. The rate for a business day is published about 8:00 AM
+    # ET on the NEXT business day, and there is no print on a bond-market
+    # holiday the stock exchange stays open for (Columbus Day, Veterans Day):
+    # on the morning after one of those the newest print is 3 exchange days
+    # back before the 8:00 AM release. 3 is that worst case, not a round number.
+    "sofr":          3,
     "real_rates":    1,  # Treasury.gov (was FRED DFII10)
     "breakeven_10y": 1,  # Treasury.gov computed (was FRED T10YIE)
     "hy_ig":         2,  # FRED BAMLH0A0HYM2 (T+1 publication)
@@ -408,6 +415,55 @@ def fetch_nyfed_cmdi(url: str = NYFED_CMDI_URL) -> list:
             raise ValueError(f"CMDI history too short: {len(pts)} points from {pts[0][0] if pts else None}")
         return pts
     raise ValueError("no sheet with an eow_friday / Market CMDI header in the NY Fed workbook")
+
+
+NYFED_SOFR_URL = ("https://markets.newyorkfed.org/api/rates/secured/sofr/search.json"
+                  "?startDate={start}&endDate={end}&type=rate")
+SOFR_FIRST_DATE = "2018-04-02"   # the first day the New York Fed published the rate for
+
+
+def fetch_nyfed_sofr(retries=3):
+    """Secured Overnight Financing Rate as [[iso_date, percent], ...], daily.
+
+    Source is the publisher itself: the Federal Reserve Bank of New York's
+    Markets Data API (LESSONS 4.11 — FRED republishes this series later in the
+    day). One call returns the whole history, so the series is re-read in full
+    every run and a revised print (the API flags them) lands on its own.
+    Standard library only. Raises on anything unexpected — the caller carries
+    the prior series forward and the chip goes red.
+    """
+    import time, urllib.request
+    from datetime import date as _date
+    url = NYFED_SOFR_URL.format(start=SOFR_FIRST_DATE, end=_date.today().isoformat())
+    last_err = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers={
+                "User-Agent": "macrotilt-data-steward/1.0 (+https://macrotilt.com)",
+                "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                rows = json.loads(resp.read().decode("utf-8")).get("refRates") or []
+            pts = {}
+            for r in rows:
+                if r.get("type") != "SOFR":
+                    continue
+                d, v = str(r.get("effectiveDate") or "")[:10], r.get("percentRate")
+                if len(d) != 10 or v is None:
+                    continue
+                v = float(v)
+                if not -1.0 <= v <= 25.0:
+                    raise ValueError(f"SOFR {v} on {d} is outside any plausible range")
+                pts[d] = round(v, 2)
+            out = [[d, pts[d]] for d in sorted(pts)]
+            if len(out) < 1500 or out[0][0] != SOFR_FIRST_DATE:
+                raise ValueError(f"SOFR history incomplete: {len(out)} points from "
+                                 f"{out[0][0] if out else None}")
+            return out
+        except Exception as e:
+            last_err = e
+            if attempt < retries - 1:
+                time.sleep(2.0 * (attempt + 1))
+    raise RuntimeError(f"New York Fed SOFR fetch failed after {retries} tries: {last_err}")
 
 
 def series_to_points(s, *, round_dp=4):
@@ -1362,6 +1418,23 @@ def fetch_all():
         result["ust_20y"] = {"freq": "D", "unit": "%",
                              "points": series_to_points(s, round_dp=2),
                              "source": "Treasury.gov daily yield curve (20Y nominal)"}
+
+    # ── The overnight rate (2026-12-02) ──────────────────────────────────────
+    # Joe: "We have SOFR in positioning but not in the actual rates section."
+    # The Rates panel carried the 2-year to the 30-year and the speculator
+    # position in SOFR futures, but not the rate those futures settle to. Read
+    # from the New York Fed, which calculates and publishes it; history opens
+    # 2018-04-02, the rate's first print, not a gap.
+    print("SOFR (sofr) — New York Fed Markets Data API, overnight rate ...")
+    try:
+        _sofr_pts = fetch_nyfed_sofr()
+        result["sofr"] = {"freq": "D", "unit": "%", "points": _sofr_pts,
+                          "source": "Federal Reserve Bank of New York — Secured Overnight Financing Rate"}
+    except Exception as _e:
+        # Nothing is written: main() then carries the prior series forward
+        # and, because "sofr" is in DAILY_FRESHNESS_SLA, sets its chip red
+        # with the reason (LESSONS 4.51).
+        print(f"  SOFR FAILED: {_e}")
 
     print("Unemployment Rate (unrate) — FRED UNRATE ...")
     s = safe_fred("UNRATE")
