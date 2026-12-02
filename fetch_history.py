@@ -96,6 +96,7 @@ DIRECTION = {
     "ust_10y":"hw","ust_2y":"hw","unrate":"hw","payrolls":"lw",  # 2026-06-05 data adds
     "ust_30y":"hw","ust_20y":"hw",                            # 2026-08-21 long end
     "sofr":"hw",                                              # 2026-12-02 overnight rate
+    "sofr_3m":"hw",                                           # 2026-12-02 3-month SOFR futures rate
 }
 
 
@@ -156,6 +157,10 @@ DAILY_FRESHNESS_SLA = {
     # on the morning after one of those the newest print is 3 exchange days
     # back before the 8:00 AM release. 3 is that worst case, not a round number.
     "sofr":          3,
+    # CME settles in the afternoon; the evening pulls carry the same day's
+    # settlement and the morning pulls the prior session's. 2 allows one
+    # exchange holiday the NYSE calendar does not carry.
+    "sofr_3m":       2,
     "real_rates":    1,  # Treasury.gov (was FRED DFII10)
     "breakeven_10y": 1,  # Treasury.gov computed (was FRED T10YIE)
     "hy_ig":         2,  # FRED BAMLH0A0HYM2 (T+1 publication)
@@ -464,6 +469,97 @@ def fetch_nyfed_sofr(retries=3):
             if attempt < retries - 1:
                 time.sleep(2.0 * (attempt + 1))
     raise RuntimeError(f"New York Fed SOFR fetch failed after {retries} tries: {last_err}")
+
+
+# ── 3-month SOFR futures (CME SR3), rate implied by the settlement price ─────
+# Which contract: the quarterly contract (Mar/Jun/Sep/Dec) whose three-month
+# reference quarter has NOT started yet — it starts on the third Wednesday of
+# the contract month — so the rate is always a fully forward three months.
+# (On 2026-12-02 that is the Dec-26 contract, covering mid-Dec to mid-Mar; the
+# Sep-26 contract is still trading but most of its quarter is already known.)
+MASSIVE_FUTURES_BASES = ("https://api.massive.com", "https://api.polygon.io")
+_SR3_MONTHS = {3: "H", 6: "M", 9: "U", 12: "Z"}
+
+
+def _third_wednesday(y, m):
+    from datetime import date as _d, timedelta as _t
+    d = _d(y, m, 1)
+    d += _t(days=(2 - d.weekday()) % 7)
+    return d + _t(days=14)
+
+
+def sr3_front_windows(start, end):
+    """[(ticker, first_day, last_day)] — for each day in [start, end] the SR3
+    contract whose reference quarter starts on the next third Wednesday of a
+    quarter month strictly after that day."""
+    from datetime import timedelta as _t
+    out, y, m = [], start.year, ((start.month - 1) // 3 + 1) * 3
+    prev = None
+    # step back one quarter so the first window's opening edge is known
+    py, pm = (y, m - 3) if m > 3 else (y - 1, 12)
+    prev = _third_wednesday(py, pm)
+    while True:
+        imm = _third_wednesday(y, m)
+        lo, hi = max(prev, start), min(imm - _t(days=1), end)
+        if lo <= hi:
+            out.append((f"SR3{_SR3_MONTHS[m]}{y % 10}", lo, hi))
+        if imm > end:
+            break
+        prev = imm
+        y, m = (y, m + 3) if m < 12 else (y + 1, 3)
+    return out
+
+
+def fetch_sofr_3m_futures(api_key, start_iso="2024-12-01"):
+    """[[iso_date, percent], ...]: 100 minus the CME settlement price of the
+    front fully-forward SR3 contract, one point per settled session. A session
+    with no settlement price yet (the one still trading) is skipped, never
+    filled from a last trade. Raises on anything unexpected."""
+    import urllib.request, urllib.parse, urllib.error
+    from datetime import date as _d
+    start, today = _d.fromisoformat(start_iso), _d.today()
+
+    def _get(url):
+        req = urllib.request.Request(url, headers={
+            "Authorization": f"Bearer {api_key}",
+            "User-Agent": "macrotilt-data-steward/1.0 (+https://macrotilt.com)"})
+        with urllib.request.urlopen(req, timeout=45) as r:
+            return json.loads(r.read().decode("utf-8"))
+
+    base_ok, pts, last_err = None, {}, None
+    for tkr, lo, hi in sr3_front_windows(start, today):
+        rows = None
+        for base in ([base_ok] if base_ok else MASSIVE_FUTURES_BASES):
+            q = urllib.parse.urlencode({"resolution": "1session", "limit": 1000,
+                                        "sort": "window_start.asc"})
+            url, got = f"{base}/futures/v1/aggs/{tkr}?{q}", []
+            try:
+                for _page in range(20):
+                    j = _get(url)
+                    got += j.get("results") or []
+                    url = j.get("next_url")
+                    if not url:
+                        break
+                rows, base_ok = got, base
+                break
+            except Exception as e:      # try the other host once, then give up
+                last_err = f"{base} {tkr}: {e}"
+        if rows is None:
+            raise RuntimeError(f"SR3 fetch failed ({last_err})")
+        for r in rows:
+            d, px = str(r.get("session_end_date") or "")[:10], r.get("settlement_price")
+            if len(d) != 10 or px in (None, ""):
+                continue
+            if not (lo.isoformat() <= d <= hi.isoformat()):
+                continue
+            px = float(px)
+            if not 80.0 <= px <= 101.0:
+                raise ValueError(f"{tkr} settlement {px} on {d} is not a rate-futures price")
+            pts[d] = round(100.0 - px, 4)
+    out = [[d, pts[d]] for d in sorted(pts)]
+    if len(out) < 200:
+        raise ValueError(f"SR3 history too short: {len(out)} settled sessions")
+    return out
 
 
 def series_to_points(s, *, round_dp=4):
@@ -1435,6 +1531,24 @@ def fetch_all():
         # and, because "sofr" is in DAILY_FRESHNESS_SLA, sets its chip red
         # with the reason (LESSONS 4.51).
         print(f"  SOFR FAILED: {_e}")
+
+    # ── 3-month SOFR futures rate (2026-12-02, Joe: "Both") ──────────────────
+    # The forward-looking companion to the overnight rate above: where CME
+    # 3-month SOFR futures settle the NEXT three-month period, i.e. the Fed
+    # path the market has priced. Settlement prices from Massive (the vendor
+    # of our equity prices); its window is the trailing two years, and the
+    # point-union in main() keeps every date already held, so the stored
+    # history only grows from 2024-12.
+    print("3-month SOFR futures rate (sofr_3m) — Massive, CME SR3 settlement ...")
+    _mk = os.environ.get("MASSIVE_API_KEY")
+    if not _mk:
+        print("  SOFR 3M FAILED: MASSIVE_API_KEY not set in this job")
+    else:
+        try:
+            result["sofr_3m"] = {"freq": "D", "unit": "%", "points": fetch_sofr_3m_futures(_mk),
+                                 "source": "Massive — CME 3-month SOFR futures (SR3) settlement, front fully-forward contract"}
+        except Exception as _e:
+            print(f"  SOFR 3M FAILED: {_e}")
 
     print("Unemployment Rate (unrate) — FRED UNRATE ...")
     s = safe_fred("UNRATE")

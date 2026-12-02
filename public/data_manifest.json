@@ -3644,6 +3644,48 @@
    "cadence_display": "Every morning \u00b7 6:00 & 10:15 AM"
   },
   {
+   "id": "indicator-sofr_3m-daily",
+   "category": "indicator",
+   "name": "sofr_3m",
+   "description": "3-month SOFR futures rate (%) \u2014 100 minus the CME settlement price of the 3-month SOFR futures contract whose quarter has not started yet: where the market prices SOFR over the next three-month period.",
+   "sourcing_mode": "computed",
+   "source_vendor": "Polygon (Massive)",
+   "source_endpoint": "api.massive.com/futures/v1/aggs/SR3<month><year> (session bars, field settlement_price; one quarterly contract per window; value = 100 - settlement)",
+   "license_tier": "free",
+   "monthly_cost_usd": 0,
+   "cadence": "daily",
+   "cadence_label": "Daily",
+   "scheduled_fetch_time_et": "18:00",
+   "refresh_trigger": "INDICATOR-REFRESH_7AM_WEEKDAYS",
+   "freshness_sla_hours": 49,
+   "data_max_age_hours": 54,
+   "data_calendar": "us-business-day",
+   "output_destination": "public/indicator_history.json[sofr_3m]",
+   "producer_script": "fetch_history.py",
+   "consumer_surfaces": [
+    {
+     "tab": "overview",
+     "tile": "Rates panel \u2014 3M SOFR futures row"
+    },
+    {
+     "tab": "indicators"
+    },
+    {
+     "tab": "readme"
+    }
+   ],
+   "current_status": "live",
+   "failure_mode": "Massive failure, a missing key or a short history -> series carried forward from the prior file, chip set red with the reason. A session with no settlement price yet is skipped, never filled from a last trade.",
+   "owner": "Senior Quant",
+   "release_calendar": "us-business-day",
+   "dependencies": [],
+   "as_of_cutoff_et": "15:00",
+   "as_of_cutoff_note": "CME daily settlement (2:00 PM Central)",
+   "sla_basis": "Daily job (every business day); SLA = job cadence + 1-day grace (~2 business days). Graded off last successful pull, not data age.",
+   "fetch_grace_hours": 3,
+   "cadence_display": "Every morning and evening \u00b7 6:00 AM, 10:15 AM, 4:45 PM & 6:00 PM"
+  },
+  {
    "id": "indicator-unrate-monthly",
    "category": "indicator",
    "name": "unrate",
@@ -5041,5 +5083,6 @@
  "v_2026_10_22": "MARKET-INDICATORS-EOD morning pass moved earlier (health sweep, bug #1274): GitHub starts this repo's crons 2-7 hours late, so the 05:30 ET pass ran after the US open all week and the Nikkei tile showed the prior session every pre-open. A first pass now runs at 02:45 ET, right after Tokyo's close; 05:30 stays as the second attempt. No new feed; the six banner series produced by that job (Russell 2000, Nikkei, DAX, Bitcoin, platinum, TTF) show the earlier time on their chip. LESSONS 4.41 addendum.",
  "v_2026_10_21": "Paper cockpit, second pass. Registered qt-risk-daily (nightly, QT-EOD-DAILY): the page's risk figures are now produced once after the close and stored; the browser-side computation and its qt_risk_prices_json call are gone from the page (the SQL function stays for the research check). qt-factor-exposure unchanged. Same day: the two entries' price-feed dependency was written with the root manifest's id and the header pill graded both red (\"2 feeds stale\") on a dependency it could not find \u2014 corrected to the live manifest id market-prices_eod-daily.",
  "v_2026_11_11": "Watchlist page (Joe, 2026-11-11): added equity.stock-facts \u2014 one stored row of market facts per ticker, rebuilt after each close by stock_facts_build from prices, dividends, short interest, insider filings and the monthly style scores, which qt_factor_exposure_build now also stores for every scored stock (qt_factor_universe). No new vendor and no new cost. Also added equity.earnings-calendar: next earnings dates from Alpha Vantage's free earnings calendar, one request a day (EARNINGS-CALENDAR-DAILY). Analyst ratings and price targets are NOT carried: no free licensed source.",
- "v_2026_12_02": "SOFR added to the Rates panel on Macro Landscape (Joe, 2026-12-02: the panel showed speculator positioning in SOFR futures but not the rate itself). New daily feed indicator-sofr-daily, read from the New York Fed Markets Data API by fetch_history.py inside the existing indicator refresh job; no new schedule, no cost. The New York Fed vendor now carries two indicators (SOFR, corporate bond distress)."
+ "v_2026_12_02": "SOFR added to the Rates panel on Macro Landscape (Joe, 2026-12-02: the panel showed speculator positioning in SOFR futures but not the rate itself). New daily feed indicator-sofr-daily, read from the New York Fed Markets Data API by fetch_history.py inside the existing indicator refresh job; no new schedule, no cost. The New York Fed vendor now carries two indicators (SOFR, corporate bond distress).",
+ "v_2026_12_02b": "3-month SOFR futures rate added to the Rates panel beside overnight SOFR (Joe, 2026-12-02: both). New daily element indicator-sofr_3m-daily, computed by fetch_history.py from CME settlement prices on Massive inside the existing indicator refresh job, which now also receives the Massive key. No new vendor, no cost."
 }

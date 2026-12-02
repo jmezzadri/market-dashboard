@@ -261,7 +261,7 @@ export default function MethodologyPage() {
               indicators warn at both ends. The detail chart shades these same amber/red zones, so
               the pill and the chart always agree. One exception: corporate bond distress (the New York
               Fed's index) is ranked against its full history since 2005, because the last three years were
-              unusually calm for corporate bonds and a 3-year rank labelled an ordinary reading distressed.
+              unusually calm for corporate bonds and a 3-year rank labelled an ordinary reading distressed. The 3-month SOFR futures rate is ranked against its full stored history, which starts in December 2024, because that is how far back its feed goes.
             </p>
             <p className="me-body-p">
               The <b>summary strip</b> above the panels shows three counts for each category: how many of its gauges — the
