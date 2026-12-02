@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-01T22:39:15Z",
- "as_of": "2026-12-01",
+ "generated_at": "2026-12-02T10:23:41Z",
+ "as_of": "2026-12-02",
  "rule": "Every open call's review conditions and driver are re-measured each evening. A call trips when a critical condition breaks, or when the move it was built on has handed back more than a third (the note may set 10-50%) from its best reading since publication.",
  "calls": [
   {
