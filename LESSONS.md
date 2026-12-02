@@ -1512,6 +1512,16 @@ They are not the same series and they are nowhere near each other:
 
 **Applies to:** Lead Developer, every producer with a single upstream.
 
+### 4.61 (2026-12-02, health sweep) — "Each date's own front contract" still splices at expiry; a one-session change compares one contract with itself
+
+**What happened:** The January ICE Brent contract expired Mon Nov 30. The 4.56 fix stored each date's OWN front contract, so Nov 30 was January (95.66) and Dec 1 February (94.79): the tape, Macro and the morning brief printed Brent −0.91% on a day WTI rose 4.9%, Gasoline 4.1% and Diesel 3.0% (three tankers hit mines in the Strait of Hormuz). The 3-point Brent/WTI roll guard fired as designed but hid the LARGER leg — WTI, the true move — and left the wrong Brent change on screen.
+
+**Fix:** `brent_front_fix()` reads the whole recent window (10 days) from ONE contract — the one that is front on the newest date — so every change inside the window is one contract against itself; the splice moves back into older history. Self-test case added for the Nov 30 expiry.
+
+**Rule:** (1) A change between two stored points is valid only if both points are the same instrument; "front month per date" is a splice by construction at every expiry. (2) A guard that picks "the larger leg" as the artifact is a guess; it is right only when the artifact is the big move. When the sweep sees the guard hide a tile, check which leg crossed an expiry. (3) WTI (CL) expires Dec 18 and RBOB/ULSD on Dec 31: check those tiles the evening of each.
+
+**Applies to:** Lead Developer, every futures feed.
+
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 
 **What happened:** Joe received 7–8 paper-trading emails in one day instead of 2: the morning workflow deliberately fires every 30 minutes as insurance against late scheduling, and order submission was rerun-safe — but every fire re-sent its email.
