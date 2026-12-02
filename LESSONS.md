@@ -2984,6 +2984,14 @@ He was right twice over. I fixed the collision he pointed at and never scrolled 
 
 **Rule:** (1) A free-text search by symbol is checked for relevance before it is shown: one-, two- and common-word symbols (DE, KO, ON, ALL, T, F, V) are the test cases. (2) A figure that cannot exist yet because data is still loading shows a skeleton, never the sentence for a figure that cannot exist at all. (3) The same company is named the same way on every surface that links to it. (4) A number that rounds to zero is printed and coloured as zero.
 
+### 9.44 (2026-12-02, health sweep) — One helper names a company everywhere; a registered name in capitals is not the company's name
+
+**What happened:** The Dec 1 rebalance brought PAYC and kept RNG; the Paper holdings printed "PAYCOM SOFTWARE" and "RINGCENTRAL" in capitals beside "Halozyme Therapeutics" and "DocuSign". About 280 of 14,000 names in the vendor's reference table are registered in capitals (HubSpot, Prologis, Marriott Vacations). The Paper page also kept its own copy of `shortName()`, which never got the 11-25 "S.A.B. de C.V." fix.
+
+**Fix:** the shared `lib/shortName.js` sets an all-capitals name in title case (short or vowel-less words stay as acronyms: AMD, TMS, USCF); the Paper page imports the shared helper instead of its own copy.
+
+**Rule:** (1) A display rule lives in one helper; a page-local copy of it is a fork that misses every later fix — grep for the function name before fixing one surface. (2) Read the vendor's text as a reader would: capitals, boilerplate and legal suffixes are the vendor's, not the company's.
+
 # 10 · THE PUBLISHED BOOK — trade ideas & notes
 
 ### 9.43 (2026-11-27, health sweep) — A column label is a claim about every row; a fix for one surface is checked on its siblings

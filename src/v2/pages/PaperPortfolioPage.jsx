@@ -55,6 +55,7 @@ import { Link } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import DataTable from '../../overhaul/components/DataTable';
 import { ALERT_RULES, primaryFactor } from '../lib/paperRisk';
+import shortName from '../../overhaul/lib/shortName';
 
 /* Monthly equity curve of the VALIDATED backtest run (Feb 2017 – Aug 2026),
    growth of $1,000,000. CAGR 21.2% vs 15.3%, Sharpe 0.97 vs 0.82. */
@@ -124,12 +125,9 @@ const WARN   = 'var(--gold-deep)';
 const INKCARD = 'var(--card-ink)';   // the ONE ink card (command band)
 const CREAM  = 'var(--cream-text)';
 
-/* "HF Sinclair Corporation" → "HF Sinclair": strip the legal suffix at a word
-   boundary (an unanchored match once turned Sinclair into "S") and any
-   punctuation it leaves behind. */
-const shortName = (name) => String(name || '')
-  .replace(/\s+(Common Stock|Ordinary Shares?|Class [A-C] Common Stock|Inc\.?|Corp\.?|Corporation|Incorporated|Holdings?|plc|Ltd\.?|N\.V\.|S\.A\.)\b.*$/i, '')
-  .replace(/[\s,.]+$/, '');
+/* "HF Sinclair Corporation" → "HF Sinclair". One rule for every surface that
+   names a company (LESSONS 9.42 rule 3): the shared helper, which also drops
+   "S.A.B. de C.V." and sets an all-capitals registered name in title case. */
 const fmtUsd = (v, dp = 0) =>
   v == null ? '—' : `${Number(v) < 0 ? '−' : ''}$${Math.abs(Number(v)).toLocaleString('en-US', { maximumFractionDigits: dp, minimumFractionDigits: dp })}`;
 const fmtSignedUsd = (v) =>
