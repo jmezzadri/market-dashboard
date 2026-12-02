@@ -63,7 +63,7 @@
    "consumer_surfaces_updated": 10,
    "reason": "PR #2A audit missed 2 v11 mechanism indicators (sofr_ois, naaim) and did not record v11 mechanism participation in consumer_surfaces for ~13 existing indicators. PR #2C closes both gaps."
   },
-  "last_updated": "2026-11-11",
+  "last_updated": "2026-12-02",
   "last_change": "2026-05-27 \u2014 renamed 11 manifest `name` fields to match producer-side pipeline_health indicator_ids (massive-eod, massive-universe, massive-ticker-details, massive-corporate-actions, latest_scan, scenarios, v10_allocation, uw-universe-snapshots). Closes the site-wide red-chip regression where chips found no pipeline_health row for the renamed elements. Paired with the watchdog edge function patch that writes data_as_of on every run.",
   "v_2026_06_11": "2026-06-11 one-shot stamp fix: registered 11 previously-untracked elements (cycle board, ISM keys, scanner V5 legacy feed, user positions, scenario impact, put/call, dollar index, Buffett, bank unrealized losses, sector perf, scenario stress, indicator-history aggregate).",
   "v_2026_06_11b": "Un-registered put_call/buffett/bank_unreal \u2014 these feeds were killed as phantoms on 2026-06-10 (commit 'Kill phantom feeds'); the 2026-06-11 stamp-fix registration pass resurrected them by mistake. Their tracking rows are deleted by the repair workflow. Registration must check kill history first.",
@@ -3602,6 +3602,48 @@
    "cadence_display": "Every morning \u00b7 6:00 & 10:15 AM"
   },
   {
+   "id": "indicator-sofr-daily",
+   "category": "indicator",
+   "name": "sofr",
+   "description": "Secured Overnight Financing Rate (%) \u2014 the cost of borrowing cash overnight against US Treasury collateral; the reference rate for US dollar floating-rate loans, swaps and futures.",
+   "sourcing_mode": "STP",
+   "source_vendor": "New York Fed",
+   "source_endpoint": "markets.newyorkfed.org/api/rates/secured/sofr/search.json (Markets Data API \u2014 field percentRate, type SOFR, full history from 2018-04-02 re-read every run)",
+   "license_tier": "free",
+   "monthly_cost_usd": 0,
+   "cadence": "daily",
+   "cadence_label": "Daily T+1",
+   "scheduled_fetch_time_et": "10:15",
+   "refresh_trigger": "INDICATOR-REFRESH_7AM_WEEKDAYS",
+   "freshness_sla_hours": 49,
+   "data_max_age_hours": 78,
+   "data_calendar": "us-business-day",
+   "output_destination": "public/indicator_history.json[sofr]",
+   "producer_script": "fetch_history.py",
+   "consumer_surfaces": [
+    {
+     "tab": "overview",
+     "tile": "Rates panel \u2014 SOFR row"
+    },
+    {
+     "tab": "indicators"
+    },
+    {
+     "tab": "readme"
+    }
+   ],
+   "current_status": "live",
+   "failure_mode": "New York Fed API failure or an incomplete history -> series carried forward from the prior file, chip set red with the reason, flagged in the run log. Never proxied from another rate.",
+   "owner": "Data Steward",
+   "release_calendar": "us-business-day",
+   "dependencies": [],
+   "as_of_cutoff_et": null,
+   "as_of_cutoff_note": "rate for the business day shown; the New York Fed publishes it about 8:00 AM ET on the next business day, and publishes nothing on bond-market holidays",
+   "sla_basis": "Daily job (every business day); SLA = job cadence + 1-day grace (~2 business days). Graded off last successful pull, not data age. Data window 78h = the normal worst case of about 44 business hours between prints as we read them, plus one bond-market holiday the federal calendar does not pause for (Good Friday), plus margin.",
+   "fetch_grace_hours": 3,
+   "cadence_display": "Every morning \u00b7 6:00 & 10:15 AM"
+  },
+  {
    "id": "indicator-unrate-monthly",
    "category": "indicator",
    "name": "unrate",
@@ -4998,5 +5040,6 @@
  "v_2026_10_20": "Paper Portfolio cockpit redesign (Joe, 2026-10-20). Registered qt-factor-exposure (monthly, built by QT-REBALANCE from prices_eod + qt_fundamentals). The page's other new figures (10-day 99% VaR, risk share per name, variance decomposition, beta-scaled shock scenarios) are computed in the browser from the already-registered market.prices-eod-massive feed and carry that feed's close date; the formulas are checked in paper_portfolio/qt/research/risk_cockpit_2026-10-20/. The five style-fund series (MTUM, QUAL, PKW, IWM, VLUE) were deepened to full history through eod-backfill-history the same day.",
  "v_2026_10_22": "MARKET-INDICATORS-EOD morning pass moved earlier (health sweep, bug #1274): GitHub starts this repo's crons 2-7 hours late, so the 05:30 ET pass ran after the US open all week and the Nikkei tile showed the prior session every pre-open. A first pass now runs at 02:45 ET, right after Tokyo's close; 05:30 stays as the second attempt. No new feed; the six banner series produced by that job (Russell 2000, Nikkei, DAX, Bitcoin, platinum, TTF) show the earlier time on their chip. LESSONS 4.41 addendum.",
  "v_2026_10_21": "Paper cockpit, second pass. Registered qt-risk-daily (nightly, QT-EOD-DAILY): the page's risk figures are now produced once after the close and stored; the browser-side computation and its qt_risk_prices_json call are gone from the page (the SQL function stays for the research check). qt-factor-exposure unchanged. Same day: the two entries' price-feed dependency was written with the root manifest's id and the header pill graded both red (\"2 feeds stale\") on a dependency it could not find \u2014 corrected to the live manifest id market-prices_eod-daily.",
- "v_2026_11_11": "Watchlist page (Joe, 2026-11-11): added equity.stock-facts \u2014 one stored row of market facts per ticker, rebuilt after each close by stock_facts_build from prices, dividends, short interest, insider filings and the monthly style scores, which qt_factor_exposure_build now also stores for every scored stock (qt_factor_universe). No new vendor and no new cost. Also added equity.earnings-calendar: next earnings dates from Alpha Vantage's free earnings calendar, one request a day (EARNINGS-CALENDAR-DAILY). Analyst ratings and price targets are NOT carried: no free licensed source."
+ "v_2026_11_11": "Watchlist page (Joe, 2026-11-11): added equity.stock-facts \u2014 one stored row of market facts per ticker, rebuilt after each close by stock_facts_build from prices, dividends, short interest, insider filings and the monthly style scores, which qt_factor_exposure_build now also stores for every scored stock (qt_factor_universe). No new vendor and no new cost. Also added equity.earnings-calendar: next earnings dates from Alpha Vantage's free earnings calendar, one request a day (EARNINGS-CALENDAR-DAILY). Analyst ratings and price targets are NOT carried: no free licensed source.",
+ "v_2026_12_02": "SOFR added to the Rates panel on Macro Landscape (Joe, 2026-12-02: the panel showed speculator positioning in SOFR futures but not the rate itself). New daily feed indicator-sofr-daily, read from the New York Fed Markets Data API by fetch_history.py inside the existing indicator refresh job; no new schedule, no cost. The New York Fed vendor now carries two indicators (SOFR, corporate bond distress)."
 }
