@@ -6,7 +6,10 @@
     {
       "name": "Praetorian Capital (Harris Kupperman)",
       "what": "quarterly investor letter; Kuppy's Korner posts",
-      "senders": ["pracap.com", "go.pracap.com"],
+      "senders": [
+        "pracap.com",
+        "go.pracap.com"
+      ],
       "arrives": "email with a link to a PDF behind a tracking redirect; blog posts on pracap.com",
       "direct_pdf": "https://go.pracap.com/hubfs/Quarterly Letters/<year>/<year> Q<n> Investor Letter - Approved.pdf",
       "cadence": "quarterly letter; posts irregular",
@@ -15,7 +18,9 @@
     {
       "name": "Greenhaven Road Capital",
       "what": "quarterly investor letter",
-      "senders": ["greenhavenroad.com"],
+      "senders": [
+        "greenhavenroad.com"
+      ],
       "arrives": "email, PDF attached or linked",
       "direct_pdf": null,
       "cadence": "quarterly",
@@ -24,7 +29,9 @@
     {
       "name": "Macro Ops",
       "what": "research notes, the Vol Street Journal, the weekly",
-      "senders": ["macro-ops.com"],
+      "senders": [
+        "macro-ops.com"
+      ],
       "arrives": "email, full text",
       "direct_pdf": null,
       "cadence": "several a week",
@@ -33,11 +40,25 @@
     {
       "name": "The Daily Upside",
       "what": "daily markets newsletter",
-      "senders": ["thedailyupside.com"],
+      "senders": [
+        "thedailyupside.com"
+      ],
       "arrives": "email, full text",
       "direct_pdf": null,
       "cadence": "daily",
       "read_full": true
+    },
+    {
+      "name": "Zero Hedge",
+      "what": "daily market, macro, flow and positioning posts, including its write-ups of bank trading-desk and prime-brokerage notes",
+      "senders": [
+        "zerohedge.com"
+      ],
+      "arrives": "public web at zerohedge.com (not email): read the front page and the Markets section every run, dated posts only; premium posts are gated, read the public part",
+      "direct_pdf": null,
+      "cadence": "many a day",
+      "read_full": true,
+      "added": "2026-12-02, Joe in chat"
     }
   ]
 }
