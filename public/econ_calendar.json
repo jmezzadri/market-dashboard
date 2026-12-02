@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-01T09:28:12Z",
+  "generated_at": "2026-12-02T07:06:59Z",
   "window": {
-    "from": "2026-11-24",
-    "to": "2027-02-09"
+    "from": "2026-11-25",
+    "to": "2027-02-10"
   },
   "counts": {
-    "total": 70,
-    "tier1": 25
+    "total": 71,
+    "tier1": 26
   },
   "sources": [
     "FRED release calendar (api.stlouisfed.org) \u2014 BLS, BEA, Census and Federal Reserve releases",
@@ -30,32 +30,9 @@
     "Consensus expectations are not shown \u2014 there is no free source for them (June 2026 decision: no paid vendor)."
   ],
   "problems": [
-    "NAR existing home sales: schedule ends 2026-12-09, window runs to 2027-02-09",
     "NASS calendar parsed to zero rows across the window"
   ],
   "events": [
-    {
-      "date": "2026-11-24",
-      "time_et": "8:30 AM",
-      "name": "Philadelphia Fed services survey",
-      "short": "Philly Svc",
-      "tier": 3,
-      "category": "Surveys",
-      "blurb": "Philadelphia Fed non-manufacturing outlook survey.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-11-24",
-      "time_et": "9:15 AM",
-      "name": "Industrial production",
-      "short": "Ind Prod",
-      "tier": 2,
-      "category": "Growth",
-      "blurb": "Factory, mining and utility output plus capacity utilisation.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
     {
       "date": "2026-11-25",
       "time_et": "8:30 AM",
@@ -714,6 +691,17 @@
     },
     {
       "date": "2027-01-12",
+      "time_et": "10:00 AM",
+      "name": "Existing home sales",
+      "short": "Existing",
+      "tier": 2,
+      "category": "Housing",
+      "blurb": "Closed sales of previously owned homes \u2014 the bulk of the housing market.",
+      "source": "NAR statistical news release schedule",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-12",
       "time_et": "12:00 PM",
       "name": "WASDE (USDA)",
       "short": "WASDE",
@@ -809,6 +797,28 @@
       "category": "Surveys",
       "blurb": "Monthly survey of small-business owners \u2014 hiring plans, prices charged and outlook.",
       "source": "NFIB published schedule (computed)",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-10",
+      "time_et": "10:00 AM",
+      "name": "Existing home sales",
+      "short": "Existing",
+      "tier": 2,
+      "category": "Housing",
+      "blurb": "Closed sales of previously owned homes \u2014 the bulk of the housing market.",
+      "source": "NAR statistical news release schedule",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-10",
+      "time_et": "12:00 PM",
+      "name": "WASDE (USDA)",
+      "short": "WASDE",
+      "tier": 1,
+      "category": "Agriculture",
+      "blurb": "USDA's World Agricultural Supply and Demand Estimates \u2014 the monthly balance-sheet update for the grain and oilseed markets, released at noon ET.",
+      "source": "USDA OCE WASDE schedule (usda.gov)",
       "time_source": "published release policy"
     }
   ]
