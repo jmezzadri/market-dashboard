@@ -510,21 +510,34 @@ def sr3_front_windows(start, end):
     return out
 
 
-def fetch_sofr_3m_futures(api_key, start_iso="2024-12-01"):
+def fetch_sofr_3m_futures(api_key, start_iso="2024-12-01", min_points=200):
     """[[iso_date, percent], ...]: 100 minus the CME settlement price of the
     front fully-forward SR3 contract, one point per settled session. A session
     with no settlement price yet (the one still trading) is skipped, never
     filled from a last trade. Raises on anything unexpected."""
-    import urllib.request, urllib.parse, urllib.error
+    import time, urllib.request, urllib.parse, urllib.error
     from datetime import date as _d
     start, today = _d.fromisoformat(start_iso), _d.today()
+    # Massive's free tier allows 5 requests a minute; the first full read is 9
+    # contracts and answered 429 on the sixth (2026-12-02). Pace every request.
+    PACE_S = 13
 
     def _get(url):
         req = urllib.request.Request(url, headers={
             "Authorization": f"Bearer {api_key}",
             "User-Agent": "macrotilt-data-steward/1.0 (+https://macrotilt.com)"})
-        with urllib.request.urlopen(req, timeout=45) as r:
-            return json.loads(r.read().decode("utf-8"))
+        for _try in range(3):
+            if _get.calls:
+                time.sleep(PACE_S)
+            _get.calls += 1
+            try:
+                with urllib.request.urlopen(req, timeout=45) as r:
+                    return json.loads(r.read().decode("utf-8"))
+            except urllib.error.HTTPError as e:
+                if e.code != 429 or _try == 2:
+                    raise
+                time.sleep(61)      # the limit is per minute
+    _get.calls = 0
 
     base_ok, pts, last_err = None, {}, None
     for tkr, lo, hi in sr3_front_windows(start, today):
@@ -557,7 +570,7 @@ def fetch_sofr_3m_futures(api_key, start_iso="2024-12-01"):
                 raise ValueError(f"{tkr} settlement {px} on {d} is not a rate-futures price")
             pts[d] = round(100.0 - px, 4)
     out = [[d, pts[d]] for d in sorted(pts)]
-    if len(out) < 200:
+    if len(out) < min_points:
         raise ValueError(f"SR3 history too short: {len(out)} settled sessions")
     return out
 
@@ -1545,7 +1558,23 @@ def fetch_all():
         print("  SOFR 3M FAILED: MASSIVE_API_KEY not set in this job")
     else:
         try:
-            result["sofr_3m"] = {"freq": "D", "unit": "%", "points": fetch_sofr_3m_futures(_mk),
+            # Once the history is held, read only the last two weeks: main()'s
+            # point-union keeps every older date, so the daily run is one or
+            # two requests instead of nine.
+            _held = []
+            try:
+                if os.path.isfile(OUT_PATH):
+                    with open(OUT_PATH) as _pf:
+                        _held = (json.load(_pf).get("sofr_3m") or {}).get("points") or []
+            except Exception:
+                _held = []
+            if len(_held) >= 200:
+                from datetime import date as _dd, timedelta as _tt
+                _since = (_dd.fromisoformat(str(_held[-1][0])[:10]) - _tt(days=14)).isoformat()
+                _pts3 = fetch_sofr_3m_futures(_mk, start_iso=_since, min_points=1)
+            else:
+                _pts3 = fetch_sofr_3m_futures(_mk)
+            result["sofr_3m"] = {"freq": "D", "unit": "%", "points": _pts3,
                                  "source": "Massive — CME 3-month SOFR futures (SR3) settlement, front fully-forward contract"}
         except Exception as _e:
             print(f"  SOFR 3M FAILED: {_e}")
