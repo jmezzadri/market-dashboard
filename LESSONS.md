@@ -1500,6 +1500,18 @@ They are not the same series and they are nowhere near each other:
 
 **Applies to:** Lead Developer, Senior Quant — every guarded rebuild and every reader of a dated verdict.
 
+### 4.60 (2026-12-02, health sweep) — A same-day source with no backstop is a stale tile the day it moves; and a monthly book needs its labels the day it is built
+
+**What happened:** (1) From the 2026-12-01 evening run, Treasury.gov's CSV export answered 404 for every year, nominal and TIPS. `fetch_history.py` held the prior file's points, so the 2Y, 10Y, 20Y, 30Y, 2s10s and 10Y real yield sat on Nov 30 on the tape, Macro and the brief snapshot through the Dec 2 morning, while every other US tile showed Dec 1. pipeline_health had them red ("producer returned nothing"); nothing on the site said so. The 2026-05-27 move from FRED to Treasury.gov (same numbers, a day sooner) removed the only other source. (2) The Dec 1 Quality Trend rebalance brought in PAYC, HALO, MANH and DOCU with no curated GICS label; /paper read "Unclassified 19.9%" (the third month running: QLYS/HNGE in October, five names in November).
+
+**Fix:** a Treasury year that fails as CSV is read from Treasury's documented XML feed (`pages/xml?data=<type>&field_tdr_date_value=<year>`, parsed into the CSV's column names); a tenor Treasury.gov does not return at all, or returns only partly, is filled from FRED's copy (DGS2/DGS10/DGS20/DGS30/DFII10) with Treasury.gov winning every date it carries. qt_gics labels added for the four names and the Dec 1 book back-filled (migration 20261202).
+
+**Rule:** (1) Every series moved to a faster source keeps the slower one as its backstop; "the source failed" must never mean "the tile froze". (2) The sweep reads the refresh log's Treasury lines when any rates tile is a session behind (`run_log` with `all:true` returns a green run's log). (3) On the morning after each monthly rebalance, check the new book for holes before the smoke test does: `select symbol from qt_target_book where rebalance_date=(select max(rebalance_date) from qt_target_book) and (sector is null or industry is null)`.
+
+**Open:** when FRED serves, the series' `source` string still names Treasury.gov; if the XML door also fails for more than a few days, name the source on the page.
+
+**Applies to:** Lead Developer, every producer with a single upstream.
+
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 
 **What happened:** Joe received 7–8 paper-trading emails in one day instead of 2: the morning workflow deliberately fires every 30 minutes as insurance against late scheduling, and order submission was rerun-safe — but every fire re-sent its email.
