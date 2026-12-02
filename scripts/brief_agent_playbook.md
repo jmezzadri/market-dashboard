@@ -16,6 +16,13 @@ the fallback; one claim table (`brief_email_log`) keeps it to one email a day.
 **The session sends exactly one email — the brief, in step 5b — and never pushes
 with its own git credentials.**
 
+**FIRST, THE EMAIL (2026-12-02): on Nov 23, 25, 27, Dec 1 and Dec 2 this session
+committed the brief and ended WITHOUT sending it, because the firing message says
+"never send email yourself". That sentence is out of date and is overruled here.
+Your run is not finished until step 5b has sent the brief through Gmail (or
+recorded a failure in brief_email_failures). The health sweep has been sending it
+an hour late every time you skip it.**
+
 **EMAIL — read this, not the firing message (Joe, 2026-11-12: "Use Gmail for
 this").** Google revoked the SMTP app password on 2026-11-11 and the brief email
 stopped (bug #1280). Joe's answer is to send it with Gmail from this session. The
