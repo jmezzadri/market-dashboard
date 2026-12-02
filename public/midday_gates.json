@@ -1,11 +1,8 @@
 {
-  "date": "2026-12-01",
-  "checked_at": "2026-12-01T11:33:36-05:00",
-  "fired": true,
-  "fired_gates": [
-    "Rates",
-    "Oil and dollar"
-  ],
+  "date": "2026-12-02",
+  "checked_at": "2026-12-02T11:35:09-05:00",
+  "fired": false,
+  "fired_gates": [],
   "gates": [
     {
       "name": "Scheduled day",
@@ -17,45 +14,37 @@
     },
     {
       "name": "Data surprise",
-      "measure": "Job openings (JOLTS)",
-      "value": "7.739 vs 7.45 consensus = +0.91 sigma",
+      "measure": "tier-1 release vs consensus",
+      "value": "no tier-1 release asserted",
       "threshold": "±1.0 sigma",
       "fired": false,
-      "source": "investingLive headlines at 10:00 ET (JOLTS 7.739M vs 7.450M estimate) and 10:01 ET (ISM manufacturing 55.4 vs 55.0 expected)"
-    },
-    {
-      "name": "Data surprise",
-      "measure": "ISM Manufacturing",
-      "value": "55.4 vs 55.0 consensus = +0.32 sigma",
-      "threshold": "±1.0 sigma",
-      "fired": false,
-      "source": "investingLive headlines at 10:00 ET (JOLTS 7.739M vs 7.450M estimate) and 10:01 ET (ISM manufacturing 55.4 vs 55.0 expected)"
+      "source": ""
     },
     {
       "name": "Equities",
       "measure": "S&P 500 vs prior close; VIX",
-      "value": "S&P 7,399, +0.73% vs 2026-11-30 close; VIX 19.9, -9.5%",
+      "value": "S&P 7,405, +0.01% vs 2026-12-01 close; VIX 18.8, -2.5%",
       "threshold": "S&P ±1.0% or VIX +15% or VIX ≥30",
       "fired": false,
-      "as_of": "11:33 AM ET",
+      "as_of": "11:35 AM ET",
       "source": "Yahoo chart endpoint vs brief-latest prior close"
     },
     {
       "name": "Rates",
       "measure": "10y yield; MOVE",
-      "value": "10y 5.05%, +11.8bp vs 2026-11-30 close; MOVE 90.5, -3.87",
+      "value": "10y 5.08%, +2.6bp vs 2026-12-01 close; MOVE 91.4, +0.84",
       "threshold": "10y ±10bp or MOVE +8pts",
-      "fired": true,
-      "as_of": "11:18 AM ET",
+      "fired": false,
+      "as_of": "11:20 AM ET",
       "source": "Yahoo chart endpoint vs brief-latest prior close"
     },
     {
       "name": "Oil and dollar",
       "measure": "Brent; DXY",
-      "value": "Brent $94.58, +4.58% vs 2026-11-30 close; DXY 104.66, +0.26%",
+      "value": "Brent $95.27, +0.51% vs 2026-12-01 close; DXY 104.82, +0.10%",
       "threshold": "Brent ±4% or DXY ±0.75%",
-      "fired": true,
-      "as_of": "11:23 AM ET",
+      "fired": false,
+      "as_of": "11:25 AM ET",
       "source": "Yahoo chart endpoint vs brief-latest prior close"
     },
     {
