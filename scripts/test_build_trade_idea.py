@@ -330,6 +330,71 @@ class TestDecision3Shorts(Base):
         B.validate(n, [])
 
 
+def catalyst_note(**kw):
+    n = standard_note()
+    n["edge"] = {"source": "catalyst",
+                 "summary": n["edge"]["summary"] + " There is no backtest behind this call: it rests on a dated catalyst.",
+                 "catalyst": {"name": "Index inclusion announced after the close",
+                              "date": "2026-12-11",
+                              "what_is_priced": "The stock trades at 12 times earnings against 18 for its peers, a discount of one third.",
+                              "thesis": "The discount exists because index funds cannot own the stock yet. Inclusion forces about 40 days "
+                                        "of average volume to be bought in a week, and the discount has closed within a month of that.",
+                              "facts": [{"fact": "f1", "source": "s", "as_of": "2026-12-01"},
+                                        {"fact": "f2", "source": "s", "as_of": "2026-12-01"},
+                                        {"fact": "f3", "source": "s", "as_of": "2026-12-01"}]}}
+    n["other_side"] = n["other_side"] + " There is no backtest behind this call."
+    n["sizing"] = {"weight": 5}
+    n.update(kw)
+    return n
+
+
+class CatalystNotes(Base):
+    def setUp(self):
+        super().setUp()
+        self._from = B.CATALYST_FROM
+        B.CATALYST_FROM = DATE      # the fixture is dated before the rule; the rule itself is what is under test
+
+    def tearDown(self):
+        B.CATALYST_FROM = self._from
+        super().tearDown()
+
+    def test_catalyst_is_refused_before_its_start_date(self):
+        B.CATALYST_FROM = "2026-12-02"
+        with self.assertRaises(B.ContractError): B._validate_catalyst(catalyst_note())
+
+    def test_catalyst_validator_accepts_a_complete_block(self):
+        B._validate_catalyst(catalyst_note())
+        self.assertTrue(B.is_catalyst(catalyst_note()))
+        self.assertFalse(B.stopped_outcome_rule(catalyst_note()))
+
+    def test_catalyst_note_passes_the_whole_contract_without_a_backtest(self):
+        n = catalyst_note()
+        n["expected_return"]["loss_at_stop_pct"] = 18.0
+        B.validate(copy.deepcopy(n), [])
+
+    def test_catalyst_note_is_refused_at_full_size_and_with_a_wide_stop(self):
+        n = catalyst_note(); n["expected_return"]["loss_at_stop_pct"] = 18.0
+        n["sizing"] = {"weight": 10}
+        self.refuse(n, "sizing.weight")
+        n = catalyst_note(); n["expected_return"]["loss_at_stop_pct"] = n["expected_return"]["pct"]
+        self.refuse(n, "loss at the stop")
+
+    def test_catalyst_needs_three_dated_facts(self):
+        n = catalyst_note(); n["edge"]["catalyst"]["facts"] = n["edge"]["catalyst"]["facts"][:2]
+        with self.assertRaises(B.ContractError): B._validate_catalyst(n)
+
+    def test_catalyst_date_must_be_ahead_and_inside_six_months(self):
+        for d in ("2026-10-01", "2027-09-01"):
+            n = catalyst_note(); n["edge"]["catalyst"]["date"] = d
+            with self.assertRaises(B.ContractError): B._validate_catalyst(n)
+
+    def test_catalyst_must_say_no_backtest_and_cannot_be_a_short(self):
+        n = catalyst_note(); n["other_side"] = "x" * 200
+        with self.assertRaises(B.ContractError): B._validate_catalyst(n)
+        n = catalyst_note(position_type="outright short")
+        with self.assertRaises(B.ContractError): B._validate_catalyst(n)
+
+
 def option_note(**kw):
     """A short-horizon S&P note whose vehicle is a listed put (bug #1277)."""
     n = standard_note(date="2026-10-29", kind="cross-asset", instrument="SPY 773 put, Nov 13 expiry",

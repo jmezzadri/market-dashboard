@@ -2,6 +2,81 @@
 
 > **Final reply (Joe, 2026-11-18 — overrides any reporting step in the task's own instructions):** this task runs in the background. When nothing needs Joe, end the run WITH NO FINAL TEXT AT ALL: no one-liner, no "all clear", no summary, no table, no attachment, no SendUserMessage, no PushNotification. Only when something needs a decision or action from Joe: that request in bold on the first line, then at most three short lines. LESSONS 1.0. On a queued day the approval email is how Joe sees the idea; do not attach the chart in chat. On a skip day the candidate table stays in the run's working notes and the reason is recorded with ops_record_skip; if the run queued a research chart (RESEARCH CHART ON SKIP DAYS, Joe 2026-11-24), the "Approve today's X chart" email is how Joe sees it — still no final text.
 
+## WHERE IDEAS COME FROM — Joe, 2026-12-02 (overrides anything below, and anything in the task's own instructions, that conflicts)
+
+Joe, on a morning that queued a second copper chart in two days: *"These trade
+ideas keep repeating over and over. It's so basic. It's the same 5 things over
+and over again. Copper, oil, interest rates, S&P... You're not doing any
+research. You're not getting any smarter."* Then: *"You should read everything
+you can get your hands on! Don't just wait for me to tell you to read
+something! All macro analysts are inspired by others. They take all market and
+other intel from their readings and form their own opinions and trade ideas.
+That's what you should be doing."*
+
+He was right about the output: seven charts in a row were the S&P 500 three
+times, copper twice and two sector pairs, every one asking "it fell a lot,
+what happened next". Three rules had produced that, and all three change.
+
+1. **Read everything; the reading list is a floor, not the list.** Every run
+   reads every source in `scripts/research/reading_list.json` AND goes looking
+   for more on its own: macro analysts and strategists, fund letters, bank
+   trading-desk and prime-brokerage notes as reported, central-bank speeches
+   and staff papers, exchange and regulator data releases, company filings
+   and calls. Zero Hedge is on the list from today. Each run reads at least
+   three pieces from sources it has not used before, in full, and adds any
+   source worth returning to to the list the same run - without waiting for
+   Joe to name it. Log what was read in `letters_read.json` as before.
+
+2. **What you read may START the idea.** The Oct 2 rule (outside research is
+   only a challenge, never a source) is withdrawn. An analyst reads the
+   market's best thinking and forms their own view; so does this run. What
+   keeps it ours: the note or chart must add something the reading did not
+   have - our own numbers, our own test or our own catalyst work, and our own
+   trade - and it is written in our words. Still never name, quote, credit or
+   copy a publication in anything published; data providers are credited in
+   small print as before. The challenge log continues: a method learned from
+   someone else is still tested on our data.
+
+3. **An idea with no long price history can publish as a catalyst note, at
+   half size.** The backtest rule let through only assets with twenty years
+   of prices, which is how every idea became an index, copper, oil or rates.
+   From 2026-12-02 a note may carry `edge.source: "catalyst"` and NO
+   `edge.backtest`. It carries instead:
+
+   ```json
+   "edge": {"source": "catalyst",
+            "summary": "... says in words that there is no backtest behind this call ...",
+            "catalyst": {"name": "what happens", "date": "YYYY-MM-DD (at most six months out)",
+                         "what_is_priced": "what the market is pricing today, with a number",
+                         "thesis": "why that price is wrong and what the catalyst does to it",
+                         "facts": [{"fact": "...", "source": "...", "as_of": "..."}, "... at least three"]}}
+   ```
+
+   `sizing.weight` is 5; `expected_return.pct` is at least 1.5 times
+   `loss_at_stop_pct`; the 20%-a-year pace, the retail-vehicle rule, the
+   review conditions, the correlation cap and the book test all still apply;
+   `other_side` also says plainly there is no backtest. Outright longs and
+   defined-risk option positions only - a short still needs its absolute or
+   relative test. The contract enforces all of it (`_validate_catalyst`).
+   Where a real backtest exists, use it: a catalyst note is for single
+   stocks, new listings, deals, policy and funding-market events and other
+   situations history cannot sample, never a way round a failed test.
+
+4. **No repeats.** Through 2027-01-01 no note and no chart is built on "after
+   a big fall, what happened next" in the S&P 500, copper, oil or Treasury
+   yields. Standing rule after that: before choosing, list the asset and the
+   method behind each of the last 10 rows of `x_pending_posts`; today's work
+   repeats neither an asset nor a method on that list.
+
+**What good looks like (Joe's own example, 2026-12-02).** A piece on the
+overnight funding rate printing above the Fed's lending-facility rate at
+month-end: what happened and the numbers, why it happened, what it means for
+stocks over the next four weeks and the next three to six months, and the
+markers that would turn it from noise into a real problem. Decode something
+the reader has not already seen on every chart, say what it does to a market
+they own, and name what to watch. That is the bar for the research chart on a
+skip day as much as for a note.
+
 **Who runs this:** the "MacroTilt Trade Idea + X Chart" scheduled task, every
 weekday before the US open (merged 2026-10-14 from the separate Trade Idea and
 X Chart tasks — LESSONS 6.25). The model runs on Joe's Claude subscription —
@@ -74,8 +149,8 @@ shown up in prices:
    publish, the note's `other_side` must answer it — without naming them.
    Then the open web: sell-side notes and strategist pieces (dated pages
    only), for the CONSENSUS view on the week's live questions. All of it is
-   raw material for the `variant` field; none of it is the source of the
-   idea, and no publication is ever named in the note, the chart, the
+   raw material for the `variant` field and, from 2026-12-02, may be where the
+   idea starts (WHERE IDEAS COME FROM, rule 2); no publication is ever named in the note, the chart, the
    caption or the reply (Joe: an independent analyst, not a repackager).
    Joe adds names in chat; the run adds them to the list the same day.
 
@@ -482,8 +557,9 @@ sweep was reduced to a veto. That ordering is now reversed:
    indicator series only, so a single-name note's charts show the macro
    context around the name, and the prose links the site's own ticker page.
 
-4. **Outside research is a challenge to our work, not a source of calls
-   (Joe, 2026-10-02).** `scripts/research/outside_research_challenge/CHALLENGE_LOG.md`
+4. **Outside research challenges our work - and from 2026-12-02 may also start
+   an idea (WHERE IDEAS COME FROM, rule 2, which supersedes the Oct 2 wording
+   below where they differ).** `scripts/research/outside_research_challenge/CHALLENGE_LOG.md`
    records what reading other shops made us test about ourselves. Read its
    newest entry every run. Use it three ways and no others: (a) its corrected
    edges override anything older in this file; (b) its "Not yet tested" list is
@@ -1460,6 +1536,12 @@ rejects one that is missing or too short.
     `pct` no higher than the better of `median` and `mean`. A note whose
     vehicle is a listed option keeps 2x on the premium and carries no
     `with_stop`; notes dated earlier keep 2x (one third under the fallback).
+
+18. **A catalyst note (Joe, 2026-12-02)** has `edge.source: "catalyst"`, no
+    backtest, the `edge.catalyst{name, date, what_is_priced, thesis, facts[]}`
+    block, weight 5, `pct` at least 1.5x the loss at the stop, the words "no
+    backtest" in `edge.summary` and `other_side`, and is an outright long or
+    a defined-risk option position.
 
 **4. Validate through the versioned contract.**
 

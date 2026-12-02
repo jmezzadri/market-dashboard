@@ -249,6 +249,18 @@ FALLBACK_DISCLOSURE_RE = re.compile(
 # Notes dated earlier keep the old rule, so the archive and any correction of
 # an old note still validate.
 STOPPED_OUTCOME_FROM = "2026-11-25"
+# 2026-12-02 (Joe): "Yes" to letting an idea publish on a dated catalyst and a
+# stated thesis alone, at half size, when there is no long price history to
+# backtest. The backtest rule had narrowed every idea to the handful of assets
+# with twenty years of prices (the S&P, copper, oil, rates); single stocks and
+# one-off situations could never get through. A catalyst note has NO
+# edge.backtest. In exchange: edge.catalyst names the dated catalyst, what is
+# priced, the thesis and at least three dated facts; weight 5; the call pays
+# at least 1.5x what it loses at the stop; the pace bar is unchanged.
+CATALYST_FROM = "2026-12-02"
+CATALYST_MAX_DAYS = 183
+CATALYST_REWARD_TO_RISK = 1.5
+CATALYST_MIN_FACTS = 3
 MIN_REWARD_TO_RISK_STOPPED = 1.0       # pct >= loss at the stop
 FALLBACK_REWARD_TO_RISK_STOPPED = 1.5  # under the fallback: loss at stop <= pct / 1.5 (two thirds)
 MIN_WITH_STOP_CASES = 3
@@ -353,6 +365,7 @@ EDGE_SOURCES = {
     "positioning", "cross-asset divergence", "technicals", "volatility structure",
     "flows", "relative value", "calendar mechanics", "credit", "market structure",
     "event",     # 2026-10-21 — only for kind: event; the edge is the odds gap, not a backtest
+    "catalyst",  # 2026-12-02 (Joe) — a dated catalyst and a stated thesis, no backtest; half size
 }
 # Ratios that are famous, slow, and say the same thing for years.
 TRUISM_SIGNALS = [
@@ -869,11 +882,53 @@ def is_option_vehicle(idea: dict) -> bool:
     return isinstance(sc.get("option"), dict) or isinstance(tt.get("option"), dict)
 
 
+def is_catalyst(idea: dict) -> bool:
+    e = idea.get("edge")
+    return isinstance(e, dict) and e.get("source") == "catalyst"
+
+
+def _validate_catalyst(idea: dict) -> None:
+    """Joe, 2026-12-02 — a dated catalyst and a stated thesis stand in for the backtest."""
+    if str(idea.get("date", "")) < CATALYST_FROM:
+        raise ContractError(f"edge.source 'catalyst' is for notes dated {CATALYST_FROM} or later")
+    if idea.get("position_type") in ("outright short", "long/short spread"):
+        raise ContractError("a catalyst note is an outright long or a defined-risk option position — a short still needs "
+                            "its absolute or relative test, which needs a price history")
+    c = idea["edge"].get("catalyst")
+    if not isinstance(c, dict):
+        raise ContractError("edge.catalyst{name, date, what_is_priced, thesis, facts[]} is required for a catalyst note — "
+                            "it stands in for the backtest")
+    if len(str(c.get("name") or "").strip()) < 15:
+        raise ContractError("edge.catalyst.name must name the catalyst in words (min 15 chars)")
+    try:
+        cd = dt.date.fromisoformat(str(c.get("date")))
+        nd = dt.date.fromisoformat(str(idea.get("date")))
+    except ValueError:
+        raise ContractError("edge.catalyst.date must be the catalyst's date, YYYY-MM-DD (the end of the window if it is a window)")
+    if not (0 <= (cd - nd).days <= CATALYST_MAX_DAYS):
+        raise ContractError(f"edge.catalyst.date is {cd} — the catalyst is ahead of the note and at most "
+                            f"{CATALYST_MAX_DAYS} days out")
+    if len(str(c.get("what_is_priced") or "").strip()) < 60 or not re.search(r"\d", str(c.get("what_is_priced"))):
+        raise ContractError("edge.catalyst.what_is_priced must say, with a number, what the market is pricing today (min 60 chars)")
+    if len(str(c.get("thesis") or "").strip()) < 120:
+        raise ContractError("edge.catalyst.thesis must state why the price is wrong and what the catalyst does to it (min 120 chars)")
+    facts = c.get("facts")
+    if not isinstance(facts, list) or len(facts) < CATALYST_MIN_FACTS:
+        raise ContractError(f"edge.catalyst.facts[] needs at least {CATALYST_MIN_FACTS} dated facts, each {{fact, source, as_of}}")
+    for f in facts:
+        if not isinstance(f, dict) or not all(str(f.get(k) or "").strip() for k in ("fact", "source", "as_of")):
+            raise ContractError("every edge.catalyst.facts[] row is {fact, source, as_of} — a fact with no date or source is an opinion")
+    said = "no backtest"
+    for where, txt in (("edge.summary", idea["edge"].get("summary")), ("other_side", idea.get("other_side"))):
+        if said not in str(txt or "").lower():
+            raise ContractError(f"{where} must say plainly that this call has no backtest behind it (use the words 'no backtest')")
+
+
 def stopped_outcome_rule(idea: dict) -> bool:
     """True when the 2026-11-24 rule applies: a standard note (not an event
     note, not an option-vehicle note) dated from STOPPED_OUTCOME_FROM."""
     return (str(idea.get("date", "")) >= STOPPED_OUTCOME_FROM
-            and not is_event(idea) and not is_option_vehicle(idea))
+            and not is_event(idea) and not is_option_vehicle(idea) and not is_catalyst(idea))
 
 
 def _validate_with_stop(bt: dict, er_pct: float, loss: float, pace_bar: float, months: float) -> None:
@@ -1564,6 +1619,10 @@ def validate(idea: dict, published: list[dict] | None = None) -> list[str]:
         raise ContractError("edge.source 'event' is for kind: event, and an event note's edge.source is 'event' — "
                             "the edge is the gap between our odds and the market's, not a backtest")
     bt = edge.get("backtest")
+    catalyst = edge.get("source") == "catalyst"
+    if catalyst:
+        _validate_catalyst(idea)
+        bt = bt if isinstance(bt, dict) else {}
     if event:
         # Decision 4 — an event note has no backtest; the three event tests ran
         # in _validate_event. If the case for the trade would survive the event
@@ -1571,14 +1630,14 @@ def validate(idea: dict, published: list[dict] | None = None) -> list[str]:
         bt = bt if isinstance(bt, dict) else {}
         if len(str(edge.get("summary") or "").strip()) < 80:
             raise ContractError("edge.summary for an event note states the odds gap in words (market odds, our odds, why) — min 80 chars")
-    if not event and not isinstance(bt, dict):
+    if not event and not catalyst and not isinstance(bt, dict):
         raise ContractError("edge.backtest is required — an idea with no measured base rate is an opinion")
-    for k in (() if event else ("window", "n", "result", "baseline")):
+    for k in (() if (event or catalyst) else ("window", "n", "result", "baseline")):
         if not str(bt.get(k, "")).strip():
             raise ContractError(
                 f"edge.backtest is missing {k}. Every field is load-bearing: `baseline` is the UNCONDITIONAL "
                 "outcome over the same horizon, and without it a hit rate means nothing.")
-    if not event:
+    if not event and not catalyst:
         try:
             if int(bt["n"]) < 3:
                 raise ContractError(f"edge.backtest.n is {bt['n']} — too few observations to claim an edge")
@@ -1624,7 +1683,9 @@ def validate(idea: dict, published: list[dict] | None = None) -> list[str]:
     # So every note names the factor it says caused the move, counts the
     # episodes that share today's state on it, and reports the result in
     # those alone — as a field, so the question cannot be skipped.
-    if v2 and not event:
+    if catalyst:
+        fallback = True   # half size (weight 5), like every note published without a matching history
+    elif v2 and not event:
         # Decision 1 (2026-10-21) — {factor, matching_cases, result | dependence}.
         # Fewer than five matching cases is no longer an automatic veto: the
         # note may publish if the history did not ride the factor, disclosed,
@@ -1986,6 +2047,8 @@ def validate(idea: dict, published: list[dict] | None = None) -> list[str]:
         # (edge.backtest.with_stop); option-vehicle notes keep the 2x rule.
         stopped_rule = stopped_outcome_rule(idea)
         rr_floor = MIN_REWARD_TO_RISK_STOPPED if stopped_rule else MIN_REWARD_TO_RISK
+        if is_catalyst(idea) and not is_option_vehicle(idea):
+            rr_floor = CATALYST_REWARD_TO_RISK
         try:
             loss = abs(float(er.get("loss_at_stop_pct")))
         except (TypeError, ValueError):
