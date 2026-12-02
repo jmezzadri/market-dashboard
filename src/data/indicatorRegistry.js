@@ -96,6 +96,9 @@ ust_2y:["2y yield","2-Year Treasury Yield","rates",1,"%",2,null,null,null,null,n
 sofr:["SOFR","Secured Overnight Financing Rate","rates",2,"%",2,null,null,null,null,null,false,
 "The Secured Overnight Financing Rate — what it costs to borrow cash overnight against US Treasury collateral, and the reference rate for US dollar floating-rate loans, swaps and futures since LIBOR ended in June 2023. It trades inside or close to the Federal Reserve's policy range, so a step change marks a Fed move, and a jump above the range marks a shortage of cash in the repo market: on 17 September 2019 it printed 5.25% against a 2.00–2.25% range and the Fed began repo operations the same day.",
 "The rate at which half of the day's overnight Treasury repo volume traded lower and half higher (a volume-weighted median) across tri-party, GCF and FICC-cleared bilateral repo. Calculated and published by the Federal Reserve Bank of New York at about 8:00 AM ET for the prior business day; no print on bond-market holidays. Source: New York Fed Markets Data API. History starts 2 April 2018, the rate's first day. Pill state: trailing 3-year percentile, two-sided (75th/25th amber, 85th/15th red)."],
+sofr_3m:["3M SOFR futures","3-Month SOFR Futures Rate","rates",1,"%",2,null,null,null,null,null,false,
+"Where the market prices SOFR over the next three-month period, taken from CME 3-month SOFR futures: 100 minus the settlement price of the contract whose quarter has not started yet. It moves ahead of the Federal Reserve — the gap between this rate and overnight SOFR is the policy change priced for the coming quarter: above overnight SOFR means hikes are priced, below means cuts. It is the same contract the SOFR positioning row tracks.",
+"100 minus the daily CME settlement price of the 3-month SOFR futures contract (SR3) whose reference quarter starts on the next third Wednesday of March, June, September or December. On that Wednesday the series moves to the following contract, so the reading steps to a later quarter; that session's change is marked as a roll, not a market move. Source: Massive, CME settlement prices. History starts December 2024, the depth of the feed, and grows from there. Pill state: percentile of the full stored history, two-sided (75th/25th amber, 85th/15th red)."],
 yield_curve:["2-10 Spread","Yield Curve","rates",1,"bps",0,54.0,52,35,15,-20,false,
 "The 10-year yield minus the 2-year. The market's most famous recession signal: below zero (inverted) has preceded nearly every US recession by 6–18 months. A steepening curve usually means the market is pricing recovery — or a Fed about to cut.",
 "Computed as the 10-year minus 2-year nominal par yields, in basis points, from the Treasury.gov daily curve (migrated from FRED T10Y2Y on 2026-05-27; Treasury.gov is FRED's upstream publisher and posts same-day). Bear steepening (long-end selling off) can blur the recession signal. Pill state: percentile of the trailing 3-year range, low-warns — Elevated at the 25th percentile, Extreme at the 15th, so inversion territory drives amber/red."],
@@ -260,7 +263,7 @@ export const DIRECTION = {
   ndx_above_50ema:'lw', ndx_above_200ema:'lw',
 
   // ── rates ──
-  ust_2y:'bw', ust_10y:'bw', ust_20y:'bw', ust_30y:'bw', sofr:'bw',
+  ust_2y:'bw', ust_10y:'bw', ust_20y:'bw', ust_30y:'bw', sofr:'bw', sofr_3m:'bw',
   real_rates:'bw', breakeven_10y:'bw',
   yield_curve:'lw',     // inversion is the warning
   term_premium:'hw',
@@ -319,7 +322,7 @@ export const TAILS = {
 
   // ── rates: a yield is not "expensive", it is high or low ──
   ust_2y:['low','high'], ust_10y:['low','high'], ust_20y:['low','high'], ust_30y:['low','high'],
-  sofr:['low','high'],
+  sofr:['low','high'], sofr_3m:['low','high'],
   real_rates:['low','high'], term_premium:['low','high'],
   breakeven_10y:['low','high'],         // 2.15% priced inflation is low, not "deflation" (2026-11-30)
   yield_curve:['inverted','steep'],

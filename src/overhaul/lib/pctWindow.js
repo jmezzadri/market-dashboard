@@ -8,8 +8,12 @@
    median (0.20) ranked in the 90s and the pill read "Distressed" on a market
    that was not distressed. Every surface that ranks, shades or describes a
    pill window reads it from here, so the pill, the chart bands, the tooltips
-   and the morning read can never disagree about the basis. */
-export const FULL_HISTORY_PCT_IDS = new Set(['cmdi']);
+   and the morning read can never disagree about the basis.
+
+   Second exception (2026-12-02): the 3-month SOFR futures rate (sofr_3m)
+   has only been stored since December 2024 — the depth of its feed — so it
+   ranks against everything held rather than claim a 3-year range it lacks. */
+export const FULL_HISTORY_PCT_IDS = new Set(['cmdi', 'sofr_3m']);
 
 export const DEFAULT_PCT_WINDOW_DAYS = 3 * 365;
 

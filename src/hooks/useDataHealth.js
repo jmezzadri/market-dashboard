@@ -72,7 +72,7 @@ export function canonicalVendor(source) {
 // Data Steward owns this copy (matches data_vendors.md "Removal blast radius").
 export const VENDOR_BLAST_RADIUS = {
   "Polygon Massive":
-    "End-of-day prices for all 12,600 US-listed tickers, ticker names + sectors, dividends, splits. Powers Trading Opps screener, Portfolio Insights position marks, sector performance.",
+    "End-of-day prices for all 12,600 US-listed tickers, ticker names + sectors, dividends, splits, and CME 3-month SOFR futures settlements (the 3M SOFR futures row in Rates). Powers Trading Opps screener, Portfolio Insights position marks, sector performance.",
   "Alpha Vantage":
     "Next earnings report dates for US-listed companies, read once a day. Powers the Watchlist page's Next earnings and Days to earnings columns.",
   "SEC EDGAR":

@@ -21,6 +21,7 @@
 
 export const ROLL_MAX_GAP_PCT = 3; // 2026-10-21: a 4.98-point WTI roll gap slipped under 5
 
+const SOFR_3M = 'sofr_3m';
 const BENCH = 'cmdty_oil';
 const PAIR = ['cmdty_oil', 'cmdty_brent'];
 const MONTH_END_ROLLERS = ['cmdty_gasoline', 'cmdty_heatoil'];
@@ -50,6 +51,20 @@ export function rollArtifacts(pointsOf) {
       if (m.date.slice(0, 7) === m.prevDate.slice(0, 7)) return; // not a roll session
       if (Math.abs(m.pct - w.pct) > ROLL_MAX_GAP_PCT && Math.abs(m.pct) > Math.abs(w.pct)) out.add(k);
     });
+  }
+  // 3-month SOFR futures rate: the series moves to the next quarterly contract
+  // on the third Wednesday of Mar/Jun/Sep/Dec, so the first point on or after
+  // that date compares two different quarters (2026-12-02).
+  const sp = pointsOf(SOFR_3M);
+  if (Array.isArray(sp) && sp.length >= 2) {
+    const d1 = String(sp[sp.length - 1][0]).slice(0, 10), d0 = String(sp[sp.length - 2][0]).slice(0, 10);
+    const [y, m] = d1.split('-').map(Number);
+    if (m % 3 === 0) {
+      const first = new Date(Date.UTC(y, m - 1, 1));
+      const day = 1 + ((3 - first.getUTCDay() + 7) % 7) + 14;
+      const imm = `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      if (d0 < imm && d1 >= imm) out.add(SOFR_3M);
+    }
   }
   return out;
 }
