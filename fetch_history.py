@@ -750,8 +750,13 @@ def _fetch_treasury_year(series_kind, year, retries=4):
             time.sleep(2.0 * (attempt + 1))   # 2s, 4s, 6s — a slow origin needs room
     if body is None or "Date," not in body[:200]:
         print(f"  Treasury.gov {series_kind} {year} FAILED: {last_err}")
-        _TREASURY_YEAR_CACHE[cache_key] = None
-        return None
+        # 2026-12-02: from the 2026-12-01 evening run every year of the CSV
+        # export answered 404 and all six Treasury series sat on Nov 30. The
+        # XML feed is Treasury's documented interface (developer notice
+        # 2022), so it is the second door before the FRED backstop.
+        df = _fetch_treasury_year_xml(series_kind, year, KIND_PARAM[series_kind])
+        _TREASURY_YEAR_CACHE[cache_key] = df
+        return df
     try:
         df = pd.read_csv(io.StringIO(body))
     except Exception as e:
@@ -762,6 +767,65 @@ def _fetch_treasury_year(series_kind, year, retries=4):
     df = df.dropna(subset=["Date"]).sort_values("Date")
     _TREASURY_YEAR_CACHE[cache_key] = df
     return df
+
+
+def _parse_treasury_xml(body):
+    """Treasury.gov XML feed (Atom/OData) -> DataFrame with the CSV's column
+    names ("10 Yr" for nominal BC_10YEAR, "10 YR" for TIPS TC_10YEAR,
+    "3 Mo" for BC_3MONTH), so every caller reads one shape."""
+    import re
+    rows = []
+    for props in re.findall(r"<m:properties>(.*?)</m:properties>", body, flags=re.S):
+        dm = re.search(r"<d:NEW_DATE[^>]*>([0-9]{4}-[0-9]{2}-[0-9]{2})", props)
+        if not dm:
+            continue
+        row = {"Date": pd.Timestamp(dm.group(1))}
+        for kind, n, unit, val in re.findall(
+                r"<d:(BC|TC)_([0-9]+)(YEAR|MONTH)(?=[\s>])[^>]*>([^<]*)</d:", props):
+            if unit == "MONTH":
+                label = f"{int(n)} Mo"
+            else:
+                label = f"{int(n)} {'Yr' if kind == 'BC' else 'YR'}"
+            try:
+                row[label] = float(val)
+            except ValueError:
+                pass
+        rows.append(row)
+    if not rows:
+        return None
+    return pd.DataFrame(rows).sort_values("Date").reset_index(drop=True)
+
+
+def _fetch_treasury_year_xml(series_kind, year, type_param):
+    """Second door for one (kind, year): the XML feed. Returns None on failure."""
+    import urllib.request
+    url = ("https://home.treasury.gov/resource-center/data-chart-center/"
+           f"interest-rates/pages/xml?data={type_param}&field_tdr_date_value={year}")
+    try:
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "macrotilt-data-steward/1.0 (+https://macrotilt.com)"})
+        with urllib.request.urlopen(req, timeout=TREASURY_TIMEOUT_S) as r:
+            body = r.read().decode("utf-8", errors="replace")
+        df = _parse_treasury_xml(body)
+    except Exception as e:
+        print(f"  Treasury.gov XML {series_kind} {year} FAILED: {e}")
+        return None
+    if df is None or df.empty:
+        print(f"  Treasury.gov XML {series_kind} {year}: no rows")
+        return None
+    print(f"  Treasury.gov XML {series_kind} {year}: {len(df)} rows, latest "
+          f"{df['Date'].max().date()}")
+    return df
+
+
+# FRED republishes the same Treasury.gov curve one business day later. When
+# Treasury.gov answers nothing, the FRED copy keeps the series moving instead
+# of holding the last point for days (2026-12-02: CSV export 404 on every year).
+TREASURY_FRED_BACKUP = {
+    ("nominal", "2 Yr"): "DGS2", ("nominal", "10 Yr"): "DGS10",
+    ("nominal", "20 Yr"): "DGS20", ("nominal", "30 Yr"): "DGS30",
+    ("tips", "10 YR"): "DFII10",
+}
 
 
 def _warm_treasury_cache(series_kind, start_year, end_year, max_workers=4):
@@ -827,15 +891,37 @@ def safe_treasury(series_kind, tenor_label, start=START, retries=3):
         col = col.dropna(subset=["value"])
         if not col.empty:
             frames.append(col.set_index("Date")["value"].sort_index())
-    if not frames:
+    s = None
+    if frames:
+        s = pd.concat(frames).sort_index()
+        s = s[~s.index.duplicated(keep="last")]
+    else:
         print(f"  Treasury.gov {series_kind}/{tenor_label}: no data fetched")
         _log_pipeline_health(
             f"Treasury.gov {series_kind} {tenor_label}",
             f"no observations from Treasury.gov ({last_err})",
         )
-        return None
-    s = pd.concat(frames).sort_index()
-    s = s[~s.index.duplicated(keep="last")]
+    # FRED backstop: same numbers, one day later. Treasury.gov wins every date
+    # it carries; FRED only fills what Treasury.gov did not return this run.
+    fred_id = TREASURY_FRED_BACKUP.get((series_kind, tenor_label))
+    if fred_id and (s is None or s.index.max() < pd.Timestamp(datetime.utcnow().date()) - pd.Timedelta(days=4)
+                    or len(frames) < (end_year - start_year + 1)):
+        try:
+            f = safe_fred(fred_id, start=start)
+        except Exception as e:
+            print(f"  FRED {fred_id} backstop failed: {e}")
+            f = None
+        if f is not None and not f.empty:
+            f.index = pd.to_datetime(f.index)
+            if s is None:
+                print(f"  {series_kind}/{tenor_label}: Treasury.gov down — using FRED {fred_id} "
+                      f"(latest {f.index.max().date()})")
+                s = f
+            else:
+                s = pd.concat([f, s]).sort_index()
+                s = s[~s.index.duplicated(keep="last")]
+                print(f"  {series_kind}/{tenor_label}: Treasury.gov partial — FRED {fred_id} filled gaps "
+                      f"(latest {s.index.max().date()})")
     return s
 
 
