@@ -59,6 +59,54 @@
       "cadence": "many a day",
       "read_full": true,
       "added": "2026-12-02, Joe in chat"
+    },
+    {
+      "name": "Au79 Macro Research",
+      "what": "weekly tables of Fed liquidity, repo rates, the Fed's lending facility and Treasury auctions",
+      "senders": [
+        "martyau79.substack.com"
+      ],
+      "arrives": "public web at martyau79.substack.com (not email): dated posts only",
+      "direct_pdf": null,
+      "cadence": "weekly",
+      "read_full": true,
+      "added": "2026-12-02, found by the run"
+    },
+    {
+      "name": "Wolf Street",
+      "what": "the Fed's balance sheet, fiscal and credit data",
+      "senders": [
+        "wolfstreet.com"
+      ],
+      "arrives": "public web at wolfstreet.com (not email): dated posts only",
+      "direct_pdf": null,
+      "cadence": "near-daily",
+      "read_full": true,
+      "added": "2026-12-02, found by the run"
+    },
+    {
+      "name": "Federal Reserve staff notes (FEDS Notes) and New York Fed desk speeches",
+      "what": "staff research on how funding markets and the Fed's balance sheet work",
+      "senders": [
+        "federalreserve.gov/econres/notes/feds-notes"
+      ],
+      "arrives": "public web at federalreserve.gov/econres/notes/feds-notes (not email): dated posts only",
+      "direct_pdf": null,
+      "cadence": "several a month",
+      "read_full": true,
+      "added": "2026-12-02, found by the run"
+    },
+    {
+      "name": "Bond Vigilantes (M&G)",
+      "what": "fixed-income and emerging-market mechanisms",
+      "senders": [
+        "bondvigilantes.com"
+      ],
+      "arrives": "public web at bondvigilantes.com (not email): dated posts only",
+      "direct_pdf": null,
+      "cadence": "weekly",
+      "read_full": true,
+      "added": "2026-12-02, found by the run"
     }
   ]
 }
