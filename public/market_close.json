@@ -1,32 +1,32 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "edition": "close",
   "label": "Market Close",
-  "written_at": "2026-12-01T18:43:59-05:00",
-  "headline": "10y 5.05% close, +13bp; WTI $86.41, +4.9%; Nasdaq 100 +1.7%; GitLab +27% after hours",
-  "stance": "JOLTS and ISM beat, and the 10y closed above 5%. Stocks rose anyway, led by chips; SMH +4.0%.",
+  "written_at": "2026-12-02T18:43:10-05:00",
+  "headline": "Dow +0.6%, 7th straight gain; Nasdaq 100 -0.6%; 10y 5.08%; Salesforce -10.7% after hours",
+  "stance": "Chips fell 2.5% and utilities rose 1.4%; the S&P 500 closed flat. The 10y stayed above 5% into Friday's jobs report.",
   "trigger": null,
   "scorecard": [
     {
-      "call": "Morning: US futures higher pre-market",
-      "actual": "S&P 500 closed +0.81%, its 3rd straight gain; Nasdaq 100 +1.69% (4:18 PM)."
+      "call": "Morning: Dow futures higher, S&P 500 and Nasdaq 100 futures lower",
+      "actual": "Right. Dow closed +0.63%, S&P 500 -0.04%, Nasdaq 100 -0.57% (4:30 PM)."
     },
     {
-      "call": "Midday: a 10y close above 5% carries into Friday's jobs report",
-      "actual": "10y closed at 5.05%, +13bp on the day."
+      "call": "Morning: 10y holding above 5% into Friday's jobs report",
+      "actual": "Right. 10y 5.08% at 2:59 PM, +2bp on the day."
     },
     {
-      "call": "Morning: Huang testifies to Congress Wednesday",
-      "actual": "Wrong day. He testified to House committee leaders Tuesday (2:51 PM)."
+      "call": "Morning: Iran says 3 tankers hit its mines",
+      "actual": "Iran reported 2 more mine strikes (11:12 AM). WTI settled $86.99, +0.67% (2:37 PM)."
     }
   ],
   "sections": [
     {
       "title": "Macro & Rates",
       "bullets": [
-        "2y 4.83% at 12:24 PM, +9.8bp. Odds of a 50bp hike on Dec 9 rose to 11.1%.",
-        "WTI January settled $86.41, +4.87% (2:30 PM). API: US crude stocks -1.2M barrels last week (6:02 PM).",
-        "USD/JPY 160.73 at 6:42 PM, above the November high of 160.27."
+        "ADP private payrolls +76K in November vs +80K expected (8:15 AM). October revised down to +67K.",
+        "EIA crude stocks +3.3M barrels vs +0.4M expected (11:03 AM). WTI still settled higher.",
+        "ECB's Lane backs a hike at the Dec 17 meeting (11:03 AM). Markets price 96% odds of one."
       ],
       "positioning": null,
       "single_name": null
@@ -34,8 +34,9 @@
     {
       "title": "Equity Markets",
       "bullets": [
-        "Chips led: SMH +4.0%, XLK +2.3%. XLF flat, XLE +1.4%.",
-        "Dow up 6 sessions in a row (4:03 PM)."
+        "Chips led the decline: SMH -2.5%, XLK -0.9%. XLU +1.4%, XLF +0.7%, XLE +0.9% at the close.",
+        "312 S&P 500 stocks rose while the index slipped 2.94 points (4:30 PM).",
+        "Dow up 7 sessions in a row, its longest run since May 2025 (4:10 PM)."
       ],
       "positioning": null,
       "single_name": null
@@ -43,7 +44,7 @@
     {
       "title": "Credit & Liquidity",
       "bullets": [
-        "LQD -1.1% and HYG -0.5% at the close, as Treasury yields rose."
+        "HYG +0.1% and LQD +0.1% at the close, with the 10y up 2bp."
       ],
       "positioning": null,
       "single_name": null
@@ -51,38 +52,38 @@
   ],
   "items": [
     {
-      "head": "Berkshire Hathaway: Warren Buffett dies at 96",
-      "body": "Berkshire announced the death (6:28 PM). Class B shares -0.7% after hours at 6:42 PM."
+      "head": "Salesforce -10.7% after hours",
+      "body": "Beat on sales and profit, but its Q4 forecast disappointed (4:22 PM). Shares -10.7% at 6:42 PM."
     },
     {
-      "head": "GitLab +27% after hours",
-      "body": "Q3 beat estimates and it raised guidance (4:32 PM). Shares +27.4% at 6:41 PM."
+      "head": "Snowflake +7.0% after hours",
+      "body": "Product revenue growth sped up for a 4th quarter and the sales forecast was strong (4:53 PM). Shares +7.0% at 6:42 PM."
     },
     {
-      "head": "Marvell and Credo lower after results",
-      "body": "Marvell -5.8% at 6:43 PM; pending Lumentum deal weighs on an upbeat quarter. Credo -11.1% at 6:42 PM despite a beat."
+      "head": "C3.ai -18.5% after hours",
+      "body": "Beat estimates but withdrew its fiscal 2027 guidance (4:46 PM). Shares -18.5% at 6:42 PM."
     },
     {
-      "head": "MongoDB and Okta fall despite beats",
-      "body": "MongoDB -9.6% at 6:41 PM; it beat, raised guidance and is buying Firebolt. Okta -8.0% at 6:42 PM on a soft Q4 profit outlook."
+      "head": "Netskope and Five Below up, American Eagle down",
+      "body": "Netskope +11.4% at 6:41 PM and Five Below +7.1% at 6:15 PM; both raised guidance. American Eagle -10.4% at 6:36 PM on a sales miss."
     }
   ],
   "watch": [
     {
-      "head": "Salesforce reports Wednesday, Dec 2",
-      "body": "Options imply an unusually large move on the results (2:15 PM)."
+      "head": "Jobless claims Dec 3, 8:30; ISM Services 10:00",
+      "body": "Last claims 189K. Last ISM Services 54.5."
     },
     {
-      "head": "ISM Services, Dec 3, 10:00",
-      "body": "Last reading 54.5. Jobless claims at 8:30 the same day."
+      "head": "Nvidia CEO Huang before the Senate, Dec 3",
+      "body": "Public hearing on chip exports to China (3:39 PM). Lutnick testifies to Senate Banking Dec 17 (6:16 PM)."
     },
     {
       "head": "Jobs report, Dec 4, 8:30",
-      "body": "Last payrolls +165K, unemployment rate 4.1%. The 10y goes in at 5.05%."
+      "body": "Last payrolls +165K, unemployment rate 4.1%."
     },
     {
       "head": "FOMC, Dec 9, 2:00",
-      "body": "Decision with new projections; press conference 2:30."
+      "body": "Decision with new projections. CPI follows Dec 10, 8:30."
     }
   ]
 }
