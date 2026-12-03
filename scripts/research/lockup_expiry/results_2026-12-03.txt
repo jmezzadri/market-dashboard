@@ -1,0 +1,128 @@
+Lock-up expiry test - 2026-12-03 (Trade Idea run)
+
+Why: SpaceX (SPCX) has up to 797.6 million shares coming out of lock-up on Dec 8, 2026
+(day 180 from the Jun 11 prospectus; about 5.9% of shares outstanding). The question:
+is the 180-day mark a reason to be short, or to own puts, into the date?
+
+Sample: every common stock in prices_eod whose first row is within four days of its
+ticker_reference list_date, 1996 to May 2026, spin-offs, re-listings and blank-check
+shells removed by hand and by a price filter. 303 listings: 163 from 1996-2024 (these
+are SURVIVORS - companies still listed today) and 140 from 2025-26 (the full cohort).
+The lock-up date is ASSUMED to be 180 calendar days after listing; staged or extended
+lock-ups are not known per stock. Entry at the close three sessions before the date
+(where SPCX stood this morning), exit five sessions after. Baseline: the same stocks,
+every other non-overlapping window of the same length in the first year.
+
+Verdict: NO EDGE. Fell 46% of the time against 48% in other windows; average +0.7%
+against +0.8%. The 1996-2024 survivors lagged the S&P by 0.7 points (t -0.8); the
+2025-26 cohort BEAT it by 1.7 (t +1.4) - the halves disagree. A short with a 5% stop
+lost 0.5% on average and was stopped in 143 of 303. SpaceX's own seven earlier release
+dates lagged the Nasdaq 100 in five (median -2.5 points) with overlapping windows and
+two earnings reports inside them. Not a short, not a put, and not a research chart:
+the proxy date is too loose to publish "the lock-up does not matter" either.
+
+Same run, also killed:
+- Frontline (FRO, $48.84): 68% of fourth-quarter VLCC days booked at $562,600 a day
+  against $125,900 in the third quarter (results of Nov 20), spot near $1.1m a day.
+  No history to test; the bookings have been public for two weeks; the third-quarter
+  dividend going ex takes about 5% off a price-only mark; a Hormuz settlement gaps it
+  through any stop. No catalyst note.
+- Tyson (TSN) after feeder cattle went limit-down on Dec 2 with boxed beef higher: no
+  cattle prices in our store, so packer margins cannot be tested. A manager on the
+  reading list is newly short the stock.
+- Theme sweep: nothing stretched has a reversion edge (output below).
+
+--- test.py output ---
+=== window E-3 .. E+5
+ALL relative to S&P                        n=303 mean  +0.38 median  +0.35 share<0   49%  t +0.51
+ALL absolute                               n=303 mean  +0.66 median  +1.28 share<0   46%  t +0.86
+BASELINE same stocks, other windows rel    n=6848 mean  +0.46 median  -0.10 share<0   51%  t +2.82
+BASELINE abs                               n=6848 mean  +0.79 median  +0.26 share<0   48%  t +4.70
+ listed 1996-2024 (survivors) rel          n=163 mean  -0.73 median  -0.50 share<0   53%  t -0.80
+ listed 2025-26 (full cohort) rel          n=140 mean  +1.67 median  +1.88 share<0   44%  t +1.42
+ listed 2025-26 abs                        n=140 mean  +2.16 median  +2.65 share<0   39%  t +1.80
+ baseline 1996-2024                        n=3987 mean  +0.93 median  +0.22 share<0   48%  t +5.38
+ baseline 2025-26                          n=2861 mean  -0.19 median  -0.86 share<0   54%  t -0.62
+ 1996-2009                                 n= 99 mean  -0.69 median  -0.50 share<0   54%  t -0.54
+ 2010-2024                                 n= 64 mean  -0.79 median  -0.39 share<0   52%  t -0.63
+ above first-day close                     n=151 mean  -0.06 median  +0.35 share<0   48%  t -0.06
+ below first-day close                     n=152 mean  +0.81 median  +0.27 share<0   49%  t +0.69
+ below first close, 2025-26                n= 86 mean  +1.42 median  +2.20 share<0   49%  t +0.90
+ above first close, 2025-26                n= 54 mean  +2.07 median  +1.67 share<0   35%  t +1.21
+ 2025-26 biggest third by early $ volume   n= 47 mean  +2.45 median  +2.25 share<0   38%  t +1.23
+ 2025-26 rest                              n= 93 mean  +1.28 median  +1.24 share<0   46%  t +0.88
+ up >10% in prior 20 sessions              n= 75 mean  +0.79 median  +0.87 share<0   48%  t +0.58
+ down >10% prior 20                        n= 75 mean  -0.32 median  +0.99 share<0   45%  t -0.16
+  short w/ 3% stop: all n=303 mean -0.16 median -3.32 win 38% stopped 170 | 2025-26 n=140 mean -1.55 median -3.78
+  short w/ 5% stop: all n=303 mean -0.52 median -2.66 win 41% stopped 143 | 2025-26 n=140 mean -1.97 median -5.51
+  short w/ 7.5% stop: all n=303 mean -0.73 median -1.63 win 44% stopped 106 | 2025-26 n=140 mean -2.16 median -5.02
+  short w/ 10% stop: all n=303 mean -1.03 median -1.50 win 44% stopped 88 | 2025-26 n=140 mean -2.62 median -3.31
+=== window E-5 .. E+5
+ALL relative to S&P                        n=303 mean  -0.46 median  +0.18 share<0   49%  t -0.58
+ALL absolute                               n=303 mean  -0.27 median  +0.35 share<0   49%  t -0.33
+BASELINE same stocks, other windows rel    n=5308 mean  +0.56 median  -0.19 share<0   51%  t +2.39
+BASELINE abs                               n=5308 mean  +0.94 median  +0.00 share<0   49%  t +3.89
+ listed 1996-2024 (survivors) rel          n=163 mean  -1.27 median  -0.25 share<0   52%  t -1.26
+ listed 2025-26 (full cohort) rel          n=140 mean  +0.47 median  +1.24 share<0   46%  t +0.36
+ listed 2025-26 abs                        n=140 mean  +0.88 median  +1.78 share<0   43%  t +0.66
+ baseline 1996-2024                        n=3094 mean  +1.09 median  +0.50 share<0   47%  t +5.08
+ baseline 2025-26                          n=2214 mean  -0.18 median  -1.50 share<0   56%  t -0.37
+=== window E-1 .. E+1
+ALL relative to S&P                        n=303 mean  +0.49 median  +0.13 share<0   49%  t +1.20
+ALL absolute                               n=303 mean  +0.60 median  +0.54 share<0   43%  t +1.47
+BASELINE same stocks, other windows rel    n=27712 mean  +0.15 median  -0.13 share<0   51%  t +3.03
+BASELINE abs                               n=27712 mean  +0.24 median  +0.00 share<0   49%  t +4.61
+ listed 1996-2024 (survivors) rel          n=163 mean  -0.22 median  -0.32 share<0   54%  t -0.45
+ listed 2025-26 (full cohort) rel          n=140 mean  +1.33 median  +1.20 share<0   43%  t +1.96
+ listed 2025-26 abs                        n=140 mean  +1.55 median  +1.34 share<0   39%  t +2.27
+ baseline 1996-2024                        n=16054 mean  +0.23 median  -0.01 share<0   50%  t +5.14
+ baseline 2025-26                          n=11658 mean  +0.06 median  -0.34 share<0   53%  t +0.53
+=== window E-3 .. E+10
+ALL relative to S&P                        n=303 mean  -0.53 median  -0.38 share<0   52%  t -0.58
+ALL absolute                               n=303 mean  -0.28 median  -0.15 share<0   50%  t -0.29
+BASELINE same stocks, other windows rel    n=4053 mean  +0.76 median  -0.32 share<0   51%  t +2.54
+BASELINE abs                               n=4053 mean  +1.30 median  +0.33 share<0   48%  t +4.19
+ listed 1996-2024 (survivors) rel          n=163 mean  -0.68 median  -0.65 share<0   54%  t -0.63
+ listed 2025-26 (full cohort) rel          n=140 mean  -0.35 median  -0.23 share<0   51%  t -0.23
+ listed 2025-26 abs                        n=140 mean  -0.07 median  +0.41 share<0   48%  t -0.04
+ baseline 1996-2024                        n=2362 mean  +1.47 median  +0.48 share<0   48%  t +5.03
+ baseline 2025-26                          n=1691 mean  -0.22 median  -1.68 share<0   56%  t -0.38
+=== window E-5 .. E+20
+ALL relative to S&P                        n=291 mean  +0.20 median  -0.02 share<0   51%  t +0.16
+ALL absolute                               n=291 mean  +1.27 median  +0.00 share<0   49%  t +1.00
+BASELINE same stocks, other windows rel    n=1893 mean  +1.70 median  -0.01 share<0   50%  t +2.51
+BASELINE abs                               n=1893 mean  +2.76 median  +1.14 share<0   47%  t +3.98
+ listed 1996-2024 (survivors) rel          n=163 mean  +0.71 median  -0.01 share<0   50%  t +0.47
+ listed 2025-26 (full cohort) rel          n=128 mean  -0.46 median  -0.31 share<0   51%  t -0.22
+ listed 2025-26 abs                        n=128 mean  +1.04 median  +0.56 share<0   46%  t +0.50
+ baseline 1996-2024                        n=1143 mean  +2.44 median  +1.55 share<0   46%  t +4.41
+ baseline 2025-26                          n=750 mean  +0.59 median  -2.67 share<0   56%  t +0.39
+
+--- SpaceX's own release dates (close three sessions before to five after, against QQQ) ---
+Aug 4 +13.7 | Aug 20 -2.5 | Sep 9 +2.6 | Sep 24 -2.6 | Oct 9 -8.5 | Oct 22 -2.3 | Oct 26 -8.3
+--- theme sweep, own-state scan, live rows only (French factor rows omitted: the shell cannot reach the library) ---
+XLF/SPY          now= 95.1pct HIGH90  63 n=13 mean=  -1.4 med=  -1.5 win=31% worst= -13.9 | base= -0.5 bwin=46% t=-0.6 h1=-0.4 h2=-2.3
+XLF/SPY          now= 95.1pct HIGH90 126 n= 8 mean=  -1.9 med=  +0.2 win=50% worst= -15.7 | base= -0.9 bwin=45% t=-0.4 h1=+0.8 h2=-4.5
+XLV/SPY          now= 99.5pct HIGH90  63 n=10 mean=  -1.6 med=  +0.1 win=60% worst= -12.7 | base= +0.1 bwin=51% t=-0.8 h1=+0.1 h2=-3.3
+XLV/SPY          now= 99.5pct HIGH90 126 n= 8 mean=  -1.1 med=  -4.3 win=38% worst=  -8.7 | base= +0.1 bwin=48% t=-0.5 h1=+1.5 h2=-3.8
+XLP/SPY          now= 94.3pct HIGH90  63 n=14 mean=  -2.7 med=  -2.4 win=29% worst= -17.7 | base= -0.6 bwin=41% t=-0.8 h1=+0.9 h2=-6.4
+XLP/SPY          now= 94.3pct HIGH90 126 n=11 mean=  -5.5 med=  -6.0 win=27% worst= -24.8 | base= -1.2 bwin=39% t=-1.1 h1=-0.0 h2=-10.0
+XBI/SPY          now= 95.1pct HIGH95  63 n=10 mean=  -3.6 med=  -0.1 win=50% worst= -33.9 | base= +0.6 bwin=51% t=-0.9 h1=-1.0 h2=-6.1
+XBI/SPY          now= 95.1pct HIGH95 126 n= 8 mean=  -5.0 med=  -5.2 win=38% worst= -35.3 | base= +1.2 bwin=53% t=-1.1 h1=-2.0 h2=-8.0
+XBI/SPY          now= 95.1pct HIGH90  63 n=15 mean=  -2.7 med=  -0.8 win=40% worst= -23.9 | base= +0.6 bwin=52% t=-0.9 h1=-1.2 h2=-4.0
+XBI/SPY          now= 95.1pct HIGH90 126 n= 9 mean=  -0.6 med=  -0.7 win=44% worst= -33.2 | base= +1.1 bwin=53% t=-0.3 h1=+4.9 h2=-4.9
+XME/SPY          now=  7.9pct LOW10   63 n= 9 mean=  -5.0 med=  -6.7 win=44% worst= -17.3 | base= -0.4 bwin=45% t=-1.4 h1=-6.7 h2=-3.6
+KIE/SPY          now= 99.0pct HIGH95  63 n= 8 mean=  -3.3 med=  -1.9 win=38% worst= -15.8 | base= -0.4 bwin=46% t=-1.2 h1=-0.3 h2=-6.3
+KIE/SPY          now= 99.0pct HIGH95 126 n= 7 mean=  -4.2 med=  -4.9 win=29% worst= -19.5 | base= -0.8 bwin=46% t=-0.9 h1=-1.6 h2=-6.1
+KIE/SPY          now= 99.0pct HIGH90  63 n=15 mean=  -1.6 med=  -0.6 win=40% worst= -10.6 | base= -0.2 bwin=48% t=-0.9 h1=-0.4 h2=-2.6
+KIE/SPY          now= 99.0pct HIGH90 126 n=10 mean=  -1.6 med=  -2.2 win=30% worst= -18.2 | base= -0.4 bwin=49% t=-0.6 h1=-3.6 h2=+0.3
+MPC/SPY          now= 92.4pct HIGH90  63 n=12 mean=  +8.7 med=  +4.6 win=58% worst= -14.0 | base= +4.3 bwin=58% t=+0.8 h1=+2.6 h2=+14.7
+MPC/SPY          now= 92.4pct HIGH90 126 n= 8 mean= +12.4 med=  -1.0 win=50% worst= -11.3 | base= +7.7 bwin=61% t=+0.6 h1=+8.7 h2=+16.0
+XAR/SPY          now=  6.8pct LOW10   63 n=10 mean=  -1.4 med=  -0.2 win=50% worst= -16.8 | base= +0.0 bwin=50% t=-0.4 h1=-1.9 h2=-0.9
+XAR/SPY          now=  6.8pct LOW10  126 n= 7 mean=  +1.7 med=  +3.5 win=57% worst= -21.4 | base= +0.5 bwin=56% t=+0.2 h1=+4.2 h2=-0.2
+Val/Gro sectors  now= 95.5pct HIGH95  63 n= 6 mean=  -2.6 med=  -6.0 win=33% worst= -14.6 | base= -0.4 bwin=43% t=-0.4 h1=-1.3 h2=-3.9
+Val/Gro sectors  now= 95.5pct HIGH90  63 n= 8 mean=  -2.0 med=  -9.1 win=38% worst= -13.4 | base= -0.4 bwin=43% t=-0.3 h1=+1.3 h2=-5.2
+ex-tech 8 / SPY  now= 96.7pct HIGH90  63 n= 6 mean=  +0.5 med=  +0.7 win=50% worst=  -9.2 | base= -0.6 bwin=40% t=+0.5 h1=+2.7 h2=-1.7
+XLK/XLE          now=  7.7pct LOW10   63 n= 8 mean=  +4.9 med=  +1.1 win=75% worst= -25.3 | base= +1.6 bwin=55% t=+0.4 h1=+1.4 h2=+8.4
+
+Six-month return against the S&P, percentile of own history: SMH 2 | XLK 5 | XAR 7 | QQQ 8 | XME 8 | OIH 32 | XLI 47 | GDX 50 | IGV 50 | XHB 53 | XLB 63 | XOP 65 | IYT 66 | STNG 67 | IYR 67 | KRE 71 | XLU 72 | XLE 78 | XLY 82 | XRT 83 | VLO 89 | MPC 92 | XLP 94 | XLF 95 | XBI 95 | KIE 99 | XLV 99
