@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-02",
-  "checked_at": "2026-12-02T11:35:09-05:00",
+  "date": "2026-12-03",
+  "checked_at": "2026-12-03T11:34:21-05:00",
   "fired": false,
   "fired_gates": [],
   "gates": [
@@ -14,37 +14,37 @@
     },
     {
       "name": "Data surprise",
-      "measure": "tier-1 release vs consensus",
-      "value": "no tier-1 release asserted",
+      "measure": "ISM Services",
+      "value": "55.8 vs 54.5 consensus = +0.64 sigma",
       "threshold": "±1.0 sigma",
       "fired": false,
-      "source": ""
+      "source": "ISM Services PMI 55.8 vs 54.5 expected, investingLive headline published 10:00 AM ET Dec 3 2026"
     },
     {
       "name": "Equities",
       "measure": "S&P 500 vs prior close; VIX",
-      "value": "S&P 7,405, +0.01% vs 2026-12-01 close; VIX 18.8, -2.5%",
+      "value": "S&P 7,400, -0.02% vs 2026-12-02 close; VIX 19.0, +3.4%",
       "threshold": "S&P ±1.0% or VIX +15% or VIX ≥30",
       "fired": false,
-      "as_of": "11:35 AM ET",
+      "as_of": "11:34 AM ET",
       "source": "Yahoo chart endpoint vs brief-latest prior close"
     },
     {
       "name": "Rates",
       "measure": "10y yield; MOVE",
-      "value": "10y 5.08%, +2.6bp vs 2026-12-01 close; MOVE 91.4, +0.84",
+      "value": "10y 5.09%, +2.6bp vs 2026-12-01 close; MOVE 91.4, +1.99",
       "threshold": "10y ±10bp or MOVE +8pts",
       "fired": false,
-      "as_of": "11:20 AM ET",
+      "as_of": "11:19 AM ET",
       "source": "Yahoo chart endpoint vs brief-latest prior close"
     },
     {
       "name": "Oil and dollar",
       "measure": "Brent; DXY",
-      "value": "Brent $95.27, +0.51% vs 2026-12-01 close; DXY 104.82, +0.10%",
+      "value": "Brent $93.81, -1.59% vs 2026-12-02 close; DXY 105.02, +0.17%",
       "threshold": "Brent ±4% or DXY ±0.75%",
       "fired": false,
-      "as_of": "11:25 AM ET",
+      "as_of": "11:24 AM ET",
       "source": "Yahoo chart endpoint vs brief-latest prior close"
     },
     {
