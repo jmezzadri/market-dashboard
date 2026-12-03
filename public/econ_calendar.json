@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-03T17:15:41Z",
+  "generated_at": "2026-12-03T20:37:39Z",
   "window": {
     "from": "2026-11-26",
     "to": "2027-02-11"
   },
   "counts": {
-    "total": 65,
-    "tier1": 24
+    "total": 62,
+    "tier1": 21
   },
   "sources": [
     "FRED release calendar (api.stlouisfed.org) \u2014 BLS, BEA, Census and Federal Reserve releases",
@@ -30,7 +30,8 @@
     "Consensus expectations are not shown \u2014 there is no free source for them (June 2026 decision: no paid vendor)."
   ],
   "problems": [
-    "NASS calendar parsed to zero rows across the window"
+    "NASS calendar parsed to zero rows across the window",
+    "WASDE page fetch failed: HTTP Error 403: Forbidden"
   ],
   "events": [
     {
@@ -269,17 +270,6 @@
       "category": "Labor",
       "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
       "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-10",
-      "time_et": "12:00 PM",
-      "name": "WASDE (USDA)",
-      "short": "WASDE",
-      "tier": 1,
-      "category": "Agriculture",
-      "blurb": "USDA's World Agricultural Supply and Demand Estimates \u2014 the monthly balance-sheet update for the grain and oilseed markets, released at noon ET.",
-      "source": "USDA OCE WASDE schedule (usda.gov)",
       "time_source": "published release policy"
     },
     {
@@ -635,17 +625,6 @@
       "time_source": "published release policy"
     },
     {
-      "date": "2027-01-12",
-      "time_et": "12:00 PM",
-      "name": "WASDE (USDA)",
-      "short": "WASDE",
-      "tier": 1,
-      "category": "Agriculture",
-      "blurb": "USDA's World Agricultural Supply and Demand Estimates \u2014 the monthly balance-sheet update for the grain and oilseed markets, released at noon ET.",
-      "source": "USDA OCE WASDE schedule (usda.gov)",
-      "time_source": "published release policy"
-    },
-    {
       "date": "2027-01-22",
       "time_et": "overnight",
       "name": "Bank of Japan decision (MPM)",
@@ -742,17 +721,6 @@
       "category": "Housing",
       "blurb": "Closed sales of previously owned homes \u2014 the bulk of the housing market.",
       "source": "NAR statistical news release schedule",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2027-02-10",
-      "time_et": "12:00 PM",
-      "name": "WASDE (USDA)",
-      "short": "WASDE",
-      "tier": 1,
-      "category": "Agriculture",
-      "blurb": "USDA's World Agricultural Supply and Demand Estimates \u2014 the monthly balance-sheet update for the grain and oilseed markets, released at noon ET.",
-      "source": "USDA OCE WASDE schedule (usda.gov)",
       "time_source": "published release policy"
     }
   ]
