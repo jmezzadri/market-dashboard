@@ -126,9 +126,18 @@ async function fetchYahooLatest(ticker: string): Promise<Bar[] | null> {
     });
   }
 
-  // Candidate 2 — the last bar with a non-null close.
+  // Candidate 2 — the last bar with a non-null close that records a trade.
+  // 2026-12-03 (health sweep): after Valaris (VAL) was taken over and
+  // stopped trading on Dec 1, Yahoo kept serving a bar for that session with
+  // volume 0 and open = high = low = close = the previous day's close. It was
+  // stored as a "Dec 1 close", a price for a session in which no share
+  // changed hands. A zero-volume flat bar is the vendor's placeholder, not a
+  // session; skip it and keep looking back.
+  const noTrade = (i: number) =>
+    q.volume?.[i] === 0 &&
+    q.open?.[i] === q.close[i] && q.high?.[i] === q.close[i] && q.low?.[i] === q.close[i];
   let idx = tail;
-  while (idx >= 0 && (q.close[idx] == null)) idx -= 1;
+  while (idx >= 0 && (q.close[idx] == null || noTrade(idx))) idx -= 1;
   if (idx >= 0) {
     // Convert Yahoo's bar timestamp to its UTC calendar date — that maps
     // 1:1 to the trading session date on US listings.

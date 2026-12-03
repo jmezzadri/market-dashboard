@@ -563,11 +563,20 @@ def main():
         n = supabase_upsert(URL, SK, "splits", sp_rows,
                             "ticker,execution_date")
         print(f"  upserted {n} into splits")
+        # 2026-12-03 (health sweep): splits have their OWN health row
+        # (massive-splits), which nothing in this run ever stamped. Its only
+        # writer was the once-a-day reconciler, so every morning between the
+        # 49h budget running out and the reconciler's next pass the site header
+        # read "1 feed stale: Massive splits" over a table refreshed the night
+        # before. The run that pulls the splits stamps them.
+        update_health(URL, SK, "massive-splits", "green", data_as_of=date.today())
+        write_pipeline_run(URL, SK, "massive-splits", "success", rows_processed=len(sp_rows))
     except Exception as e:
-        # Splits share the corporate-actions health row; only mark red
-        # if we can prove dividends also failed.  For simplicity here,
-        # we just log and continue.
+        # Non-fatal for the run (dividends and prices are already saved), but
+        # the splits row says so instead of ageing silently.
         print(f"  splits backfill failed (non-fatal): {e}")
+        update_health(URL, SK, "massive-splits", "red", str(e))
+        write_pipeline_run(URL, SK, "massive-splits", "failure", error=str(e))
 
     # 5) Refresh positions.price from prices_eod (Joe directive 2026-05-04)
     #    The EOD ingest above writes to public.prices_eod. This step copies
