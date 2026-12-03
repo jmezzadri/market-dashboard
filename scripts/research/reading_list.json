@@ -1,112 +1,148 @@
 {
-  "_doc": "Decision 7 (2026-10-21, LESSONS 6.26). The professional managers and newsletters the Trade Idea run reads every morning, by SENDER, over a 14-day window of Joe's Gmail. Internal working file: nothing here is ever named in a note, chart, caption or reply. The list is where ideas are challenged and learned from, not credited. Joe adds names in chat; the run adds them here.",
-  "window_days": 14,
-  "log": "scripts/research/letters_read.json",
-  "sources": [
-    {
-      "name": "Praetorian Capital (Harris Kupperman)",
-      "what": "quarterly investor letter; Kuppy's Korner posts",
-      "senders": [
-        "pracap.com",
-        "go.pracap.com"
-      ],
-      "arrives": "email with a link to a PDF behind a tracking redirect; blog posts on pracap.com",
-      "direct_pdf": "https://go.pracap.com/hubfs/Quarterly Letters/<year>/<year> Q<n> Investor Letter - Approved.pdf",
-      "cadence": "quarterly letter; posts irregular",
-      "read_full": true
-    },
-    {
-      "name": "Greenhaven Road Capital",
-      "what": "quarterly investor letter",
-      "senders": [
-        "greenhavenroad.com"
-      ],
-      "arrives": "email, PDF attached or linked",
-      "direct_pdf": null,
-      "cadence": "quarterly",
-      "read_full": true
-    },
-    {
-      "name": "Macro Ops",
-      "what": "research notes, the Vol Street Journal, the weekly",
-      "senders": [
-        "macro-ops.com"
-      ],
-      "arrives": "email, full text",
-      "direct_pdf": null,
-      "cadence": "several a week",
-      "read_full": true
-    },
-    {
-      "name": "The Daily Upside",
-      "what": "daily markets newsletter",
-      "senders": [
-        "thedailyupside.com"
-      ],
-      "arrives": "email, full text",
-      "direct_pdf": null,
-      "cadence": "daily",
-      "read_full": true
-    },
-    {
-      "name": "Zero Hedge",
-      "what": "daily market, macro, flow and positioning posts, including its write-ups of bank trading-desk and prime-brokerage notes",
-      "senders": [
-        "zerohedge.com"
-      ],
-      "arrives": "public web at zerohedge.com (not email): read the front page and the Markets section every run, dated posts only; premium posts are gated, read the public part",
-      "direct_pdf": null,
-      "cadence": "many a day",
-      "read_full": true,
-      "added": "2026-12-02, Joe in chat"
-    },
-    {
-      "name": "Au79 Macro Research",
-      "what": "weekly tables of Fed liquidity, repo rates, the Fed's lending facility and Treasury auctions",
-      "senders": [
-        "martyau79.substack.com"
-      ],
-      "arrives": "public web at martyau79.substack.com (not email): dated posts only",
-      "direct_pdf": null,
-      "cadence": "weekly",
-      "read_full": true,
-      "added": "2026-12-02, found by the run"
-    },
-    {
-      "name": "Wolf Street",
-      "what": "the Fed's balance sheet, fiscal and credit data",
-      "senders": [
-        "wolfstreet.com"
-      ],
-      "arrives": "public web at wolfstreet.com (not email): dated posts only",
-      "direct_pdf": null,
-      "cadence": "near-daily",
-      "read_full": true,
-      "added": "2026-12-02, found by the run"
-    },
-    {
-      "name": "Federal Reserve staff notes (FEDS Notes) and New York Fed desk speeches",
-      "what": "staff research on how funding markets and the Fed's balance sheet work",
-      "senders": [
-        "federalreserve.gov/econres/notes/feds-notes"
-      ],
-      "arrives": "public web at federalreserve.gov/econres/notes/feds-notes (not email): dated posts only",
-      "direct_pdf": null,
-      "cadence": "several a month",
-      "read_full": true,
-      "added": "2026-12-02, found by the run"
-    },
-    {
-      "name": "Bond Vigilantes (M&G)",
-      "what": "fixed-income and emerging-market mechanisms",
-      "senders": [
-        "bondvigilantes.com"
-      ],
-      "arrives": "public web at bondvigilantes.com (not email): dated posts only",
-      "direct_pdf": null,
-      "cadence": "weekly",
-      "read_full": true,
-      "added": "2026-12-02, found by the run"
-    }
-  ]
+ "_doc": "Decision 7 (2026-10-21, LESSONS 6.26). The professional managers and newsletters the Trade Idea run reads every morning, by SENDER, over a 14-day window of Joe's Gmail. Internal working file: nothing here is ever named in a note, chart, caption or reply. The list is where ideas are challenged and learned from, not credited. Joe adds names in chat; the run adds them here.",
+ "window_days": 14,
+ "log": "scripts/research/letters_read.json",
+ "sources": [
+  {
+   "name": "Praetorian Capital (Harris Kupperman)",
+   "what": "quarterly investor letter; Kuppy's Korner posts",
+   "senders": [
+    "pracap.com",
+    "go.pracap.com"
+   ],
+   "arrives": "email with a link to a PDF behind a tracking redirect; blog posts on pracap.com",
+   "direct_pdf": "https://go.pracap.com/hubfs/Quarterly Letters/<year>/<year> Q<n> Investor Letter - Approved.pdf",
+   "cadence": "quarterly letter; posts irregular",
+   "read_full": true
+  },
+  {
+   "name": "Greenhaven Road Capital",
+   "what": "quarterly investor letter",
+   "senders": [
+    "greenhavenroad.com"
+   ],
+   "arrives": "email, PDF attached or linked",
+   "direct_pdf": null,
+   "cadence": "quarterly",
+   "read_full": true
+  },
+  {
+   "name": "Macro Ops",
+   "what": "research notes, the Vol Street Journal, the weekly",
+   "senders": [
+    "macro-ops.com"
+   ],
+   "arrives": "email, full text",
+   "direct_pdf": null,
+   "cadence": "several a week",
+   "read_full": true
+  },
+  {
+   "name": "The Daily Upside",
+   "what": "daily markets newsletter",
+   "senders": [
+    "thedailyupside.com"
+   ],
+   "arrives": "email, full text",
+   "direct_pdf": null,
+   "cadence": "daily",
+   "read_full": true
+  },
+  {
+   "name": "Zero Hedge",
+   "what": "daily market, macro, flow and positioning posts, including its write-ups of bank trading-desk and prime-brokerage notes",
+   "senders": [
+    "zerohedge.com"
+   ],
+   "arrives": "public web at zerohedge.com (not email): read the front page and the Markets section every run, dated posts only; premium posts are gated, read the public part",
+   "direct_pdf": null,
+   "cadence": "many a day",
+   "read_full": true,
+   "added": "2026-12-02, Joe in chat"
+  },
+  {
+   "name": "Au79 Macro Research",
+   "what": "weekly tables of Fed liquidity, repo rates, the Fed's lending facility and Treasury auctions",
+   "senders": [
+    "martyau79.substack.com"
+   ],
+   "arrives": "public web at martyau79.substack.com (not email): dated posts only",
+   "direct_pdf": null,
+   "cadence": "weekly",
+   "read_full": true,
+   "added": "2026-12-02, found by the run"
+  },
+  {
+   "name": "Wolf Street",
+   "what": "the Fed's balance sheet, fiscal and credit data",
+   "senders": [
+    "wolfstreet.com"
+   ],
+   "arrives": "public web at wolfstreet.com (not email): dated posts only",
+   "direct_pdf": null,
+   "cadence": "near-daily",
+   "read_full": true,
+   "added": "2026-12-02, found by the run"
+  },
+  {
+   "name": "Federal Reserve staff notes (FEDS Notes) and New York Fed desk speeches",
+   "what": "staff research on how funding markets and the Fed's balance sheet work",
+   "senders": [
+    "federalreserve.gov/econres/notes/feds-notes"
+   ],
+   "arrives": "public web at federalreserve.gov/econres/notes/feds-notes (not email): dated posts only",
+   "direct_pdf": null,
+   "cadence": "several a month",
+   "read_full": true,
+   "added": "2026-12-02, found by the run"
+  },
+  {
+   "name": "Bond Vigilantes (M&G)",
+   "what": "fixed-income and emerging-market mechanisms",
+   "senders": [
+    "bondvigilantes.com"
+   ],
+   "arrives": "public web at bondvigilantes.com (not email): dated posts only",
+   "direct_pdf": null,
+   "cadence": "weekly",
+   "read_full": true,
+   "added": "2026-12-02, found by the run"
+  },
+  {
+   "name": "Apollo Daily Spark (Torsten Slok)",
+   "what": "one chart a day on rates, credit and private markets",
+   "senders": [
+    "apollo.com/wealth/insights-news/insights/daily-spark"
+   ],
+   "arrives": "public web at apollo.com/wealth/insights-news/insights/daily-spark (not email): dated posts only",
+   "direct_pdf": null,
+   "cadence": "daily",
+   "read_full": true,
+   "added": "2026-12-03, found by the run"
+  },
+  {
+   "name": "Bank of America global fund manager survey, as reported",
+   "what": "monthly survey of fund managers' cash, positioning and most-held trades (public summaries only)",
+   "senders": [
+    "atranicapital.substack.com"
+   ],
+   "arrives": "public web at atranicapital.substack.com (not email): dated posts only",
+   "direct_pdf": null,
+   "cadence": "monthly",
+   "read_full": true,
+   "added": "2026-12-03, found by the run"
+  },
+  {
+   "name": "Buyside Digest letter archive",
+   "what": "summaries of hedge-fund quarterly letters, including managers already on this list when the email does not arrive",
+   "senders": [
+    "buysidedigest.com/letters"
+   ],
+   "arrives": "public web at buysidedigest.com/letters (not email): dated posts only",
+   "direct_pdf": null,
+   "cadence": "quarterly",
+   "read_full": true,
+   "added": "2026-12-03, found by the run"
+  }
+ ]
 }
