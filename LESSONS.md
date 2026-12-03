@@ -1530,6 +1530,16 @@ They are not the same series and they are nowhere near each other:
 
 **Applies to:** Lead Developer, every futures feed.
 
+### 4.62 (2026-12-03, health sweep) — A health row is stamped by the run that does the work; and a zero-volume flat bar is the vendor's placeholder, not a session
+
+**What happened:** (1) Every morning the site header read "1 feed stale: Massive splits" (Dec 2's rendered-page check shows it too) while the splits table had been refreshed the night before. MASSIVE-DAILY pulls splits every night, but nothing in that run ever stamped the `massive-splits` health row; its only writer was the once-a-day reconciler, so the row aged from one reconciler pass to the next and crossed its 49-hour budget a few hours before the next pass. The row also carried a free-text source ("splits (Polygon Massive)") instead of `massive`, so the 30-minute checker skipped the branch that reads the run record. (2) Valaris (VAL) stopped trading on Dec 1 when Transocean's takeover closed. Yahoo kept serving a Dec 1 bar with volume 0 and open = high = low = close = Nov 30's close, and the same-day price fetch stored it as a "Dec 1 close" on an evening visit to the stock page.
+
+**Fix:** `backfill_massive_initial.py` stamps `massive-splits` (health row and run record) right after the splits upsert, red with the error if the pull fails; the row's source is `massive` and it was re-stamped from the table's newest ingest. `eod-same-day` skips a zero-volume bar whose four prices are equal and keeps looking back (deployed as version 7, tested on VAL: it now returns the Nov 30 session); the placeholder Dec 1 row is deleted by migration 20261203.
+
+**Rule:** (1) Every health row has a writer inside the job that produces its data; a reconciler is a cross-check, never the only stamp — a row whose only writer runs once a day goes stale once a day. (2) A bar is a session only if something traded: volume 0 with open = high = low = close is the vendor carrying a price forward (a delisting, a halt), and storing it invents a close for a day the stock did not trade.
+
+**Applies to:** Lead Developer, Data Steward — every producer with more than one health row, and every writer of `prices_eod`.
+
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 
 **What happened:** Joe received 7–8 paper-trading emails in one day instead of 2: the morning workflow deliberately fires every 30 minutes as insurance against late scheduling, and order submission was rerun-safe — but every fire re-sent its email.
