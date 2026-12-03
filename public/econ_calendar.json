@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-02T16:17:50Z",
+  "generated_at": "2026-12-03T11:51:43Z",
   "window": {
-    "from": "2026-11-25",
-    "to": "2027-02-10"
+    "from": "2026-11-26",
+    "to": "2027-02-11"
   },
   "counts": {
-    "total": 71,
-    "tier1": 26
+    "total": 65,
+    "tier1": 24
   },
   "sources": [
     "FRED release calendar (api.stlouisfed.org) \u2014 BLS, BEA, Census and Federal Reserve releases",
@@ -33,72 +33,6 @@
     "NASS calendar parsed to zero rows across the window"
   ],
   "events": [
-    {
-      "date": "2026-11-25",
-      "time_et": "8:30 AM",
-      "name": "Personal income & PCE prices",
-      "short": "PCE",
-      "tier": 1,
-      "category": "Inflation",
-      "blurb": "Household income and spending with the PCE price index, the Fed's preferred inflation gauge.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-11-25",
-      "time_et": "8:30 AM",
-      "name": "GDP",
-      "short": "GDP",
-      "tier": 1,
-      "category": "Growth",
-      "blurb": "Quarterly economic growth, in three successive estimates.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-11-25",
-      "time_et": "8:30 AM",
-      "name": "Jobless claims",
-      "short": "Claims",
-      "tier": 2,
-      "category": "Labor",
-      "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-11-25",
-      "time_et": "8:30 AM",
-      "name": "Durable goods orders",
-      "short": "Durables",
-      "tier": 2,
-      "category": "Growth",
-      "blurb": "Advance report on orders for long-lived manufactured goods \u2014 a proxy for capex intent.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-11-25",
-      "time_et": "8:30 AM",
-      "name": "Building permits (final)",
-      "short": "Permits",
-      "tier": 3,
-      "category": "Housing",
-      "blurb": "Final building-permit counts for the prior month.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-11-25",
-      "time_et": "10:00 AM",
-      "name": "New home sales",
-      "short": "New homes",
-      "tier": 2,
-      "category": "Housing",
-      "blurb": "Contracts signed on newly built homes \u2014 the rate-sensitive edge of housing.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
     {
       "date": "2026-11-27",
       "time_et": "8:30 AM",
