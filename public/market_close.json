@@ -1,32 +1,32 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "edition": "close",
   "label": "Market Close",
-  "written_at": "2026-12-03T18:43:03-05:00",
-  "headline": "Nasdaq 100 +0.9%, Dow snaps 7-day run, WTI -3.0%, Bitcoin -12%, Guidewire -12% after hours",
-  "stance": "Chips rose 3% and lifted the Nasdaq 100 while banks and energy fell. The 10y held at 5.08% after strong claims and ISM Services.",
+  "written_at": "2026-12-04T18:43:12-05:00",
+  "headline": "S&P 500 -1.5%, Nasdaq 100 -2.6%, SMH -6.0%, 10y 5.02% -5bp, Nvidia -3.3% after hours",
+  "stance": "Chips led a narrow selloff, with SMH -6% while 60% of S&P 500 stocks rose. Payrolls -6K pulled the 10y down 5bp.",
   "trigger": null,
   "scorecard": [
     {
-      "call": "Morning: S&P 500 futures lower pre-market",
-      "actual": "Right early. S&P 500 fell to 7,345 (9:57 AM), then closed +0.1% at 7,406."
+      "call": "Morning: risk-off into the jobs report, tech leads the drop.",
+      "actual": "Right. S&P 500 -1.5%, Nasdaq 100 -2.6% at the close. SMH -6.0%."
     },
     {
-      "call": "Morning: claims 8:30 and ISM Services 10:00",
-      "actual": "Both beat. Claims 181K vs 195K expected; ISM Services 55.8 vs 54.5."
+      "call": "Morning: a weak number adds growth worries to AI worries.",
+      "actual": "Half right. Payrolls -6K, but selling stayed in tech; 60% of S&P 500 stocks rose (1:35 PM)."
     },
     {
-      "call": "Morning: Katayama and Bessent talk yen, ~9:00",
-      "actual": "Agreed to watch currency markets (11:57 AM). USD/JPY 160.89 at 6:41 PM, from 160.71 Wednesday."
+      "call": "Morning and midday: oil lower.",
+      "actual": "Right. Brent settled $91.44, -1.6%. WTI $83.07, -1.5%."
     }
   ],
   "sections": [
     {
       "title": "Macro & Rates",
       "bullets": [
-        "ISM Services new orders 61.9, highest since December 2021. Employment 48.9, back below 50 (10:00 AM).",
-        "Trump said Fed Chair Warsh called him Thursday morning. Trump renewed his criticism of the Fed on inflation (3:48 PM).",
-        "WTI settled $84.36, -3.02%, on rising US inventories (2:43 PM). Gold $3,752, +2.0% at 6:32 PM."
+        "10y 5.02% at the close, -5bp, after payrolls -6K. 5y -6bp, 30y -4bp.",
+        "Gold $3,820, +1.3%, as weak jobs data pushed the dollar and yields lower (5:40 PM).",
+        "Brent heads for a $5 weekly loss on rising US inventories and weaker China demand (11:44 AM)."
       ],
       "positioning": null,
       "single_name": null
@@ -34,9 +34,9 @@
     {
       "title": "Equity Markets",
       "bullets": [
-        "SMH +3.0% and XLK +1.8% at the close. XLF -1.1%, XLE -1.3%, regional banks -2.1%.",
-        "Bitcoin -12% after tech firms urged quantum-safe encryption (4:49 PM). Cybersecurity stocks rose.",
-        "Dow ended its 7-session winning run, -0.2% at the close."
+        "SMH -6.0% and XLK -3.8% at the close. XLV +1.6%, Russell 2000 -0.2%.",
+        "VIX 21.67 at the close, +3.2 points on the day.",
+        "Bitcoin below $50,000 for the first time in 2 years (3:52 PM). $45,598 at 6:42 PM."
       ],
       "positioning": null,
       "single_name": null
@@ -44,7 +44,8 @@
     {
       "title": "Credit & Liquidity",
       "bullets": [
-        "HYG flat and LQD +0.1% at the close, with the 10y unchanged."
+        "HYG flat and LQD +0.3% at the close, with the 10y down 5bp.",
+        "Lowest-rated junk bonds yield over 18% as spreads widen. Higher-rated junk has held up better (4:42 PM)."
       ],
       "positioning": null,
       "single_name": null
@@ -52,30 +53,34 @@
   ],
   "items": [
     {
-      "head": "Guidewire -12.3% after hours",
-      "body": "First-quarter results; ARR ran ahead of its outlook (4:05 PM). Shares -12.3% at 6:41 PM."
+      "head": "Nvidia -3.3% after hours on 10-Q delay",
+      "body": "Filing cites material weaknesses and a review of controlled-product shipments (5:44 PM). Shares -3.3% at 6:42 PM after -7.8% in the session."
     },
     {
-      "head": "Veeva -9.0% after hours",
-      "body": "Beat on Q3 revenue and earnings, but its Q4 profit outlook fell short (4:52 PM). Shares -9.0% at 6:41 PM."
+      "head": "Cheniere +3.8% after hours on S&P 500 entry",
+      "body": "Cheniere and Roivant join the S&P 500 on Dec 21 (6:38 PM). Cheniere +3.8% at 6:38 PM; Roivant +1.1% at 6:32 PM."
     },
     {
-      "head": "SentinelOne +13.6% after hours",
-      "body": "Beat on sales and profit, raised guidance and added a buyback (4:24 PM). Shares +13.6% at 6:42 PM."
-    },
-    {
-      "head": "Docusign +3.6%, PagerDuty +11.0% after hours",
-      "body": "Docusign beat and raised full-year revenue and ARR guidance (4:05 PM); +3.6% at 6:41 PM. PagerDuty +11.0% at 6:31 PM."
+      "head": "Icahn Enterprises -18.5% on creditor report",
+      "body": "Report says creditors are seeking action, with its bonds at distressed yields (2:28 PM). Shares closed at $2.33."
     }
   ],
   "watch": [
     {
-      "head": "Jobs report, Dec 4, 8:30",
-      "body": "Forecast +86K after October's +165K (4:28 PM). Michigan sentiment 10:00."
+      "head": "Consumer credit, Dec 7, 3:00",
+      "body": "Revolving and non-revolving household borrowing."
+    },
+    {
+      "head": "Trade balance and productivity, Dec 8, 8:30",
+      "body": "Productivity and unit labor costs print the day before the Fed."
     },
     {
       "head": "FOMC, Dec 9, 2:00",
-      "body": "Decision with new projections, press conference 2:30. CPI follows Dec 10, 8:30."
+      "body": "Decision with projections, press conference 2:30. Payrolls -6K is the last jobs report before it."
+    },
+    {
+      "head": "CPI, Dec 10, 8:30",
+      "body": "November consumer prices, the day after the Fed decision."
     }
   ]
 }
