@@ -1548,6 +1548,16 @@ They are not the same series and they are nowhere near each other:
 
 **Applies to:** Lead Developer, Data Steward — every producer with more than one health row, and every writer of `prices_eod`.
 
+### 4.63 (2026-12-04, health sweep) — The Brent splice is on every continuous future: in roll season the evening bar is the next contract
+
+**What happened:** Every evening from Nov 25 to Dec 3 the 22:15Z pass stored corn and wheat from the MARCH contract over a DECEMBER history, and the overnight pass quietly rewrote them. Dec 3: corn 464.75 (ZCH27) after Dec 2's 449.00 (ZCZ26) — the tape, Macro and anything reading the file showed corn +3.5% all evening on a day December rose 0.2% and March 0.1%; wheat 589.50 after 564.50, +4.4% on a day it fell 0.5%. Nov 25, the day December natural gas expired, the evening stored 3.675 (January) over a 3.269 December settlement. Yahoo's continuous ZC=F / ZW=F / NG=F keep the expiring contract in their settled history but serve the next contract as the live quote and the newest bar — exactly the Brent shape of 4.56/4.61, which was fixed for Brent only. Nothing alarmed: the dates were right, the values plausible, and by the 06:00 ET sweep the file was already correct. Found only by comparing each evening commit of `indicator_history.json` with the next morning's for the same date.
+
+**Fix:** `futures_splice_fix()` in `fetch_market_indicators.py` (every CME future on the tape: corn, wheat, soybeans, gold, silver, copper, platinum, WTI, natural gas, ULSD, RBOB). It finds the named contract whose bar equals the continuous series on the previous date (that is the contract the history is made of) and, if that contract's own bar on the newest date differs by more than 0.2%, stores that bar instead. Nothing changes without that match, and an expired or unlisted contract is one 404 (`_contract_bars`, no retry). Contract months per root live in `futures_contracts.CME_CYCLES`. Tested live on Dec 4 against Yahoo: today's file unchanged for all eleven; a simulated evening (March bar on Dec 3) returns December's 450.00 and 561.50.
+
+**Rule:** (1) A fix for one series' failure mode is checked against every series with the same shape the day it ships — 4.56 rule 3 named WTI/RBOB/ULSD; the grains, metals and gas were the same symbol type and nobody looked. (2) The evening tape is checked by VALUE, not just date: the sweep compares last evening's 22:15Z commit of `indicator_history.json` with this morning's for the same date on every futures tile; a difference over 0.5% is a red.
+
+**Applies to:** Lead Developer, every futures feed and the weekday sweep.
+
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 
 **What happened:** Joe received 7–8 paper-trading emails in one day instead of 2: the morning workflow deliberately fires every 30 minutes as insurance against late scheduling, and order submission was rerun-safe — but every fire re-sent its email.

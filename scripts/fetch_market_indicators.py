@@ -198,12 +198,14 @@ def _uranium_point_ok(date_s, reading_date):
             and date_s not in US_MARKET_HOLIDAYS)
 
 
-def fetch(ticker):
+def fetch(ticker, since_days=None):
     import requests, time as _t
     # Full DAILY history via explicit date range. range="max" downsamples old
     # data to monthly; period1/period2 with interval=1d returns true daily bars
     # all the way back to the contract's Yahoo inception (~2000 for futures).
-    params = {"period1": 788918400, "period2": int(_t.time()) + 86400, "interval": "1d"}
+    # since_days: a short recent window (named-contract checks need ~3 weeks).
+    p1 = int(_t.time()) - since_days * 86400 if since_days else 788918400
+    params = {"period1": p1, "period2": int(_t.time()) + 86400, "interval": "1d"}
     # 2026-10-20 (bug #1274): Monday's EOD run left Nikkei, DAX and TTF at
     # Friday's close while every other series advanced, and the same script
     # produced the right bars the next morning with no code change. One
@@ -254,7 +256,7 @@ INDEX_CLOSE_GRACE_MIN = 20
 # just under the 3-point roll guard on the page, so nothing hid it. The fix
 # reads the front contract by name for the recent dates and lets it win.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from futures_contracts import brent_front_symbol  # noqa: E402  (stdlib-only helper)
+from futures_contracts import brent_front_symbol, cme_candidate_symbols  # noqa: E402  (stdlib-only helper)
 
 
 BRENT_FRONT_DAYS = 10
@@ -329,6 +331,69 @@ def index_cutoff(q, now_ts=None):
     done = now_local >= end_today + _dtm.timedelta(minutes=INDEX_CLOSE_GRACE_MIN)
     day = now_local.date() if done else now_local.date() - _dtm.timedelta(days=1)
     return day.strftime("%Y-%m-%d")
+
+
+# --- Every other futures series: the evening bar is the NEXT contract --------
+# 2026-12-04 (health sweep, LESSONS 4.63). The 4.56/4.61 Brent shape on CME
+# too. In roll season Yahoo's continuous symbol keeps the expiring contract in
+# its settled history but serves the NEXT contract as the live quote and as the
+# newest bar until its overnight rewrite. Every evening from Nov 25 to Dec 3 the
+# 22:15Z pass stored corn and wheat from March over a December history - Dec 3:
+# corn 464.75 (ZCH27) after 449.00 (ZCZ26), the tape read +3.5% all evening on
+# a day December rose 0.2% and March 0.1%; wheat +4.4% on a day it fell 0.5%.
+# Nov 25 natural gas read 3.675 (January) over a December history (3.269
+# settled). Fix: find the named contract whose bar equals the continuous
+# series on the PREVIOUS date (that is the history contract) and, if its bar
+# on the newest date differs from the continuous one, use it. Nothing is
+# replaced without that evidence; a contract that cannot be fetched changes
+# nothing. Brent keeps brent_front_fix (ICE expiry rule).
+SPLICE_MATCH = 0.0005   # 0.05%: same contract, same settled bar
+SPLICE_DIFF = 0.002     # 0.2%: newest bar is a different contract
+
+
+def _contract_bars(sym):
+    """One named contract's recent daily bars - ONE request, no retry: an
+    expired or unlisted contract answers 404 and is simply not a candidate
+    (fetch()'s four-attempt backoff would spend half a minute on each)."""
+    import requests, time as _t
+    params = {"period1": int(_t.time()) - 25 * 86400, "period2": int(_t.time()) + 86400, "interval": "1d"}
+    r = requests.get(f"{YH}/{sym}", params=params, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
+    r.raise_for_status()
+    res = r.json()["chart"]["result"]
+    if not res:
+        raise RuntimeError("no result")
+    return daily_bars(res[0])
+
+
+def futures_splice_fix(ticker, pts, fetcher=None):
+    """Return pts with the newest point read from the contract the history is
+    made of. Only the newest point can change, and only when (a) a named
+    contract matches the continuous series on the previous date and (b) that
+    contract's own bar on the newest date differs from the continuous one."""
+    if not ticker.endswith("=F") or len(pts) < 2:
+        return pts
+    root = ticker[:-2]
+    d_last, v_last = str(pts[-1][0]), pts[-1][1]
+    d_prev, v_prev = str(pts[-2][0]), pts[-2][1]
+    syms = cme_candidate_symbols(root, d_last)
+    if not syms or not v_prev or not v_last:
+        return pts
+    fetcher = fetcher or _contract_bars
+    for sym in syms:
+        try:
+            bars = {str(d): v for d, v in fetcher(sym)}
+        except Exception as e:  # noqa: BLE001 - an unknown or expired contract is just not this one
+            print(f"  {ticker} contract check: {sym} unavailable ({e})")
+            continue
+        hp = bars.get(d_prev)
+        if hp is None or abs(hp / v_prev - 1) > SPLICE_MATCH:
+            continue                       # not the contract the history is made of
+        hl = bars.get(d_last)
+        if hl is None or abs(hl / v_last - 1) <= SPLICE_DIFF:
+            return pts                     # same contract (or nothing to compare)
+        print(f"  {ticker} newest bar is another contract: {d_last} {v_last} -> {hl} ({sym}, the contract the history is made of)")
+        return pts[:-1] + [[pts[-1][0], hl]]
+    return pts
 
 
 def daily_bars(q, now_ts=None):
@@ -666,6 +731,8 @@ def run():
                 raise RuntimeError("no completed-session bars")
             if key == "cmdty_brent":
                 pts = brent_front_fix(pts)
+            else:
+                pts = futures_splice_fix(ticker, pts)
             # Stored points get the same cut: the merge below keeps anything
             # already on file, so a future-dated bar written by an earlier run
             # would otherwise survive as the newest point forever.
@@ -998,6 +1065,27 @@ def selftest():
     good &= _seen == ["BZG27.NYM"] and _fx2 == [["2026-11-27", 88.10], ["2026-11-30", 88.40], ["2026-12-01", 94.79]]
     ok &= good
     print(f"  {'OK' if good else 'FAIL'} brent front month: {syms}; fixed {_fix[-2:]}")
+    # CME splice (2026-12-04): Dec 3 evening, ZC=F's newest bar was March
+    # (464.75) over a December history (Dec 2 449.00). ZCZ26 does not match
+    # Dec 2? it does (449.00) -> its Dec 3 bar (450.00) wins. A same-contract
+    # newest bar, a missing contract and a non-futures symbol change nothing.
+    _zc = [["2026-12-01", 446.0], ["2026-12-02", 449.0], ["2026-12-03", 464.75]]
+    _bk = {"ZCZ26.CBT": [["2026-12-02", 449.0], ["2026-12-03", 450.0]],
+           "ZCH27.CBT": [["2026-12-02", 464.75], ["2026-12-03", 465.0]]}
+    def _cbt(s):
+        if s not in _bk:
+            raise RuntimeError("404")
+        return _bk[s]
+    good = futures_splice_fix("ZC=F", _zc, fetcher=_cbt) == [["2026-12-01", 446.0], ["2026-12-02", 449.0], ["2026-12-03", 450.0]]
+    _same = [["2026-12-02", 449.0], ["2026-12-03", 450.0]]
+    good &= futures_splice_fix("ZC=F", _same, fetcher=_cbt) == _same
+    good &= futures_splice_fix("ZC=F", _zc, fetcher=_boom) == _zc
+    good &= futures_splice_fix("^RUT", _zc, fetcher=_cbt) == _zc
+    good &= cme_candidate_symbols("ZC", "2026-12-03")[:2] == ["ZCZ26.CBT", "ZCH27.CBT"]
+    good &= cme_candidate_symbols("NG", "2026-11-25")[:2] == ["NGZ26.NYM", "NGF27.NYM"] and cme_candidate_symbols("CL", "2026-12-31")[0] == "CLF27.NYM"
+    good &= cme_candidate_symbols("GC", "2026-12-03")[:2] == ["GCZ26.CMX", "GCG27.CMX"]
+    ok &= good
+    print(f"  {'OK' if good else 'FAIL'} CME splice: Dec 3 corn 464.75 (March) -> 450.0 (December); same contract / no contract unchanged")
     # merge guard
     import tempfile
     global HISTORY_PATH
