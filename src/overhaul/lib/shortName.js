@@ -14,9 +14,19 @@
    title case; a word of three letters or fewer, or one with no vowel after its
    first letter, is kept as an acronym (AMD, TMS, USCF). Mixed-case names are
    never touched. */
+/* Health sweep 2026-12-04: title case flattened the brands that carry an
+   inner capital or are written in capitals ("Ringcentral" in the Paper
+   holdings, "Hubspot", "Abbvie", "Servicenow", "Cbre", "Epam"). A word on this
+   list is printed the way the company writes it. */
+const BRAND_CASE = {
+  ABBVIE: 'AbbVie', SERVICENOW: 'ServiceNow', HUBSPOT: 'HubSpot', RINGCENTRAL: 'RingCentral',
+  DOCUSIGN: 'DocuSign', PAYPAL: 'PayPal', GODADDY: 'GoDaddy', FEDEX: 'FedEx', JETBLUE: 'JetBlue',
+  BLACKROCK: 'BlackRock', ONEOK: 'ONEOK', RELX: 'RELX', CBRE: 'CBRE', CACI: 'CACI', EPAM: 'EPAM',
+  HEICO: 'HEICO', STAG: 'STAG', QIAGEN: 'QIAGEN', MPLX: 'MPLX', USA: 'USA', NV: 'NV',
+};
 function unShout(s) {
   if (/[a-z]/.test(s) || !/[A-Z]{4}/.test(s)) return s;
-  return s.replace(/[A-Z][A-Z'&]*/g, (w) => (w.length <= 3 || !/[AEIOUY]/.test(w.slice(1))
+  return s.replace(/[A-Z][A-Z'&]*/g, (w) => BRAND_CASE[w] || (w.length <= 3 || !/[AEIOUY]/.test(w.slice(1))
     ? w : w[0] + w.slice(1).toLowerCase()));
 }
 

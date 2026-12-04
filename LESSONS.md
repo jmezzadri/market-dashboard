@@ -3028,6 +3028,16 @@ He was right twice over. I fixed the collision he pointed at and never scrolled 
 
 **Rule:** (1) A display rule lives in one helper; a page-local copy of it is a fork that misses every later fix — grep for the function name before fixing one surface. (2) Read the vendor's text as a reader would: capitals, boilerplate and legal suffixes are the vendor's, not the company's.
 
+### 9.45 (2026-12-04, health sweep) — A chart's colour is a claim about the move it draws; and title case is not a company's spelling
+
+**What happened:** (1) Every stock page coloured its price chart by the LAST SESSION's change: Apple's 1-year chart, +22% beside "+22.1%" in the Performance table, was drawn red because Thursday closed −1.2%; LUNR's 1-year (+10.2%) red for a −0.3% day. A reader looking at a red line beside a green 1-year number sees a contradiction. (2) The 12-02 fix (9.44) set names filed in capitals in title case, so the Paper holdings read "Ringcentral" — the same shape would print "Hubspot", "Abbvie", "Servicenow", "Cbre", "Epam".
+
+**Fix:** `TickerPage` colours the line by the selected window — last point against first (falls back to the day's move only when there is no window). `shortName()` carries a short `BRAND_CASE` list for the capital-filed names whose spelling title case cannot recover (RingCentral, HubSpot, AbbVie, ServiceNow, DocuSign, PayPal, CBRE, EPAM, CACI, HEICO, STAG, RELX, QIAGEN, MPLX …). Methodology (Watchlist section, stock-page notes) says both.
+
+**Rule:** (1) A colour that means up/down describes the number it sits next to; a chart's colour describes the chart's own window. (2) A casing rule is checked against the largest names it touches (`select name from ticker_reference where name !~ '[a-z]' order by market cap`) before it ships, not only the name that prompted it.
+
+**Applies to:** Lead Developer, UX Designer — every chart accent and every display-name rule.
+
 # 10 · THE PUBLISHED BOOK — trade ideas & notes
 
 ### 9.43 (2026-11-27, health sweep) — A column label is a claim about every row; a fix for one surface is checked on its siblings

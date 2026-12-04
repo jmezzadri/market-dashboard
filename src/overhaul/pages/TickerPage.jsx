@@ -478,6 +478,15 @@ export default function TickerPage() {
   }, [hist, tf, customRange, fromDate, toDate, liveSession, todayEt, livePrice]);
   const windowDates = useMemo(() => new Set(windowRows.map((r) => r.date)), [windowRows]);
   const series   = useMemo(() => windowRows.map((r) => [r.date, r.close]), [windowRows]);
+  // 2026-12-04 (health sweep, LESSONS 9.45): the line takes the colour of the
+  // move it DRAWS — last point against first in the selected window — not of
+  // the last session. AAPL's 1Y chart (+22%) was drawn red because Thursday
+  // was -1.2%. Falls back to the day's move only when there is no window.
+  const windowUp = useMemo(() => {
+    const vals = series.map((p) => Number(p[1])).filter(Number.isFinite);
+    if (vals.length > 1) return vals[vals.length - 1] >= vals[0];
+    return !(chgPct < 0);
+  }, [series, chgPct]);
   const sma50Win  = useMemo(() => sma50Full.filter(([d]) => windowDates.has(d)), [sma50Full, windowDates]);
   const sma200Win = useMemo(() => sma200Full.filter(([d]) => windowDates.has(d)), [sma200Full, windowDates]);
   const rsiWin    = useMemo(() => rsiFull.filter(([d]) => windowDates.has(d)), [rsiFull, windowDates]);
@@ -739,7 +748,7 @@ export default function TickerPage() {
           ) : series.length ? (
             <BigHistoryChart
               points={series}
-              accent={chgPct >= 0 ? 'var(--mt-up)' : 'var(--mt-down)'}
+              accent={windowUp ? 'var(--mt-up)' : 'var(--mt-down)'}
               height={chartH}
               freq="D"
               overlays={overlays}
