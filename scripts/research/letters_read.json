@@ -140,7 +140,7 @@
   {
    "sender": "alex@macro-ops.com",
    "received": "2026-11-02",
-   "subject": "STILL NO CAPITULATION…",
+   "subject": "STILL NO CAPITULATION\u2026",
    "link": "https://mail.google.com/mail/?authuser=josephmezzadri@gmail.com#all/thread-f:1880751722770776239",
    "read_on": "2026-11-03",
    "fed": "fact base (stated book: long crude, short USTs and 2s, short NQ, long HRW wheat, long commodities ETF; liquidity gauge at 25%, 3-year low); challenge queue (liquidity gauge level+trend vs forward 3m equity returns; retail margin as anti-washout gauge)"
@@ -664,6 +664,134 @@
    "link": "https://edgrapi.com/blog/spacex-lockup-expiration",
    "read_on": "2026-12-03",
    "fed": "started the Dec 3 lock-up test: up to 797.6m shares free on Dec 8. Tested on 303 listings: no edge (scripts/research/lockup_expiry/results_2026-12-03.txt)."
+  },
+  {
+   "sender": "The Daily Upside",
+   "received": "2026-12-03",
+   "subject": "Berkshire's $370 Billion Question",
+   "link": "Gmail",
+   "read_on": "2026-12-04",
+   "fed": "consensus: Dec 9 rise near certain, January about 70% priced; index-change facts."
+  },
+  {
+   "sender": "Zero Hedge",
+   "received": "2026-12-03",
+   "subject": "Systematic funds have little left to sell; who is selling Nasdaq futures",
+   "link": "https://www.zerohedge.com/markets/machines-have-almost-no-incremental-risk-left-sell-so-who-dumping-nasdaq-futures-goldmans",
+   "read_on": "2026-12-04",
+   "fed": "positioning numbers as reported; S&P trend test is on the no-repeat list, not run."
+  },
+  {
+   "sender": "Zero Hedge",
+   "received": "2026-12-03",
+   "subject": "Central banks buy gold while speculators sell",
+   "link": "https://www.zerohedge.com/markets/buying-what-everyone-else-selling-central-banks-load-cheap-gold-goldman-pitches-10-1-upside",
+   "read_on": "2026-12-04",
+   "fed": "started the Dec 4 gold positioning test: managed money at the 59th percentile of 20 years, no edge after true lows."
+  },
+  {
+   "sender": "Zero Hedge",
+   "received": "2026-12-03",
+   "subject": "Bank commodity and mining forecast changes",
+   "link": "https://www.zerohedge.com/markets/bofas-top-commodity-and-mining-stock-picks-deglobalization-trap-emerges",
+   "read_on": "2026-12-04",
+   "fed": "fact base: steel forecast raised, aluminium cut; not tested."
+  },
+  {
+   "sender": "Wolf Street",
+   "received": "2026-12-02",
+   "subject": "AI spending growth continues despite turmoil in AI bonds and stocks",
+   "link": "https://wolfstreet.com/2026/12/02/despite-turmoil-in-ai-bonds-stocks-near-exponential-ai-spending-growth-continues-why-we-watch-it-closely/",
+   "read_on": "2026-12-04",
+   "fed": "fact base: data-centre construction +94% a year."
+  },
+  {
+   "sender": "Wolf Street",
+   "received": "2026-12-03",
+   "subject": "The Fed's balance sheet under Warsh",
+   "link": "https://wolfstreet.com/2026/12/03/warsh-promised-regime-change-at-the-fed-here-is-the-obese-balance-sheet-that-needs-a-regime-change/",
+   "read_on": "2026-12-04",
+   "fed": "fact base for the reserves and year-end funding read."
+  },
+  {
+   "sender": "Federal Reserve staff note",
+   "received": "2026-11-20",
+   "subject": "When productivity booms, do interest rates rise?",
+   "link": "https://www.federalreserve.gov/econres/notes/feds-notes/when-productivity-booms-do-interest-rates-rise-20261120.html",
+   "read_on": "2026-12-04",
+   "fed": "method noted: productivity news lowers the real 10-year through the term premium; nothing used."
+  },
+  {
+   "sender": "Bond Vigilantes (M&G)",
+   "received": "2026-11-18",
+   "subject": "Front-end relief, long-end grief",
+   "link": "https://bondvigilantes.com/blog/2026/11/front-end-relief-long-end-grief/",
+   "read_on": "2026-12-04",
+   "fed": "consensus on the curve; nothing used."
+  },
+  {
+   "sender": "Apollo Daily Spark",
+   "received": "2026-12-03",
+   "subject": "Peak Growth in AI Capex May Be Behind Us",
+   "link": "https://www.apollo.com/wealth/insights-news/insights/daily-spark/peak-growth-in-ai-capex-may-be-behind-us",
+   "read_on": "2026-12-04",
+   "fed": "consensus: AI capex growth has peaked, financing is the constraint."
+  },
+  {
+   "sender": "Nasdaq index notices and wire coverage (new source)",
+   "received": "2026-12-03",
+   "subject": "Anthropic to join the Nasdaq-100; annual changes announced Dec 11",
+   "link": "https://ir.nasdaq.com/news-releases/news-release-details/anthropic-pbc-join-nasdaq-100-indexr-inclusion-coincide-annual",
+   "read_on": "2026-12-04",
+   "fed": "started the Dec 4 index-removal test (scripts/research/index_removals): removed stocks +4.1% against QQQ in the next 21 sessions, 51 cases."
+  },
+  {
+   "sender": "Biktimirov and Xu, EFMA working paper (new source)",
+   "received": "2018-06-01",
+   "subject": "Impact of Changes in the Nasdaq 100 Index Membership",
+   "link": "https://efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2018-Milan/papers/EFMA2018_0575_fullpaper.pdf",
+   "read_on": "2026-12-04",
+   "fed": "challenge to our test: on the full 1997-2015 sample deletions rebounded about 8% in 60 days; agrees in direction with our survivor-leaning sample."
+  },
+  {
+   "sender": "VanEck municipal blog (new source)",
+   "received": "2026-07-02",
+   "subject": "Muni CEF Discounts: A Timing Framework for XMPT",
+   "link": "https://www.vaneck.com/us/en/blogs/municipal-bonds/muni-cef-discounts-a-timing-framework-for-xmpt/",
+   "read_on": "2026-12-04",
+   "fed": "method: closed-end muni fund discount buckets; not testable here (fund prices start April 2026) and under the pace bar."
+  },
+  {
+   "sender": "Greenhaven Road Q2 2026 letter (new, mirror copy)",
+   "received": "2026-07-15",
+   "subject": "Q2 2026 investor letter",
+   "link": "https://www.buysidedigest.com/letters",
+   "read_on": "2026-12-04",
+   "fed": "dated positions: litigation-finance holding with protein price-fixing cases; challenge only."
+  },
+  {
+   "sender": "Hedgeweek (new source)",
+   "received": "2026-11-04",
+   "subject": "Hedge funds cut leverage at the fastest pace since March",
+   "link": "https://hedgeweek.com/news/hedge-funds-slash-leverage-at-fastest-pace-since-march-amid-october-losses",
+   "read_on": "2026-12-04",
+   "fed": "consensus: net leverage down to 73%."
+  },
+  {
+   "sender": "Reuters via BNN (new source)",
+   "received": "2026-12-01",
+   "subject": "Brokerage S&P 500 targets for 2027",
+   "link": "https://www.bnnbloomberg.ca/markets/s-p-500/2026/12/01/major-brokerages-see-sp-500-index-extending-gains-in-2027/",
+   "read_on": "2026-12-04",
+   "fed": "consensus: every listed target 8,200 to 9,000."
+  },
+  {
+   "sender": "Oxford Institute for Energy Studies (new source)",
+   "received": "2026-11-15",
+   "subject": "Gas Market Winter Outlook 2026-27",
+   "link": "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2026/11/Insight-186-Gas-Market-Winter-Outlook-2026-27.pdf",
+   "read_on": "2026-12-04",
+   "fed": "fact base for European gas storage; bears on the open natural gas call, nothing changed."
   }
  ]
 }
