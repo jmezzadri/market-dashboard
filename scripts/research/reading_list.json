@@ -143,6 +143,42 @@
    "cadence": "quarterly",
    "read_full": true,
    "added": "2026-12-03, found by the run"
+  },
+  {
+   "name": "Nasdaq and S&P index-change notices",
+   "what": "announced additions and removals for the Nasdaq-100 and S&P indexes, with effective dates",
+   "senders": [
+    "ir.nasdaq.com and press.spglobal.com"
+   ],
+   "arrives": "public web at ir.nasdaq.com and press.spglobal.com (not email): dated posts only",
+   "direct_pdf": null,
+   "cadence": "event-driven; quarterly and annual reviews",
+   "read_full": true,
+   "added": "2026-12-04, found by the run"
+  },
+  {
+   "name": "Hedge Fund Alpha and Opalesque letter coverage",
+   "what": "monthly and quarterly fund letters as published or reported, partly gated",
+   "senders": [
+    "hedgefundalpha.com/investor-letters and opalesque.com"
+   ],
+   "arrives": "public web at hedgefundalpha.com/investor-letters and opalesque.com (not email): dated posts only",
+   "direct_pdf": null,
+   "cadence": "daily",
+   "read_full": true,
+   "added": "2026-12-04, found by the run"
+  },
+  {
+   "name": "Oxford Institute for Energy Studies",
+   "what": "gas and oil market papers with storage and flow numbers",
+   "senders": [
+    "oxfordenergy.org"
+   ],
+   "arrives": "public web at oxfordenergy.org (not email): dated posts only",
+   "direct_pdf": null,
+   "cadence": "several a month",
+   "read_full": true,
+   "added": "2026-12-04, found by the run"
   }
  ]
 }
