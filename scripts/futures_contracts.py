@@ -37,3 +37,43 @@ def brent_front_symbol(d):
     if cm > 12:
         cm, cy = cm - 12, cy + 1
     return f"BZ{_FUT_MONTH_CODES[cm - 1]}{cy % 100:02d}.NYM"
+
+
+# CME contracts by root: (listed months the continuous symbol walks through,
+# Yahoo exchange suffix, first month offset). LESSONS 4.63. Silver and copper
+# list every month near the front, so all twelve are candidates for them. The
+# NYMEX energy contract named for the current month has always expired before
+# that month starts (CL ~20th, NG ~3 business days before, HO/RB last business
+# day of the month before), so energy candidates start one month later.
+_ALL = _FUT_MONTH_CODES
+CME_CYCLES = {
+    "ZC": ("HKNUZ", "CBT", 0), "ZW": ("HKNUZ", "CBT", 0), "ZS": ("FHKNQUX", "CBT", 0),
+    "GC": ("GJMQVZ", "CMX", 0), "SI": (_ALL, "CMX", 0), "HG": (_ALL, "CMX", 0),
+    "PL": ("FJNV", "NYM", 0),
+    "CL": (_ALL, "NYM", 1), "NG": (_ALL, "NYM", 1), "HO": (_ALL, "NYM", 1), "RB": (_ALL, "NYM", 1),
+}
+
+
+def cme_candidate_symbols(root, d, n=4):
+    """The next n listed contracts of `root` from the month of date d onward
+    (the expiring month first), as Yahoo symbols, e.g. ZCZ26.CBT. Empty for a
+    root this table does not know."""
+    import datetime as _dtm
+    if root not in CME_CYCLES:
+        return []
+    months, exch, skip = CME_CYCLES[root]
+    if isinstance(d, str):
+        d = _dtm.date.fromisoformat(d[:10])
+    y, m, out = d.year, d.month + skip, []
+    if m > 12:
+        y, m = y + 1, m - 12
+    for _ in range(36):
+        code = _FUT_MONTH_CODES[m - 1]
+        if code in months:
+            out.append(f"{root}{code}{y % 100:02d}.{exch}")
+            if len(out) == n:
+                break
+        m += 1
+        if m > 12:
+            y, m = y + 1, 1
+    return out
