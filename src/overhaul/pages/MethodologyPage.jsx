@@ -973,6 +973,18 @@ export default function MethodologyPage() {
               for single option contracts, and stories about another company that shares the letters, are
               left out &mdash; so a short symbol such as DE or KO can show fewer than ten.
             </p>
+            <p className="me-body-p">
+              <b>The price chart on a stock page.</b> The line is green when the stock closed higher at the
+              end of the window you have chosen (1M, 3M, 6M, 1Y, 5Y, Max or your own dates) than at its
+              start, and red when it closed lower &mdash; the colour describes the move the chart draws, not
+              the last session&rsquo;s change, which is printed beside the price.
+            </p>
+            <p className="me-body-p">
+              <b>Company names.</b> Every page names a company the same way: the registered name without
+              its share class or legal suffix. A registered name filed in capitals is set in ordinary
+              capitals, keeping the company&rsquo;s own spelling where it has one (RingCentral, HubSpot,
+              AbbVie, CBRE).
+            </p>
             <h3 className="me-h3" id="watchlist-table" style={{ scrollMarginTop: 120 }}>
               Sorting, ordering and views
             </h3>
