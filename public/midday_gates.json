@@ -1,50 +1,53 @@
 {
-  "date": "2026-12-03",
-  "checked_at": "2026-12-03T11:34:21-05:00",
-  "fired": false,
-  "fired_gates": [],
+  "date": "2026-12-04",
+  "checked_at": "2026-12-04T11:33:58-05:00",
+  "fired": true,
+  "fired_gates": [
+    "Scheduled day",
+    "Equities"
+  ],
   "gates": [
     {
       "name": "Scheduled day",
       "measure": "CPI, jobs report, FOMC, or the day after a US election",
-      "value": "none",
+      "value": "Jobs report",
       "threshold": "any",
-      "fired": false,
+      "fired": true,
       "source": "macrotilt.com/econ_calendar.json"
     },
     {
       "name": "Data surprise",
-      "measure": "ISM Services",
-      "value": "55.8 vs 54.5 consensus = +0.64 sigma",
+      "measure": "Jobs report",
+      "value": "-6.0 vs 90.0 consensus = -0.70 sigma",
       "threshold": "±1.0 sigma",
       "fired": false,
-      "source": "ISM Services PMI 55.8 vs 54.5 expected, investingLive headline published 10:00 AM ET Dec 3 2026"
+      "source": "Benzinga 9:19 AM ET and CNBC 10:52 AM ET: November payrolls -6K vs +90K expected, unemployment 4.0%"
     },
     {
       "name": "Equities",
       "measure": "S&P 500 vs prior close; VIX",
-      "value": "S&P 7,400, -0.02% vs 2026-12-02 close; VIX 19.0, +3.4%",
+      "value": "S&P 7,317, -1.20% vs 2026-12-03 close; VIX 20.6, +11.5%",
       "threshold": "S&P ±1.0% or VIX +15% or VIX ≥30",
-      "fired": false,
-      "as_of": "11:34 AM ET",
+      "fired": true,
+      "as_of": "11:33 AM ET",
       "source": "Yahoo chart endpoint vs brief-latest prior close"
     },
     {
       "name": "Rates",
       "measure": "10y yield; MOVE",
-      "value": "10y 5.09%, +2.6bp vs 2026-12-01 close; MOVE 91.4, +1.99",
+      "value": "10y 5.01%, -7.2bp vs 2026-12-03 close; MOVE 90.8, -1.92",
       "threshold": "10y ±10bp or MOVE +8pts",
       "fired": false,
-      "as_of": "11:19 AM ET",
+      "as_of": "11:18 AM ET",
       "source": "Yahoo chart endpoint vs brief-latest prior close"
     },
     {
       "name": "Oil and dollar",
       "measure": "Brent; DXY",
-      "value": "Brent $93.81, -1.59% vs 2026-12-02 close; DXY 105.02, +0.17%",
+      "value": "Brent $90.86, -2.24% vs 2026-12-03 close; DXY 104.84, -0.19%",
       "threshold": "Brent ±4% or DXY ±0.75%",
       "fired": false,
-      "as_of": "11:24 AM ET",
+      "as_of": "11:23 AM ET",
       "source": "Yahoo chart endpoint vs brief-latest prior close"
     },
     {

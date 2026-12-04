@@ -1,44 +1,65 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-04",
   "edition": "midday",
   "label": "Midday Update",
-  "written_at": "2026-12-01T11:36:40-05:00",
-  "headline": "10y yield 5.05% at 11:18, +12bp on the day; Brent +4.6%; JOLTS and ISM both beat",
-  "stance": "Yields and oil rose; stocks held gains, S&P 500 +0.7% at 11:33. Two strong data prints nine days before the Fed decision keep the 10y near 5%.",
+  "written_at": "2026-12-04T11:34:33-05:00",
+  "headline": "S&P -1.2%, Nasdaq -2%, payrolls -6K vs +90K expected, 10y 5.01% down 7bp",
+  "stance": "Tech selloff deepened after the open. Weak jobs pulled yields lower but did not help stocks.",
   "trigger": {
-    "gate": "Rates",
-    "detail": "10y 5.05% at 11:18 ET, +11.8bp vs Monday's close of 4.93%"
+    "gate": "Equities",
+    "detail": "S&P 7,317, -1.2% at 11:33; VIX 20.6, +11.5%. Jobs report also out today."
   },
   "scorecard": [
     {
-      "call": "US futures higher pre-market",
-      "actual": "Held: S&P 500 7,399 at 11:33, +0.7%. VIX 19.9, down 9.5%."
+      "call": "Risk-off into the jobs report, tech leads the drop.",
+      "actual": "Right. S&P -1.2% at 11:33. Nasdaq -2% at 11:25."
     },
     {
-      "call": "Hormuz tanker attacks put Asian crude supply at risk",
-      "actual": "Brent February contract $94.60 at 11:24, +4.6%; WTI $86.39, +4.8%."
+      "call": "A weak number adds growth worries to AI worries.",
+      "actual": "Payrolls -6K vs +90K (8:30). Dow opened higher at 9:30; tech kept falling."
     },
     {
-      "call": "ISM Manufacturing and JOLTS at 10:00",
-      "actual": "Both above forecast: ISM 55.4 vs 55.0; job openings 7.74M vs 7.45M."
+      "call": "Oil extended its decline overnight.",
+      "actual": "Right. Brent $90.86, -2.2% at 11:23."
     }
   ],
   "bullets": [
-    "Job openings rose to 7.74M in October vs 7.45M expected, the highest in more than two years. Hires 5.4M vs 5.5M; hiring rate held at 3.4%.",
-    "ISM Manufacturing 55.4 vs 55.0 expected. Employment 54.2 vs 52.5 expected. Prices paid 70.2 vs 72.0 expected, down from 75.2.",
-    "The 10y was already back above 5% at 8:19 ET, before the data. MOVE 90.5 at 11:18, down 3.9 points.",
-    "Brent quotes now use the February contract: $90.44 Monday close, $94.60 at 11:24. This morning's $95.66 was the January contract, which expired Monday.",
-    "Lower prices paid softens the ISM inflation read. Strong job openings and higher oil argue against a dovish Fed on Dec 9."
+    "Payrolls -6K vs +90K expected (8:30). Two-month revisions -78K. Unemployment 4.0% vs 4.1% expected.",
+    "10y 5.01% at 11:18, down 7bp. MOVE 90.8, lower on the day.",
+    "Michigan sentiment 55.7 vs 53.0 expected (10:00). Expectations index 58.8 from 50.9.",
+    "Brent down 2.2% at 11:23 although Iran says 3 more tankers hit mines in Hormuz (10:12 report).",
+    "Bitcoin near $50,000 at 11:03, on course for a 9th straight weekly loss."
   ],
-  "items": [],
-  "watch": [
+  "items": [
     {
-      "head": "WTI settlement, 2:30 PM ET",
-      "body": "Whether WTI holds above $86 into the settle; it was $86.39 at 11:24, +4.8% from Monday's $82.40."
+      "head": "Nvidia -7% pre-market on 10-Q delay report",
+      "body": "Report says it is expected to delay its quarterly filing; reason not known (9:20)."
     },
     {
-      "head": "10y at 5%",
-      "body": "Monday close 4.93%. A close above 5% would be the level to carry into Friday's jobs report."
+      "head": "Guidewire cuts annual sales outlook",
+      "body": "Stock fell pre-market despite a first-quarter beat (9:26)."
+    },
+    {
+      "head": "Ulta higher pre-market after beat and raise",
+      "body": "Third-quarter results beat; full-year outlook raised (9:43)."
+    },
+    {
+      "head": "Costco higher pre-market on November sales",
+      "body": "Strong November sales and analyst target increases (8:55)."
+    }
+  ],
+  "watch": [
+    {
+      "head": "Close, 4:00",
+      "body": "S&P -1.2% and Nasdaq -2% at midday. Market Close edition follows after post-market earnings."
+    },
+    {
+      "head": "FOMC, Dec 9, 2:00",
+      "body": "Decision with projections, press conference 2:30. Today's payrolls are the last jobs data before it."
+    },
+    {
+      "head": "CPI, Dec 10, 8:30",
+      "body": "November consumer prices, the day after the Fed decision."
     }
   ]
 }
