@@ -112,8 +112,13 @@ export default function EngineTrackRecord({ weeks = [], spx = [] }) {
                   <td>{e.name}</td>
                   <td className="num">{fmtPct(e.spy_depth)}</td>
                   <td className="num">{fmtPct(e.engine_depth)}</td>
-                  <td className={`num ${e.diff_pp > 0.05 ? 'good' : ''}`}>
-                    {e.diff_pp > 0.05 ? `${e.diff_pp.toFixed(1)}% shallower` : 'no material difference'}
+                  {/* The gap between two drawdowns is in percentage points, and an
+                      episode where the engine fell further says so (2026-12-07:
+                      read "1.5% shallower", and a deeper drawdown would have read
+                      "no material difference"). */}
+                  <td className={`num ${e.diff_pp > 0.05 ? 'good' : e.diff_pp < -0.05 ? 'bad' : ''}`}>
+                    {e.diff_pp > 0.05 ? `${e.diff_pp.toFixed(1)} points shallower`
+                      : e.diff_pp < -0.05 ? `${Math.abs(e.diff_pp).toFixed(1)} points deeper` : 'no material difference'}
                   </td>
                 </tr>
               ))}

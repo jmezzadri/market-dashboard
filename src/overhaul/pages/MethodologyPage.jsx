@@ -44,6 +44,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import useIndicators from '../lib/useIndicators';
 import { PAGE_NAME } from '../chrome/siteNav';
+import { externalSources } from '../lib/vendors';
+import { VENDOR_MONTHLY_COST } from '../../hooks/useDataHealth';
 import FreshnessChip from '../components/FreshnessChip';
 import '../styles/cream-system.css';
 import useEngineRegime from '../lib/useEngineRegime';
@@ -74,7 +76,7 @@ const TAB_LABEL = { home: PAGE_NAME.home, overview: PAGE_NAME.macro,
   indicators: PAGE_NAME.macro, macro: PAGE_NAME.macro, 'asset-tilt': PAGE_NAME.macro,
   readme: PAGE_NAME.methodology, methodology: PAGE_NAME.methodology,
   scanner: 'Scanner', paper: PAGE_NAME.paper, portfolio: PAGE_NAME.paper,
-  portopps: 'Scanner', ticker: 'Ticker', data: PAGE_NAME.data, admin: PAGE_NAME.data,
+  portopps: 'Scanner', ticker: 'Ticker Detail', data: PAGE_NAME.data, admin: PAGE_NAME.data,
   scorecard: PAGE_NAME.scorecard, watchlist: PAGE_NAME.watchlist, email: 'Email' };
 const CAT_LABEL = { indicator: 'Indicators', market: 'Market data', equity: 'Equity data',
   portfolio: 'Portfolio', news: 'News', options: 'Options data',
@@ -121,23 +123,27 @@ export default function MethodologyPage() {
   const [activeId, setActiveId] = useState(SECTIONS[0][0]);
 
   // Vendor table derived from the manifest (single source of truth) — never hardcoded.
+  /* One row per outside source, grouped exactly as the Data page groups them
+     (lib/vendors.js), so the two pages count the same 23-odd sources and name
+     them the same way (2026-12-07: this table listed the manifest's raw vendor
+     strings — about fifty rows, a "TBD" placeholder and in-house jobs among
+     them). Cost reads the same table as the Data page's source tiles. */
   const vendorRows = useMemo(() => {
-    const els = manifest?.elements || [];
-    const by = {};
-    for (const e of els) {
-      const v = (e.source_vendor || '').trim();
-      if (!v) continue;
-      if (!by[v]) by[v] = { paid: false, cats: new Set(), tabs: new Set() };
-      if (String(e.license_tier || '').toLowerCase().startsWith('paid')) by[v].paid = true;
-      if (e.category) by[v].cats.add(CAT_LABEL[e.category] || e.category);
-      (e.consumer_surfaces || []).forEach((su) => { if (su && su.tab) by[v].tabs.add(TAB_LABEL[su.tab] || su.tab); });
-    }
-    return Object.keys(by).sort().map((v) => [
-      v,
-      [...by[v].cats].join(', ') || '—',
-      by[v].paid ? 'Paid' : 'Free',
-      [...by[v].tabs].sort().join(', ') || '—',
-    ]);
+    const PAGES = new Set(Object.values(PAGE_NAME));
+    return externalSources(manifest?.elements || []).map(({ vendor, members }) => {
+      const cats = new Set();
+      const tabs = new Set();
+      let cost = VENDOR_MONTHLY_COST[vendor] || null;
+      for (const e of members) {
+        if (e.category) cats.add(CAT_LABEL[e.category] || e.category);
+        (e.consumer_surfaces || []).forEach((su) => {
+          const t = su && su.tab ? (TAB_LABEL[su.tab] || su.tab) : null;
+          if (t && (PAGES.has(t) || t === TAB_LABEL.ticker)) tabs.add(t);
+        });
+        if (!cost && Number(e.monthly_cost_usd) > 0) cost = `$${e.monthly_cost_usd}`;
+      }
+      return [vendor, [...cats].join(', ') || '—', cost || 'Free', [...tabs].sort().join(', ') || 'Behind the scenes', members.length];
+    });
   }, [manifest]);
 
   useEffect(() => {
@@ -854,7 +860,9 @@ export default function MethodologyPage() {
             <p className="me-body-p">
               A trip is a warning, not a close: the call still closes only at its exit level, its planned
               date, or the weekly review&rsquo;s verdict, and the next Trade Idea run and the Monday review
-              must each say whether a tripped call stands. A reading more than five business days old is
+              must each say whether a tripped call stands. The Monday review is written before the open
+              from the previous session&rsquo;s marks, so the Scorecard&rsquo;s Last review column names
+              that close beside the review&rsquo;s date. A reading more than five business days old is
               reported as stale, never as a pass. Notes published before October 31, 2026 take their
               conditions and starting levels from their own text and evidence, copied once. From that
               date every critical condition must carry its machine form, and a note&rsquo;s title states
@@ -1044,6 +1052,12 @@ export default function MethodologyPage() {
               more. No street consensus is shown — there is no free source for it.
             </p>
             <p className="me-body-p">
+              <b>The search box.</b> The search at the top of every page finds US-listed stocks and funds
+              by symbol or company name, and every instrument on the price strip by its name or a common
+              one (Bitcoin or BTC, gold, oil, the 10-year, the euro). A stock opens its page; a price-strip
+              instrument opens the same chart its tile opens. An exact stock symbol always leads the list.
+            </p>
+            <p className="me-body-p">
               <b>Every price names its session.</b> In the price strip at the top of each page, a US
               index during the session shows the time of its last tick (&ldquo;live 9:44 am&rdquo;).
               &ldquo;Live&rdquo; is a claim about the quote as well as the session: when the quote&rsquo;s
@@ -1149,22 +1163,26 @@ export default function MethodologyPage() {
             <h2 className="me-h2">Where every number comes from</h2>
             <p className="me-body-p">
               Every indicator and every market-data field is registered in the data manifest with its
-              vendor, endpoint, license tier, and SLA.
+              vendor, endpoint, license tier, and SLA. The {vendorRows.length} outside sources below are
+              the same ones, counted the same way, as the source column of the <b>Data</b> page; feeds
+              MacroTilt computes itself from these sources are not listed as sources.
             </p>
             <table className="me-vendors">
               <thead>
                 <tr>
-                  <th>Vendor</th>
+                  <th>Source</th>
                   <th>What we ingest</th>
-                  <th>License</th>
+                  <th>Feeds</th>
+                  <th>Cost</th>
                   <th>Where it shows up</th>
                 </tr>
               </thead>
               <tbody>
-                {vendorRows.map(([v, c, t, w]) => (
+                {vendorRows.map(([v, c, t, w, n]) => (
                   <tr key={v}>
                     <td>{v}</td>
                     <td>{c}</td>
+                    <td className="num">{n}</td>
                     <td>{t}</td>
                     <td>{w}</td>
                   </tr>

@@ -252,10 +252,19 @@ function PositionRow({ r, idea, review, isOpen, onOpenNote, asOf }) {
   const daysTo = isOpen ? (b.as_of || r.mark_date || asOf) : (r.close_date || r.mark_date);
   const second = isOpen ? r.target_date : (r.close_date || r.mark_date);
   const kind = KIND_LABEL[r.kind] || r.kind || '—';
-  const reviewTxt = review
+  // A Monday review is written before the open from Friday's marks: the cell
+  // names the close it was judged on beside the date it was written, so it
+  // never reads as a newer session than the page's "as of" (2026-12-07 weekly
+  // check; LESSONS 4.59 rule 2).
+  const judgedOn = review && review.marked_to && review.marked_to < review.review_date
+    ? ` · on the ${dTick(review.marked_to)} close` : '';
+  const reviewHead = review
     ? `${VERDICT_LABEL[review.verdict] || review.verdict} · ${dShort(review.review_date)}`
     : 'Not yet reviewed';
-  const why = isOpen ? reviewTxt : (r.close_reason || '—');
+  // The table puts the judged-on close on its own line under the verdict;
+  // the phone card's one-line summary keeps it inline.
+  const reviewTxt = review ? `${reviewHead}${judgedOn}` : reviewHead;
+  const why = isOpen ? reviewHead : (r.close_reason || '—');
   const ev = r.event ? eventTxt(r.event) : (r.option ? optionTxt(r.option) : null);
   const evState = r.event?.state || r.option?.state;
   const open = () => { if (idea) onOpenNote(idea); };
@@ -277,7 +286,10 @@ function PositionRow({ r, idea, review, isOpen, onOpenNote, asOf }) {
       <td className="num sc-bench">{pct(bench)}</td>
       <td className={`num ${tone(exc)}`}>{pct(exc)}</td>
       <td className={`num sc-ctb hide-sm ${tone(ctb)}`}>{pct(ctb)}</td>
-      <td className="sc-reviewcell hide-sm">{why}</td>
+      <td className="sc-reviewcell hide-sm">
+        {why}
+        {isOpen && judgedOn ? <span className="sc-reviewon">{judgedOn.replace(/^ · /, '')}</span> : null}
+      </td>
       <td className="hide-sm">
         {idea && (
           <button type="button" className="sc-notebtn" onClick={(e) => { e.stopPropagation(); onOpenNote(idea); }}>Note</button>
@@ -404,9 +416,9 @@ export default function ScorecardPage() {
     const m = new Map();
     const L = reviews?.latest;
     (reviews?.history || []).forEach((h) => (h.calls || []).forEach((c) => {
-      if (c?.id && c.verdict === 'broken' && !m.has(c.id)) m.set(c.id, { ...c, review_date: h.review_date });
+      if (c?.id && c.verdict === 'broken' && !m.has(c.id)) m.set(c.id, { ...c, review_date: h.review_date, marked_to: h.marked_to });
     }));
-    (L?.calls || []).forEach((c) => { if (c?.id) m.set(c.id, { ...c, review_date: L.review_date }); });
+    (L?.calls || []).forEach((c) => { if (c?.id) m.set(c.id, { ...c, review_date: L.review_date, marked_to: L.marked_to }); });
     return m;
   }, [reviews]);
 
@@ -600,7 +612,7 @@ export default function ScorecardPage() {
             </div>
             <div>
               <dt>Last review</dt>
-              <dd>Every open position is reviewed once a week against the reasons given in its note. The table shows the latest result and its date.</dd>
+              <dd>Every open position is reviewed once a week against the reasons given in its note. The table shows the latest result and its date; a review written before the open is judged on the previous session's close, and the row names that close.</dd>
             </div>
           </dl>
         </section>
