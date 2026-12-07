@@ -910,7 +910,8 @@ export default function MethodologyPage() {
               <b>1 month</b>, <b>3 months</b> and <b>1 year</b> are the price change since the last close on or
               before the same date one week, one month, three months and one year earlier — calendar spans, so a
               holiday week is still Friday to Friday (the stock pages use the same rule); <b>YTD</b> is measured from the last close of the previous calendar year. These
-              are price changes: dividends are not added back.
+              are price changes: dividends are not added back, here and in the Performance panel of every stock
+              page. A change that rounds to zero prints as 0.0%, in neither colour.
             </p>
             <p className="me-body-p">
               <b>Technicals.</b> The <b>52-week high</b> and <b>low</b> are the highest and lowest prices traded

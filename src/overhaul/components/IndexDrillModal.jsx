@@ -199,7 +199,9 @@ export default function IndexDrillModal({ indexKey, hist, onClose }) {
   return (
     <DetailModal onClose={onClose}>
       <div style={{ padding: 'var(--sp-28) var(--sp-30) var(--sp-26)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 'var(--sp-24)' }}>
+        {/* idx-detail-head keeps the right-aligned level clear of the × (2026-12-07:
+            Bitcoin's "47,757" sat under it; the 11-09 rule covered only .ind-detail). */}
+        <div className="idx-detail-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 'var(--sp-24)' }}>
           <div>
             <div className="mt-eyebrow">{def.eyebrow}</div>
             <h2 style={{ fontFamily: 'var(--mt-type-sans)', fontSize: 'var(--v13-t6)', fontWeight: 'var(--fw-400)', margin: 'var(--sp-4) 0 0' }}>{def.name}</h2>

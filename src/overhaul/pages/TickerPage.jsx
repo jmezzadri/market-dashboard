@@ -178,7 +178,10 @@ function fmtVol(v) {
 function fmtPct(v, decimals = 1) {
   if (v == null || !Number.isFinite(Number(v))) return '—';
   const n = Number(v);
-  return `${n >= 0 ? '+' : ''}${n.toFixed(decimals)}%`;
+  const s = n.toFixed(decimals);
+  // A move that rounds to zero prints "0.0%", never "-0.0%" or "+0.0%" (LESSONS 9.42 rule 4).
+  if (Number(s) === 0) return `${(0).toFixed(decimals)}%`;
+  return `${n >= 0 ? '+' : ''}${s}%`;
 }
 function fmtPctFraction(v, decimals = 1) {
   if (v == null || !Number.isFinite(Number(v))) return '—';
@@ -196,11 +199,16 @@ function fmtMcap(v) {
    time of its bar in New York: before 9:30 a pre-market trade, after the 16:00
    closing print an after-hours trade, otherwise the session's last trade. Only an open market
    makes it "Live". */
-function closedQuoteLabel(barTs, marketOpen) {
+function closedQuoteLabel(barTs, marketOpen, marketLastSession) {
   if (marketOpen === true) return 'Live';
   if (!barTs) return 'Last trade';
   const t = new Date(barTs);
   if (Number.isNaN(t.getTime())) return 'Last trade';
+  /* A quote from before the market's latest session is named by its own day
+     (LESSONS 9.39): VAL, which stopped trading on Nov 30, read "After hours
+     $78.14 0.00%" on Monday Dec 7 (2026-12-07 health sweep). */
+  const barDay = t.toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  if (marketLastSession && barDay < marketLastSession) return `Last trade ${fmtDateShort(barDay)}`;
   const hm = t.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', hour: '2-digit', minute: '2-digit' });
   if (hm < '09:30') return 'Pre-market';
   if (hm >= '16:01') return 'After hours';   // the closing auction prints at 16:00:0x
@@ -644,7 +652,7 @@ export default function TickerPage() {
                             market closed this line is an extended-hours or last
                             trade, and it says which (2026-10-29: SPY read "LIVE"
                             at 9:40 PM). */}
-                        <span className="tk-livelabel">{closedQuoteLabel(liveQ?.barTs, lseLive.marketOpen)}</span> ${fmt(livePrice, 2)}
+                        <span className="tk-livelabel">{closedQuoteLabel(liveQ?.barTs, lseLive.marketOpen, (spyHist.rows || []).length ? spyHist.rows[spyHist.rows.length - 1].date : null)}</span> ${fmt(livePrice, 2)}
                         {livePct != null && (
                           <span className={moveDir(livePct, livePrice - liveBase)}>{' '}{moveSign(livePct, livePrice - liveBase)}{Math.abs(livePct).toFixed(2)}%</span>
                         )}
@@ -822,7 +830,9 @@ export default function TickerPage() {
           <article className="mt-card tk-panel">
             <div className="tk-panelhead">
               <div className="mt-eyebrow">Performance</div>
-              <span className="tk-panelnote">total return · vs S&amp;P 500</span>
+              {/* Price return: closes only, dividends not added back (2026-12-07: this read
+                  "total return" while Methodology and the code both say price). */}
+              <span className="tk-panelnote">price return · vs S&amp;P 500</span>
             </div>
             <table className="tk-ptable num">
               <thead><tr><th /><th>{sym}</th><th>S&amp;P</th><th>+/−</th></tr></thead>
@@ -1062,7 +1072,13 @@ function freqLabel(f) {
   return f == null ? '' : (m[Number(f)] || String(f));
 }
 
-function toneOf(v) { return v == null ? '' : v >= 0 ? 'up' : 'down'; }
+// Every caller passes a fraction shown at one decimal of a percent: a value that
+// prints as 0.0% takes neither colour (LESSONS 9.42 rule 4).
+function toneOf(v) {
+  if (v == null || !Number.isFinite(Number(v))) return '';
+  if (Number((Number(v) * 100).toFixed(1)) === 0) return '';
+  return v >= 0 ? 'up' : 'down';
+}
 
 /* ---------- cockpit pieces ---------- */
 

@@ -3038,6 +3038,14 @@ He was right twice over. I fixed the collision he pointed at and never scrolled 
 
 **Applies to:** Lead Developer, UX Designer — every chart accent and every display-name rule.
 
+### 9.46 (2026-12-07, health sweep) — A rule fixed on one surface is checked on every formatter that prints the same kind of number; and a label says what the code computes
+
+**What happened:** Reading the stock pages on Monday morning: (1) every stock page's Performance panel printed the S&P 500's 1-week change as a red "-0.0%" (SPY 728.08 on Dec 4 against 728.32 on Nov 27). 9.42 rule 4 fixed this on the Watchlist on 2026-11-26; the stock page has its own `fmtPct`/`toneOf` and never got it. (2) The same panel was headed "total return · vs S&P 500" while the code divides closes (dividends not added back) and Methodology says price changes. (3) The Bitcoin pop-up on the market tape printed its level under the close button ("47,757" with the × over the last digit); the 2026-11-09 clearance rule covered `.ind-detail` headers only, and the index pop-up (S&P, Nasdaq, Dow, Russell, Nikkei, DAX, Bitcoin) has its own header. (4) Valaris (VAL), which last traded on Nov 30, read "AFTER HOURS $78.14 0.00%" on Monday Dec 7: the stock page named the quote by its time of day without asking which day.
+
+**Fix:** `TickerPage` prints a change that rounds to zero as "0.0%" in neither colour; the panel reads "price return"; a quote from before SPY's latest session is labelled "Last trade <date>". `IndexDrillModal`'s header carries `idx-detail-head` with right padding clear of the ×. Methodology (Watchlist columns) says both return rules apply to the stock pages. Checked on the build at 1560, 1440 and 390, light and dark: AAPL/SPCX/VAL panels, and the Bitcoin, S&P and Nasdaq pop-ups (no text box intersects the ×).
+
+**Rule:** (1) When a display rule is fixed, grep every formatter that prints the same kind of number (`fmtPct`, `toneOf`, `signed`) and fix them in the same change — 9.44 rule 1 applies to formatters, not only to names. (2) A panel label ("total return", "live", "after hours") is checked against the code that fills the panel. (3) A pop-up's close control is checked against every pop-up component, not one. (4) Known, not changed: on Monday Dec 7 the 2Y/10Y/30Y/2s10s tiles still read Thursday's close because neither Treasury.gov nor FRED had published Friday Dec 4 by 11:00Z (the tiles say "Thu close"); the next refresh picks the day up when either source publishes.
+
 # 10 · THE PUBLISHED BOOK — trade ideas & notes
 
 ### 9.43 (2026-11-27, health sweep) — A column label is a claim about every row; a fix for one surface is checked on its siblings
