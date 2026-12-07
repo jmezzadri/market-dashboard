@@ -1,99 +1,58 @@
 {
-  "generated_at": "2026-11-30T11:50:12Z",
+  "generated_at": "2026-12-07T11:48:42Z",
   "cadence": "weekly, Monday before the US open",
   "method": "Every Monday each open call is re-examined against the claims its note made. The numbers are computed from the record: where the call stands against what the note called for, how far the stop is, and a price-only range for where it can finish, drawn from the position's own recent volatility with no view assumed. The verdict is a judgment, stated with dated evidence: each claim the note relied on is re-measured and marked as holding or not, and the verdict has to follow from those marks. A broken thesis closes the call on the Scorecard from the review date. The return a note called for is written once and never changed.",
   "latest": {
-    "review_date": "2026-11-30",
-    "marked_to": "2026-11-27",
-    "scores_generated_at": "2026-11-28T20:56:20Z",
-    "book_now": "After this week's review the book holds two calls, long the yen and long US natural gas, and both are weakened. The third, long US energy stocks, is broken and is closed at Friday's price, 5.5% under entry. The note said the call needed oil to stay in the top fifth of its three-year range; US crude ended the week at $83.08, below that line, and it was below it on three of the week's four trading days. It fell even though refineries in Saudi Arabia were attacked, because the market is looking at supply: the International Energy Agency expects a surplus this quarter and crude is down more than 20% in November. Stocks recovered sharply, the S&P 500 fund gained 5.6% on the week, and the energy fund rose only 1.9%, so closing costs less than it would have a week ago. Natural gas went the other way from last week: the fund lost 6.8% as forecasts turned warm for early December and is now 3.2% under entry with ten sessions to the planned close; last week's review sold most of it at 3.8% ahead, and only a small remainder is left. The yen is unchanged in substance: dollar-yen sits just under 160, Tokyo has again answered with words and not money, and the Bank of Japan meeting on Dec 18 is the event that decides it. Neither remaining call carries strong conviction. A reader holding the calls sells the energy fund today, leaves the yen alone, and lets the small gas remainder run to its planned close on Dec 11.",
+    "review_date": "2026-12-07",
+    "marked_to": "2026-12-04",
+    "scores_generated_at": "2026-12-05T21:20:57Z",
+    "book_now": "The book holds two calls, long the yen and long US natural gas, and both are weakened for a fourth week running. The yen had its worst week since the call was made: dollar-yen closed above 160 every day from Tuesday, reached 161.48 on Thursday and ended Friday at 160.67, and Tokyo again answered with warnings and not with money. The exit level, a weekly close above 164, is now 2% away, and we expect the call to finish about 1% under entry where a week ago we expected it to finish flat. The next two weeks decide it: the Federal Reserve is expected to raise its rate on Wednesday, Dec 9, and the Bank of Japan is expected to raise its own on Friday, Dec 18. Natural gas is in its last week. The reason for that call was used up weeks ago, most of the position was sold after the Nov 23 review at 3.8% ahead, and the small remainder is 1.7% under entry with the planned close on Friday, Dec 11; mild forecasts through the middle of December pushed gas down again this morning. Neither call carries strong conviction. A reader holding the calls leaves the yen alone and does not add to it, and lets the gas remainder run to its planned close on Friday.",
     "book_risk": {
-      "pairs": [],
+      "pairs": [
+        {
+          "a": "Long US natural gas (UNG)",
+          "b": "Long Japanese yen via FXY",
+          "correlation": -0.07
+        }
+      ],
       "flagged_pairs": [],
-      "exposures": [],
-      "book": null,
+      "exposures": [
+        {
+          "trade_label": "Long US natural gas (UNG)",
+          "US equities": -0.1,
+          "10-year yield": 0.55,
+          "the dollar": -1.43
+        },
+        {
+          "trade_label": "Long Japanese yen via FXY",
+          "US equities": -0.09,
+          "10-year yield": -0.32,
+          "the dollar": -0.74
+        }
+      ],
+      "book": {
+        "positions": 2,
+        "sigma_day_pct": 1.53,
+        "annualised_pct": 24.3,
+        "range_21_sessions": {
+          "p10": -8.98,
+          "p90": 8.98
+        },
+        "beta": {
+          "US equities": -0.09,
+          "10-year yield": 0.12,
+          "the dollar": -1.08
+        },
+        "basis": "equal weight across the open calls, one unit each, trailing 63 sessions; a 21-session driftless range"
+      },
       "note": "correlations are of daily mark changes over the trailing 63 sessions; exposure is the position's % move per 1% in equities or the dollar and per +10bp in the 10-year yield"
     },
     "counts": {
       "intact": 0,
       "weakened": 2,
-      "broken": 1
+      "broken": 0
     },
     "calls": [
-      {
-        "id": "2026-10-09-yields-and-oil-are-surging-together-energy-stock",
-        "date": "2026-10-09",
-        "kind": "equity",
-        "trade_label": "Long US energy stocks (XLE)",
-        "title": "Yields and oil are surging together. Energy stocks gained after that in 7 of 8 cases.",
-        "horizon_months": 6,
-        "horizon_label": "6 months",
-        "verdict": "broken",
-        "action": "close",
-        "called_for_pct": 10.1,
-        "called_for_basis": "the note's expected return: the average fund return over six months in the eight earlier cases, with the 10% weekly-close exit applied",
-        "expected_return_now_pct": -5.5,
-        "expected_basis": "the call is closed at Friday's closing price of 61.67 on the fund, which is 5.5% under the entry close of 65.24; there is no further expected return because the position ends here",
-        "view_now": "The call is broken. The note measured one setup, a jump in bond yields arriving together with expensive oil, and said in advance that it could not survive oil leaving the top fifth of its three-year range. Oil left it this week: US crude closed at $83.08 on Friday, under the $83.68 line, after trading as low as $80.17. It could not hold the line even in a week when Saudi refineries were attacked, which says the market is pricing recovering supply and not a squeeze. The bond-yield half has also handed back 44% of its rise. We no longer expect this call to pan out and we close it at Friday's price, 5.5% under entry.",
-        "action_reason": "Close the remaining half position at Friday's close. The condition the note named as the one the call could not lose, oil in the top fifth of its three-year range, has failed, and last week's review said that an oil close under roughly $83.70 would end the call at this review whatever the fund price was. The fund is 5.0% above its own exit level, so this is a loss of 5.5% taken on the reason and not on the price rule; the stock market's rebound made the exit 1.8 points better than a week ago",
-        "weakened_reason": null,
-        "driver_checks": [
-          {
-            "claim": "Oil remains expensive relative to its recent range: US crude in the top fifth of its three-year range.",
-            "at_publication": "93rd percentile of three years, $96.24 on Oct 6",
-            "now": "78th percentile of three years, $83.08 at Friday's close. The line the note set is the 80th percentile, which is $83.68 today, so oil finished the week 60 cents under it. It was also under the line on Monday at $80.17 and on Tuesday at $82.05, and reached it only on Wednesday. Oil is down more than 20% in November. It fell on the week even though Saudi Arabia's Jazan and Ras Tanura refineries were attacked and a projectile exploded near a tanker off Dubai, because the International Energy Agency expects the market to be in surplus this quarter and tanker traffic through the Strait of Hormuz has recovered to about 54% of its pre-war level. The oil producers' group met on Sunday and announced no production targets for 2027",
-            "source": "macrotilt.com indicator history (US crude, West Texas Intermediate); macrotilt.com daily thesis check, Nov 28; The National, Nov 27; Commodity Board News, Nov 30",
-            "as_of": "2026-11-27",
-            "holds": false,
-            "critical": true
-          },
-          {
-            "claim": "Energy stocks are in an uptrend: the fund closes the week above its 200-day average.",
-            "at_publication": "65.24 against a 200-day average of 56.95 on Oct 8",
-            "now": "closed Friday at 61.67 against a 200-day average of 59.87, 3.0% above it, up 1.9% on the week from 60.51. The fund is 5.5% under the entry close and 5.0% above the exit level of 58.72. It lagged the stock market's rebound: the S&P 500 fund rose 5.6% on the week, and the energy fund's lead over it since entry shrank from 3.8 points to 0.6 points",
-            "source": "MacroTilt end-of-day prices (XLE, SPY); macrotilt.com Scorecard marks, Nov 27",
-            "as_of": "2026-11-27",
-            "holds": true,
-            "critical": false
-          },
-          {
-            "claim": "Bond yields have not collapsed: the 10-year Treasury yield stays at or above 4.75%.",
-            "at_publication": "5.22% on Oct 8",
-            "now": "4.94% at Friday's close, against 4.92% a week earlier and a low of 4.85% on Wednesday. The yield is above the 4.75% line, so this condition holds, but the rise the note was built on, from 4.56% on Jul 10 to 5.24% on Oct 9, has given back 44% of itself, past the one-third limit, and the daily check has the call flagged for that as well",
-            "source": "macrotilt.com indicator history (Treasury daily yield curve); macrotilt.com daily thesis check, Nov 28",
-            "as_of": "2026-11-27",
-            "holds": true,
-            "critical": false
-          }
-        ],
-        "called_for_restated": null,
-        "quant": {
-          "mark_pct": -5.4721,
-          "mark_date": "2026-11-27",
-          "entry_date": "2026-10-08",
-          "target_date": "2027-04-08",
-          "sessions_held": 36,
-          "vs_spx_pp": 0.553,
-          "max_favourable_pct": 7.3268,
-          "max_adverse_pct": -8.2311,
-          "sessions_left": 91,
-          "horizon_elapsed_pct": 27.8,
-          "vol": {
-            "sigma_day_pct": null,
-            "sessions_used": 0,
-            "annualised_pct": null,
-            "at_entry_annualised_pct": 22.103,
-            "basis": "standard deviation of the position's one-session mark changes over the trailing 0 sessions to 2026-11-27"
-          },
-          "range_at_horizon": null,
-          "note": "fewer than 20 sessions of common history to size a range",
-          "stop": {
-            "series": "ticker:XLE",
-            "rule": "ticker:XLE <= 58.72 (weekly close)",
-            "note": "not enough history on the stop series to size the distance"
-          }
-        }
-      },
       {
         "id": "2026-09-12-oil-carries-a-war-premium-us-natural-gas-carries",
         "date": "2026-09-12",
@@ -107,76 +66,87 @@
         "called_for_pct": 7.6,
         "called_for_basis": "the note's base rate: median front-month gas gain over three months after an oil-to-gas ratio reading at or above the 95th percentile (42 episodes since 2004)",
         "expected_return_now_pct": -4.0,
-        "expected_basis": "the gap is far under the line the edge was measured from, so we credit no further gain in gas over the 10 sessions left; from 3.2% under entry we take off a little under 1% for Monday's early fall on warm forecasts, which gives a finish about 4% under entry, against 3% ahead a week ago. The range with no view runs from 15% under to 9% ahead",
-        "view_now": "The reason for the call has played out: oil is down 17% from entry, gas is up, and the gap between them is no longer extreme. What is left is a plain bet on December weather, and this week it lost. Forecasts turned warm, the fund fell 6.8% and it now stands 3.2% under entry with ten sessions to the planned close. Last week's review sold most of the position at 3.8% ahead, so the damage falls on a small remainder. We do not expect that remainder to recover the note's 7.6%; we expect it to finish about 4% under entry.",
-        "action_reason": "Keep the small remainder to the planned close on Dec 11 and do not add. Most of the position was sold after last week's review with the fund 3.8% ahead of entry, so there is little left to protect. The remainder is kept for the one thing still in the call's favour: funds hold a near-record short position, the exit level is 30% away, and a cold turn in the forecasts in the next two weeks would force them to buy. There is no case for adding, because the gap that made the call has closed",
-        "weakened_reason": "Every line holds, and the thesis is weakened because it has been used up and the week then went against what was left. The oil-to-gas gap has come in from the 96th to the 77th percentile, far under the line the edge was measured from, so the history behind the call says nothing useful about the two weeks left. The fund fell 6.8% in the week on warm forecasts for early December and went from 3.8% ahead of entry to 3.2% under it",
+        "expected_basis": "the gap is far under the line the edge was measured from, so we credit no further gain in gas over the 5 sessions left; from 1.7% under entry we take off a little over 2% for Monday's early fall on mild forecasts, which gives a finish about 4% under entry, the same as a week ago. The range with no view runs from 10% under to 7% ahead",
+        "view_now": "The reason for the call played out weeks ago: oil is down 17% from entry, gas is up, and the gap between them is no longer extreme. The fund recovered 1.6% last week and is 1.7% under entry, but mild forecasts pushed gas down about 2.7% early on Monday. With five sessions to the planned close on Friday, Dec 11, we do not expect the remainder to recover the note's 7.6%; we expect it to finish about 4% under entry. Most of the position was sold after the Nov 23 review at 3.8% ahead, so this falls on a small remainder.",
+        "action_reason": "Keep the small remainder to the planned close on Friday, Dec 11, and do not add. Most of the position was sold after the Nov 23 review with the fund 3.8% ahead of entry, so there is little left to protect and five sessions left to hold it. The one thing still in its favour is that funds hold a short position near the largest in three years and a cold turn in the forecasts would force them to buy; the exit level is 32% away. There is no case for adding, because the gap that made the call has closed",
+        "weakened_reason": "Every line holds, and the thesis is weakened because it has been used up. The oil-to-gas gap has come in from the 96th to the 75th percentile, far under the line the edge was measured from, so the history behind the call says nothing useful about the five sessions left. What remains is a bet on December weather, and forecasts are mild through the middle of the month; gas fell again early on Monday",
         "driver_checks": [
           {
             "claim": "The oil-to-gas price ratio was at an extreme, and such extremes close from both ends: gas up, oil flat to down.",
             "at_publication": "35.5 on Sep 11, the 96th percentile of readings since 2000",
-            "now": "23.8 at Friday's close, the 77th percentile, from 24.6 a week earlier. The gap has closed from both ends as the note said: US crude is $83.08, down 17% from entry, and front-month gas is 3.49 against 2.82 at entry. One caution on the gas price: the December contract expired on Nov 25 and the 3.49 is the January contract, which was already priced higher, so it is not a gain on last week's 3.41. On a like-for-like basis gas fell about 7% in the week. The reading is far below the 95th-percentile line the edge was measured from, so the extreme the call rested on has gone",
-            "source": "macrotilt.com indicator history (US crude and front-month natural gas); Trading News, Nov 23 (contract expiry date and January contract price)",
-            "as_of": "2026-11-27",
+            "now": "23.2 at Friday's close, the 75th percentile, from 23.8 a week earlier. The gap has closed from both ends as the note said: US crude is $83.15, down 17% from entry, and front-month gas is 3.58 against 2.82 at entry. The reading is far below the 95th-percentile line the edge was measured from, so the extreme the call rested on has gone and has not come back",
+            "source": "macrotilt.com indicator history (US crude and front-month natural gas)",
+            "as_of": "2026-12-04",
             "holds": true,
             "critical": true
           },
           {
             "claim": "Managed money is short gas at an extreme: the short is extended, not fresh.",
             "at_publication": "8th percentile of three years, six weeks running",
-            "now": "1st percentile of three years, net short 16.1% of open interest, within a whisker of the largest short in the three-year record set a week earlier. This is still the Nov 17 report; the Thanksgiving holiday delayed the next one. Funds that are short have not bought back, and this week's price fall rewarded them",
-            "source": "CFTC positioning via macrotilt.com (Nov 17 report)",
-            "as_of": "2026-11-17",
+            "now": "3rd percentile of three years, net short 16.1% of open interest in the Dec 1 report, the same size as two weeks earlier. Funds that are short have not bought back",
+            "source": "CFTC positioning via macrotilt.com (Dec 1 report)",
+            "as_of": "2026-12-01",
             "holds": true,
             "critical": false
           },
           {
             "claim": "No weekly close in front-month gas below 2.45.",
             "at_publication": "2.82 on Sep 11",
-            "now": "3.49 at Friday's close on the January contract; the exit level is 30% below the market, and a fall of that size over the 10 sessions left has happened under 1% of the time in the series' own history. The season's first storage withdrawal, 24 billion cubic feet in the week to Nov 20, only matched the five-year average and left storage 80 billion cubic feet above it. Forecasts favour warmer than normal weather across much of the country from Nov 30 to Dec 4, and the January contract was down a further 1.7% at 3.43 early on Monday",
-            "source": "macrotilt.com indicator history (front-month natural gas); FX Empire, Nov 26 (government storage report of Nov 25 and weather forecast); Wisevoter, Nov 30 (Monday trading)",
-            "as_of": "2026-11-27",
+            "now": "3.58 at Friday's close, up 2.7% on the week; the exit level is 32% below the market, and a fall of that size over the 5 sessions left has not happened in the series' own history. Storage stood 96 billion cubic feet above the five-year average in the week to Nov 27, down from 144 two weeks earlier. The government's outlooks favour warmer than normal weather across most of the country east of the Rockies through Dec 17, production so far in December is running at a record, and gas was down a further 2.7% at about 3.49 early on Monday",
+            "source": "macrotilt.com indicator history (front-month natural gas); FX Empire, Dec 4 (government storage report and weather outlooks); Trading Economics, Dec 7 (Monday trading, production)",
+            "as_of": "2026-12-07",
             "holds": true,
             "critical": false
           }
         ],
         "called_for_restated": null,
         "quant": {
-          "mark_pct": -3.2448,
-          "mark_date": "2026-11-27",
+          "mark_pct": -1.6716,
+          "mark_date": "2026-12-04",
           "entry_date": "2026-09-11",
           "target_date": "2026-12-11",
-          "sessions_held": 55,
-          "vs_spx_pp": 1.4501,
+          "sessions_held": 60,
+          "vs_spx_pp": 3.0288,
           "max_favourable_pct": 13.5693,
           "max_adverse_pct": -11.5044,
-          "sessions_left": 10,
-          "horizon_elapsed_pct": 84.1,
+          "sessions_left": 5,
+          "horizon_elapsed_pct": 92.1,
           "vol": {
-            "sigma_day_pct": null,
-            "sessions_used": 0,
-            "annualised_pct": null,
+            "sigma_day_pct": 3.0602,
+            "sessions_used": 63,
+            "annualised_pct": 48.58,
             "at_entry_annualised_pct": 58.309,
-            "basis": "standard deviation of the position's one-session mark changes over the trailing 0 sessions to 2026-11-27"
+            "basis": "standard deviation of the position's one-session mark changes over the trailing 63 sessions to 2026-12-04"
           },
-          "range_at_horizon": null,
-          "note": "fewer than 20 sessions of common history to size a range",
+          "range_at_horizon": {
+            "p10": -10.44,
+            "p25": -6.29,
+            "p50": -1.67,
+            "p75": 2.94,
+            "p90": 7.1,
+            "width_pct": 6.843,
+            "basis": "driftless: finish = mark now + sigma x sqrt(sessions left) x Z; price only, no view"
+          },
+          "p_finish_positive": 0.404,
+          "called_for_pct": 7.6,
+          "p_finish_at_or_above_called_for": 0.088,
+          "remaining_to_called_for_pct": 9.27,
           "stop": {
             "series": "cmdty_natgas",
             "label": "front-month gas",
             "rule": "cmdty_natgas <= 2.45 (weekly close)",
             "level": 2.45,
-            "now": 3.491,
-            "as_of": "2026-11-27",
-            "distance": 1.041,
-            "distance_pct_of_level": 42.49,
+            "now": 3.584,
+            "as_of": "2026-12-04",
+            "distance": 1.134,
+            "distance_pct_of_level": 46.29,
             "units": "proportional (%)",
-            "sigma_day": 3.31184,
-            "sigmas_away": 9.0,
+            "sigma_day": 3.36541,
+            "sigmas_away": 9.4,
             "basis": "weekly_close",
-            "p_touch_before_horizon": 0.004,
-            "p_touch_windows": 6582,
-            "p_touch_note": "share of the series' own 6582 past windows of 10 sessions in which it moved at least this far down, on closes; the rule needs a weekly close, which fires less often"
+            "p_touch_before_horizon": 0.0,
+            "p_touch_windows": 6592,
+            "p_touch_note": "share of the series' own 6592 past windows of 5 sessions in which it moved at least this far down, on closes; the rule needs a weekly close, which fires less often"
           }
         }
       },
@@ -192,77 +162,88 @@
         "action": "hold",
         "called_for_pct": 6.0,
         "called_for_basis": "the note's target: 147 on dollar-yen by late January 2027, the median months-two-to-six move applied from 157.34, roughly +6% on the fund",
-        "expected_return_now_pct": 0.0,
-        "expected_basis": "three outcomes weighed: a little under a one-in-two chance that the Bank of Japan's December rise or action from Tokyo turns the yen and the fund finishes about 3% ahead, a shortened version of the three earlier campaigns' median; a little over a one-in-four chance of a weekly close above 164, which ends the call about 4% under entry; and the rest a flat finish near today's 1.3% under entry. Together about flat, down from 1% ahead a week ago because the exit is closer, the fund is lower and there is one week less for the turn to arrive",
-        "view_now": "The campaign has not been withdrawn, but it is still being run with words. Dollar-yen ended the week at 159.52, a little weaker for the yen than a week ago, and the fund is 1.3% under entry. The one live support is the Bank of Japan, which is widely expected to raise its rate on Dec 18; a US rate rise nine days earlier works against it. We do not expect the 6% the note called for. We now expect the call to finish about flat, slightly worse than the small gain we expected a week ago.",
-        "action_reason": "Leave the position as it is and do not add. The campaign stands, the Bank of Japan meets on Dec 18 with a rise widely expected, and the exit level is 2.7% away, so there is no reason to leave yet; but Tokyo has still not spent money to defend the 160 area, so there is no reason to put more in either. If the Dec 18 meeting passes without a rate rise, the main support is gone and the next review treats that as a failed condition. The weekly-close rule at 164 decides it before then",
-        "weakened_reason": "Every line holds, but the week went mildly against the call and nothing that weakened it has been repaired. Tokyo again let dollar-yen sit just under 160, inside the zone where it spent money in the summer, and answered with warnings and not yen buying. Tokyo's core inflation missed expectations, a US rate rise on Dec 9 is fully priced, and the yen gave back last week's gain as the stock selloff reversed. With more than half the horizon gone the fund is 1.3% under entry and the turn the pattern calls for has not begun",
+        "expected_return_now_pct": -1.0,
+        "expected_basis": "three outcomes weighed: about a four-in-ten chance that the Bank of Japan's December rise or yen buying by Tokyo turns the yen and the fund finishes about 2.5% ahead, a shortened version of the three earlier campaigns' median; about a one-in-three chance of a weekly close above 164, which ends the call a little more than 4% under entry; and the rest a finish near today's 2.0% under entry. Together about 1% under entry, down from flat a week ago because the exit is closer, the fund is lower and there is one week less for the turn to arrive",
+        "view_now": "The campaign has not been withdrawn, but for another week it was run with words while the yen weakened through 160. Dollar-yen ended Friday at 160.67 after reaching 161.48, and the fund is 2.0% under entry. The Bank of Japan is still expected to raise its rate on Dec 18, but the Federal Reserve is expected to do the same on Dec 9, which leaves the interest-rate gap where it is. We do not expect the 6% the note called for. We now expect the call to finish about 1% under entry, against flat a week ago.",
+        "action_reason": "Leave the position as it is and do not add. The authorities repeated their readiness to act on Dec 3 and the Bank of Japan meets on Dec 18 with a rise expected, so the reason for the call is still in place; but Tokyo let dollar-yen trade to 161.48 without spending money, so there is no reason to put more in. The note said a push into the 160 to 164 zone was a place to add; we are not adding, because that advice assumed Tokyo would defend the zone with money and so far it has not. If the Dec 18 meeting passes without a rate rise, the main support is gone and the next review treats that as a failed condition. The weekly-close rule at 164 decides it before then",
+        "weakened_reason": "Every line holds, but the week went clearly against the call. Dollar-yen moved above 160 and stayed there for four sessions, inside the zone where Tokyo spent money in the summer, and Tokyo answered again with warnings and not yen buying. A US rate rise on Dec 9 is almost fully priced and would offset the Bank of Japan's expected rise on Dec 18. The exit level is 2% away, the fund is 2.0% under entry with 61% of the horizon gone, and the turn the pattern calls for has not begun",
         "driver_checks": [
           {
             "claim": "An official yen-buying campaign is under way and the authorities have not stepped back from their stated readiness to act.",
             "at_publication": "Record 15.4 trillion yen campaign begun Jul 30 with the United States; finance minister pledged further coordinated action on Aug 3",
-            "now": "No retraction, and still words only. The finance minister said in the week of Nov 16 that the government will respond appropriately to one-sided, rapid moves and will keep coordinating closely with the US Treasury; no yen buying has been reported since Aug 3, with dollar-yen between 158.9 and 159.5 all week and banks saying the risk of action rises above 160. The Bank of Japan is doing the talking instead: a board member said on Nov 26 that it must respond swiftly if inflation overshoots, including by raising rates faster, and a rise at the Dec 18 meeting is widely expected. Against that, Tokyo's November core inflation came in at 2.9% against 3.0% expected, and markets have fully priced a quarter-point US rate rise on Dec 9, which keeps the interest-rate gap wide",
-            "source": "FXStreet, Nov 27 (finance minister remarks, Tokyo consumer prices, Bank of Japan board member); FX Broker Trust, Nov 30 (market pricing for the Bank of Japan and the Federal Reserve)",
-            "as_of": "2026-11-27",
+            "now": "No retraction, and still words only, now with the yen inside the zone where money was spent in the summer. Dollar-yen traded as high as 161.48 on Thursday, Dec 3. That day Japan's finance minister spoke with the US Treasury Secretary and said Japan will take bold action against rapid, one-sided moves and that the two agreed to coordinate closely with a high sense of urgency; the Treasury Secretary confirmed the call but did not commit to joint action. No yen buying has been reported since Aug 3. The Bank of Japan is expected to raise its rate from 1.25% to 1.5% on Dec 18, and market prices put the chance at about 75%; people close to the bank said on Dec 7 that it is reluctant to raise again in January. Against that, a US rate rise on Dec 9 is priced at about 92%, so both rates are expected to go up by the same amount and the gap between them stays near 2.6 points",
+            "source": "Trading News, Dec 3 (finance minister's remarks, the day's high, market pricing for both central banks); Reuters via KFGO, Dec 7 (Bank of Japan plans for December and January)",
+            "as_of": "2026-12-07",
             "holds": true,
             "critical": true
           },
           {
             "claim": "The pattern is a month-two retest followed by the real move in months two to six; this call entered at the retest.",
             "at_publication": "Dollar-yen 157.34 on Sep 22, within 2% of the level where the buying began",
-            "now": "ten weeks in, the move has still not started. Dollar-yen closed Friday at 159.52, from 158.94 a week earlier, and has been stuck in a narrow range under 160 for about three weeks; that is 1.4% above the level at entry. The campaign is at the end of its fourth month, so the window the pattern allows runs to the end of January and is still open, but more than half the horizon is gone. The fund is 1.3% under entry with 38 sessions to the planned close. Speculators held a long yen position at the 85th percentile of three years in the latest report",
-            "source": "macrotilt.com indicator history (dollar-yen); MacroTilt end-of-day prices (FXY); CFTC positioning via macrotilt.com (Nov 17 report)",
-            "as_of": "2026-11-27",
+            "now": "eleven weeks in, the move has not started and the yen has weakened further. Dollar-yen closed Friday at 160.67, from 159.54 a week earlier, which is 2.1% above the level at entry and the weakest weekly close for the yen since the call was made. The campaign is in its fifth month, so the window the pattern allows runs to the end of January and is still open, but 61% of the horizon is gone. The fund closed at 57.06, down 0.7% on the week and 2.0% under entry, with 33 sessions to the planned close. The US two-year Treasury yield rose to 4.86% from 4.69% a week earlier. Speculators cut their long yen position to the 72nd percentile of three years, from the 85th two weeks earlier",
+            "source": "macrotilt.com indicator history (dollar-yen, US two-year Treasury yield); MacroTilt end-of-day prices (FXY); CFTC positioning via macrotilt.com (Dec 1 report)",
+            "as_of": "2026-12-04",
             "holds": true,
             "critical": false
           },
           {
             "claim": "No weekly close in dollar-yen above 164, the July 28 weak point.",
             "at_publication": "157.34 on Sep 22",
-            "now": "159.52 on Friday; the exit level is 2.7% away, down from 3.4% a week ago, and over the 38 sessions left a rise of that size has happened about 39% of the time in the series' own history, up from 34%",
+            "now": "160.67 on Friday; the exit level is 2.0% away, down from 2.7% a week ago, and over the 33 sessions left a rise of that size on a daily close has happened about 47% of the time in the series' own history, up from 39%. The rule needs a weekly close, which happens less often",
             "source": "macrotilt.com indicator history (dollar-yen)",
-            "as_of": "2026-11-27",
+            "as_of": "2026-12-04",
             "holds": true,
             "critical": false
           }
         ],
         "called_for_restated": null,
         "quant": {
-          "mark_pct": -1.3058,
-          "mark_date": "2026-11-27",
+          "mark_pct": -1.9588,
+          "mark_date": "2026-12-04",
           "entry_date": "2026-09-21",
           "target_date": "2027-01-21",
-          "sessions_held": 49,
-          "vs_spx_pp": 4.7113,
+          "sessions_held": 54,
+          "vs_spx_pp": 4.0637,
           "max_favourable_pct": 0.4124,
-          "max_adverse_pct": -1.6151,
-          "sessions_left": 38,
-          "horizon_elapsed_pct": 54.8,
+          "max_adverse_pct": -2.1134,
+          "sessions_left": 33,
+          "horizon_elapsed_pct": 60.7,
           "vol": {
-            "sigma_day_pct": null,
-            "sessions_used": 0,
-            "annualised_pct": null,
+            "sigma_day_pct": 0.4207,
+            "sessions_used": 63,
+            "annualised_pct": 6.68,
             "at_entry_annualised_pct": null,
-            "basis": "standard deviation of the position's one-session mark changes over the trailing 0 sessions to 2026-11-27"
+            "basis": "standard deviation of the position's one-session mark changes over the trailing 63 sessions to 2026-12-04"
           },
-          "range_at_horizon": null,
-          "note": "fewer than 20 sessions of common history to size a range",
+          "range_at_horizon": {
+            "p10": -5.06,
+            "p25": -3.59,
+            "p50": -1.96,
+            "p75": -0.33,
+            "p90": 1.14,
+            "width_pct": 2.417,
+            "basis": "driftless: finish = mark now + sigma x sqrt(sessions left) x Z; price only, no view"
+          },
+          "p_finish_positive": 0.209,
+          "called_for_pct": 6.0,
+          "p_finish_at_or_above_called_for": 0.0,
+          "remaining_to_called_for_pct": 7.96,
           "stop": {
             "series": "fx_jpy",
             "label": "dollar-yen",
             "rule": "fx_jpy >= 164 (weekly close)",
             "level": 164.0,
-            "now": 159.515,
-            "as_of": "2026-11-27",
-            "distance": 4.485,
-            "distance_pct_of_level": 2.73,
+            "now": 160.666,
+            "as_of": "2026-12-04",
+            "distance": 3.334,
+            "distance_pct_of_level": 2.03,
             "units": "proportional (%)",
-            "sigma_day": 0.47963,
-            "sigmas_away": 5.86,
+            "sigma_day": 0.3387,
+            "sigmas_away": 6.13,
             "basis": "weekly_close",
-            "p_touch_before_horizon": 0.385,
-            "p_touch_windows": 7762,
-            "p_touch_note": "share of the series' own 7762 past windows of 38 sessions in which it moved at least this far up, on closes; the rule needs a weekly close, which fires less often"
+            "p_touch_before_horizon": 0.473,
+            "p_touch_windows": 7772,
+            "p_touch_note": "share of the series' own 7772 past windows of 33 sessions in which it moved at least this far up, on closes; the rule needs a weekly close, which fires less often"
           }
         }
       }
@@ -700,6 +681,42 @@
           "expected_return_now_pct": -7.0,
           "mark_pct": -7.2502,
           "p_finish_at_or_above_called_for": 0.133
+        }
+      ]
+    },
+    {
+      "review_date": "2026-11-30",
+      "marked_to": "2026-11-27",
+      "calls": [
+        {
+          "id": "2026-10-09-yields-and-oil-are-surging-together-energy-stock",
+          "trade_label": "Long US energy stocks (XLE)",
+          "verdict": "broken",
+          "action": "close",
+          "called_for_pct": 10.1,
+          "expected_return_now_pct": -5.5,
+          "mark_pct": -5.4721,
+          "p_finish_at_or_above_called_for": null
+        },
+        {
+          "id": "2026-09-12-oil-carries-a-war-premium-us-natural-gas-carries",
+          "trade_label": "Long US natural gas (UNG)",
+          "verdict": "weakened",
+          "action": "hold",
+          "called_for_pct": 7.6,
+          "expected_return_now_pct": -4.0,
+          "mark_pct": -3.2448,
+          "p_finish_at_or_above_called_for": null
+        },
+        {
+          "id": "2026-09-22-the-record-yen-rescue-looks-dead-so-did-the-last",
+          "trade_label": "Long Japanese yen via FXY",
+          "verdict": "weakened",
+          "action": "hold",
+          "called_for_pct": 6.0,
+          "expected_return_now_pct": 0.0,
+          "mark_pct": -1.3058,
+          "p_finish_at_or_above_called_for": null
         }
       ]
     }
