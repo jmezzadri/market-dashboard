@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-07T01:57:48Z",
+  "generated_at": "2026-12-07T23:07:41Z",
   "window": {
     "from": "2026-11-30",
     "to": "2027-02-15"
   },
   "counts": {
-    "total": 62,
+    "total": 78,
     "tier1": 24
   },
   "sources": [
@@ -573,6 +573,39 @@
       "time_source": "published release policy"
     },
     {
+      "date": "2027-01-07",
+      "time_et": "8:30 AM",
+      "name": "Jobless claims",
+      "short": "Claims",
+      "tier": 2,
+      "category": "Labor",
+      "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-07",
+      "time_et": "4:30 PM",
+      "name": "Fed balance sheet (H.4.1)",
+      "short": "H.4.1",
+      "tier": 3,
+      "category": "Liquidity",
+      "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-08",
+      "time_et": "3:00 PM",
+      "name": "Consumer credit",
+      "short": "Credit",
+      "tier": 3,
+      "category": "Consumer",
+      "blurb": "Revolving and non-revolving household borrowing.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
       "date": "2027-01-12",
       "time_et": "6:00 AM",
       "name": "Small business optimism (NFIB)",
@@ -606,6 +639,72 @@
       "time_source": "published release policy"
     },
     {
+      "date": "2027-01-14",
+      "time_et": "8:30 AM",
+      "name": "Jobless claims",
+      "short": "Claims",
+      "tier": 2,
+      "category": "Labor",
+      "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-14",
+      "time_et": "4:30 PM",
+      "name": "Fed balance sheet (H.4.1)",
+      "short": "H.4.1",
+      "tier": 3,
+      "category": "Liquidity",
+      "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-15",
+      "time_et": "8:30 AM",
+      "name": "Empire State survey",
+      "short": "Empire",
+      "tier": 2,
+      "category": "Surveys",
+      "blurb": "New York Fed manufacturing survey \u2014 the first regional read each month.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-19",
+      "time_et": "4:00 PM",
+      "name": "Foreign Treasury flows (TIC)",
+      "short": "TIC",
+      "tier": 3,
+      "category": "Flows",
+      "blurb": "Cross-border purchases of US securities \u2014 who is funding the deficit.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-21",
+      "time_et": "8:30 AM",
+      "name": "Jobless claims",
+      "short": "Claims",
+      "tier": 2,
+      "category": "Labor",
+      "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-21",
+      "time_et": "4:30 PM",
+      "name": "Fed balance sheet (H.4.1)",
+      "short": "H.4.1",
+      "tier": 3,
+      "category": "Liquidity",
+      "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
       "date": "2027-01-22",
       "time_et": "overnight",
       "name": "Bank of Japan decision (MPM)",
@@ -625,6 +724,28 @@
       "category": "Policy",
       "blurb": "Federal Reserve rate decision and statement, followed by a 2:30 PM press conference.",
       "source": "Federal Reserve FOMC calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-28",
+      "time_et": "8:30 AM",
+      "name": "Jobless claims",
+      "short": "Claims",
+      "tier": 2,
+      "category": "Labor",
+      "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-28",
+      "time_et": "4:30 PM",
+      "name": "Fed balance sheet (H.4.1)",
+      "short": "H.4.1",
+      "tier": 3,
+      "category": "Liquidity",
+      "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
+      "source": "FRED release calendar",
       "time_source": "published release policy"
     },
     {
@@ -683,6 +804,39 @@
       "time_source": "published release policy"
     },
     {
+      "date": "2027-02-04",
+      "time_et": "8:30 AM",
+      "name": "Jobless claims",
+      "short": "Claims",
+      "tier": 2,
+      "category": "Labor",
+      "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-04",
+      "time_et": "4:30 PM",
+      "name": "Fed balance sheet (H.4.1)",
+      "short": "H.4.1",
+      "tier": 3,
+      "category": "Liquidity",
+      "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-05",
+      "time_et": "3:00 PM",
+      "name": "Consumer credit",
+      "short": "Credit",
+      "tier": 3,
+      "category": "Consumer",
+      "blurb": "Revolving and non-revolving household borrowing.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
       "date": "2027-02-09",
       "time_et": "6:00 AM",
       "name": "Small business optimism (NFIB)",
@@ -713,6 +867,28 @@
       "category": "Agriculture",
       "blurb": "USDA's World Agricultural Supply and Demand Estimates \u2014 the monthly balance-sheet update for the grain and oilseed markets, released at noon ET.",
       "source": "USDA OCE WASDE schedule (usda.gov)",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-11",
+      "time_et": "8:30 AM",
+      "name": "Jobless claims",
+      "short": "Claims",
+      "tier": 2,
+      "category": "Labor",
+      "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-11",
+      "time_et": "4:30 PM",
+      "name": "Fed balance sheet (H.4.1)",
+      "short": "H.4.1",
+      "tier": 3,
+      "category": "Liquidity",
+      "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
+      "source": "FRED release calendar",
       "time_source": "published release policy"
     }
   ]
