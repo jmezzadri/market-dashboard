@@ -1,65 +1,49 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-07",
   "edition": "midday",
   "label": "Midday Update",
-  "written_at": "2026-12-04T11:34:33-05:00",
-  "headline": "S&P -1.2%, Nasdaq -2%, payrolls -6K vs +90K expected, 10y 5.01% down 7bp",
-  "stance": "Tech selloff deepened after the open. Weak jobs pulled yields lower but did not help stocks.",
+  "written_at": "2026-12-07T11:34:40-05:00",
+  "headline": "S&P -1.1% at 11:33, VIX 23.6 +8.7%, chip and AI stocks lower, Brent $91.28",
+  "stance": "Friday's tech selloff spread to US stocks after the open, led by chip and AI infrastructure names. Fed decides Wednesday, a 25bp hike expected.",
   "trigger": {
     "gate": "Equities",
-    "detail": "S&P 7,317, -1.2% at 11:33; VIX 20.6, +11.5%. Jobs report also out today."
+    "detail": "S&P 7,218 at 11:33 ET, -1.08% vs Friday's close; VIX 23.6, +8.7%"
   },
   "scorecard": [
     {
-      "call": "Risk-off into the jobs report, tech leads the drop.",
-      "actual": "Right. S&P -1.2% at 11:33. Nasdaq -2% at 11:25."
+      "call": "Nasdaq futures lower pre-market ahead of Wednesday's Fed decision",
+      "actual": "Right. S&P 500 and Nasdaq opened lower at 9:30; S&P -1.08% at 11:33."
     },
     {
-      "call": "A weak number adds growth worries to AI worries.",
-      "actual": "Payrolls -6K vs +90K (8:30). Dow opened higher at 9:30; tech kept falling."
-    },
-    {
-      "call": "Oil extended its decline overnight.",
-      "actual": "Right. Brent $90.86, -2.2% at 11:23."
+      "call": "Oil slightly higher overnight",
+      "actual": "Reversed. Brent $91.28 at 11:23, -0.38% vs Friday's close."
     }
   ],
   "bullets": [
-    "Payrolls -6K vs +90K expected (8:30). Two-month revisions -78K. Unemployment 4.0% vs 4.1% expected.",
-    "10y 5.01% at 11:18, down 7bp. MOVE 90.8, lower on the day.",
-    "Michigan sentiment 55.7 vs 53.0 expected (10:00). Expectations index 58.8 from 50.9.",
-    "Brent down 2.2% at 11:23 although Iran says 3 more tankers hit mines in Hormuz (10:12 report).",
-    "Bitcoin near $50,000 at 11:03, on course for a 9th straight weekly loss."
+    "Chip, AI data-center and quantum computing stocks fell after the open, extending Friday's tech selloff (~10:21am ET).",
+    "Energy stocks higher against the broader selloff (~11:19am ET).",
+    "US disabled a tanker trying to breach the Iran blockade as Hormuz talks stalled (~11:12am ET).",
+    "Bitcoin $47,000 (~8:15am ET), up from $41,000 Saturday.",
+    "No tier-1 data this afternoon; consumer credit at 3:00 is the only release before Wednesday's Fed."
   ],
   "items": [
     {
-      "head": "Nvidia -7% pre-market on 10-Q delay report",
-      "body": "Report says it is expected to delay its quarterly filing; reason not known (9:20)."
+      "head": "Tesla lower after SpaceX merger talks end",
+      "body": "Tesla -8% pre-market (~8:23am ET). The two companies could not agree on terms, including valuation."
     },
     {
-      "head": "Guidewire cuts annual sales outlook",
-      "body": "Stock fell pre-market despite a first-quarter beat (9:26)."
+      "head": "Nvidia lower on CEO scrutiny and filing delay",
+      "body": "Nearly -12% pre-market (~8:46am ET). Extended deadline for its quarterly filing is Wednesday (~10:39am ET)."
     },
     {
-      "head": "Ulta higher pre-market after beat and raise",
-      "body": "Third-quarter results beat; full-year outlook raised (9:43)."
-    },
-    {
-      "head": "Costco higher pre-market on November sales",
-      "body": "Strong November sales and analyst target increases (8:55)."
+      "head": "AMD down more than 5%",
+      "body": "Fell with the broader chip selloff Monday morning (~10:21am ET)."
     }
   ],
   "watch": [
     {
-      "head": "Close, 4:00",
-      "body": "S&P -1.2% and Nasdaq -2% at midday. Market Close edition follows after post-market earnings."
-    },
-    {
-      "head": "FOMC, Dec 9, 2:00",
-      "body": "Decision with projections, press conference 2:30. Today's payrolls are the last jobs data before it."
-    },
-    {
-      "head": "CPI, Dec 10, 8:30",
-      "body": "November consumer prices, the day after the Fed decision."
+      "head": "Federal funding deadline this week",
+      "body": "A lapse in government funding could delay economic data releases (~11:14am ET)."
     }
   ]
 }
