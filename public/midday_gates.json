@@ -1,32 +1,31 @@
 {
-  "date": "2026-12-04",
-  "checked_at": "2026-12-04T11:33:58-05:00",
+  "date": "2026-12-07",
+  "checked_at": "2026-12-07T11:33:56-05:00",
   "fired": true,
   "fired_gates": [
-    "Scheduled day",
     "Equities"
   ],
   "gates": [
     {
       "name": "Scheduled day",
       "measure": "CPI, jobs report, FOMC, or the day after a US election",
-      "value": "Jobs report",
+      "value": "none",
       "threshold": "any",
-      "fired": true,
+      "fired": false,
       "source": "macrotilt.com/econ_calendar.json"
     },
     {
       "name": "Data surprise",
-      "measure": "Jobs report",
-      "value": "-6.0 vs 90.0 consensus = -0.70 sigma",
+      "measure": "tier-1 release vs consensus",
+      "value": "no tier-1 release asserted",
       "threshold": "±1.0 sigma",
       "fired": false,
-      "source": "Benzinga 9:19 AM ET and CNBC 10:52 AM ET: November payrolls -6K vs +90K expected, unemployment 4.0%"
+      "source": ""
     },
     {
       "name": "Equities",
       "measure": "S&P 500 vs prior close; VIX",
-      "value": "S&P 7,317, -1.20% vs 2026-12-03 close; VIX 20.6, +11.5%",
+      "value": "S&P 7,218, -1.08% vs 2026-12-04 close; VIX 23.6, +8.7%",
       "threshold": "S&P ±1.0% or VIX +15% or VIX ≥30",
       "fired": true,
       "as_of": "11:33 AM ET",
@@ -35,7 +34,7 @@
     {
       "name": "Rates",
       "measure": "10y yield; MOVE",
-      "value": "10y 5.01%, -7.2bp vs 2026-12-03 close; MOVE 90.8, -1.92",
+      "value": "10y 5.01%, -6.8bp vs 2026-12-03 close; MOVE 94.9, +4.51",
       "threshold": "10y ±10bp or MOVE +8pts",
       "fired": false,
       "as_of": "11:18 AM ET",
@@ -44,7 +43,7 @@
     {
       "name": "Oil and dollar",
       "measure": "Brent; DXY",
-      "value": "Brent $90.86, -2.24% vs 2026-12-03 close; DXY 104.84, -0.19%",
+      "value": "Brent $91.28, -0.38% vs 2026-12-04 close; DXY 104.66, -0.23%",
       "threshold": "Brent ±4% or DXY ±0.75%",
       "fired": false,
       "as_of": "11:23 AM ET",
