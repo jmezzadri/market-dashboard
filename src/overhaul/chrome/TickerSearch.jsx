@@ -12,6 +12,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
+import { marketMatches, openMarket } from '../lib/tapeSearch';
 
 const termOf = (s) => String(s || '').trim().replace(/[%,()]/g, '');
 
@@ -63,11 +64,14 @@ export default function TickerSearch({ className = '', autoFocus = false }) {
       if (id !== reqId.current || term !== latestTerm.current) return;
       const exact = exactRows || [];
       const rest = (data || []).filter((r) => !exact.some((x) => x.ticker === r.ticker));
-      const list = [...exact, ...rest].slice(0, 8);
+      // Banner instruments (Bitcoin, gold, the 10-year …) follow an exact
+      // stock symbol and lead every other match (lib/tapeSearch.js).
+      const mkts = marketMatches(term);
+      const list = [...exact, ...mkts, ...rest].slice(0, 8);
       shown.current = { term, list };
       if (enterPending.current) {
         enterPending.current = false;
-        if (list.length) { go(list[0].ticker); return; }
+        if (list.length) { go(list[0]); return; }
       }
       // The reference record's market cap is struck at the close on the day
       // the record was fetched, on a slow rotation (LESSONS 4.49): NVDA read
@@ -77,14 +81,15 @@ export default function TickerSearch({ className = '', autoFocus = false }) {
       // a name with no such row shows no cap rather than a stale one. The
       // reference cap still only orders the matches.
       let capOf = {};
-      if (list.length) {
+      const stockSyms = list.filter((r) => r.ticker).map((r) => r.ticker);
+      if (stockSyms.length) {
         const { data: facts } = await supabase.from('stock_facts')
-          .select('ticker,market_cap').in('ticker', list.map((r) => r.ticker));
+          .select('ticker,market_cap').in('ticker', stockSyms);
         (facts || []).forEach((f) => { const c = Number(f.market_cap); if (Number.isFinite(c) && c > 0) capOf[f.ticker] = c; });
         if (id !== reqId.current || term !== latestTerm.current) return;
-        if (enterPending.current) { enterPending.current = false; go(list[0].ticker); return; }
+        if (enterPending.current) { enterPending.current = false; go(list[0]); return; }
       }
-      const priced = list.map((r) => ({ ...r, market_cap: capOf[r.ticker] ?? null }));
+      const priced = list.map((r) => (r.market ? r : { ...r, market_cap: capOf[r.ticker] ?? null }));
       shown.current = { term, list: priced };
       setRes(priced);
       setPhase(error ? 'error' : 'done');
@@ -108,10 +113,13 @@ export default function TickerSearch({ className = '', autoFocus = false }) {
     return () => document.removeEventListener('mousedown', h);
   }, []);
 
-  const go = (t) => {
-    if (!t) return;
+  // A pick is a stock row ({ ticker }) or a banner instrument ({ market }).
+  const go = (pick) => {
+    if (!pick) return;
     enterPending.current = false; latestTerm.current = '';
     setQ(''); setRes([]); setOpen(false);
+    if (pick.market) { openMarket(pick.market); return; }
+    const t = pick.ticker || pick;
     navigate(`/ticker/${String(t).toUpperCase()}`);
   };
 
@@ -140,7 +148,7 @@ export default function TickerSearch({ className = '', autoFocus = false }) {
     if (!term) return;
     if (shown.current.term === term) {
       const pick = shown.current.list[hi] || shown.current.list[0];
-      if (pick) go(pick.ticker);
+      if (pick) go(pick);
       return;
     }
     enterPending.current = true;
@@ -154,7 +162,9 @@ export default function TickerSearch({ className = '', autoFocus = false }) {
      wrong. */
   const liveTerm = termOf(q).toLowerCase();
   const shownRows = phase === 'searching'
-    ? res.filter((r) => String(r.ticker || '').toLowerCase().startsWith(liveTerm) || String(r.name || '').toLowerCase().includes(liveTerm))
+    ? res.filter((r) => (r.market
+      ? marketMatches(liveTerm).some((m) => m.market === r.market)
+      : String(r.ticker || '').toLowerCase().startsWith(liveTerm) || String(r.name || '').toLowerCase().includes(liveTerm)))
     : res;
 
   const fmtCap = (c) => { const n = Number(c); if (!Number.isFinite(n) || n <= 0) return ''; if (n >= 1e12) return '$' + (n/1e12).toFixed(1) + 'T'; if (n >= 1e9) return '$' + (n/1e9).toFixed(1) + 'B'; if (n >= 1e6) return '$' + (n/1e6).toFixed(0) + 'M'; return ''; };
@@ -186,25 +196,25 @@ export default function TickerSearch({ className = '', autoFocus = false }) {
       />
       <span className="rd-search-cursor" aria-hidden="true" />
       {open && q.trim() && (
-        <div className={`rd-search-menu${phase === 'searching' && shownRows.length ? ' is-stale' : ''}`} role="listbox" aria-label="Matching stocks" aria-busy={phase === 'searching' ? 'true' : undefined}>
+        <div className={`rd-search-menu${phase === 'searching' && shownRows.length ? ' is-stale' : ''}`} role="listbox" aria-label="Matching stocks and markets" aria-busy={phase === 'searching' ? 'true' : undefined}>
           {shownRows.length > 0 ? (
             <>
               {shownRows.map((r, i) => (
                 <div
-                  key={r.ticker}
+                  key={r.market ? `m:${r.market}` : r.ticker}
                   role="option"
                   aria-selected={i === hi}
-                  onMouseDown={() => go(r.ticker)}
+                  onMouseDown={() => go(r)}
                   onMouseEnter={() => setHi(i)}
                   className={`rd-search-item${i === hi ? ' is-hi' : ''}`}
                 >
-                  <span className="rd-search-tk">{r.ticker}</span>
-                  <span className="rd-search-nm">{r.name}</span>
-                  <span className="rd-search-cap">{fmtCap(r.market_cap)}</span>
+                  <span className="rd-search-tk">{r.market ? r.label : r.ticker}</span>
+                  <span className="rd-search-nm">{r.market ? 'Market · opens its chart' : r.name}</span>
+                  <span className="rd-search-cap">{r.market ? '' : fmtCap(r.market_cap)}</span>
                 </div>
               ))}
               <div className="rd-search-foot">
-                {phase === 'searching' ? <>Searching&hellip;</> : <>Opens the stock&rsquo;s page · ↑ ↓ to move, Enter to open</>}
+                {phase === 'searching' ? <>Searching&hellip;</> : <>A stock opens its page, a market its chart · ↑ ↓ to move, Enter to open</>}
               </div>
             </>
           ) : phase === 'searching' ? (
@@ -212,7 +222,7 @@ export default function TickerSearch({ className = '', autoFocus = false }) {
           ) : phase === 'error' ? (
             <div className="rd-search-empty">Search is not answering right now — try again in a moment.</div>
           ) : (
-            <div className="rd-search-empty">No US-listed stock or fund matches &ldquo;{doneFor}&rdquo;. Try the ticker symbol or the company&rsquo;s name.</div>
+            <div className="rd-search-empty">No US-listed stock, fund or market matches &ldquo;{doneFor}&rdquo;. Try the ticker symbol or the company&rsquo;s name.</div>
           )}
         </div>
       )}

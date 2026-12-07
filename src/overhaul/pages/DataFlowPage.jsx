@@ -64,6 +64,7 @@ import '../styles/v13.css';
 import '../styles/pages-v13.css';
 import Tip from '../components/Tip';
 import { PAGE_NAME } from '../chrome/siteNav';
+import { vendorBase, canonVendor, isInhouseVendor, allCanonVendors, ENGINE_NAMES, SCANNER_ENGINE_NAMES } from '../lib/vendors';
 import { useFreshness } from '../../hooks/useFreshness';
 import { gradeTwoClock , isDeliberateSkip } from '../../lib/freshnessClock';
 
@@ -192,85 +193,9 @@ function buildCreditMembers(cotData) {
   }));
 }
 
-// ─── Vendor canonicalisation ─────────────────────────────────────────────────
-// Manifest source_vendor strings are free-text ("Polygon (Massive)",
-// "Treasury.gov (computed)", "SEC EDGAR"). Reduce each to a
-// canonical vendor name that matches the VENDOR_MONTHLY_COST / blast-radius
-// tables in useDataHealth so cost + description aren't hand-typed here.
-const VENDOR_CANON = {
-  polygon: 'Polygon Massive',
-  'sec edgar': 'SEC EDGAR',
-  'alpha vantage': 'Alpha Vantage',
-  fred: 'FRED',
-  'treasury.gov': 'U.S. Treasury',
-  'yahoo finance': 'Yahoo Finance',
-  yahoo: 'Yahoo Finance',
-  ism: 'ISM',
-  shiller: 'Shiller dataset',
-  cme: 'CME',
-  fdic: 'FDIC',
-  zerohedge: 'ZeroHedge',
-  'state street': 'State Street SPDR',
-  cftc: 'CFTC',
-  numerco: 'Numerco',
-  alpaca: 'Alpaca (paper)',
-  anthropic: 'Anthropic (Claude)',
-  'google news rss': 'Google News',
-  tradingeconomics: 'TradingEconomics',
-  nasdaq: 'Nasdaq / FINRA',
-  finra: 'Nasdaq / FINRA',
-  wikipedia: 'Wikipedia + iShares',
-  invesco: 'Invesco QQQ holdings',
-};
+// Vendor canonicalisation lives in lib/vendors.js (shared with Methodology, 2026-12-07).
 
-// Vendor strings that mean "computed in-house" — these are NOT external
-// sources; their elements belong in the Engines column.
-const INHOUSE_VENDOR = new Set([
-  'n/a', 'n', 'self', 'macrotilt', 'macrotilt engine', 'macrotilt producers', 'tbd', '',
-]);
-
-function vendorBase(raw) {
-  if (!raw) return '';
-  // Take the text before the first '(', '+', or '/' and lowercase it, so
-  // "Polygon (Massive)", "FINRA" and "Shiller / multpl.com"
-  // all reduce to a single canonical key.
-  return String(raw).split(/[(+/]/)[0].trim().toLowerCase();
-}
-function canonVendor(raw) {
-  const base = vendorBase(raw);
-  if (!base || INHOUSE_VENDOR.has(base)) return null; // in-house → not a source
-  if (VENDOR_CANON[base]) return VENDOR_CANON[base];
-  // Prefix match — "zerohedge premium" → "zerohedge", "shiller …" → "shiller".
-  for (const key of Object.keys(VENDOR_CANON)) {
-    if (base.startsWith(key)) return VENDOR_CANON[key];
-  }
-  // Title-case the cleaned base as a last resort.
-  const clean = String(raw).split(/[(+/]/)[0].trim();
-  return clean || null;
-}
-function isInhouseVendor(raw) {
-  const r = String(raw || '').trim().toLowerCase();
-  if (r === '' || r.startsWith('n/a')) return true; // "n/a (user-generated)" etc. — in-house, never an external source
-  return INHOUSE_VENDOR.has(vendorBase(raw));
-}
-// Some computed feeds list MULTIPLE upstream vendors in one string
-// ("Yahoo + ZeroHedge RSS + Wikipedia + iShares"). canonVendor
-// returns only the first; this returns EVERY canonical vendor named in the
-// string so an engine node can trace back to all the sources it is built from.
-function allCanonVendors(raw) {
-  if (!raw) return [];
-  const out = [];
-  String(raw).split('+').forEach((tok) => {
-    const v = canonVendor(tok);
-    if (v && !out.includes(v)) out.push(v);
-  });
-  return out;
-}
-
-// Manifest element `name`s that are engine outputs regardless of category.
-const ENGINE_NAMES = new Set([
-  'indicator_history',
-]);
+// ENGINE_NAMES and SCANNER_ENGINE_NAMES are imported from lib/vendors.js.
 
 // The Trading scanner engine — the in-house computed scan outputs that blend the
 // vendor feeds into the daily MT Score + the filtered universe they score. These
@@ -278,7 +203,6 @@ const ENGINE_NAMES = new Set([
 // scanner subsystem reads as sources → engine → surface, instead of feeds
 // jumping straight to the Trading Scanner surface with no lines into it.
 // (Joe 2026-06-23.)
-const SCANNER_ENGINE_NAMES = new Set(['latest_scan', 'scanner-v5-daily', 'wide_universe']);
 const SCANNER_ENGINE_ID = 'eng:trading-scanner';
 const SCANNER_SURFACE_TABS = new Set(['scanner']); // canonTab('portopps') === 'scanner'
 

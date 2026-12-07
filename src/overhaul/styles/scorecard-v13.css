@@ -162,3 +162,7 @@
   .v13.home-v12.sc-wrap.sc-pro .sc-table tr, .v13.home-v12.sc-wrap.sc-pro .sc-table th, .v13.home-v12.sc-wrap.sc-pro .sc-table td { height: auto; min-height: 0; max-height: none; line-height: 1.45; }
   .v13.home-v12.sc-wrap.sc-pro .sc-table tbody tr { grid-auto-rows: auto; align-items: start; }
 }
+
+/* The close a Monday review was judged on, under the verdict (2026-12-07). */
+.v13.home-v12.sc-wrap.sc-pro .sc-table td.sc-reviewcell .sc-reviewon,
+.mt-overhaul .sc-table td.sc-reviewcell .sc-reviewon { display: block; margin-top: 2px; font-size: var(--v13-t1); color: var(--v13-ink-3, var(--mt-ink-3)); }

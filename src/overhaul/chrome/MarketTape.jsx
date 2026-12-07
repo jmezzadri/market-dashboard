@@ -232,14 +232,22 @@ function reducedMotion() {
 /* The banner's controls. Pause/play everywhere; back and forward on wider
    screens (on a phone the strip is swiped instead). Icons are drawn, not
    glyphs, so they sit on the same centre line in every font. */
-function TapeControls({ userPaused, onPause, onBack, onForward }) {
+function TapeControls({ userPaused, heldPaused, onPause, onBack, onForward }) {
+  // A pointer on the banner already stops it, so while it is held still the
+  // pause control says what a click adds: it stays stopped after you leave.
+  const pauseLabel = userPaused ? 'Play the banner' : heldPaused ? 'Keep the banner paused' : 'Pause the banner';
   return (
     <div className="rd-tape-ctl" role="group" aria-label="Banner controls">
       <button type="button" className="rd-tape-btn rd-tape-btn--step" onClick={onBack} aria-label="Show earlier tiles">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
       </button>
-      <button type="button" className="rd-tape-btn" onClick={onPause} aria-pressed={userPaused}
-              aria-label={userPaused ? 'Play the banner' : 'Pause the banner'}>
+      {/* The label names what a click does next. It used to carry aria-pressed
+          as well, so a paused banner announced "Play the banner, pressed" — a
+          toggle state and an action label saying opposite things (2026-12-07
+          weekly check). One or the other: the action label, with the same
+          words as the hover tooltip. */}
+      <button type="button" className="rd-tape-btn" onClick={onPause}
+              aria-label={pauseLabel} title={pauseLabel}>
         {userPaused
           ? <svg viewBox="0 0 16 16" aria-hidden="true"><path className="fill" d="M5 3.5v9l7-4.5z" /></svg>
           : <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" /></svg>}
@@ -302,6 +310,19 @@ export default function MarketTape() {
       }))
       .filter((g) => g.items.length);
   }, [level, hist, loaded, failed, live.bySymbol, live.marketOpen]);
+
+  /* The header search opens a banner instrument's pop-up by key
+     (lib/tapeSearch.js, 2026-12-07). */
+  useEffect(() => {
+    const on = (e) => {
+      const r = TAPE_ITEMS.find((x) => x.key === e?.detail?.key);
+      if (!r) return;
+      if (r.ind && IND[r.ind]) setDrillInd(r.ind);
+      else if (r.idx && INDEX_DRILLS[r.idx]) setDrillIdx(r.idx);
+    };
+    window.addEventListener('mt:open-tape', on);
+    return () => window.removeEventListener('mt:open-tape', on);
+  }, []);
 
   const openFor = (r) => {
     if (r.ind && IND[r.ind]) return () => setDrillInd(r.ind);
@@ -478,6 +499,7 @@ export default function MarketTape() {
         </div>
         <TapeControls
           userPaused={userPaused}
+          heldPaused={paused && !userPaused}
           onPause={() => setUserPaused((v) => !v)}
           onBack={() => glide(-page())}
           onForward={() => glide(page())}

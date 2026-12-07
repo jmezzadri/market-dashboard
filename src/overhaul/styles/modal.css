@@ -77,6 +77,7 @@
 .eng-track .eng-tbl th:nth-child(2), .eng-track .eng-tbl th:nth-child(3), .eng-track .eng-tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .eng-track .eng-tbl th:last-child, .eng-track .eng-tbl td:last-child { text-align: left; padding-left: var(--sp-24); }
 .eng-track .eng-tbl td.good { color: var(--mt-up); }
+.eng-track .eng-tbl td.bad { color: var(--mt-down); }
 .eng-track .eng-foot { margin: var(--sp-16) 0 0; font-size: var(--v13-t2); line-height: 1.55; color: var(--mt-ink-2); }
 @media (max-width: 640px) {
   .eng-track { padding: var(--sp-20) var(--sp-16); }
