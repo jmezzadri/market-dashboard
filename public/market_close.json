@@ -1,32 +1,32 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "edition": "close",
   "label": "Market Close",
-  "written_at": "2026-12-07T18:42:57-05:00",
-  "headline": "S&P 500 -1.0%, Nasdaq 100 -1.6%, SOX -4.0%, VIX 23.26, Toll Brothers -9% after hours",
-  "stance": "Chips and Tesla led a second straight loss, with the Dow down least. Treasuries steadied after a strong 3y auction, two days before the Fed.",
+  "written_at": "2026-12-08T18:42:44-05:00",
+  "headline": "S&P 500 +0.5%, Nasdaq 100 +0.9%, SOX -0.7%, VIX 21.83, AeroVironment +14% after hours",
+  "stance": "Software led a rebound after two down days, while chips and small caps fell. Treasuries flat after a strong 10y auction, a day before the Fed.",
   "trigger": null,
   "scorecard": [
     {
-      "call": "Morning: Nasdaq futures lower ahead of Wednesday's Fed decision.",
-      "actual": "Right. Nasdaq 100 -1.6% at the close, its second straight loss of more than 1%."
+      "call": "Morning: S&P 500 and Nasdaq 100 futures higher after two down days.",
+      "actual": "Right. Nasdaq 100 +0.9% and S&P 500 +0.5% at the close."
     },
     {
-      "call": "Morning: oil slightly higher overnight.",
-      "actual": "Wrong. WTI rallied to $84.86, then settled $81.59 near the session low (3:06 PM)."
+      "call": "Morning: Brent below $90 overnight.",
+      "actual": "Reversed. Brent $90.75 at the close, back above $90."
     },
     {
-      "call": "Midday: energy stocks higher against the broader selloff.",
-      "actual": "Wrong. XLE closed -0.7%."
+      "call": "Morning: trade balance at 8:30.",
+      "actual": "October deficit $120.3bn vs $119.4bn expected (8:30 AM)."
     }
   ],
   "sections": [
     {
       "title": "Macro & Rates",
       "bullets": [
-        "3y auction stopped through by 0.8bp at 4.819%, bid-to-cover 2.74 (1:08 PM).",
-        "NY Fed survey: 1-year inflation expectations 3.5%, from 3.9% (4:11 PM).",
-        "Gold $3,819 at the close, +0.9%. China bought gold for a 25th straight month (5:38 PM)."
+        "10y auction stopped through by 0.9bp at 4.977%, bid-to-cover 2.64 (1:07 PM).",
+        "November budget deficit $184bn vs $173bn a year earlier. Net interest +24% (2:11 PM).",
+        "WTI settled $82.29, +0.9% (2:52 PM). API crude stocks +2.2M barrels (6:30 PM)."
       ],
       "positioning": null,
       "single_name": null
@@ -34,52 +34,53 @@
     {
       "title": "Equity Markets",
       "bullets": [
-        "SOX -4.0% and Russell 2000 -1.7% at the close. Dow -0.7%.",
-        "VIX 23.26 at the close, +1.6 points on the day.",
-        "S&P 500 futures flat after hours (6:08 PM)."
+        "Software and cybersecurity led the rebound (4:32 PM). SOX -0.7% and Russell 2000 -0.3% at the close.",
+        "S&P 500 futures -0.3% after hours (6:32 PM)."
       ],
       "positioning": null,
       "single_name": null
     },
     {
       "title": "Credit & Liquidity",
-      "bullets": [
-        "Default costs for weaker firms rose 64bp in the AI selloff, the Bank for International Settlements said (4:49 PM)."
-      ],
+      "bullets": [],
       "positioning": null,
       "single_name": null
     }
   ],
   "items": [
     {
-      "head": "Toll Brothers -9.3% after hours",
-      "body": "Mixed fiscal Q4 results as buyer demand slows (5:02 PM). Shares -9.3% at 6:39 PM."
+      "head": "AeroVironment +14.2% after hours",
+      "body": "Record Q2 revenue and backlog, beat estimates (4:43 PM). Shares +14.2% at 6:41 PM."
     },
     {
-      "head": "Nvidia general counsel contradicted Huang",
-      "body": "House committees released the interview transcript (5:55 PM). Shares closed -5.7%; 10-Q deadline is Wednesday."
+      "head": "Synopsys +6.1% after hours",
+      "body": "Record Q4 revenue $2.612bn; Q1 guidance above estimates (5:10 PM). Shares +6.1% at 6:41 PM."
     },
     {
-      "head": "CoreWeave plans a stock offering",
-      "body": "Neocloud stocks fell Monday on the offering and a skeptical revenue report (4:24 PM). CoreWeave closed -5.7%."
+      "head": "Lululemon -7.0% after hours",
+      "body": "Exiting footwear and trimmed its full-year forecast on softer Cyber Five sales (5:00 PM). Shares -7.0% at 6:41 PM."
+    },
+    {
+      "head": "S&P reviewing Nvidia's AA credit rating",
+      "body": "Review tied to governance scrutiny of Jensen Huang (5:56 PM). Shares closed -0.8%."
     }
   ],
   "watch": [
     {
-      "head": "RBA decision, tonight",
-      "body": "Hold at 4.85% expected after five hikes; 2 of 37 forecasters see a hike (5:04 PM)."
-    },
-    {
-      "head": "Trade balance and productivity, Dec 8, 8:30",
-      "body": "Unit labor costs print the day before the Fed."
+      "head": "RBNZ decision, tonight",
+      "body": "Hike to 3% about 85% priced (4:11 PM)."
     },
     {
       "head": "FOMC, Dec 9, 2:00",
-      "body": "25bp hike expected, with new projections. Press conference 2:30."
+      "body": "25bp hike to 4.00-4.25% fully priced; 7% chance of 50bp (3:34 PM). Press conference 2:30."
     },
     {
       "head": "Nvidia 10-Q deadline, Dec 9",
-      "body": "Extended filing deadline is Wednesday, the same day as the Fed decision."
+      "body": "Extended filing deadline falls on Fed day."
+    },
+    {
+      "head": "Broadcom earnings, Dec 9",
+      "body": "Options price a move worth about $159bn in market value (3:32 PM)."
     }
   ]
 }
