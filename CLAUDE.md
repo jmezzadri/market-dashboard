@@ -26,7 +26,7 @@ in his own words and that every change must satisfy before it is opened.
 - At 390 wide, on every page: no horizontal scrolling, no clipped or
   overlapping text, no element wider than the screen, tap targets at least
   44px (`--mt-tap`), body text at least 14px, the nav reachable, and the Home
-  tiles stacked engine · brief · trade idea · upcoming data.
+  tiles stacked brief · engine · upcoming data.
 - `scripts/check_rendered_dom.mjs` (RENDERED-DOM-SMOKE) renders every public
   page at 390 in both themes and fails on horizontal scroll or any element
   overflowing the viewport. Run it against a local build before opening a

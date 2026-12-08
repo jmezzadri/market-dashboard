@@ -509,7 +509,7 @@ export function gradeTwoClock(input, nowMs) {
 }
 
 // ─── Deliberate skip vs dead producer (Joe, 2026-10-02) ─────────────────────
-// Joe, on the Trade Idea note's chip reading "stale": "its not stale, the tool
+// Joe, on a selectively-published note's chip reading "stale": "its not stale, the tool
 // is working and hasnt found an idea worth publishing."
 //
 // "Stale" is a claim about the PRODUCER — it died, or its vendor went dark. A

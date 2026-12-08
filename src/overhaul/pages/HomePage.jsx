@@ -1,24 +1,21 @@
 /* HomePage — the editorial front page (2026-10-28 redesign, from Joe's
    approved "MacroTilt Redesign" canvas: Main / Dark / Mobile boards).
 
-   A newspaper front page: two rows, each split two-thirds and one-third,
-   with a rule between the columns.
-     Row 1 — Morning Brief (lead) | The Engine
-     Row 2 — Trade Idea            | This Week's Data
-   On a phone the sections stack Brief, Engine, Trade Idea, Data as white
-   bands with an 8px gap.
+   A newspaper front page: two rows with a rule between them.
+     Row 1 — Morning Brief (lead, two-thirds) | The Engine (one-third)
+     Row 2 — This Week's Data, across the full width, one column per day
+   On a phone the sections stack Brief, Engine, Data as white bands with an
+   8px gap.
 
    VISUAL REBUILD ONLY. Every feed, hook, link, modal and number is the one
    the cockpit used (2026-08-13 → 2026-10-27): the brief and its full-brief
    modal, the engine regime and its two meters (bands 116 / 124 and the
    3-month change in the 10-year, from the engine hook — never the brief's
-   prose), the Trade Idea with its four-field block (Joe's standing rule,
-   LESSONS 1.7), the release calendar with its detail and all-releases
-   modals, and the indicator drill that opens in place (LESSONS 9.16).
+   prose), the release calendar with its detail and all-releases modals, and
+   the indicator drill that opens in place (LESSONS 9.16).
    Nothing is hard-coded; a feed that has not loaded renders its honest empty
    state (LESSONS 4.9). Styling lives in styles/redesign.css. */
 
-import { publishedLabel } from '../lib/publishedAt';
 import React, { useMemo, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
@@ -37,12 +34,6 @@ import useEconReleaseHistory from '../lib/useEconReleaseHistory';
 import { nowET, isReleased, releaseResult } from '../lib/releaseStatus';
 import useDailyBrief, { pickEdition, sameDayEditions, editionLabel } from '../lib/useDailyBrief';
 import useEconCalendar from '../lib/useEconCalendar';
-import useTradeIdea from '../lib/useTradeIdea';
-import useTradeScores from '../lib/useTradeScores';
-import { tradeSchedule, scheduleParts } from '../lib/tradeSchedule';
-import useIndicatorSeries from '../lib/useIndicatorSeries';
-import IdeaChart from '../components/IdeaChart';
-import TradeIdeaNoteModal from '../components/TradeIdeaNote';
 // The modals keep the cockpit's own sheets (they carry the .home-v12 scope on
 // their veil), so those sheets stay loaded here.
 import '../styles/cream-system.css';
@@ -85,33 +76,6 @@ function briefLabel(label, edition, briefDate, briefStale) {
   const written = writtenAt(edition) || 'written before the open';
   return `${label}${briefDate ? ` · ${briefDate}` : ''} · ${written}${briefStale ? ' · last session' : ''}`;
 }
-/* The tile's fact strip is scannable, not prose. The contract deliberately
-   requires a FULL invalidation sentence (it has to be checkable), so the tile
-   shows its first clause and the modal shows all of it. Never truncates
-   mid-word, never adds an ellipsis to text that was already short enough. */
-function firstClause(s, max = 82) {
-  const t = String(s || '').trim();
-  if (!t) return '';
-  const stop = t.search(/(?<=\S)\s+[—–]\s+|\.\s/);
-  const head = stop > 0 ? t.slice(0, stop).trim() : t;
-  if (head.length <= max) return head;
-  const cut = head.slice(0, max);
-  return `${cut.slice(0, cut.lastIndexOf(' '))}…`;
-}
-/* One line from a long claim: cut at the first full stop, colon, semicolon or
-   spaced dash. The full text lives in the modal (Joe, 2026-09-14). */
-function tileLine(s, max = 150) {
-  const t = String(s || '').trim();
-  if (!t) return '';
-  const stop = t.search(/(?<=\S)\s+[—–]\s+|[.:;](?=\s)/);
-  const head = stop > 0 ? t.slice(0, stop).trim() : t;
-  if (head.length > max) {
-    const cut = head.slice(0, max);
-    return `${cut.slice(0, cut.lastIndexOf(' '))}…`;
-  }
-  return head === t ? head : `${head}.`;
-}
-
 /* Modal pieces shared by the editions: a titled head/body list (the
    headlines, this afternoon, after the close, tomorrow) and the three
    section write-ups, rendered the same way whichever edition carries them. */
@@ -196,15 +160,6 @@ export default function HomePage() {
   // stacking on it (2026-11-02: two pop-ups, two × buttons). The detail
   // carries a way back to the list; closing it from the tile just closes it.
   const [releaseFromCal, setReleaseFromCal] = useState(false);
-  const { idea, error: ideaError, loading: ideaLoading } = useTradeIdea();
-  const { byId: scoreById } = useTradeScores(!!idea);
-  const ideaSchedule = scheduleParts(tradeSchedule(idea, idea ? scoreById.get(idea.id) : null));
-
-  // Charts are declarative: the note names series that already exist in
-  // indicator_history.json and the site draws them.
-  const chartKeys = useMemo(() => (idea?.charts || []).map((c) => c.series), [idea]);
-  const { series: chartSeries } = useIndicatorSeries(chartKeys);
-
   const [ambient, setAmbient] = useState(readAmbient);
   const flipAmbient = () => {
     setAmbient((v) => { try { window.localStorage.setItem(AMBIENT_KEY, v ? 'off' : 'on'); } catch {} return !v; });
@@ -243,9 +198,8 @@ export default function HomePage() {
   const [openStory, setOpenStory] = useState(null);
 
   const [briefOpen, setBriefOpen] = useState(false);
-  const [ideaOpen, setIdeaOpen] = useState(false);
   // The brief modal registers for Escape like every other pop-up (top layer
-  // only); the trade note handles its own (TradeIdeaNoteModal).
+  // only).
   useModalEscape(briefOpen, () => setBriefOpen(false));
   useScrollLock(briefOpen);
   const modalTarget = (typeof document !== 'undefined' && (document.querySelector('.mt-overhaul') || document.body)) || null;
@@ -274,7 +228,6 @@ export default function HomePage() {
   })();
   const weekLabel = weekEndISO && weekDays.some((d) => d.date > weekEndISO) ? 'The Week Ahead' : "This Week's Data";
 
-  const heroChart = idea?.charts?.[0];
   const briefDate = edition?.date ? weekdayDate(edition.date) : '';
   const briefStale = edition?.date && todayISO && edition.date < todayISO;
   /* A quiet day says so: the 11:30 gate check ran today and nothing fired,
@@ -376,64 +329,13 @@ export default function HomePage() {
 
         <div className="ed-row ed-row-2">
 
-          {/* ── Trade Idea ──────────────────────────────────────────── */}
-          <article className="ed-idea rd-rise d3" aria-label="Trade Idea">
-            {/* The publication date is the headline date, and it says so
-                (2026-10-29); the schedule line under the trade block carries
-                the scorer's own entry, planned close and expiry. */}
-            <div className="ed-label ed-label--accent">Trade Idea{idea?.date ? ` · Published ${publishedLabel(idea, { weekday: true, fallback: weekdayDate(idea.date) })}` : ''}</div>
-            {idea ? (
-              <>
-                <h2 className="ed-idea-h">{idea.title}</h2>
-                {idea.call && <p className="ed-idea-call">{tileLine(idea.call)}</p>}
-
-                {/* Exactly four fields, one vehicle (Joe, 2026-10-22 — LESSONS 1.7). */}
-                {idea.the_trade && (
-                  <dl className="ed-trade">
-                    <div className="ed-trade-f"><dt>Buy</dt><dd>{idea.the_trade.buy ? (idea.the_trade.buy_line || firstClause(idea.the_trade.buy, 64)) : 'N/A'}</dd></div>
-                    <div className="ed-trade-f"><dt>Sell short</dt><dd>{idea.the_trade.short ? (idea.the_trade.short_line || firstClause(idea.the_trade.short, 64)) : 'N/A'}</dd></div>
-                    <div className="ed-trade-f"><dt>Time horizon</dt><dd>{firstClause(idea.horizon, 64) || '—'}</dd></div>
-                    <div className="ed-trade-f"><dt>Exit trigger</dt><dd className="rd-num">{firstClause(idea.levels?.invalidation) || '—'}</dd></div>
-                  </dl>
-                )}
-
-                {ideaSchedule.length > 0 && (
-                  <p className="ed-idea-sched rd-num">{ideaSchedule.map((x) => x.t).join(' · ')}</p>
-                )}
-
-                {heroChart && (
-                  <div className="ed-idea-chart">
-                    <IdeaChart spec={heroChart} series={chartSeries?.[heroChart.series]} asOf={idea.date} accentFrom={idea.date} width={720} height={200} compact animate />
-                  </div>
-                )}
-
-                <button type="button" className="ed-link" onClick={() => setIdeaOpen(true)}>
-                  Read the full note{idea.charts?.length > 1 ? ` · ${idea.charts.length} charts` : ''} →
-                </button>
-              </>
-            ) : ideaLoading ? (
-              <div aria-busy="true" aria-label="Loading the trade idea">
-                <span className="rd-skel rd-skel--head" />
-                <span className="rd-skel rd-skel--line" />
-                <span className="rd-skel rd-skel--line is-short" />
-              </div>
-            ) : ideaError ? (
-              /* A failed fetch is an error, not an empty archive (LESSONS 4.9). */
-              <p className="ed-empty">Couldn&rsquo;t load the trade idea just now — refresh to try again.</p>
-            ) : (
-              <p className="ed-empty">
-                No note published yet. The research runs every morning before the US open;
-                the best ideas publish — at most two a week.
-              </p>
-            )}
-          </article>
-
           {/* ── This Week's Data ────────────────────────────────────── */}
           <aside className="ed-data rd-rise d4" aria-label={weekLabel}>
             <div className="ed-data-head">
               <span className="ed-label">{weekLabel}</span>
               <span className="ed-legend"><span className="ed-dot" aria-hidden="true" />Market-moving</span>
             </div>
+            <div className="ed-days">
             {weekDays.map((d, di) => (
               <div key={d.date} className={`ed-day${d.isToday ? ' is-today' : ''}${di === 0 ? ' is-first' : ''}`}>
                 <div className="ed-day-h">{d.isToday ? 'Today' : weekdayDate(d.date)}</div>
@@ -460,6 +362,7 @@ export default function HomePage() {
                 })}
               </div>
             ))}
+            </div>
             {calLoading && (
               <div aria-busy="true" aria-label="Loading this week's releases">
                 <span className="rd-skel rd-skel--line" />
@@ -563,10 +466,6 @@ export default function HomePage() {
       <ReleaseDetailModal event={openRelease}
                           onClose={() => { setOpenRelease(null); setReleaseFromCal(false); }}
                           onBack={releaseFromCal ? () => { setOpenRelease(null); setReleaseFromCal(false); setCalOpen(true); } : null} />
-
-      {ideaOpen && idea && (
-        <TradeIdeaNoteModal idea={idea} chartSeries={chartSeries} onClose={() => setIdeaOpen(false)} />
-      )}
     </div>
   );
 }

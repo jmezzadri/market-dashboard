@@ -377,7 +377,6 @@ function tabLabel(tab) {
     scanner: 'Trading Scanner',
     portopps: 'Trading Scanner',
     paper: PAGE_NAME.paper,
-    scorecard: PAGE_NAME.scorecard,
     watchlist: PAGE_NAME.watchlist,
     ticker: 'Ticker Detail',
     readme: 'Methodology',
@@ -933,12 +932,12 @@ export default function DataFlowPage() {
     });
     /* "Live surfaces" are pages a reader can open (2026-10-29 audit: the list
        counted "Trading Scanner" — retired 2026-10-13, /scanner redirects home
-       — and "Research", the off-site Trade Idea run, as live pages). Any other
+       — as a live page). Any other
        consumer tab is listed under Workflows as "not a page", so no feed
        disappears from view, and only real pages are counted. */
     // 'watchlist' is a page since 2026-11-11 (/watchlist); it read "Watchlist —
     // not a page" under Workflows until the 2026-11-16 health sweep.
-    const SURFACE_ORDER = ['home', 'overview', 'paper', 'scorecard', 'watchlist', 'indicators', 'readme', 'ticker', 'admin'];
+    const SURFACE_ORDER = ['home', 'overview', 'paper', 'watchlist', 'indicators', 'readme', 'ticker', 'admin'];
     const PAGE_TABS = new Set([...SURFACE_ORDER, 'macro', 'methodology', 'data']);
     const sTiles = [];
     const offSite = [];

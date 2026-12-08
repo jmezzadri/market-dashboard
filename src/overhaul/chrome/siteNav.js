@@ -1,9 +1,8 @@
 /* siteNav — the ONE list of the site's pages and what each is called.
 
-   Joe, 2026-10-08: the top bar is Home plus the three main areas of the
-   site — Macro Landscape, Paper Portfolio, Macro Scorecard — and nothing
-   else. Methodology, Data and Bugs are reference pages and live in the
-   footer.
+   Joe, 2026-10-08: the top bar is Home plus the main areas of the site —
+   Macro Landscape and Paper Portfolio — and nothing else. Methodology, Data
+   and Bugs are reference pages and live in the footer.
 
    Joe, 2026-11-11: Watchlist joins the top bar. It is the one top-bar page
    behind sign-in, because the lists are saved to the reader's own sign-in;
@@ -17,7 +16,6 @@ export const PRIMARY_NAV = [
   { to: '/', label: 'Home', end: true },
   { to: '/macro', label: 'Macro Landscape' },
   { to: '/paper', label: 'Paper Portfolio' },
-  { to: '/scorecard', label: 'Macro Scorecard' },
   { to: '/watchlist', label: 'Watchlist' },
 ];
 
@@ -37,7 +35,6 @@ export const PAGE_NAME = {
   home: 'Home',
   macro: 'Macro Landscape',
   paper: 'Paper Portfolio',
-  scorecard: 'Macro Scorecard',
   watchlist: 'Watchlist',
   methodology: 'Methodology',
   data: 'Data',
@@ -55,7 +52,6 @@ export const PAGE_NAME = {
 const TITLE_BY_PATH = {
   '/macro': PAGE_NAME.macro,
   '/paper': PAGE_NAME.paper,
-  '/scorecard': PAGE_NAME.scorecard,
   '/watchlist': PAGE_NAME.watchlist,
   '/methodology': PAGE_NAME.methodology,
   '/data': PAGE_NAME.data,

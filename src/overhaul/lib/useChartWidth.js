@@ -20,7 +20,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
  *
  * 2026-10-28: the ref is a CALLBACK ref. The old useRef + mount-time effect
  * measured once, at first render — and a chart that renders its empty state
- * first (the Trade Idea chart waits for its series) attached the wrapper only
+ * first (a chart that waits for its series) attached the wrapper only
  * later, so the effect had already run against nothing and the chart stayed at
  * its fallback width: 720 units squeezed into a 358px phone column, every label
  * at half size. The callback fires whenever the wrapper actually mounts. The

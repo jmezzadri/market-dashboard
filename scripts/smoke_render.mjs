@@ -47,6 +47,9 @@ const SURFACES = [
     name: "Home",
     mustInclude: ["The Engine", "Stress signal", "Yield regime"],
     mustMatch: [/\d/],
+    // Retired 2026-12-08 (killed_elements.json): the tile and the nav link
+    // must not come back.
+    mustNotInclude: ["Trade Idea", "Macro Scorecard"],
   },
   {
     path: "/macro",
@@ -70,12 +73,6 @@ const SURFACES = [
     path: "/data",
     name: "Data",
     mustInclude: ["tracked feeds", "External sources"],
-    mustMatch: [/\d/],
-  },
-  {
-    path: "/scorecard",
-    name: "Scorecard",
-    mustInclude: ["Macro Scorecard", "Since inception"],
     mustMatch: [/\d/],
   },
   {

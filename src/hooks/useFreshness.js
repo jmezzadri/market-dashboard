@@ -395,14 +395,9 @@ function rollupStatus(elementId, fallback, visited = new Set()) {
   visited.add(elementId);
   // `visited` tracks the CURRENT PATH, not every node the walk has touched.
   // It used to be one set shared across the whole walk, which made a DIAMOND
-  // look like a cycle: thesis_reviews depends on both trade_ideas and
-  // indicator_history, and trade_ideas depends on indicator_history too — so
-  // the second visit to indicator_history, reached by the other branch, came
-  // back "dependency cycle" = red, and reddened thesis_reviews with it.
-  //
-  // It went unnoticed for as long as trade_ideas was red for real: the parent
-  // was red either way. It surfaced the moment a deliberate skip stopped
-  // reddening trade_ideas and the phantom was the only red left on the site.
+  // look like a cycle: when C depends on both B and A, and B depends on A
+  // too, the second visit to A, reached by the other branch, came back
+  // "dependency cycle" = red, and reddened C with it.
   // Each branch now walks its own copy, so re-reaching a node by a different
   // path is just a second lookup, and a genuine A->B->A still fails closed
   // within one path. (Joe 2026-10-02.)
@@ -655,15 +650,14 @@ export function useFreshnessRollup() {
     }
   }
   // ─── Cascade de-dup (Joe 2026-10-02) ──────────────────────────────────────
-  // The pill read "2 feeds stale" over ONE stale feed: the Trade Idea note had
-  // not published in 10 days, and the Weekly thesis review — which published on
-  // schedule Monday and lists trade_ideas as a dependency — inherited that red
-  // and was counted a second time. Two numbers for one problem makes the count
+  // The pill read "2 feeds stale" over ONE stale feed: an upstream feed was
+  // stale, and a feed that lists it as a dependency — itself published on
+  // schedule — inherited that red and was counted a second time. Two numbers for one problem makes the count
   // useless for triage: it says how many chips are lit, not how many things are
   // broken. So an element that is red ONLY by inheritance is dropped from the
   // header count when the upstream that caused it is already in the list.
   //
-  // This fakes nothing. Per-element chips are unchanged — the thesis-review chip
+  // This fakes nothing. Per-element chips are unchanged — the dependent's chip
   // still reads red with "Upstream input is stale" — and an inherited red whose
   // root is NOT in the list (an untracked or page-local upstream) is KEPT, so a
   // cascade can never hide the only evidence of its own cause.

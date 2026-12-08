@@ -36,10 +36,10 @@ STEP 4 — ALSO CHECK, every run:
   - TILE DATES (bug #1274): every market-tape tile's latest point in https://macrotilt.com/indicator_history.json must equal the last COMPLETED session for its own market (Tokyo, Frankfurt, London, US, futures, 24/7 crypto). One line per tile: label, latest, expected, OK/STALE. STALE = a red.
   - EVENING TAPE: `cron.job_run_details` for `market-tape-evening-2215utc` and `market-tape-evening-0030utc` on the previous weekday must show success, and the MARKET-INDICATORS-EOD run they dispatched must have landed that session's commodity and FX dates before 01:00Z.
 
-STEP 4b — READ THE WHOLE SITE (LESSONS 0.19). Render https://macrotilt.com/, /paper, /scorecard and /macro in headless Chromium (Playwright, executablePath /opt/pw-browsers/chromium, --no-sandbox, load + 15s) at 1440px AND 390px:
+STEP 4b — READ THE WHOLE SITE (LESSONS 0.19). Render https://macrotilt.com/, /paper and /macro in headless Chromium (Playwright, executablePath /opt/pw-browsers/chromium, --no-sandbox, load + 15s) at 1440px AND 390px:
   1. Screenshot and LOOK with the Read tool, section by section (scroll first — sections fade in). Label cut with "…", value wrapped onto an unlabelled line, text overflowing its box, "—" where a number belongs, a number with no label = a red.
   2. DOM scan: scrollWidth > clientWidth + 1 with overflow hidden/ellipsis, and leaf elements past the viewport edge. Target zero.
-  3. Cross-check every number shown twice: ticker S&P/Nasdaq/Dow day change vs /paper SPY/QQQ/DIA Day (same sign, within ~0.3 points; QQQ is the Nasdaq-100); /paper index rows vs prices_eod closes; tiles vs indicator_history.json; trade-idea and scorecard marks vs indicator_history/prices_eod.
+  3. Cross-check every number shown twice: ticker S&P/Nasdaq/Dow day change vs /paper SPY/QQQ/DIA Day (same sign, within ~0.3 points; QQQ is the Nasdaq-100); /paper index rows vs prices_eod closes; tiles vs indicator_history.json.
   4. Read every sentence of copy against what shipped: dates, "next/coming", status words, "as of" stamps, month labels.
   If you cannot render, write "not checked — no browser this run". Never substitute curl/grep (LESSONS 4.33).
 
@@ -54,7 +54,7 @@ KNOWN AND DELIBERATE — do not "fix" or raise:
   - UNIVERSE_SNAPSHOT_3X_WEEKDAYS and UW_METER_READ_NIGHTLY retired.
   - TRADING-OPPS-BACKTEST is quarterly; next fire Jan 1 — check that run.
   - The Brent tile hides itself on a contract roll (WTI/Brent one-day gap > 3 points, LESSONS 4.37).
-  - The full prices_eod panel lands the next morning (vendor T+1): on a session's evening /paper risk reads "after <prior> close" and the Scorecard "<today> marks pending" — correct labelling.
+  - The full prices_eod panel lands the next morning (vendor T+1): on a session's evening /paper risk reads "after <prior> close" — correct labelling.
   - The "RETIRED — ..." scheduled-task copies stay disabled.
 
 LEGACY DUPLICATE-BRIEF ROUTINE: `Daily Market Brief`, trig_012HedTsd6tXbC7xcJBKyCgf, paused 2026-08-18 at https://claude.ai/code/routines/trig_012HedTsd6tXbC7xcJBKyCgf (update/delete refuse it). EVERY RUN confirm it is absent from `list_triggers` enabled=true and only one brief arrived; if active, pause it via that URL and tell Joe.

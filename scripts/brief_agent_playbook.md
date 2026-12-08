@@ -174,8 +174,8 @@ carries the last trading day's brief. Do not force anything.
 `{head, body}`, `implications[]`, `watch[]` as `{head, body}`, `sections[]` —
 exactly three, titled "Macro & Rates", "Equity Markets", "Credit & Liquidity",
 each `{title, bullets[], positioning, single_name}` — and `movers` (leave `[]`).
-`date`, `recap_session`, `movers`, `metrics`, `ideas` and `qt_book` are all written
-by the prepare step — don't sweat them, and do NOT emit `metrics`, `ideas` or
+`date`, `recap_session`, `movers`, `metrics` and `qt_book` are all written
+by the prepare step — don't sweat them, and do NOT emit `metrics` or
 `qt_book` yourself.
 
 ---
@@ -200,20 +200,16 @@ headline or nowhere — never in a section, never in two headlines. Nothing from
 headline reappears in a section. `enforce_sections` in
 `scripts/build_daily_brief.py` checks every one of these and prints the fix.
 
-### THE TWO PORTFOLIOS (Joe, 2026-10-14) — written by the prepare step, not by you
+### THE PORTFOLIO BAND — written by the prepare step, not by you
 
-The email carries two bands between the snapshot and section 1, both built
-from feeds, neither written by the model:
+The email carries one band between the snapshot and section 1, built from a
+feed, not written by the model:
 
-- **The Macro Portfolio** — one book line (equal-weight return since inception
-  vs the S&P over the same days, from `trade_idea_scores.json`) and the **open**
-  calls only. Closed calls are not shown — *"showing a running list of closed
-  calls is stupid"*; they live on the scorecard page.
 - **The Quality Trend Portfolio** — the 20-name single-stock paper book
   (`qt_nav_daily`): equity on $1,000,000, day move, since-inception vs the S&P,
   name count. Same account and start-date rules as the /paper page.
 
-Do not emit `ideas` or `qt_book` yourself. If the prepare line says `QT book
+Do not emit `qt_book` yourself. If the prepare line says `QT book
 MISSING`, the table was unreachable — say so in the report; the email simply
 omits the band.
 
@@ -330,9 +326,8 @@ python3 /tmp/md/scripts/build_daily_brief.py --prepare-file /tmp/brief.json
 Must print `prepared OK`. If it errors, fix the JSON and rerun — never submit
 a brief that failed the prepare step. The prepare step forces the correct
 `date`/`recap_session`, scrubs banned copy, attaches real movers, builds the
-market-snapshot table from `indicator_history.json`, and attaches the two
-portfolio bands — open macro calls from `trade_idea_scores.json`, the Quality
-Trend book from `qt_nav_daily`.
+market-snapshot table from `indicator_history.json`, and attaches the
+portfolio band — the Quality Trend book from `qt_nav_daily`.
 
 If it fails on length or duplication it prints **every** overage at once — fix
 them all in one rewrite. Cut whole items before shaving words: three sharp

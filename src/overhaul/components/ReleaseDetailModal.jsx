@@ -12,7 +12,7 @@
    forecast is always labelled by its author — "Cleveland Fed nowcast",
    "Atlanta Fed GDPNow", "Fed funds futures" — never as "expectations".
 
-   Same skin as the Brief and Trade Idea modals (.briefmodal): one look for
+   Same skin as the Brief modal (.briefmodal): one look for
    everything Home opens in place. Drill-downs are not destinations (9.16). */
 
 import React, { useEffect, useMemo, useState } from 'react';
