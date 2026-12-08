@@ -338,7 +338,7 @@ OUTPUT: return ONLY a single JSON object (no prose, no markdown fence) with EXAC
  ],
  "movers": {movers}
 }}
-Do NOT emit "metrics", "ideas" or "qt_book" — the prepare step builds all three from the feeds and will overwrite anything you put there.
+Do NOT emit "metrics" or "qt_book" — the prepare step builds both from the feeds and will overwrite anything you put there.
 Rules: a "single_name" only when a setups[] name fits that section's theme. You may wrap tickers as <a class="tklink" href="/ticker/SYM" data-route="/ticker/SYM">Name</a> and indicators as href="/indicators?ind=KEY". Return ONLY the JSON object — compact, strictly valid JSON: escape any double quotes inside string values, never put a raw newline inside a string, no trailing commas, no markdown fences, no text before or after."""
 
 def call_model(feeds, movers, today):
@@ -934,28 +934,7 @@ def build_metrics(hist, recap_date=None):
               + ", ".join(_HOLES), file=sys.stderr)
     return groups
 
-# ---- MacroTilt calls: open marks + track record ------------------------------
-# Joe, 2026-08-19: "start including our trade ideas from MacroTilt homepage and
-# where our current calls stand in terms of performance."
-# Every number here comes from public/trade_idea_scores.json, which the scorer
-# writes from closing prices. NOTHING in this block is written by the model, and
-# no hit rate is shown until the scorer itself stops withholding one.
-SCORES_URL = "https://macrotilt.com/trade_idea_scores.json"
-
-def _load_scores():
-    local = os.path.join(os.path.dirname(__file__), "..", "public", "trade_idea_scores.json")
-    try:
-        return json.load(open(local, encoding="utf-8"))
-    except Exception:
-        pass
-    try:
-        req = urllib.request.Request(SCORES_URL, headers={"User-Agent": "macrotilt-brief"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return json.loads(r.read().decode())
-    except Exception as e:
-        print(f"WARN: trade_idea_scores unreachable: {e}", file=sys.stderr)
-        return {}
-
+# ---- shared formatters for the portfolio band --------------------------------
 def _pp(v, unit="%"):
     return None if v is None else f"{float(v):+.2f}{unit}"
 
@@ -965,64 +944,6 @@ def _mdy(iso):
         return datetime.date.fromisoformat(str(iso)[:10]).strftime("%b %-d")
     except Exception:
         return str(iso or "")
-
-def build_ideas(scores):
-    """The Macro Portfolio band: {open:[...], book:{...}, line:'...'}.
-
-    Joe, 2026-10-14: "We should just have open calls. And overall performance of
-    the Macro Book. Showing a running list of closed calls is stupid." So:
-    OPEN calls only, and ONE performance line for the whole book — the
-    equal-weight model portfolio the scorer already computes (summary.portfolio:
-    since-inception return vs the S&P over the same days). Closed calls live on
-    the scorecard page, not in the morning email."""
-    if not scores:
-        return None
-    summ = scores.get("summary") or {}
-    out_open = []
-    for sc in (scores.get("scores") or []):
-        if (sc.get("status") or "").lower() != "open":
-            continue
-        row = {
-            "trade": sc.get("trade_label") or sc.get("instrument") or sc.get("title", "")[:60],
-            "date": sc.get("date"),
-            "kind": sc.get("kind"),
-            # Calendar days, the same count the Scorecard prints under "Days
-            # held" (health sweep 2026-11-19: the email said "XLE 30d" — trading
-            # sessions — while the Scorecard said 41 days for the same call).
-            "held": sc.get("days_held") if sc.get("days_held") is not None else sc.get("sessions_held"),
-            "pnl": _pp(sc.get("mark") if sc.get("mark") is not None else sc.get("position_pct")),
-            "vs": None,
-            "bench": (sc.get("benchmark") or {}).get("label"),
-            "horizon": sc.get("horizon_months"),
-        }
-        bm = sc.get("benchmark") or {}
-        if bm.get("difference") is not None:
-            row["vs"] = f"{float(bm['difference']):+.2f}pp"
-        out_open.append(row)
-    out_open.sort(key=lambda r: r.get("date") or "", reverse=True)
-    pf = summ.get("portfolio") or {}
-    book = None
-    if pf.get("total_return_pct") is not None:
-        book = {
-            "since": pf.get("inception"),
-            "as_of": pf.get("as_of"),
-            "ret": _pp(pf.get("total_return_pct")),
-            "bench": pf.get("benchmark_label") or "S&P 500",
-            "bench_ret": _pp(pf.get("benchmark_total_pct")),
-            "excess": (f"{float(pf['excess_total_pct']):+.2f}pp"
-                       if pf.get("excess_total_pct") is not None else None),
-            "closed": pf.get("positions_closed"),
-        }
-    n_open = len(out_open)
-    if book:
-        # The band names its own mark date (LESSONS 9.33): the brief is written
-        # before the stock-price panel lands, so the book is often a session
-        # behind the snapshot above it, and must say so (2026-11-13).
-        line = (f"{book['ret']} since {_mdy(book['since'])} vs {book['bench']} "
-                f"{book['bench_ret']} · to {_mdy(book['as_of'])} close · {n_open} open")
-    else:
-        line = f"{n_open} open"
-    return {"open": out_open, "book": book, "as_of": scores.get("as_of"), "line": line}
 
 # ---- The Quality Trend Portfolio: the single-name paper book -------------------
 # Joe, 2026-10-14: "I want to add a section of the paper portfolio to show the
@@ -1491,35 +1412,6 @@ def _pnl_color(v):
     v = str(v or "")
     return UP if v.startswith("+") else DOWN if v.startswith("-") else MUTE
 
-def render_ideas_html(ideas):
-    """The Macro Portfolio: one book line, then the OPEN calls. No closed calls
-    (Joe, 2026-10-14) — those live on the scorecard page."""
-    if not ideas or not (ideas.get("open") or ideas.get("book")):
-        return ""
-    book = ideas.get("book") or {}
-    out = [_band("The Macro Portfolio", ideas.get("line", ""))]
-    out.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">')
-    if book:
-        bl = (f'Book since {_mdy(book.get("since"))}'
-              + (f' <span style="font-family:{SANS};font-size:11px;color:{MUTE}">vs {book.get("bench")} '
-                 f'{book.get("bench_ret")}</span>' if book.get("bench_ret") else ""))
-        out.append(_book_line_html(bl, book.get("ret") or "&#8212;", _pnl_color(book.get("ret"))))
-    for r in ideas.get("open", []):
-        vs = (f'<span style="font-family:{SANS};font-size:11px;color:{MUTE}"> vs '
-              f'{r.get("bench") or "benchmark"} {r["vs"]}</span>') if r.get("vs") else ""
-        held = f'{r["held"]}d' if r.get("held") is not None else ""
-        out.append(f'<tr><td style="font-family:{SANS};font-size:12px;color:{BODY};'
-                   f'padding:2px 6px 2px 0">{r["trade"]}{vs}</td>'
-                   f'<td align="right" style="font-family:{MONO};font-size:12px;font-weight:700;'
-                   f'color:{_pnl_color(r.get("pnl"))};padding:2px 8px 2px 0;white-space:nowrap">{r.get("pnl") or "&#8212;"}</td>'
-                   f'<td align="right" style="font-family:{SANS};font-size:11px;color:{MUTE};'
-                   f'padding:2px 0;white-space:nowrap">{held}</td></tr>')
-    out.append('</table>')
-    out.append(f'<div style="margin-top:5px;font-family:{SANS};font-size:10px;color:{MUTE}">'
-               f'Open calls, marked from the close that existed when each note published; '
-               f'book is equal-weight across open calls, price only, no costs. Closed calls and the full record at macrotilt.com.</div>')
-    return "".join(out)
-
 def render_qt_html(qt):
     """The Quality Trend Portfolio: the 20-name single-stock paper book."""
     if not qt or not qt.get("since"):
@@ -1552,7 +1444,6 @@ def render_email_html(b):
     if b.get("stance"):
         out.append(f'<div style="font-family:{SANS};font-size:13px;line-height:1.5;color:{BODY}">{b["stance"]}</div>')
     out.append(render_metrics_html(b.get("metrics") or [], b.get("recap_session")))
-    out.append(render_ideas_html(b.get("ideas")))
     out.append(render_qt_html(b.get("qt_book")))
     # numbered sections 1-3 (from sections[]), 4 News, 5 Implications, 6 Watch
     secs = b.get("sections", [])
@@ -1609,14 +1500,6 @@ def render_email_text(b):
         for r in g["rows"]:
             stale = f"  ({r['as_of']})" if r.get("as_of") else ""
             L.append(f"  {r['label']:<10} {r['level']:>11} {(r.get('chg') or '-'):>9}{stale}")
-    ideas = b.get("ideas")
-    if ideas and (ideas.get("open") or ideas.get("book")):
-        L.append("")
-        L.append(f"THE MACRO PORTFOLIO — {ideas.get('line','')}")
-        for r in ideas.get("open", []):
-            vs = f" vs {r.get('bench') or 'benchmark'} {r['vs']}" if r.get("vs") else ""
-            held = f"{r['held']}d" if r.get("held") is not None else ""
-            L.append(f"  {r['trade']}: {r.get('pnl') or '-'}{vs}  {held}")
     qt = b.get("qt_book")
     if qt and qt.get("since"):
         L.append("")
@@ -1736,7 +1619,7 @@ def attach_data_blocks(brief, today):
     (2026-08-19)"""
     recap_iso = prev_trading_day(datetime.date.fromisoformat(today)).isoformat()
     brief["metrics"] = build_metrics(_fetch_indicator_history(), recap_iso)
-    brief["ideas"] = build_ideas(_load_scores())
+    brief.pop("ideas", None)   # the Macro Portfolio band was retired 2026-12-08
     brief["qt_book"] = build_qt_book(_load_qt_nav())
     return brief
 
@@ -1862,10 +1745,9 @@ def prepare_file(path):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(brief, f, ensure_ascii=False, indent=2)
     _rows = sum(len(g["rows"]) for g in brief.get("metrics") or [])
-    _open = len((brief.get("ideas") or {}).get("open") or [])
     print(f"prepared OK — {today} · recap {brief['recap_session']} · "
           f"~{count_words(brief)} words · {_rows} snapshot rows · "
-          f"{_open} open calls · QT book {'ok' if brief.get('qt_book') else 'MISSING'} · {len(brief['sections'])} sections · "
+          f"QT book {'ok' if brief.get('qt_book') else 'MISSING'} · {len(brief['sections'])} sections · "
           f"{len(brief['news'])} news · {len(brief['movers'])} movers\n"
           f"headline: {brief['headline']}")
 

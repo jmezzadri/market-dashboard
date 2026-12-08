@@ -76,6 +76,12 @@ RETIRED_FEEDS = {
     # Workflow and hook deleted in the same change; the orphaned producer
     # script and stray TickerPage copy are the LESSONS 4.35 open item.
     "earnings_history",
+    # Trade Idea + Macro Scorecard retired 2026-12-08 (Joe): the Home tile, the
+    # /scorecard page, the manifest entries, both workflows and the four served
+    # files are gone; see killed_elements.json. These are the two health rows
+    # the feature owned.
+    "trade_ideas",
+    "thesis_reviews",
     # NOT retired, despite appearances (checked again 2026-08-26): the element
     # id equity-short_interest-daily belongs to a LIVE feed. Its ingest kept the
     # id from when it also pulled Unusual Whales daily short volume, but the UW

@@ -1,4 +1,4 @@
-/* IdeaChart — the chart a Trade Idea points at.
+/* IdeaChart — a declarative line chart (the release pop-up draws with it).
 
    A note's `charts[]` entries are DECLARATIVE: they name a series that already
    exists in public/indicator_history.json, a window, and a caption. Nothing is
@@ -32,7 +32,7 @@ function fmtVal(v, dec = 2) {
   return v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
 }
 // 2026-10-13 health sweep: units were always appended, so a "$" unit rendered
-// as "94$" on the home Trade Idea tile. Currency symbols go in front.
+// as "94$". Currency symbols go in front.
 const PREFIX_UNITS = new Set(['$', '€', '£', '¥']);
 function withUnit(text, unit) {
   const u = unit || '';

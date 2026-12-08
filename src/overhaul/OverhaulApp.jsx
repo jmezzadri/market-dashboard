@@ -74,7 +74,6 @@ import MacroPage from './pages/MacroPage';
 import MethodologyPage from './pages/MethodologyPage';
 import TickerPage from './pages/TickerPage';
 import DataFlowPage from './pages/DataFlowPage';
-import ScorecardPage from './pages/ScorecardPage';
 import WatchlistPage from './pages/WatchlistPage';
 import { AboutPage, TermsPage, PrivacyPage, DisclaimerPage, NotFoundPage } from './pages/StaticPages';
 // Real Admin · Bugs triage page. Restored 2026-06-01 — the same commit that
@@ -189,7 +188,7 @@ function SignInRoute() {
 // Who is behind it, as of 2026-08-17 (Joe): /admin/bugs, and nothing else.
 // 2026-11-11 (Joe): /watchlist too — the lists are saved to the sign-in.
 // /paper was the original tenant (2026-08-06, pending a performance review)
-// and is public again; /scorecard was gated for one commit and is public too.
+// and is public again.
 function RequireAuth({ children }) {
   const { session, loading } = useSession();
   if (loading) return null;
@@ -207,12 +206,12 @@ function RequireAuth({ children }) {
    "harmonize all pages" the same evening).
      editorial  Home, Methodology, the reference pages, sign-in, Bugs — the
                 newspaper paper, light or dark by the toggle.
-     terminal   Macro Landscape, Paper Portfolio, Macro Scorecard, Ticker,
-                Data — dense panels, light or dark by the same toggle.
+     terminal   Macro Landscape, Paper Portfolio, Watchlist, Ticker, Data —
+                dense panels, light or dark by the same toggle.
    The attribute goes on the shell AND on <html>, so the ground behind an
    overscrolled page is the skin's colour too; tokens.css repoints the older
    pages' palette under each attribute. */
-const TERMINAL_ROUTES = ['/macro', '/paper', '/scorecard', '/data', '/watchlist'];
+const TERMINAL_ROUTES = ['/macro', '/paper', '/data', '/watchlist'];
 function skinFor(pathname) {
   if (TERMINAL_ROUTES.includes(pathname) || pathname.startsWith('/ticker/')) return 'terminal';
   return 'editorial';
@@ -260,15 +259,10 @@ function Shell() {
                 2026-08-06 gate, which held the paper book back while its
                 performance was under review. */}
             <Route path="/paper" element={<PaperRoute />} />
-            {/* /scorecard is PUBLIC (Joe, 2026-08-17: "Public now is fine").
-                It was briefly gated on the theory that three calls is not a
-                track record. Publishing it instead puts the weight on the
-                marker rather than on the door: score_trade_ideas.py still
-                withholds a hit rate below 10 closed calls and says why, every
-                call is listed win or lose, and the stop is honoured. Those
-                rules matter MORE on a public page, not less — they are what
-                stop a short sample reading as a record. */}
-            <Route path="/scorecard" element={<ScorecardPage />} />
+            {/* /scorecard RETIRED 2026-12-08 (Joe). Redirect, not 404: the
+                page was public and in the top bar, so old links and bookmarks
+                still land somewhere real. */}
+            <Route path="/scorecard" element={<Navigate to="/" replace />} />
             {/* /watchlist (Joe, 2026-11-11): top bar, saved to the sign-in. */}
             <Route path="/watchlist" element={<RequireAuth><WatchlistPage /></RequireAuth>} />
             <Route path="/indicators" element={<LegacyIndicatorsRedirect />} />

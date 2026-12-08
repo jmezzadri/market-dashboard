@@ -49,20 +49,17 @@ const FORBIDDEN_BRANCHES = ["main", "master"];
 // 2026-08-19: repairing the MOVE hole meant waiting ~3h for the next
 // scheduled indicator pull to see whether the fix worked. A data fix you
 // cannot trigger is a data fix you cannot verify in the session that made it.
-// TRADE-IDEA-SCORECARD-DAILY was added the same way on 2026-08-17 (Joe: the
-// scorecard read "no close on or after 8/17" while the refresh had not run).
-// Both are read-then-write-a-data-file jobs that commit only if the file
-// changed; neither touches source, deploys, or money.
+// The indicator refresh is a read-then-write-a-data-file job that commits only
+// if the file changed; it touches no source, deploys nothing and moves no money.
 //
 // 2026-08-19 (health sweep): this Set had DRIFTED — the deployed function
-// carried TRADE-IDEA-SCORECARD-DAILY but the committed copy did not, because
-// 8/17 was hand-deployed and never committed. The next deploy from this repo
-// would have silently removed it. Deployed source and committed source are one
-// artifact: any hand-deploy is a bug until it is committed.
+// carried an entry the committed copy did not, because 8/17 was hand-deployed
+// and never committed. Deployed source and committed source are one artifact:
+// any hand-deploy is a bug until it is committed.
 const DISPATCHABLE = new Set([
   "DAILY-BRIEF-WRITER.yml", "BRIEF-FRESHNESS-SELFHEAL.yml", "BRIEF-EMAIL-SMOKE.yml",
   "ECON-CALENDAR-DAILY.yml",
-  "INDICATOR-REFRESH_7AM_WEEKDAYS.yml", "TRADE-IDEA-SCORECARD-DAILY.yml",
+  "INDICATOR-REFRESH_7AM_WEEKDAYS.yml",
   // 2026-08-31 (health sweep): both added so a sweep can REPAIR what it finds
   // instead of only reporting it. CFTC-COT-WEEKLY had been silently killed by
   // its job timeout three Saturdays running, leaving cross-asset positioning a

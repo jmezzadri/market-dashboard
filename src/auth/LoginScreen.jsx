@@ -480,8 +480,8 @@ export default function LoginScreen() {
             not. If you change what is behind sign-in, change this line in the
             same commit. As of 2026-10-08: the Bugs board, and nothing else. */}
         <p className="lg-note">
-          Only the Bugs board requires sign-in. The morning brief, trade ideas and their
-          scorecard, the macro dashboard, paper portfolio and methodology are all public.
+          Only the Bugs board requires sign-in. The morning brief, the macro dashboard,
+          paper portfolio and methodology are all public.
         </p>
       </div>
     </main>
