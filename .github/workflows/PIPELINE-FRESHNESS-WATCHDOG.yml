@@ -87,15 +87,12 @@ jobs:
           # 2026-08-24 alone). A watcher pointed at something deliberately
           # switched off is retired, not retried (LESSONS 0.10, 4.31).
           # Do not re-add unless the subscription is reinstated.
+          # ticker_events was REMOVED from this watchlist 2026-12-08 (health
+          # sweep) for the same reason: its producer pulled Unusual Whales,
+          # which lapsed 2026-08-12. The table has held zero rows since, so this
+          # watcher re-dispatched TICKER_EVENTS_3X_WEEKDAYS every weekday into a
+          # job that could only write nothing; that workflow is deleted too.
           PIPELINES = [
-              {
-                  "name":     "ticker_events",
-                  "table":    "ticker_events",
-                  "ts_col":   "event_ts",
-                  "sla_min":  90,
-                  "workflow": "TICKER_EVENTS_3X_WEEKDAYS.yml",
-                  "et_window": (10, 17),
-              },
               {
                   "name":     "massive-eod",
                   "table":    "prices_eod",

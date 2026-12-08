@@ -35,7 +35,7 @@ on:
       # Daily indicator + composite chain
       - INDICATOR-REFRESH_7AM_WEEKDAYS
       # Intraday scanner triplet
-      - TICKER_EVENTS_3X_WEEKDAYS
+      # - TICKER_EVENTS_3X_WEEKDAYS      removed 2026-12-08: deleted, its only source (Unusual Whales) lapsed 8/12
       # - UNIVERSE_SNAPSHOT_3X_WEEKDAYS   removed 2026-08-14: disabled, Unusual Whales lapsed 8/12
       # - SCAN_330PM_WEEKDAYS             removed 2026-08-18: no such workflow name (see below)
       # Weekly + quarterly research

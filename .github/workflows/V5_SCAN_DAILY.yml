@@ -27,7 +27,7 @@ on:
   workflow_dispatch:
     inputs:
       scan_date:
-        description: "YYYY-MM-DD; defaults to today (UTC)"
+        description: "YYYY-MM-DD; defaults to the last completed NYSE session"
         required: false
       limit:
         description: "Score only first N tickers (smoke test)"
@@ -57,27 +57,61 @@ jobs:
           pip install --upgrade pip
           pip install requests
 
+      - name: Resolve the session this scan scores
+        # 2026-12-08 health sweep: the scan used to stamp `date -u` — GitHub
+        # fires this 21:00/22:00 UTC schedule hours late (after midnight UTC
+        # every day since at least 2026-11-18), so Monday's scan was written as
+        # Tuesday before Tuesday opened, Friday's as a Saturday. The label is
+        # the last COMPLETED NYSE session in New York at run time.
+        id: session
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -n "${{ inputs.scan_date }}" ]; then SESSION="${{ inputs.scan_date }}"; else SESSION=$(python3 scripts/last_session_date.py); fi
+          echo "session=$SESSION" >> "$GITHUB_OUTPUT"
+          echo "Scoring session: $SESSION"
+          # Two schedule entries (EDT + EST) and GitHub's late fires mean the
+          # second one often arrives after the first already landed; it then
+          # re-ran the whole 3,000-name scan for nothing (and on 12-08 died on
+          # a database timeout). A scheduled fire whose session already has
+          # >= 1,000 rows is a no-op. Manual dispatch always runs.
+          SKIP=false
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            TOTAL=$(curl -s -I --max-time 20 --retry 2 \
+              -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
+              -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
+              -H "Prefer: count=exact" \
+              "$SUPABASE_URL/rest/v1/signal_intel_v5_daily?scan_date=eq.$SESSION&select=ticker&limit=1" \
+              | grep -i 'content-range' | awk -F'/' '{print $2}' | tr -d ' \r\n')
+            if [ -n "$TOTAL" ] && [ "$TOTAL" != "*" ] && [ "$TOTAL" -ge 1000 ]; then
+              echo "::notice::Session $SESSION already scored ($TOTAL rows) — nothing to do."
+              SKIP=true
+            fi
+          fi
+          echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
+
       - name: Run v5 composite scan
+        if: steps.session.outputs.skip != 'true'
         working-directory: trading-scanner
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
-          ARGS=""
-          if [ -n "${{ inputs.scan_date }}" ]; then ARGS="$ARGS --scan-date ${{ inputs.scan_date }}"; fi
+          ARGS="--scan-date ${{ steps.session.outputs.session }}"
           if [ -n "${{ inputs.limit }}" ];     then ARGS="$ARGS --limit ${{ inputs.limit }}"; fi
           if [ -n "${{ inputs.tickers }}" ];   then ARGS="$ARGS --tickers ${{ inputs.tickers }}"; fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           PYTHONPATH=. python3 run_v5_scanner.py $ARGS
 
-      - name: Surface row count for today
-        if: inputs.dry_run != 'true'
+      - name: Surface row count for the session
+        if: inputs.dry_run != 'true' && steps.session.outputs.skip != 'true'
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
-          TODAY=$(date -u +%F)
+          TODAY="${{ steps.session.outputs.session }}"
           curl -s -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
                   -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
                   -H "Prefer: count=exact" \
