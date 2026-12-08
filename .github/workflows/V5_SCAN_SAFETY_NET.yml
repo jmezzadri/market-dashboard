@@ -50,7 +50,9 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
-          TODAY=$(date -u +%F)
+          # The session this net checks is the last completed NYSE session,
+          # not the UTC calendar date (2026-12-08 sweep; see V5_SCAN_DAILY).
+          TODAY=$(python3 scripts/last_session_date.py)
           RESP=$(curl -s -I \
             -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
             -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
@@ -86,7 +88,7 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
-          TODAY=$(date -u +%F)
+          TODAY="${{ steps.check.outputs.today }}"
           curl -s -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
                   -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
                   -H "Prefer: count=exact" \
