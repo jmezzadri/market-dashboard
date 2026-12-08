@@ -58,3 +58,14 @@ transports are all below the 8th. Value sectors against growth sectors: 6th.
 | Regional banks after a 10-year surge / 5-year high in the 10-year | KRE vs S&P | -8.8% over 126 sessions, won 1 of 10; -7.3% over 63 after a 5-year high, 6 episodes | consistent with the withdrawn Oct 7 bank note; small sample, 2023 dominates |
 | Nasdaq after a 10-year surge | QQQ, 126 sessions, 1999-2026 | +11.8% vs +6.4%, 87% of 15 | **sample is the disinflation era** — the market back to 1962 did worse than baseline after the same signal (-0.6% vs +3.7%, 37 episodes; first half -6.0%). Out of regime for an oil shock |
 | Momentum factor with oil high | French momentum, 63 sessions, 1989-2026 | +4.3% vs +1.7%, 76% of 41, both halves | real; under the pace bar; no long-history vehicle |
+
+## Findings, 2026-12-08
+
+State of the market: semiconductors (2nd percentile) and technology (5th) sit at the bottom of
+their own six-month relative-return history; health care (99th) and biotech (99.9th) at the top.
+
+| theme | test | result | verdict |
+|---|---|---|---|
+| Banks vs the S&P after real yields jump while breakevens fall | 10-year TIPS yield +0.40 in 63 sessions with the 10-year breakeven -0.15; 126 sessions; cases 126 apart; 2008-2026 (`outside_research_challenge/real_yield_breakeven_banks_test.py`) | KBE trailed SPY in 6 of 7, average -10.8 points, median -8.2, against -1.4 from any start; KRE -9.1 and XLF -7.2 agree; holds at every threshold tried and in both halves; pair with a 10% stop +11.2% mean, +8.0% median | **real; the typical case is under the six-month bar and the Dec 8 entry was 100 sessions into the Jul 16 episode - drawn as the day's research chart, no note** |
+| Refiners after the diesel margin falls 40% in a quarter from above its 90th percentile | VLO, MPC, PSX, DINO, PBF; 63 sessions; 2007-2026 | VLO -8.6% against +5.9% (8 cases, lower in 5); every neighbour agrees; second half flat, and without the two 2020 cases the average is about zero | **fragile - it is 2020; not publishable** |
+| Gold miners after the same real-yield signal | GDX, 63 sessions | +10.1% against +3.3% (10 cases, 70%) at the main setting; +4.0% to +9.1% at the others | moves with the threshold - not publishable |

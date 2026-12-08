@@ -177,9 +177,21 @@
 "read": "full public post, through a summarising fetch",
 "processed": "2026-12-01",
 "published": "2026-11-30"
+},
+{
+"url": "https://macro-ops.com/the-fed-holds-the-keys/",
+"read": "full public post, through a summarising fetch",
+"processed": "2026-12-08",
+"published": "2026-12-07"
+},
+{
+"url": "https://macro-ops.com/vol-street-journal-episode-51/",
+"read": "public topic list only",
+"processed": "2026-12-08",
+"published": "2026-12-06"
 }
 ],
-"source": "Macro Ops — macro-ops.com/research/ — public pages only, never a member login",
+"source": "Macro Ops \u2014 macro-ops.com/research/ \u2014 public pages only, never a member login",
 "letters": [
 {
 "url": "https://go.pracap.com/hubfs/Quarterly Letters/2026/2026 Q3 Investor Letter - Approved.pdf",
@@ -187,8 +199,8 @@
 "source": "pracap.com",
 "processed": "2026-10-21",
 "published": "2026-10-21",
-"method_to_test": "exit a commodity-adjacent equity when its price reaches replacement cost (the refiner exit) — test on our refiner screen"
+"method_to_test": "exit a commodity-adjacent equity when its price reaches replacement cost (the refiner exit) \u2014 test on our refiner screen"
 }
 ],
-"last_checked": "2026-12-01"
+"last_checked": "2026-12-08"
 }

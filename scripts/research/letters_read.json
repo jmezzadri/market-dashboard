@@ -792,6 +792,150 @@
    "link": "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2026/11/Insight-186-Gas-Market-Winter-Outlook-2026-27.pdf",
    "read_on": "2026-12-04",
    "fed": "fact base for European gas storage; bears on the open natural gas call, nothing changed."
+  },
+  {
+   "sender": "The Daily Upside",
+   "received": "2026-12-07",
+   "subject": "Bad Santa Rally?",
+   "link": "gmail:1a250ae3dd2ff43e",
+   "read_on": "2026-12-08",
+   "fed": "consensus: fund managers cut their technology overweight from 37% to 12% in November; year-end rally calls."
+  },
+  {
+   "sender": "The Daily Upside",
+   "received": "2026-12-06",
+   "subject": "A New Man in Frankfurt",
+   "link": "gmail:1a24c1b4a86c604a",
+   "read_on": "2026-12-08",
+   "fed": "fact base: ECB succession, euro-zone inflation 3.7%."
+  },
+  {
+   "sender": "The Daily Upside",
+   "received": "2026-12-04",
+   "subject": "The Great Encryption Panic",
+   "link": "gmail:1a2412e9dee4bfac",
+   "read_on": "2026-12-08",
+   "fed": "fact base: bitcoin under $51,000; no candidate."
+  },
+  {
+   "sender": "Macro Ops (public post)",
+   "received": "2026-12-07",
+   "subject": "The Fed Holds the Keys",
+   "link": "https://macro-ops.com/the-fed-holds-the-keys/",
+   "read_on": "2026-12-08",
+   "fed": "dated positions (high cash; small longs in grid, gold miners, gas producers); systematic funds sold about $270bn in three months - challenge only."
+  },
+  {
+   "sender": "Macro Ops (public topic list)",
+   "received": "2026-12-06",
+   "subject": "Vol Street Journal, episode 51",
+   "link": "https://macro-ops.com/vol-street-journal-episode-51/",
+   "read_on": "2026-12-08",
+   "fed": "method queued: implied volatility under realized with a flat curve."
+  },
+  {
+   "sender": "Zero Hedge (Markets, public parts)",
+   "received": "2026-12-07",
+   "subject": "Week-ahead table; Oracle bonds; data-center spending cuts",
+   "link": "https://www.zerohedge.com/markets",
+   "read_on": "2026-12-08",
+   "fed": "consensus for the Dec 9 Fed and Dec 10 CPI; single junk bonds gapping inside a calm index - method queued."
+  },
+  {
+   "sender": "Wolf Street",
+   "received": "2026-12-04",
+   "subject": "November jobs report",
+   "link": "https://wolfstreet.com/",
+   "read_on": "2026-12-08",
+   "fed": "fact base: payrolls -6,000, six-month average 58,000."
+  },
+  {
+   "sender": "Wolf Street",
+   "received": "2026-12-03",
+   "subject": "The Fed balance sheet under Warsh",
+   "link": "https://wolfstreet.com/2026/12/03/warsh-promised-regime-change-at-the-fed-here-is-the-obese-balance-sheet-that-needs-a-regime-change/",
+   "read_on": "2026-12-08",
+   "fed": "fact base: bill purchases stopped mid-August; overnight rate above the lending-facility rate from Nov 25."
+  },
+  {
+   "sender": "Apollo Daily Spark",
+   "received": "2026-12-07",
+   "subject": "Dec 4-7 charts",
+   "link": "https://www.apollo.com/wealth/insights-news/insights/daily-spark",
+   "read_on": "2026-12-08",
+   "fed": "fact base only."
+  },
+  {
+   "sender": "Buyside Digest",
+   "received": "2026-12-07",
+   "subject": "Situational Awareness LP Q3 summary",
+   "link": "https://www.buysidedigest.com/letters",
+   "read_on": "2026-12-08",
+   "fed": "dated positions: removed all leverage, sold half its public longs - challenge only."
+  },
+  {
+   "sender": "S&P Dow Jones Indices",
+   "received": "2026-12-04",
+   "subject": "Cheniere and Roivant join the S&P 500",
+   "link": "https://press.spglobal.com/2026-12-04-Cheniere-Energy-and-Roivant-Sciences-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600",
+   "read_on": "2026-12-08",
+   "fed": "fact base: index changes effective Dec 21; no candidate (removal method used Dec 4)."
+  },
+  {
+   "sender": "ABN AMRO research (new source)",
+   "received": "2026-12-02",
+   "subject": "FOMC preview: December's hike should be the last",
+   "link": "https://www.abnamro.com/research/en/our-research/fomc-preview-decembers-hike-should-be-the-last",
+   "read_on": "2026-12-08",
+   "fed": "dissent from the priced path of two to three more hikes; fed the January-skip event candidate."
+  },
+  {
+   "sender": "RBC Capital Markets (new source)",
+   "received": "2026-12-01",
+   "subject": "2027 outlook for US equities",
+   "link": "https://www.rbccm.com/en/insights/2026/12/higher-ground-harder-climb-2027-outlook-for-us-equities",
+   "read_on": "2026-12-08",
+   "fed": "consensus: overweight financials and health care - the view the bank test challenges."
+  },
+  {
+   "sender": "Federal Reserve Bank of Boston (new source)",
+   "received": "2026-11-04",
+   "subject": "Bank loans to non-bank lenders",
+   "link": "https://www.bostonfed.org/news-and-events/news/2026/11/bank-loans-nbfi-private-equity-private-credit.aspx",
+   "read_on": "2026-12-08",
+   "fed": "fact base for the bank test: $1.7tn drawn, about 20% of the eight largest banks' loans."
+  },
+  {
+   "sender": "FDIC Quarterly Banking Profile, as reported (new source)",
+   "received": "2026-11-24",
+   "subject": "Q3 2026 profile",
+   "link": "https://www.americanbanker.com/news/bank-earnings-dip-as-unrealized-losses-rise-by-48-in-q3",
+   "read_on": "2026-12-08",
+   "fed": "fact base for the bank test: unrealized securities losses $486bn."
+  },
+  {
+   "sender": "Signal Ocean weekly tanker monitor (new source)",
+   "received": "2026-12-02",
+   "subject": "Week 48 tanker market monitor",
+   "link": "https://www.ajot.com/news/signal-weekly-tanker-market-monitor-2026-week-48",
+   "read_on": "2026-12-08",
+   "fed": "killed the tanker candidate: Gulf-China $1.06m a day but rates outside the Gulf far lower."
+  },
+  {
+   "sender": "Sprott (new source)",
+   "received": "2026-10-28",
+   "subject": "Uranium miners: a liquidity shock, not a broken thesis",
+   "link": "https://sprott.com/insights/uranium-miners-a-liquidity-shock-not-a-broken-thesis/",
+   "read_on": "2026-12-08",
+   "fed": "challenged by Cameco's own filing: 2027 realized price capped at $68-74; uranium candidate killed."
+  },
+  {
+   "sender": "Kpler blog (new source)",
+   "received": "2026-12-01",
+   "subject": "Gulf of Oman sets the pace for the VLCC market",
+   "link": "https://www.kpler.com/blog/gulf-of-oman-sets-the-pace-for-the-global-vlcc-market",
+   "read_on": "2026-12-08",
+   "fed": "fact base: about 40% of Middle East exports moved by shuttle and ship-to-ship transfer."
   }
  ]
 }
