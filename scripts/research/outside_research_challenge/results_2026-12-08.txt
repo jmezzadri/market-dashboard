@@ -1,0 +1,28 @@
+KBE real+0.40/be-0.15 hold 126 gap 126: n=7 mean -10.8 median -8.2 trailed 6/7 | any start mean -1.4 trailed 58%
+     [('2008-09-25', -27.0), ('2013-05-28', 5.9), ('2015-07-27', -12.9), ('2018-11-27', -8.2), ('2020-03-19', -24.4), ('2022-01-26', -7.3), ('2022-09-01', -1.4)]  open: ['2026-07-16']
+KBE real+0.40/be-0.15 hold 63 gap 63: n=10 mean -4.8 median -5.3 trailed 8/10 | any start mean -0.8 trailed 55%
+KRE real+0.40/be-0.15 hold 126 gap 126: n=7 mean -9.1 median -10.7 trailed 6/7 | any start mean -1.9 trailed 59%
+     [('2008-09-25', -14.9), ('2013-05-28', 10.4), ('2015-07-27', -11.2), ('2018-11-27', -10.7), ('2020-03-19', -24.8), ('2022-01-26', -6.5), ('2022-09-01', -5.7)]  open: ['2026-07-16']
+KRE real+0.40/be-0.15 hold 63 gap 63: n=10 mean -3.4 median -1.5 trailed 8/10 | any start mean -1.0 trailed 57%
+XLF real+0.40/be-0.15 hold 126 gap 126: n=7 mean -7.2 median -7.0 trailed 6/7 | any start mean -0.4 trailed 55%
+     [('2008-09-25', -23.7), ('2013-05-28', -0.9), ('2015-07-27', -7.0), ('2018-11-27', -4.6), ('2020-03-19', -13.5), ('2022-01-26', -7.5), ('2022-09-01', 6.6)]  open: ['2026-07-16']
+XLF real+0.40/be-0.15 hold 63 gap 63: n=10 mean -3.9 median -3.8 trailed 8/10 | any start mean -0.3 trailed 54%
+KBE real+0.40/be-0.15 hold 126 gap 63: n=9 mean -12.2 median -8.2 trailed 8/9 | any start mean -1.4 trailed 58%
+     [('2008-09-25', -27.0), ('2013-05-28', 5.9), ('2015-07-27', -12.9), ('2018-11-27', -8.2), ('2020-03-19', -24.4), ('2022-01-26', -7.3), ('2022-06-07', -1.4), ('2022-09-07', -8.1), ('2022-12-06', -26.8)]  open: ['2026-07-16', '2026-11-20']
+KBE real+0.30/be-0.10 hold 126 gap 126: n=10 mean -4.5 median -5.1 trailed 7/10 | any start mean -1.6 trailed 58%
+KBE real+0.35/be-0.15 hold 126 gap 126: n=7 mean -9.1 median -8.2 trailed 5/7 | any start mean -1.5 trailed 58%
+KBE real+0.40/be-0.10 hold 126 gap 126: n=9 mean -6.1 median -7.3 trailed 7/9 | any start mean -1.6 trailed 58%
+KBE real+0.40/be-0.20 hold 126 gap 126: n=5 mean -10.8 median -7.3 trailed 4/5 | any start mean -1.4 trailed 58%
+KBE real+0.45/be-0.15 hold 126 gap 126: n=6 mean -11.2 median -10.1 trailed 5/6 | any start mean -1.4 trailed 58%
+KBE real+0.50/be-0.15 hold 126 gap 126: n=4 mean -7.1 median -3.5 trailed 3/4 | any start mean -1.4 trailed 58%
+KBE real+0.40/be-0.00 hold 126 gap 126: n=11 mean -9.5 median -8.2 trailed 8/11 | any start mean -2.1 trailed 60%
+KBE real+0.00/be-0.20 hold 126 gap 126: n=13 mean -4.9 median -4.6 trailed 9/13 | any start mean -2.5 trailed 61%
+KBE real+0.40/be-0.15 hold 126 gap 126: n=7 mean -10.8 median -8.2 trailed 6/7 | any start mean -1.4 trailed 58%
+pair short KBE / long SPY, stop 6%: hit 2/7 mean +10.5 median +8.0 won 5/7
+pair short KBE / long SPY, stop 8%: hit 2/7 mean +10.1 median +8.0 won 5/7
+pair short KBE / long SPY, stop 10%: hit 1/7 mean +11.2 median +8.0 won 6/7
+pair short KBE / long SPY, stop 12%: hit 0/7 mean +11.9 median +8.0 won 6/7
+entry 0 sessions late (ratio basis): mean -11.9 median -8.0
+entry 5 sessions late (ratio basis): mean -14.2 median -12.9
+entry 12 sessions late (ratio basis): mean -10.9 median -7.1
+entry 21 sessions late (ratio basis): mean -12.9 median -6.8

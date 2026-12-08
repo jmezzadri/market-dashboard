@@ -19,6 +19,76 @@ Procedure: `PLAYBOOK.md`. Posts already read: `processed_posts.json`.
 
 ---
 
+## 2026-12-08 - the street is overweight banks for 2027; the bond market's own signal says banks trail
+
+Two public posts since Dec 1 (Dec 6, topic list only; Dec 7, read through a
+summarising fetch), three newsletter issues, two bank research pieces and a
+dozen web sources read for the consensus (`letters_read.json`). Nothing new
+from Praetorian or Greenhaven Road. The two public posts of Nov 13-14 are
+still unread.
+
+**What their work does that ours does not.** The Dec 7 post sits mostly in
+cash and waits for the Fed, on the view that the policy rate, not earnings,
+decides the next leg; the bank and broker outlooks read the same quarter the
+other way - bank fundamentals intact, net interest income rising, financials
+an overweight for 2027 - and explain the 11% fall in bank stocks as rates
+being "traded as sell financials". Neither side measures the state of the
+bond market itself. We had sector tests after a jump in the 10-year yield
+(Oct 9) but had never split that jump into its two parts: real yield and
+inflation expectations.
+
+**The question that puts to us.** When the 10-year real yield jumps while the
+10-year breakeven falls - tighter money that the market reads as slower
+growth, which is this quarter (+0.47 and -0.23) - do banks beat the index, as
+the overweight calls need, or trail it?
+
+**The test.** `real_yield_breakeven_banks_test.py`, output
+`results_2026-12-08.txt`. Signal: real yield up 0.40 or more over 63 sessions
+with the breakeven down 0.15 or more; cases 126 sessions apart (7 complete,
+2008-2022; an eighth began Jul 16, 2026 and fired again Nov 20); KBE minus SPY
+over 126 and 63 sessions against every start; KRE and XLF as neighbours;
+eight threshold pairs; the pair replayed with stops of 6% to 12%; entries
+5 to 21 sessions late.
+
+**The result.** Banks trail. KBE lagged SPY over the next six months in 6 of
+7 cases, average -10.8 points, median -8.2, against -1.4 from any start (KRE
+-9.1, XLF -7.2, each 6 of 7; three months: 8 of 10, -4.8). Negative and below
+baseline at every threshold tried and in both halves; late entry costs
+little. The pair with a 10% stop: +11.2% average, +8.0% median, stop hit once.
+The one miss is the 2013 taper. The average needs 2008 (-27): without it,
+about -8. In the open case banks are already 10.9 points behind after 100
+sessions.
+
+**What changed in MacroTilt.** (1) No note: the typical case is 8 points
+against a 10-point bar for six months, and the Dec 8 entry is 100 sessions
+into the Jul 16 episode; only the 2022 cycle tests a second entry inside one
+episode. Drawn as the day's research chart. (2) Any long-banks candidate
+while this state holds must answer this test in its `other_side`. (3) The same signal lifted gold miners
+(+10.1% over three months against +3.3%, 10 cases) but the size moves with
+the threshold - not usable yet. (4) Also killed today, for the record: crude
+tanker owners into February results (consensus already equals what company
+bookings imply), Cameco (its own price table caps 2027 realized prices near
+$70 whatever spot does), refiners after a 40% fall in the diesel margin (the
+result is the two 2020 cases).
+
+### Not yet tested - carried to the next read
+
+- Implied volatility minus 21-day realized below -10 with the front of the
+  curve flat (first two months within half a point): S&P 500 over the next
+  5, 10 and 21 sessions against any start. (from the Dec 6 topic list;
+  replaces the Nov 29 version)
+- Single junk bonds gapping inside a calm index: share of a high-yield fund's
+  largest holdings down more than 3% in a week while the index spread's
+  60-session range is in its lowest tenth - what follows for HYG and the
+  S&P 500 over 20 and 60 sessions? (from the Dec 6-7 web read)
+- Silver with speculators at a three-year low and Shanghai 10% over Western
+  spot: needs the full CFTC record for silver added to `fetch_cot.py`.
+- Banks after the real-yield signal, entered at a SECOND firing inside one
+  episode: does a 63-session spacing hold outside 2022 once more cases exist?
+- Everything still listed under 2026-12-01 below is carried unchanged.
+
+---
+
 ## 2026-12-01 — back at the 200-day from below after a 10% correction: a place to sell, to buy, or neither? And a copper rebound that turned out to be a dollar call
 
 Two public posts since Nov 24 (Nov 28 and Nov 30, read through a summarising

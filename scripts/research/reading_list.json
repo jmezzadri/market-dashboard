@@ -179,6 +179,42 @@
    "cadence": "several a month",
    "read_full": true,
    "added": "2026-12-04, found by the run"
+  },
+  {
+   "name": "Signal Ocean weekly tanker market monitor",
+   "what": "tanker rates by route, fleet positions and vessel values",
+   "senders": [
+    "ajot.com (search 'Signal weekly tanker market monitor')"
+   ],
+   "arrives": "public web at ajot.com (search 'Signal weekly tanker market monitor') (not email): dated posts only",
+   "direct_pdf": null,
+   "cadence": "weekly",
+   "read_full": true,
+   "added": "2026-12-08, found by the run"
+  },
+  {
+   "name": "FDIC Quarterly Banking Profile and Federal Reserve Bank research notes",
+   "what": "bank unrealized losses, margins, charge-offs and lending to non-bank lenders",
+   "senders": [
+    "fdic.gov/quarterly-banking-profile and bostonfed.org"
+   ],
+   "arrives": "public web at fdic.gov/quarterly-banking-profile and bostonfed.org (not email): dated posts only",
+   "direct_pdf": null,
+   "cadence": "quarterly; notes irregular",
+   "read_full": true,
+   "added": "2026-12-08, found by the run"
+  },
+  {
+   "name": "Bank and broker meeting previews and yearly outlooks (ABN AMRO, RBC, BBH)",
+   "what": "what is priced for each central-bank meeting and the consensus sector calls",
+   "senders": [
+    "abnamro.com/research, rbccm.com/en/insights, bbh.com (Drivers for the Week)"
+   ],
+   "arrives": "public web at abnamro.com/research, rbccm.com/en/insights, bbh.com (Drivers for the Week) (not email): dated posts only",
+   "direct_pdf": null,
+   "cadence": "weekly and before each meeting",
+   "read_full": true,
+   "added": "2026-12-08, found by the run"
   }
  ]
 }
