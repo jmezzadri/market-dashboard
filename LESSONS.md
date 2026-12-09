@@ -1558,6 +1558,16 @@ They are not the same series and they are nowhere near each other:
 
 **Applies to:** Lead Developer, every futures feed and the weekday sweep.
 
+### 4.64 (2026-12-09, health sweep) — A splice guard that needs an exact match fails in the delivery month; when nothing confirms the newest bar, leave it out
+
+**What happened:** The evening-tape value check (4.63 rule 2) compared every evening's 22:15Z `indicator_history.json` with the next morning's for the same date. Wheat was wrong on the evenings of Dec 4 (583.00 against a 557.50 settlement) and Dec 8 (580.75 against 553.25): the tape and Macro showed wheat up about 5% all evening on days it barely moved. `futures_splice_fix()` (4.63) was running, and fixed silver, copper and corn the same evening, but did nothing for wheat. December wheat is in its delivery month: its own daily "close" on Yahoo is the last thin trade (ZWZ26 Dec 7: 553.25), not the settlement the continuous history carries (552.75). That one-tick gap is more than the 0.05% exact-match tolerance, so no contract was recognised as "the one the history is made of", and the March bar went through untouched. The December contract's own Dec 8 bar (561.75, a trade from the overnight session) would have been wrong too.
+
+**Fix:** after the exact-match pass, `futures_splice_fix()` looks for a listed contract whose own newest bar equals the continuous series' newest bar while its previous bar is more than 0.2% away from the stored history. That is a positive sign the newest point is a different contract spliced onto the history; with nothing to correct it from, the point is left out for that pass, so the tile shows the prior session (named by its date) until the overnight pass stores the settlement. Selftest case added (Dec 8 wheat).
+
+**Rule:** (1) A guard keyed on an exact match needs a branch for "no match": decide what is shown when the guard cannot confirm anything, and prefer the previous session, labelled, over a number that may be a different contract. (2) A delivery-month contract's own bars are not settlements; never use them as a correction.
+
+**Applies to:** Lead Developer — every continuous-futures feed and the weekday sweep's evening-tape value check.
+
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 
 **What happened:** Joe received 7–8 paper-trading emails in one day instead of 2: the morning workflow deliberately fires every 30 minutes as insurance against late scheduling, and order submission was rerun-safe — but every fire re-sent its email.
