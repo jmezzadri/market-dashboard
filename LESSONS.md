@@ -3072,6 +3072,16 @@ He was right twice over. I fixed the collision he pointed at and never scrolled 
 
 **Rule:** (1) Any producer that writes "one row per session" derives the session from the exchange calendar in New York time, never from `date -u` or `now()`. A cron line is a wish, not a clock: GitHub has fired these schedules up to fourteen hours late. (2) Every job with two schedule entries (EDT and EST, or a backup) checks whether its output already landed before it does the work. (3) When a vendor is cut off, retire every part that touches it in one change: the job, its health row, its failure alert and anything that re-dispatches it. Retiring only the health row leaves a job that runs every day, writes nothing and eventually goes red.
 
+### 9.49 (2026-12-09, health sweep) — 9.48 again, on the paper book: a late "after-close" job that takes the clock's date files a row for a session that has not opened
+
+**What happened:** At 6 AM on Wed Dec 9 /paper read "PRE-MARKET PRICES · 12:36 AM ET", 71 daily marks, and a Day column of SPY −0.53%, QQQ −1.07% beside a market tape showing Tuesday's S&P +0.48%. QT-EOD-DAILY's 21:10 UTC GitHub schedule had started at 05:36 UTC (it started at 02:51Z on Dec 5 and 07:04Z on Dec 8 too). `eod.py` takes the New York calendar date as the session, so after midnight it filed an "after-close" snapshot for Wednesday — a session that had not opened — from overnight marks, and the risk step filed a Wednesday risk row from it ("off peak −0.36%"). The 21:40 UTC pg_cron run overwrote each such row the next evening, so every morning the page carried a fake row and every evening it looked right. The same late start in QT-BRAKE-DAILY filed brake readings under the runner's UTC date: Friday's MOVE reading as Saturday Dec 5, and one MOVE close as two "consecutive" days whenever the on-time pg_cron run and a late GitHub run fell either side of midnight UTC. The brake sells the whole book after two consecutive readings above 0.95, so one stressed MOVE print could have tripped it.
+
+**Fix:** `eod.py` takes no after-close snapshot before 16:00 New York (the session's row belongs to the 10-minute live sync; the previous close was already taken that evening). `brake.py` dates a reading by the MOVE close it reads, so a second run on the same close finds its row and does nothing new. Migration 20261209 removes the two pre-open Dec 9 rows. Older brake rows keep their labels.
+
+**Rule:** 9.48 rule 1 applies to every job that writes "one row per session", including snapshot jobs that read a live account: the row is dated by the session the data describes, and a run that cannot see that session's data (before the close, or long after it) writes nothing. Grep for `date.today()`, `datetime.now(...).date()` and `date -u` in every scheduled job, not only the one that broke.
+
+**Applies to:** Lead Developer — QT-EOD, QT-BRAKE and every scheduled writer.
+
 # 10 · THE PUBLISHED BOOK — trade ideas & notes
 
 ### 9.43 (2026-11-27, health sweep) — A column label is a claim about every row; a fix for one surface is checked on its siblings

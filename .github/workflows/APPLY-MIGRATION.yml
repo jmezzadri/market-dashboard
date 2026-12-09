@@ -12,10 +12,10 @@ on:
   push:
     branches: [main]
     paths:
-      # 2026-12-03 (health sweep, LESSONS 4.62): drop the VAL placeholder bar
-      # and grade the splits health row like its siblings. Idempotent.
-      # The 2026-11-30 file this pointed at is applied.
-      - 'supabase/migrations/20261203_val_placeholder_bar_and_splits_row.sql'
+      # 2026-12-09 (health sweep, LESSONS 9.49): drop the Quality Trend
+      # rows a late QT-EOD run filed for the unopened Dec 9 session.
+      # Idempotent. The 2026-12-03 file this pointed at is applied.
+      - 'supabase/migrations/20261209_qt_preopen_rows.sql'
   workflow_dispatch:
     inputs:
       filename:
@@ -32,7 +32,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          MIGRATION_FILENAME: ${{ inputs.filename || '20261203_val_placeholder_bar_and_splits_row.sql' }}
+          MIGRATION_FILENAME: ${{ inputs.filename || '20261209_qt_preopen_rows.sql' }}
         run: |
           python3 - <<'PY'
           import os, json, urllib.request, pathlib, sys
