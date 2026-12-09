@@ -18,6 +18,7 @@
 // eod-backfill-history function to extend the series (Yahoo, seam-checked,
 // older rows only) and refetches — one-time per ticker, no-op once deep.
 
+import retryRead from "../lib/retryRead";
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 
@@ -69,7 +70,7 @@ export default function useTickerEodHistory(ticker, maxRows = 8000) {
             .reverse(); // ascending by date
         };
 
-        let rows = await fetchAll();
+        let rows = await retryRead(fetchAll);
         if (cancelled) return;
 
         // Deep-history self-heal: shallow series → server-side backfill
@@ -83,7 +84,7 @@ export default function useTickerEodHistory(ticker, maxRows = 8000) {
           if (earliest && Date.now() - Date.parse(earliest) < DEEP_MS && !sessionStorage.getItem(seenKey)) {
             sessionStorage.setItem(seenKey, "1");
             const { data: bf } = await supabase.functions.invoke("eod-backfill-history", { body: { ticker: upper } });
-            if (!cancelled && bf?.inserted > 0) rows = await fetchAll();
+            if (!cancelled && bf?.inserted > 0) rows = await retryRead(fetchAll);
           }
         } catch { /* chart still renders with what we have */ }
         if (cancelled) return;

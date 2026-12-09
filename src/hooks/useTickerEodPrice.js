@@ -38,6 +38,7 @@
 //   LIMIT 1 (and LIMIT 1 OFFSET 1). Indexed on (ticker, trade_date).
 //   Under 50 ms in practice. Same-day self-heal adds ~1s but only when
 //   the row is actually stale.
+import retryRead from "../lib/retryRead";
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import { latestTradingSessionDate } from "../lib/freshnessClock";
@@ -118,7 +119,7 @@ export default function useTickerEodPrice(ticker) {
 
     (async () => {
       try {
-        let result = await readPricesEod();
+        let result = await retryRead(readPricesEod);
         if (cancelled) return;
 
         const sessionDate = latestSessionETDate();
@@ -143,7 +144,7 @@ export default function useTickerEodPrice(ticker) {
           }
           if (cancelled) return;
           try {
-            const fresh = await readPricesEod();
+            const fresh = await retryRead(readPricesEod);
             if (cancelled) return;
             commit(fresh);
           } catch (_) {
