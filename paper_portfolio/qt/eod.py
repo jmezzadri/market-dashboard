@@ -84,6 +84,22 @@ def _existing_after_close(day: str) -> str | None:
 
 def snapshot() -> dict | None:
     day = _today_et()
+    # 2026-12-09 (health sweep): an AFTER-CLOSE snapshot is only taken after
+    # the close. GitHub starts this job's 21:10 UTC schedule hours late — at
+    # 02:51Z, 07:04Z and 05:36Z on Dec 5, 8 and 9 — and after midnight New
+    # York the "today" above is the NEXT session, which has not opened. Each
+    # late run filed a row for that unopened session (Dec 9 at 12:36 AM ET),
+    # with overnight marks: /paper then read "pre-market prices · 12:36 AM"
+    # and a Day column of SPY -0.53% / QQQ -1.07% (overnight trading) beside a
+    # market tape showing Tuesday's +0.48% close. Before 16:00 New York the
+    # session's row belongs to the 10-minute live sync (qt-live-sync); the
+    # previous session's close was taken by the 21:40 UTC pg_cron run, and
+    # marks read now could not retake it. So a run before the close does
+    # nothing.
+    if datetime.now(ET).strftime("%H:%M") < "16:00":
+        print(f"snapshot: {datetime.now(ET):%a %H:%M} ET is before the {day} close — "
+              f"no after-close snapshot to take (the previous close was taken that evening)", flush=True)
+        return None
     if not is_trading_day(day):
         print(f"snapshot {day}: not a trading session (holiday/weekend) — "
               f"no row written; qt_nav_daily is one row per TRADING day", flush=True)

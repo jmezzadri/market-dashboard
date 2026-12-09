@@ -112,8 +112,6 @@ def fetch_move():
 
 # ── the daily evaluation ────────────────────────────────────────────────────
 def run(dry_run=False):
-    today = date.today().isoformat()
-
     # Identity check before anything else.
     expected = _sb_get("ops_secrets?name=eq.alpaca_paper_account&select=value")
     expected = expected[0]["value"] if expected else None
@@ -122,6 +120,16 @@ def run(dry_run=False):
         raise SystemExit(f"REFUSING to act: account {acct.get('account_number')} != expected {expected}")
 
     values, as_of = fetch_move()
+    # 2026-12-09 (health sweep): a reading is dated by the MOVE close it reads,
+    # never by the runner's UTC clock. GitHub starts this job hours late (after
+    # midnight UTC on Dec 5, 8 and 9), so `date.today()` filed Friday's reading
+    # under a Saturday and Monday's under Tuesday — and the 21:55 UTC pg_cron
+    # run plus a late GitHub run after midnight recorded ONE MOVE close as TWO
+    # consecutive days. The brake turns on after two consecutive readings
+    # above 0.95, so a single stressed MOVE print would have sold the whole
+    # book. Keyed on the MOVE date, a second run on the same close finds its
+    # row already written and does nothing new.
+    today = str(as_of)[:10]
     reading = stress(values)
     prev = _sb_get("qt_brake_state?select=d,composite,stress_on&order=d.desc&limit=1")
     was_on = bool(prev[0]["stress_on"]) if prev else False
