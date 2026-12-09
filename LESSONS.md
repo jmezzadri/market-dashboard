@@ -3082,6 +3082,14 @@ He was right twice over. I fixed the collision he pointed at and never scrolled 
 
 **Applies to:** Lead Developer — QT-EOD, QT-BRAKE and every scheduled writer.
 
+### 9.50 (2026-12-09, health sweep) — One aborted read is not "no price": retry before printing a dash
+
+**What happened:** On one of six signed-in renders of /ticker/AAPL (1560px, light) the header printed "—" for the price, the day move, the 52-week range, the previous close and the chart header, while the pre-market quote, the day range and the volume beside them were filled in. The same page at five other sizes, and 36 later loads, showed $354.05. Every signed-in load logs supabase-js's warning that its auth lock "was not released within 5000ms"; the next request then steals the lock and the request holding it is aborted ("Lock broken by another request with the 'steal' option" was caught on another render in the same sweep). `useTickerEodPrice` and `useTickerEodHistory` treated one failed read as final, so a stock with a good close on file read as having none until the visitor reloaded.
+
+**Fix:** `src/lib/retryRead.js` runs a read up to three times (pauses of 0.7s and 1.8s); both hooks use it for every `prices_eod` read. Checked on the build by aborting the first two AAPL `prices_eod` requests: the page filled in at 1440 light and 390 dark.
+
+**Rule:** (1) A read that can fail on something transient (a lock, a timeout, a dropped connection) is retried before the page shows a number as missing. (2) The sweep compares the same page across all its renders: one render out of six with dashes is a fault, not noise. Open: the orphaned auth lock itself (something holds it for 5 seconds on every signed-in load) is not yet traced.
+
 # 10 · THE PUBLISHED BOOK — trade ideas & notes
 
 ### 9.43 (2026-11-27, health sweep) — A column label is a claim about every row; a fix for one surface is checked on its siblings
