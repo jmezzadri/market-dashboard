@@ -1,32 +1,32 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "edition": "close",
   "label": "Market Close",
-  "written_at": "2026-12-08T18:42:44-05:00",
-  "headline": "S&P 500 +0.5%, Nasdaq 100 +0.9%, SOX -0.7%, VIX 21.83, AeroVironment +14% after hours",
-  "stance": "Software led a rebound after two down days, while chips and small caps fell. Treasuries flat after a strong 10y auction, a day before the Fed.",
+  "written_at": "2026-12-09T18:43:10-05:00",
+  "headline": "Fed hikes to 4.00%-4.25%, 2027 dot 4.6%, SOX +3.3%, S&P 500 flat, Broadcom +4.3% after hours",
+  "stance": "Fed hiked 25bp and its median dot shows two more hikes in 2027. Stocks fell after the press conference, then closed flat as chips rose.",
   "trigger": null,
   "scorecard": [
     {
-      "call": "Morning: S&P 500 and Nasdaq 100 futures higher after two down days.",
-      "actual": "Right. Nasdaq 100 +0.9% and S&P 500 +0.5% at the close."
+      "call": "Morning: 25bp hike to 4.00%-4.25%, statement seen 11-1 with Waller dissenting for 50bp.",
+      "actual": "Hike right, vote wrong. Fed hiked 25bp by a 12-0 vote, no dissent (2:00 PM)."
     },
     {
-      "call": "Morning: Brent below $90 overnight.",
-      "actual": "Reversed. Brent $90.75 at the close, back above $90."
+      "call": "Morning: S&P 500 futures -0.6%, Nasdaq futures -1.1% overnight.",
+      "actual": "Reversed. S&P 500 flat and Nasdaq 100 +0.6% at the close."
     },
     {
-      "call": "Morning: trade balance at 8:30.",
-      "actual": "October deficit $120.3bn vs $119.4bn expected (8:30 AM)."
+      "call": "Midday: Treasuries rallied after the weakest existing home sales since 2010.",
+      "actual": "Held after the hike. 10y 4.94% at 3:00 PM, down 7bp from Tuesday."
     }
   ],
   "sections": [
     {
       "title": "Macro & Rates",
       "bullets": [
-        "10y auction stopped through by 0.9bp at 4.977%, bid-to-cover 2.64 (1:07 PM).",
-        "November budget deficit $184bn vs $173bn a year earlier. Net interest +24% (2:11 PM).",
-        "WTI settled $82.29, +0.9% (2:52 PM). API crude stocks +2.2M barrels (6:30 PM)."
+        "Fed hiked 25bp to 4.00%-4.25%, 12-0 (2:00 PM). Median 2027 dot 4.6%, up from 4.1% in September (2:05 PM).",
+        "Futures price a 75% chance of a January hike after the press conference (3:30 PM). Dollar up against all majors (2:40 PM).",
+        "Houthi projectile hit Riyadh's Kingdom Tower, 13 wounded (1:30 PM). US asking oil traders to move more Gulf crude (6:00 PM)."
       ],
       "positioning": null,
       "single_name": null
@@ -34,8 +34,9 @@
     {
       "title": "Equity Markets",
       "bullets": [
-        "Software and cybersecurity led the rebound (4:32 PM). SOX -0.7% and Russell 2000 -0.3% at the close.",
-        "S&P 500 futures -0.3% after hours (6:32 PM)."
+        "S&P 500 fell after the press conference, then recovered in the last hour to close flat (4:04 PM).",
+        "SOX +3.3% and Russell 2000 +0.7% at the close. Large software stocks fell 4% or more.",
+        "S&P 500 futures +0.3% at 6:32 PM."
       ],
       "positioning": null,
       "single_name": null
@@ -49,38 +50,34 @@
   ],
   "items": [
     {
-      "head": "AeroVironment +14.2% after hours",
-      "body": "Record Q2 revenue and backlog, beat estimates (4:43 PM). Shares +14.2% at 6:41 PM."
+      "head": "Broadcom +4.3% after hours",
+      "body": "Q4 revenue $35.4bn, up 97% (4:15 PM). AI chip sales $22bn; guides $26bn next quarter (4:27 PM). Shares +4.3% at 6:42 PM."
     },
     {
-      "head": "Synopsys +6.1% after hours",
-      "body": "Record Q4 revenue $2.612bn; Q1 guidance above estimates (5:10 PM). Shares +6.1% at 6:41 PM."
+      "head": "Adobe -5.5% after hours",
+      "body": "Weak revenue outlook (4:55 PM). Shares -5.7% in the regular session, then -5.5% at 6:42 PM."
     },
     {
-      "head": "Lululemon -7.0% after hours",
-      "body": "Exiting footwear and trimmed its full-year forecast on softer Cyber Five sales (5:00 PM). Shares -7.0% at 6:41 PM."
-    },
-    {
-      "head": "S&P reviewing Nvidia's AA credit rating",
-      "body": "Review tied to governance scrutiny of Jensen Huang (5:56 PM). Shares closed -0.8%."
+      "head": "Nvidia +2.8% after hours",
+      "body": "Filed its delayed 10-Q; discloses SEC, DOJ and Commerce probes (6:40 PM). Shares +2.8% at 6:42 PM."
     }
   ],
   "watch": [
     {
-      "head": "RBNZ decision, tonight",
-      "body": "Hike to 3% about 85% priced (4:11 PM)."
+      "head": "CPI, Dec 10, 8:30",
+      "body": "November consumer prices; headline expected -0.1% (4:38 PM). Weekly jobless claims at the same time."
     },
     {
-      "head": "FOMC, Dec 9, 2:00",
-      "body": "25bp hike to 4.00-4.25% fully priced; 7% chance of 50bp (3:34 PM). Press conference 2:30."
+      "head": "WASDE, Dec 10, 12:00",
+      "body": "USDA monthly grain and oilseed balance sheets."
     },
     {
-      "head": "Nvidia 10-Q deadline, Dec 9",
-      "body": "Extended filing deadline falls on Fed day."
+      "head": "Costco earnings, Dec 10",
+      "body": "Options price a $14.8bn move in market value after the report (4:50 PM)."
     },
     {
-      "head": "Broadcom earnings, Dec 9",
-      "body": "Options price a move worth about $159bn in market value (3:32 PM)."
+      "head": "Government funding lapses Friday, Dec 11",
+      "body": "House advanced a stopgap; the Senate is weighing a rival bill (5:01 PM)."
     }
   ]
 }
