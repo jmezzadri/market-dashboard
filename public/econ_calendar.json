@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-08T21:29:46Z",
+  "generated_at": "2026-12-09T01:17:25Z",
   "window": {
-    "from": "2026-12-01",
-    "to": "2027-02-16"
+    "from": "2026-12-02",
+    "to": "2027-02-17"
   },
   "counts": {
     "total": 59,
-    "tier1": 21
+    "tier1": 22
   },
   "sources": [
     "FRED release calendar (api.stlouisfed.org) \u2014 BLS, BEA, Census and Federal Reserve releases",
@@ -30,43 +30,11 @@
     "Consensus expectations are not shown \u2014 there is no free source for them (June 2026 decision: no paid vendor)."
   ],
   "problems": [
-    "NASS calendar parsed to zero rows across the window",
-    "WASDE page fetch failed: HTTP Error 403: Forbidden"
+    "release 192 (Job openings (JOLTS)): FRED returned no dates in the window",
+    "release 229 (Construction spending): FRED returned no dates in the window",
+    "NASS calendar parsed to zero rows across the window"
   ],
   "events": [
-    {
-      "date": "2026-12-01",
-      "time_et": "10:00 AM",
-      "name": "Job openings (JOLTS)",
-      "short": "JOLTS",
-      "tier": 1,
-      "category": "Labor",
-      "blurb": "Job openings, hires, quits and layoffs \u2014 labor demand rather than headcount.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-01",
-      "time_et": "10:00 AM",
-      "name": "ISM Manufacturing",
-      "short": "ISM Mfg",
-      "tier": 1,
-      "category": "Surveys",
-      "blurb": "Factory-sector survey; above 50 means the sector is expanding.",
-      "source": "ISM published schedule (computed)",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-01",
-      "time_et": "10:00 AM",
-      "name": "Construction spending",
-      "short": "Constr",
-      "tier": 3,
-      "category": "Housing",
-      "blurb": "Value of construction put in place, residential and non-residential.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
     {
       "date": "2026-12-03",
       "time_et": "8:30 AM",
@@ -230,6 +198,17 @@
       "category": "Labor",
       "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
       "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2026-12-10",
+      "time_et": "12:00 PM",
+      "name": "WASDE (USDA)",
+      "short": "WASDE",
+      "tier": 1,
+      "category": "Agriculture",
+      "blurb": "USDA's World Agricultural Supply and Demand Estimates \u2014 the monthly balance-sheet update for the grain and oilseed markets, released at noon ET.",
+      "source": "USDA OCE WASDE schedule (usda.gov)",
       "time_source": "published release policy"
     },
     {
@@ -585,6 +564,17 @@
       "time_source": "published release policy"
     },
     {
+      "date": "2027-01-12",
+      "time_et": "12:00 PM",
+      "name": "WASDE (USDA)",
+      "short": "WASDE",
+      "tier": 1,
+      "category": "Agriculture",
+      "blurb": "USDA's World Agricultural Supply and Demand Estimates \u2014 the monthly balance-sheet update for the grain and oilseed markets, released at noon ET.",
+      "source": "USDA OCE WASDE schedule (usda.gov)",
+      "time_source": "published release policy"
+    },
+    {
       "date": "2027-01-22",
       "time_et": "overnight",
       "name": "Bank of Japan decision (MPM)",
@@ -681,6 +671,17 @@
       "category": "Housing",
       "blurb": "Closed sales of previously owned homes \u2014 the bulk of the housing market.",
       "source": "NAR statistical news release schedule",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-10",
+      "time_et": "12:00 PM",
+      "name": "WASDE (USDA)",
+      "short": "WASDE",
+      "tier": 1,
+      "category": "Agriculture",
+      "blurb": "USDA's World Agricultural Supply and Demand Estimates \u2014 the monthly balance-sheet update for the grain and oilseed markets, released at noon ET.",
+      "source": "USDA OCE WASDE schedule (usda.gov)",
       "time_source": "published release policy"
     }
   ]
