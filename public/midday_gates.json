@@ -1,15 +1,16 @@
 {
-  "date": "2026-12-09",
-  "checked_at": "2026-12-09T11:33:38-05:00",
+  "date": "2026-12-10",
+  "checked_at": "2026-12-10T11:33:38-05:00",
   "fired": true,
   "fired_gates": [
-    "Scheduled day"
+    "Scheduled day",
+    "Equities"
   ],
   "gates": [
     {
       "name": "Scheduled day",
       "measure": "CPI, jobs report, FOMC, or the day after a US election",
-      "value": "Fed decision (FOMC)",
+      "value": "Consumer prices (CPI)",
       "threshold": "any",
       "fired": true,
       "source": "macrotilt.com/econ_calendar.json"
@@ -25,16 +26,16 @@
     {
       "name": "Equities",
       "measure": "S&P 500 vs prior close; VIX",
-      "value": "S&P 7,254, -0.05% vs 2026-12-08 close; VIX 21.3, -2.6%",
+      "value": "S&P 7,126, -1.81% vs 2026-12-09 close; VIX 23.4, +12.9%",
       "threshold": "S&P ±1.0% or VIX +15% or VIX ≥30",
-      "fired": false,
+      "fired": true,
       "as_of": "11:33 AM ET",
       "source": "Yahoo chart endpoint vs brief-latest prior close"
     },
     {
       "name": "Rates",
       "measure": "10y yield; MOVE",
-      "value": "10y 4.97%, -3.7bp vs 2026-12-08 close; MOVE 91.1, -2.36",
+      "value": "10y 4.93%, +1.5bp vs 2026-12-09 close; MOVE 83.7, -5.00",
       "threshold": "10y ±10bp or MOVE +8pts",
       "fired": false,
       "as_of": "11:18 AM ET",
@@ -43,7 +44,7 @@
     {
       "name": "Oil and dollar",
       "measure": "Brent; DXY",
-      "value": "Brent $90.43, -0.35% vs 2026-12-08 close; DXY 104.69, -0.05%",
+      "value": "Brent $89.57, -0.14% vs 2026-12-09 close; DXY 105.43, +0.75%",
       "threshold": "Brent ±4% or DXY ±0.75%",
       "fired": false,
       "as_of": "11:23 AM ET",

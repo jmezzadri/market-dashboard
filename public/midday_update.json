@@ -1,45 +1,64 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "edition": "midday",
   "label": "Midday Update",
-  "written_at": "2026-12-09T11:34:13-05:00",
-  "headline": "FOMC decision at 2:00 today; S&P 500 -0.05% at 11:33, 10y 4.97% down 3.7bp",
-  "stance": "Stocks recovered the overnight futures drop ahead of the 2:00 Fed decision. Treasuries rallied after the weakest existing home sales since 2010.",
+  "written_at": "2026-12-10T11:34:21-05:00",
+  "headline": "S&P -1.8% at 11:33, VIX 23.4 +12.9%, core CPI 2.9% y/y vs 2.8% expected",
+  "stance": "Stocks fell further after CPI matched forecasts month on month. The 10y is up just 1.5bp, so AI funding worries are leading the drop.",
   "trigger": {
-    "gate": "Scheduled day",
-    "detail": "Fed decision (FOMC) today: statement 2:00, press conference 2:30"
+    "gate": "Equities",
+    "detail": "S&P 500 7,126, -1.81% vs Wednesday's close; VIX 23.4, +12.9% (11:33 ET)"
   },
   "scorecard": [
     {
-      "call": "S&P 500 futures -0.6%, Nasdaq futures -1.1% overnight",
-      "actual": "S&P 500 7,254 at 11:33, -0.05% vs Tuesday's close"
+      "call": "A hot core print would back the two 2027 hikes.",
+      "actual": "Core +0.2% m/m as expected; core 2.9% y/y vs 2.8% expected (8:30)."
     },
     {
-      "call": "Brent above $90 despite US fuel stock builds",
-      "actual": "Brent $90.43 at 11:23, -0.35%"
+      "call": "Rates, not earnings, are moving tech this morning.",
+      "actual": "Wrong so far. 10y +1.5bp at 11:18 while the Nasdaq fell about 2% (11:13)."
+    },
+    {
+      "call": "Futures lower ahead of CPI.",
+      "actual": "Right, and the drop grew after the open. Dow -1,000 points at 11:31."
     }
   ],
   "bullets": [
-    "Existing home sales 3.49m in November vs 3.65m expected (10:00). Lowest since at least August 2010.",
-    "10y Treasury yield 4.97% at 11:18, down 3.7bp from Tuesday's close. MOVE 91.1, down 2.4 points.",
-    "Bank of Canada hiked 25bp at 9:45, as expected.",
-    "US crude stocks +2.36m barrels last week vs +1.31m expected (10:30). Gasoline +4.4m, distillates +5.9m.",
-    "VIX 21.3 at 11:33, down 2.6%. Dollar index 104.69, flat."
+    "Headline CPI -0.1% m/m, 3.7% y/y, both as expected (8:30). Jobless claims 193K, prior 181K (8:30).",
+    "DXY 105.43, +0.75% at 11:23. USD/CAD at its highest since April 2025 (10:31).",
+    "Brent $89.57, -0.1% at 11:23. MOVE 83.7, -5 points at 11:18.",
+    "AI data center funding is the open question this afternoon, more than the Fed path."
   ],
   "items": [
     {
-      "head": "Campbell's beats, reaffirms full-year guidance",
-      "body": "Fiscal first-quarter results above estimates before the open; shares rose (~9:15am ET)."
+      "head": "Blue Owl shelves $25bn data center deal",
+      "body": "Buyers balked at the valuation; shares fell (11:13)."
+    },
+    {
+      "head": "Nvidia files late quarterly report",
+      "body": "Shares rose after the filing (10:41). Jensen Huang heads back to Capitol Hill."
+    },
+    {
+      "head": "Target -4% on downgrade to Sell",
+      "body": "Broker cites competition and consumer perception (11:27)."
     }
   ],
   "watch": [
     {
-      "head": "FOMC, Dec 9, 2:00",
-      "body": "Rate decision and new projections. Press conference 2:30."
+      "head": "WASDE, Dec 10, 12:00",
+      "body": "USDA's monthly grain and oilseed balance sheets."
     },
     {
-      "head": "CPI, Dec 10, 8:30",
-      "body": "November consumer prices, the first inflation data after the decision."
+      "head": "Fed balance sheet, Dec 10, 4:30",
+      "body": "Weekly reserve balances and Treasury cash."
+    },
+    {
+      "head": "Government funding deadline, Dec 11",
+      "body": "Funding lapses at the end of Friday unless Congress passes a stopgap."
+    },
+    {
+      "head": "PPI, Dec 15, 8:30",
+      "body": "November producer prices, with the Empire State survey."
     }
   ]
 }
