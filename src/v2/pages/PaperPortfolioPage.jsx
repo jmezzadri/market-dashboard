@@ -53,6 +53,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import useChartWidth from '../../overhaul/lib/useChartWidth';
 import { Link } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
+import retryRead from '../../lib/retryRead';
 import DataTable from '../../overhaul/components/DataTable';
 import { ALERT_RULES, primaryFactor } from '../lib/paperRisk';
 import shortName from '../../overhaul/lib/shortName';
@@ -549,89 +550,96 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
   const [btRange, setBtRange] = useState('All');
   const [brake, setBrake] = useState(null);   // latest qt_brake_state row: {d, composite, stress_on}
 
-  const load = useCallback(async () => {
-    try {
-      const { data: latest, error: e1 } = await supabase
-        .from('qt_target_book').select('rebalance_date')
-        .order('rebalance_date', { ascending: false }).limit(1);
-      if (e1) throw e1;
-      const rd = latest?.[0]?.rebalance_date;
-      const [bk, od, nv, br] = await Promise.all([
-        rd ? supabase.from('qt_target_book').select('*').eq('rebalance_date', rd).order('rank') : { data: [] },
-        rd ? supabase.from('qt_orders').select('symbol,side,qty,status,filled_qty,filled_avg_price,time_in_force')
-          .eq('rebalance_date', rd).neq('status', 'dry_run') : { data: [] },
-        supabase.from('qt_nav_daily').select('d,equity,cash,long_mv,n_positions,spy_close,qqq_close,dia_close,positions,created_at,account_number').order('d'),
-        supabase.from('qt_brake_state').select('d,composite,stress_on,action').order('d', { ascending: false }).limit(1),
-      ]);
-      if (bk.error) throw bk.error;
-      setBook(bk.data || []);
-      setBrake(br?.data?.[0] || null);
-      // Several order rows can exist per symbol (an expired opening order plus
-      // the day order that actually filled) — a FILLED row always wins.
-      const om = {};
-      (od.data || []).forEach((o) => {
-        if (!om[o.symbol] || (o.status === 'filled' && om[o.symbol].status !== 'filled')) om[o.symbol] = o;
+  const loadOnce = useCallback(async () => {
+    const { data: latest, error: e1 } = await supabase
+      .from('qt_target_book').select('rebalance_date')
+      .order('rebalance_date', { ascending: false }).limit(1);
+    if (e1) throw e1;
+    const rd = latest?.[0]?.rebalance_date;
+    const [bk, od, nv, br] = await Promise.all([
+      rd ? supabase.from('qt_target_book').select('*').eq('rebalance_date', rd).order('rank') : { data: [] },
+      rd ? supabase.from('qt_orders').select('symbol,side,qty,status,filled_qty,filled_avg_price,time_in_force')
+        .eq('rebalance_date', rd).neq('status', 'dry_run') : { data: [] },
+      supabase.from('qt_nav_daily').select('d,equity,cash,long_mv,n_positions,spy_close,qqq_close,dia_close,positions,created_at,account_number').order('d'),
+      supabase.from('qt_brake_state').select('d,composite,stress_on,action').order('d', { ascending: false }).limit(1),
+    ]);
+    if (bk.error) throw bk.error;
+    if (nv.error) throw nv.error;
+    setBook(bk.data || []);
+    setBrake(br?.data?.[0] || null);
+    // Several order rows can exist per symbol (an expired opening order plus
+    // the day order that actually filled) — a FILLED row always wins.
+    const om = {};
+    (od.data || []).forEach((o) => {
+      if (!om[o.symbol] || (o.status === 'filled' && om[o.symbol].status !== 'filled')) om[o.symbol] = o;
+    });
+    setOrders(om);
+    // Show ONE book. qt_nav_daily keeps every epoch, but a paper account
+    // restart (new account, funded back to $1,000,000) is a new book, not a
+    // continuation: charting across the boundary would splice the retired
+    // book's closing equity onto the new book's opening $1M and draw a jump
+    // that never happened. Keep only rows from the most recent account.
+    // 2026-11-02 (Joe: "how are these not the same exact?"): the snapshot
+    // writers stamp spy/qqq/dia_close with the LATEST TRADE on a 15-minute
+    // delayed feed, at whatever minute they run — 3:50 PM most days, 8:42 PM
+    // on Fri Oct 30 (after-hours), 4:40 PM on Nov 2 — so the index rows were
+    // never measured close-to-close (QQQ's stored "close" was 1.5% off the
+    // official close on Oct 29). The benchmark rows now use the official
+    // daily close from prices_eod, the same closes the market tape uses;
+    // the snapshot value is kept only for a day the EOD ingest has not
+    // reached yet.
+    let navRows = nv.data || [];
+    if (navRows.length) {
+      const { data: px } = await supabase.from('prices_eod')
+        .select('ticker,trade_date,close').in('ticker', ['SPY', 'QQQ', 'DIA'])
+        .gte('trade_date', String(navRows[0].d).slice(0, 10)).order('trade_date').limit(5000);
+      const COL = { SPY: 'spy_close', QQQ: 'qqq_close', DIA: 'dia_close' };
+      const official = {};
+      (px || []).forEach((q) => {
+        const v = Number(q.close);
+        if (Number.isFinite(v) && v > 0) (official[q.trade_date] ||= {})[COL[q.ticker]] = v;
       });
-      setOrders(om);
-      // Show ONE book. qt_nav_daily keeps every epoch, but a paper account
-      // restart (new account, funded back to $1,000,000) is a new book, not a
-      // continuation: charting across the boundary would splice the retired
-      // book's closing equity onto the new book's opening $1M and draw a jump
-      // that never happened. Keep only rows from the most recent account.
-      // 2026-11-02 (Joe: "how are these not the same exact?"): the snapshot
-      // writers stamp spy/qqq/dia_close with the LATEST TRADE on a 15-minute
-      // delayed feed, at whatever minute they run — 3:50 PM most days, 8:42 PM
-      // on Fri Oct 30 (after-hours), 4:40 PM on Nov 2 — so the index rows were
-      // never measured close-to-close (QQQ's stored "close" was 1.5% off the
-      // official close on Oct 29). The benchmark rows now use the official
-      // daily close from prices_eod, the same closes the market tape uses;
-      // the snapshot value is kept only for a day the EOD ingest has not
-      // reached yet.
-      let navRows = nv.data || [];
-      if (navRows.length) {
-        const { data: px } = await supabase.from('prices_eod')
-          .select('ticker,trade_date,close').in('ticker', ['SPY', 'QQQ', 'DIA'])
-          .gte('trade_date', String(navRows[0].d).slice(0, 10)).order('trade_date').limit(5000);
-        const COL = { SPY: 'spy_close', QQQ: 'qqq_close', DIA: 'dia_close' };
-        const official = {};
-        (px || []).forEach((q) => {
-          const v = Number(q.close);
-          if (Number.isFinite(v) && v > 0) (official[q.trade_date] ||= {})[COL[q.ticker]] = v;
-        });
-        navRows = navRows.map((r) => ({
-          ...r,
-          spy_snap: r.spy_close, qqq_snap: r.qqq_close, dia_snap: r.dia_close,
-          ...(official[String(r.d).slice(0, 10)] || {}),
-        }));
-      }
-      // 2026-08-28: pick the newest account that ACTUALLY HELD SOMETHING, not
-      // simply the newest account. A funded-but-never-traded account produces
-      // perfectly valid $1,000,000 / 0-position rows, and taking those as "the
-      // book" is what made this page report a flat return and a positive
-      // benchmark spread for a strategy that had been retired two days earlier.
-      const heldAccounts = new Set(
-        navRows.filter((r) => Number(r.n_positions) > 0).map((r) => r.account_number),
-      );
-      const tradedRows = navRows.filter((r) => heldAccounts.has(r.account_number));
-      const srcRows = tradedRows.length ? tradedRows : navRows;
-      const liveAccount = srcRows.length
-        ? srcRows[srcRows.length - 1].account_number
-        : null;
-      // FAIL SAFE on an untagged newest row (2026-08-26). The old fallback
-      // showed EVERY row when the newest one had no account_number, which is
-      // the one case where splicing is guaranteed wrong — an untagged row is
-      // almost always a fresh account whose writer forgot to stamp it. On
-      // 2026-08-26 qt-live-sync inserted exactly such a row and this page
-      // published a Day P&L of +$64,463 / +6.89% on an account holding
-      // nothing: the new book's $1,000,000 cash minus the deleted book's last
-      // equity of $935,537. Showing one lonely row is a cosmetic loss; showing
-      // a return that never happened is not. Never fall back to unfiltered.
-      setNav(liveAccount
-        ? srcRows.filter((r) => r.account_number === liveAccount)
-        : srcRows.slice(-1));
-      setErr(null);
-    } catch (ex) { setErr((prev) => prev ?? String(ex?.message || ex)); }
+      navRows = navRows.map((r) => ({
+        ...r,
+        spy_snap: r.spy_close, qqq_snap: r.qqq_close, dia_snap: r.dia_close,
+        ...(official[String(r.d).slice(0, 10)] || {}),
+      }));
+    }
+    // 2026-08-28: pick the newest account that ACTUALLY HELD SOMETHING, not
+    // simply the newest account. A funded-but-never-traded account produces
+    // perfectly valid $1,000,000 / 0-position rows, and taking those as "the
+    // book" is what made this page report a flat return and a positive
+    // benchmark spread for a strategy that had been retired two days earlier.
+    const heldAccounts = new Set(
+      navRows.filter((r) => Number(r.n_positions) > 0).map((r) => r.account_number),
+    );
+    const tradedRows = navRows.filter((r) => heldAccounts.has(r.account_number));
+    const srcRows = tradedRows.length ? tradedRows : navRows;
+    const liveAccount = srcRows.length
+      ? srcRows[srcRows.length - 1].account_number
+      : null;
+    // FAIL SAFE on an untagged newest row (2026-08-26). The old fallback
+    // showed EVERY row when the newest one had no account_number, which is
+    // the one case where splicing is guaranteed wrong — an untagged row is
+    // almost always a fresh account whose writer forgot to stamp it. On
+    // 2026-08-26 qt-live-sync inserted exactly such a row and this page
+    // published a Day P&L of +$64,463 / +6.89% on an account holding
+    // nothing: the new book's $1,000,000 cash minus the deleted book's last
+    // equity of $935,537. Showing one lonely row is a cosmetic loss; showing
+    // a return that never happened is not. Never fall back to unfiltered.
+    setNav(liveAccount
+      ? srcRows.filter((r) => r.account_number === liveAccount)
+      : srcRows.slice(-1));
+    setErr(null);
   }, []);
+
+  // The whole read is retried before the page says the book could not be
+  // loaded (LESSONS 9.50, extended 2026-12-10): with several MacroTilt tabs
+  // opening at once, one request aborted on the stolen auth lock put "The book
+  // could not be loaded (AbortError: Lock broken…)" on the page for a minute.
+  const load = useCallback(async () => {
+    try { await retryRead(loadOnce); } catch (ex) { setErr((prev) => prev ?? String(ex?.message || ex)); }
+  }, [loadOnce]);
 
   // Live polling: refetch every 60s, keeping the previous frame while loading.
   useEffect(() => {
