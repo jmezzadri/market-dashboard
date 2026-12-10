@@ -1568,6 +1568,16 @@ They are not the same series and they are nowhere near each other:
 
 **Applies to:** Lead Developer — every continuous-futures feed and the weekday sweep's evening-tape value check.
 
+### 4.65 (2026-12-10, health sweep) — A missing file is not an empty day: when SEC's daily index is late, read the quarter's full index; and stamp a feed by the date it was filed, not a date a filer typed
+
+**What happened:** scanner-insider_edgar-daily failed three runs running (Dec 10 00:38Z, 01:16Z, 11:30Z), every SEC request answered 403, and the header read "1 feed stale". It was not a block: SEC had not published the daily-index files for Dec 7, 8 or 9 (its listing stopped at form.20261204.idx), and its archive answers a file that does not exist with 403 and an S3 "AccessDenied" body, not 404. The script retried each missing file six times, counted it as a skipped filing, and failed on "zero filings across a 5+ day window". Worse, the two runs before it (Dec 8, Dec 9 morning) were GREEN while ingesting nothing after Dec 4: a missing file read as a quiet day, and the health row was stamped from the newest transaction date in the table, 2027-09-03 (a filer's typo), so it could never look old. Insider buying on stock pages and in the engine stopped at Dec 4 filings without any alarm until the window ran out of real days. The quarter's full index (full-index/2026/QTR4/form.idx, rebuilt nightly) carried all of it: 1,195 Form 4 lines for Dec 9 alone.
+
+**Fix:** `ingest_form4.py` treats a 403 "AccessDenied" as "not there" (no retries, not a skipped filing); on a weekday with no daily file it reads that day from the quarter's full index, fetched once per run, so a late SEC file no longer becomes a missing day. The workflow stamps `insider_history_edgar` from the newest `filing_date`, which cannot be in the future.
+
+**Rule:** (1) A source that can be late gets a second route to the same data before the day is written off as empty. (2) "Not found" and "refused" must be told apart by the body, not only the status code. (3) A freshness stamp comes from a date the producer controls or the record of when the data arrived (filing date, ingest time), never from a value a third party types into the data.
+
+**Applies to:** Lead Developer, Data Steward — every SEC feed and every health stamp read back from a table.
+
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 
 **What happened:** Joe received 7–8 paper-trading emails in one day instead of 2: the morning workflow deliberately fires every 30 minutes as insurance against late scheduling, and order submission was rerun-safe — but every fire re-sent its email.
