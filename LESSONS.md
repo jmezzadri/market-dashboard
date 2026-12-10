@@ -3090,6 +3090,16 @@ He was right twice over. I fixed the collision he pointed at and never scrolled 
 
 **Rule:** (1) A read that can fail on something transient (a lock, a timeout, a dropped connection) is retried before the page shows a number as missing. (2) The sweep compares the same page across all its renders: one render out of six with dashes is a fault, not noise. Open: the orphaned auth lock itself (something holds it for 5 seconds on every signed-in load) is not yet traced.
 
+### 9.51 (2026-12-10, health sweep) — 9.50 again, on the paper book and the header: every signed-in read retries; and an evening value that moves overnight is a splice only if the contract changed
+
+**What happened:** (1) With several MacroTilt pages opening at once in one browser, /paper at 390px printed "The book could not be loaded (AbortError: Lock broken by another request with the 'steal' option.). Refresh to retry." and the header sat on "Checking feeds…" on seven of the other renders. 9.50 had put `retryRead` on the two stock-page price hooks only; the paper book's loader and the freshness hook behind the header still treated one aborted read as final (the book until its 60-second poll, the header for a full minute). Single-tab loads were clean 10 of 10, four tabs clean three times — it takes a burst of tabs, which is what restoring a browser session does. (2) The evening-tape value check (4.63 rule 2) flagged gold −1.5%, platinum −1.6%, natural gas −0.8%, diesel −0.7% between the Dec 9 22:15Z file and the morning file. Not a splice: GC=F, PL=F, NG=F and HO=F were the same contract (GCG27, PLF27, NGF27, HOF27) in both. Dec 9 was an FOMC day; the statement at 14:00 ET came after the metals settled (13:30) and gold ran to 3,858 by 17:00 ET. The evening pass stored the last trade, the overnight pass the settlement (3,801.8).
+
+**Fix:** the /paper loader runs through `retryRead` (and now also fails on a `qt_nav_daily` error instead of drawing an empty book); `useFreshness.fetchRows` retries `pipeline_health` before giving up. Checked on the build with the first two `qt_nav_daily` and `pipeline_health` requests aborted: /paper filled in and the header read "1 feed stale" at 1440 light and 390 dark.
+
+**Rule:** (1) 9.50 rule 1 covers every signed-in read on every page, not only the one that broke — grep for `supabase.from(` in a hook or loader that sets an error or a "loading" state, and route it through `retryRead`. (2) Before calling an evening/morning futures difference a splice, check the contract: same contract and a known event after the settlement time (FOMC, a data release, an OPEC headline) means last trade against settlement, which the morning pass corrects by design.
+
+**Applies to:** Lead Developer — every page that reads Supabase while signed in, and the sweep's evening-tape value check.
+
 # 10 · THE PUBLISHED BOOK — trade ideas & notes
 
 ### 9.43 (2026-11-27, health sweep) — A column label is a claim about every row; a fix for one surface is checked on its siblings

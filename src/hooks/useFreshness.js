@@ -39,6 +39,7 @@
 
 import { useEffect, useState } from "react";
 import { supabase, isSupabaseConfigured } from "../lib/supabase";
+import retryRead from "../lib/retryRead";
 import { formatRelativeAge, ageHoursAgainstCalendar, calendarDaysSince, gradeTwoClock, isDeliberateSkip } from "../lib/freshnessClock";
 import {
   getElement,
@@ -81,7 +82,14 @@ async function fetchRows() {
     lastFetchAt = Date.now();
     return cachedRows;
   }
-  const { data, error } = await supabase
+  // Retried before giving up (LESSONS 9.50, extended 2026-12-10): one aborted
+  // read (the supabase-js auth lock being stolen when several tabs load at
+  // once) left the header on "Checking feeds…" for a full minute.
+  let data = null;
+  let error = null;
+  try {
+    data = await retryRead(async () => {
+      const r = await supabase
     .from("pipeline_health")
     .select(
       "indicator_id, label, source, cadence, expected_cadence_minutes, " +
@@ -99,9 +107,15 @@ async function fetchRows() {
       // 2026-08-26; the chips just never read them.
       "last_skip_at, last_skip_reason, consecutive_skips"
     );
+      if (r.error) throw r.error;
+      return r.data;
+    });
+  } catch (e) {
+    error = e;
+  }
   if (error) {
     // eslint-disable-next-line no-console
-    console.warn("[useFreshness] supabase error:", error.message);
+    console.warn("[useFreshness] supabase error:", error?.message || error);
     return cachedRows || new Map();
   }
   const map = new Map();
