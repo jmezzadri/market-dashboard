@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-09T04:56:35Z",
+  "generated_at": "2026-12-10T00:15:54Z",
   "window": {
-    "from": "2026-12-02",
-    "to": "2027-02-17"
+    "from": "2026-12-03",
+    "to": "2027-02-18"
   },
   "counts": {
-    "total": 59,
+    "total": 57,
     "tier1": 22
   },
   "sources": [
@@ -32,7 +32,9 @@
   "problems": [
     "release 192 (Job openings (JOLTS)): FRED returned no dates in the window",
     "release 229 (Construction spending): FRED returned no dates in the window",
-    "NASS calendar parsed to zero rows across the window"
+    "NAR existing home sales: schedule ends 2026-12-09, window runs to 2027-02-18",
+    "NASS calendar parsed to zero rows across the window",
+    "sovereign review calendar 2027 not on file \u2014 the agencies publish it in early December; add SOVEREIGN_REVIEWS[2027] from the S&P / Moody's / Fitch EU sovereign calendars"
   ],
   "events": [
     {
@@ -554,17 +556,6 @@
     },
     {
       "date": "2027-01-12",
-      "time_et": "10:00 AM",
-      "name": "Existing home sales",
-      "short": "Existing",
-      "tier": 2,
-      "category": "Housing",
-      "blurb": "Closed sales of previously owned homes \u2014 the bulk of the housing market.",
-      "source": "NAR statistical news release schedule",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2027-01-12",
       "time_et": "12:00 PM",
       "name": "WASDE (USDA)",
       "short": "WASDE",
@@ -660,17 +651,6 @@
       "category": "Surveys",
       "blurb": "Monthly survey of small-business owners \u2014 hiring plans, prices charged and outlook.",
       "source": "NFIB published schedule (computed)",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2027-02-10",
-      "time_et": "10:00 AM",
-      "name": "Existing home sales",
-      "short": "Existing",
-      "tier": 2,
-      "category": "Housing",
-      "blurb": "Closed sales of previously owned homes \u2014 the bulk of the housing market.",
-      "source": "NAR statistical news release schedule",
       "time_source": "published release policy"
     },
     {
