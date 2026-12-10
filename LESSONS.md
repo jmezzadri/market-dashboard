@@ -3100,6 +3100,16 @@ He was right twice over. I fixed the collision he pointed at and never scrolled 
 
 **Applies to:** Lead Developer — every page that reads Supabase while signed in, and the sweep's evening-tape value check.
 
+### 9.52 (2026-12-10, health sweep) — A price axis never goes below zero
+
+**What happened:** /ticker/AAPL on the Max window printed "$-35.73" as the bottom label of the price axis. `BigHistoryChart` pads the y-range by 10% on both sides; over thirty years of split-adjusted closes the low is about $0.10 and the range about $360, so the padding pushed the axis 36 dollars below zero. Every stock with a long history did the same on Max and often on 5Y. No overflow scan or date check could see it; it took reading the axis.
+
+**Fix:** when a series never goes below zero, the padded floor is clamped at zero; series that do go negative (the 2-10 spread, real yields) keep their full padding. Checked on the build: AAPL Max reads $0.00 to $394.38 at 1440 light and 390 dark with volume and RSI on; the 2-10 spread drill still runs to −148.
+
+**Rule:** an axis is a claim about what values are possible. Padding is for breathing room, never for inventing a negative price, yield or count. When reading a chart, read its axis labels, not only the line.
+
+**Applies to:** every chart component; the sweep reads axis labels on the Max window of at least one long-history stock.
+
 # 10 · THE PUBLISHED BOOK — trade ideas & notes
 
 ### 9.43 (2026-11-27, health sweep) — A column label is a claim about every row; a fix for one surface is checked on its siblings

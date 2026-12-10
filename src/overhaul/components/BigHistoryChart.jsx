@@ -126,7 +126,11 @@ export default function BigHistoryChart({
   const yMax = Math.max(...yVals);
   const yRange = (yMax - yMin) || 1;
   const yPad = yRange * 0.1;
-  const yLo = yMin - yPad;
+  // A series that never goes below zero (a price, a yield, a count) never gets
+  // an axis below zero: AAPL's Max window read "$-35.73" at the bottom because
+  // 10% padding under a 1996 split-adjusted $0.10 crossed zero (health sweep
+  // 2026-12-10, LESSONS 9.52). Series that do go negative keep full padding.
+  const yLo = yMin >= 0 ? Math.max(0, yMin - yPad) : yMin - yPad;
   const yHi = yMax + yPad;
 
   // Each compare series drawn on its OWN normalized scale (min..max -> full
