@@ -1,32 +1,32 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "edition": "close",
   "label": "Market Close",
-  "written_at": "2026-12-09T18:43:10-05:00",
-  "headline": "Fed hikes to 4.00%-4.25%, 2027 dot 4.6%, SOX +3.3%, S&P 500 flat, Broadcom +4.3% after hours",
-  "stance": "Fed hiked 25bp and its median dot shows two more hikes in 2027. Stocks fell after the press conference, then closed flat as chips rose.",
+  "written_at": "2026-12-10T18:42:56-05:00",
+  "headline": "S&P -2.9%, Nasdaq 100 -3.25%, Dow -1,586, VIX 26.2, RH -12% after hours",
+  "stance": "Stocks had their worst day in over a month, and every S&P sector fell. The 10y closed little changed, so AI funding worries led the drop, not rates.",
   "trigger": null,
   "scorecard": [
     {
-      "call": "Morning: 25bp hike to 4.00%-4.25%, statement seen 11-1 with Waller dissenting for 50bp.",
-      "actual": "Hike right, vote wrong. Fed hiked 25bp by a 12-0 vote, no dissent (2:00 PM)."
+      "call": "Morning: a hot core print would back the two 2027 hikes.",
+      "actual": "Core CPI matched forecasts at +0.2% m/m. The 10y closed at 4.93%, down 0.8bp."
     },
     {
-      "call": "Morning: S&P 500 futures -0.6%, Nasdaq futures -1.1% overnight.",
-      "actual": "Reversed. S&P 500 flat and Nasdaq 100 +0.6% at the close."
+      "call": "Morning: rates, not earnings, are moving tech.",
+      "actual": "Wrong. Nasdaq 100 closed -3.25% with the 10y slightly lower. Midday called AI funding the driver; that held."
     },
     {
-      "call": "Midday: Treasuries rallied after the weakest existing home sales since 2010.",
-      "actual": "Held after the hike. 10y 4.94% at 3:00 PM, down 7bp from Tuesday."
+      "call": "Midday: S&P -1.8% at 11:33.",
+      "actual": "The drop deepened. S&P closed -2.9% at 7,047; Dow -1,586 points."
     }
   ],
   "sections": [
     {
       "title": "Macro & Rates",
       "bullets": [
-        "Fed hiked 25bp to 4.00%-4.25%, 12-0 (2:00 PM). Median 2027 dot 4.6%, up from 4.1% in September (2:05 PM).",
-        "Futures price a 75% chance of a January hike after the press conference (3:30 PM). Dollar up against all majors (2:40 PM).",
-        "Houthi projectile hit Riyadh's Kingdom Tower, 13 wounded (1:30 PM). US asking oil traders to move more Gulf crude (6:00 PM)."
+        "30y auction 5.300%, 1.4bp tail, bid to cover 2.57 vs 2.36 prior (1:03pm). 10y 4.93% at the close, -0.8bp.",
+        "DXY 105.70, +1.0% at the close. USD/CAD 1.44. Gold $3,702, -2.6%.",
+        "Fiscal 2027 deficit so far $587B vs $458B a year ago (2:06pm). Brent $89.53, -0.2% at the close."
       ],
       "positioning": null,
       "single_name": null
@@ -34,50 +34,53 @@
     {
       "title": "Equity Markets",
       "bullets": [
-        "S&P 500 fell after the press conference, then recovered in the last hour to close flat (4:04 PM).",
-        "SOX +3.3% and Russell 2000 +0.7% at the close. Large software stocks fell 4% or more.",
-        "S&P 500 futures +0.3% at 6:32 PM."
+        "S&P 500 7,047, -2.9%. Russell 2000 -3.0%. Equal-weight S&P -2.8% at the close.",
+        "Tech sector ETF -4.1%, semiconductor ETF -5.1%, financials ETF -2.7% at the close.",
+        "VIX 26.2, +5.5 points at the close. S&P futures flat after hours (6:37pm)."
       ],
       "positioning": null,
       "single_name": null
     },
     {
       "title": "Credit & Liquidity",
-      "bullets": [],
+      "bullets": [
+        "High yield bond ETF -0.5%, investment grade bond ETF +0.1% at the close.",
+        "Fed and other bank regulators finalized rules that lower bank capital requirements (11:45am)."
+      ],
       "positioning": null,
       "single_name": null
     }
   ],
   "items": [
     {
-      "head": "Broadcom +4.3% after hours",
-      "body": "Q4 revenue $35.4bn, up 97% (4:15 PM). AI chip sales $22bn; guides $26bn next quarter (4:27 PM). Shares +4.3% at 6:42 PM."
+      "head": "RH -11.8% after hours",
+      "body": "Third quarter missed estimates and guidance was cut (5:01pm). Price at 6:41pm."
     },
     {
-      "head": "Adobe -5.5% after hours",
-      "body": "Weak revenue outlook (4:55 PM). Shares -5.7% in the regular session, then -5.5% at 6:42 PM."
+      "head": "Planet Labs -16.5% after hours",
+      "body": "Beat estimates and won a €450 million contract (4:22pm). Shares fell anyway, price at 6:42pm."
     },
     {
-      "head": "Nvidia +2.8% after hours",
-      "body": "Filed its delayed 10-Q; discloses SEC, DOJ and Commerce probes (6:40 PM). Shares +2.8% at 6:42 PM."
+      "head": "GameStop -13.2% after hours",
+      "body": "Filed to sell up to 600 million new shares (4:55pm). Price at 6:42pm."
+    },
+    {
+      "head": "Costco +0.3% after hours",
+      "body": "First quarter beat on sales and earnings; comparable sales +11% (4:35pm). Price at 6:39pm."
     }
   ],
   "watch": [
     {
-      "head": "CPI, Dec 10, 8:30",
-      "body": "November consumer prices; headline expected -0.1% (4:38 PM). Weekly jobless claims at the same time."
+      "head": "Government funding deadline, Dec 11",
+      "body": "Funding lapses at the end of Friday unless Congress passes a stopgap."
     },
     {
-      "head": "WASDE, Dec 10, 12:00",
-      "body": "USDA monthly grain and oilseed balance sheets."
+      "head": "Fed Governor Cook hearing, Dec 14",
+      "body": "White House and Cook's lawyers dispute evidence sharing before Monday's hearing (6:14pm)."
     },
     {
-      "head": "Costco earnings, Dec 10",
-      "body": "Options price a $14.8bn move in market value after the report (4:50 PM)."
-    },
-    {
-      "head": "Government funding lapses Friday, Dec 11",
-      "body": "House advanced a stopgap; the Senate is weighing a rival bill (5:01 PM)."
+      "head": "PPI, Dec 15, 8:30",
+      "body": "November producer prices, with the Empire State survey."
     }
   ]
 }
