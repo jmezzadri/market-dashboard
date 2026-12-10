@@ -45,6 +45,12 @@ def throttled_get(url, tries=6):
             return r
         if r.status_code == 404:
             return None
+        # SEC's archive answers a file that does not exist with 403 and an S3
+        # "AccessDenied" body, not 404 (seen 2026-12-09/10 on the missing
+        # Dec 5-10 daily-index files). That is "not there", not a rate limit:
+        # do not retry it six times or count it as a skipped filing.
+        if r.status_code == 403 and "<Code>AccessDenied</Code>" in r.text[:600]:
+            return None
         time.sleep(3 * (i + 1))          # 429/5xx exponential-ish backoff
     print(f"    WARN giving up on {url} (HTTP {r.status_code})")
     SKIPPED.append(url)
@@ -96,24 +102,53 @@ def load_maps():
           f"{len(refmap):,} reference rows")
     return alias, cik2t, refmap
 
+_FULL_INDEX = {}
+
+def full_index_lines(year, q):
+    """The quarter's full-index form.idx (every filing so far this quarter),
+    fetched once per run. SEC rebuilds it nightly, so it carries days whose
+    daily-index file SEC has not published (Dec 7-9 2026: daily files missing,
+    full index current to Dec 9 22:08 ET)."""
+    key = (year, q)
+    if key not in _FULL_INDEX:
+        r = throttled_get(f"https://www.sec.gov/Archives/edgar/full-index/"
+                          f"{year}/QTR{q}/form.idx")
+        _FULL_INDEX[key] = r.text.splitlines() if r is not None else []
+        print(f"    full-index {year} QTR{q}: {len(_FULL_INDEX[key]):,} lines")
+    return _FULL_INDEX[key]
+
 def daily_accessions(day, cik2t):
     """{accession: (path, filing_date)} for universe-relevant ownership forms."""
     q = (day.month - 1) // 3 + 1
     r = throttled_get(f"https://www.sec.gov/Archives/edgar/daily-index/"
                       f"{day.year}/QTR{q}/form.{day:%Y%m%d}.idx")
+    want = None
     if r is None:
-        return {}                                    # weekend / holiday
-    pat = re.compile(r"^(4(?:/A)?|5(?:/A)?)\s+.*?\s+(\d+)\s+(\d{8})\s+(edgar/\S+\.txt)\s*$")
+        if day.weekday() >= 5:
+            return {}                                # weekend
+        # Weekday with no daily file: a holiday, or SEC late publishing it.
+        # Read the day from the quarter's full index instead (empty on a holiday).
+        lines = full_index_lines(day.year, q)
+        want = f"{day:%Y%m%d}"
+    else:
+        lines = r.text.splitlines()
+    # Daily files print the date as 20261209, the full index as 2026-12-09.
+    pat = re.compile(r"^(4(?:/A)?|5(?:/A)?)\s+.*?\s+(\d+)\s+(\d{4}-?\d{2}-?\d{2})\s+(edgar/\S+\.txt)\s*$")
     keep = {}
-    for line in r.text.splitlines():
+    for line in lines:
         m = pat.match(line)
         if not m:
+            continue
+        fdate = m.group(3).replace("-", "")
+        if want and fdate != want:
             continue
         cik = int(m.group(2))
         path = m.group(4)
         acc = path.rsplit("/", 1)[-1].removesuffix(".txt")
         if cik in cik2t:
-            keep[acc] = (path, m.group(3))
+            keep[acc] = (path, fdate)
+    if want:
+        print(f"    {day}: no daily-index file; {len(keep):,} filings from the full index")
     return keep
 
 def txt(el, path):
