@@ -540,7 +540,7 @@ export default function MethodologyPage() {
               halves of the sample and with the data a day late. Roughly 400 variants were run.
             </p>
             <div style={{ overflowX: 'auto' }}>
-              <table className="me-vendors">
+              <table className="me-vendors me-brake">
                 <thead><tr><th>Feb 2017 &ndash; Sep 2026, daily marks</th><th>Return / yr</th><th>Sharpe</th><th>Worst fall</th><th>Worst year</th><th>2020</th><th>2022</th><th>Time in cash</th></tr></thead>
                 <tbody>
                   <tr><td>No brake</td><td>19.8%</td><td>0.75</td><td>&minus;36.7%</td><td>&minus;6.5%</td><td>+18.7%</td><td>&minus;6.5%</td><td>&mdash;</td></tr>

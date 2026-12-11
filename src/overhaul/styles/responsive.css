@@ -284,6 +284,19 @@
   .mt-overhaul .me-num { font-size: var(--v13-t6)!important; }
   .mt-overhaul .me-formula,
   .mt-overhaul .me-section pre { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* (5) The brake study table (health sweep 2026-12-11): its label column
+     took its widest label on one line (~418px), so at 390 the card showed five
+     row names and no numbers, and the live rule's label was cut mid-word.
+     The label column is capped and wraps, stays pinned while the figures
+     scroll beside it, and the figures never wrap. */
+  .mt-overhaul .me-vendors.me-brake th:first-child,
+  .mt-overhaul .me-vendors.me-brake td:first-child {
+    width: 132px; min-width: 132px; max-width: 132px; white-space: normal;
+    position: sticky; left: 0; z-index: 1; background: var(--putty);
+  }
+  .mt-overhaul .me-vendors.me-brake th:not(:first-child),
+  .mt-overhaul .me-vendors.me-brake td:not(:first-child) { white-space: nowrap; }
 }
 
 
