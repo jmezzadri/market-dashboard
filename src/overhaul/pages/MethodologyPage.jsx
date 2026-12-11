@@ -577,8 +577,8 @@ export default function MethodologyPage() {
               prices exists for the name. <b>10-day Value at Risk, 99%:</b> the 1% quantile of the
               book&rsquo;s own daily return distribution (historical simulation, no bell-curve
               assumption), scaled by &radic;10 to a ten-day horizon &mdash; the standard market-risk
-              convention; a normal-distribution figure is shown beside it so a reader can see how
-              much fatter the real tail is. <b>Risk share per name:</b> each holding&rsquo;s marginal
+              convention; it is computed and stored with the other risk figures, though the page no
+              longer prints it. <b>Risk share per name:</b> each holding&rsquo;s marginal
               contribution to book volatility times its weight, divided by book volatility &mdash;
               shares sum to 100%, and a name carrying over twice its weight is flagged.{' '}
               <b>Variance decomposition:</b> the book&rsquo;s daily returns are regressed on the
@@ -601,10 +601,10 @@ export default function MethodologyPage() {
               elasticity to the VIX since 2006 and has no brake figure, because a one-day jump
               cannot trip a two-close rule. These are projections of the rule, labelled as such
               &mdash; they assume the beta holds and are not a backtest of today&rsquo;s names.
-              {' '}<b>Alerts</b> fire on exactly the rules printed
-              under the alert log, and nothing else. Borrowing is a leverage rule, not a cash rule: it
+              {' '}<b>Limits</b> are checked after each close on
+              risk share, weight drift, drawdown, liquidity and borrowing, and nothing else. Borrowing is a leverage rule, not a cash rule: it
               alerts when holdings exceed 105% of the account&rsquo;s value; a small margin debit below
-              that is not an alert, and the all-clear line states the invested share the check used.
+              that is not an alert, and the Exposure tile shows the invested share.
               {' '}<b>Price stamp.</b> The page says which prices it shows: <i>live prices</i> only while the
               US market is open (the broker&rsquo;s marks, synced every 10 minutes &mdash; the line at
               the top of the page gives the time of the last sync and says &ldquo;updated every 10
@@ -616,30 +616,52 @@ export default function MethodologyPage() {
               include after-hours trading and are not the official close. The snapshot stamps its own
               time on the mark. A mark stamped inside market hours on an earlier day reads <i>prices at</i>
               {' '}that day and time, never <i>after-hours</i>. The stamp is said once, at the top of the page.
-              {' '}<b>Monthly returns.</b> One figure per month, starting with the book&rsquo;s first day
-              holding stock; the cash days before launch are account setup, not a month the book was
-              invested. The current month is labelled month-to-date.
-              {' '}<b>Index rows.</b> SPY, QQQ and DIA in the returns table are measured on each fund&rsquo;s
-              official daily close (the same closes the market tape uses) for YTD and inception, so those
-              figures are close-to-close. In the book&rsquo;s first calendar year there is no YTD column:
-              it would repeat the inception figure, and an index row labelled YTD would contradict the
-              index&rsquo;s own calendar-year return shown on every stock page. It appears in January. On the evening of a session, before that day&rsquo;s official
-              close is loaded, the row uses the snapshot price for that one day.
-              {' '}<b>The Day column</b> is one measurement for every row: the latest snapshot&rsquo;s marks
-              against the previous snapshot&rsquo;s marks, for the book and for the three funds alike,
-              because the snapshot records them at the same minute. A note under the table names the
-              two marks it runs between. QQQ tracks the Nasdaq-100, not the Nasdaq Composite shown on
-              the tape.
-              {' '}<b>Exposure.</b> The Exposure tile and the sentence in the risk checks print the same
-              figure: stock held as a share of the book&rsquo;s value at the latest mark.
-              {' '}<b>Held since.</b> The holdings table shows the first day of each name&rsquo;s current run
-              in the book, read from the daily position records: a name present on a day it was absent
-              the day before starts a run that day, and a name that drops out ends its run, so a
-              sell-out followed by a later buy-back is a new run (matching the broker&rsquo;s average
-              cost). A gold date marks a name bought on the day of the latest mark shown on the page, and
-              the Days held column (under &ldquo;Columns&rdquo;) counts calendar days from that first day to
-              that date. A name in this month&rsquo;s list that the
-              broker has not filled yet reads <i>not yet bought</i>.
+              {' '}<b>Page layout (December 2026).</b> Five rows of tiles: the key numbers; the
+              performance chart beside the returns table; the holdings table; contributors and
+              detractors, risk and exposure; shock scenarios and the backtest.
+              {' '}<b>Key numbers.</b> Book value is the account&rsquo;s equity at the latest mark. Day
+              P&amp;L is the broker&rsquo;s day P&amp;L summed over the positions &mdash; each
+              position&rsquo;s change since the prior official close &mdash; and its percentage is that
+              sum over the book&rsquo;s value at the prior close (equity minus the day P&amp;L, cash
+              included); the returns table&rsquo;s Book Day figure and the holdings total are the same
+              numbers. Since start is equity over $1,000,000. &ldquo;vs S&amp;P since start&rdquo; is the
+              book&rsquo;s since-start return minus the S&amp;P 500 fund&rsquo;s over the same dates, in
+              percentage points. <i>Live max drawdown</i> is the deepest fall of the live account from
+              its own high since its first day holding stock, measured on daily marks; it is not the
+              backtest&rsquo;s drawdown, which is labelled <i>Backtest max drawdown</i> and comes from the
+              simulated 2017&ndash;2026 history. Volatility is the standard deviation of daily returns
+              times &radic;252; beta is the risk job&rsquo;s one-year beta to the S&amp;P 500 fund.
+              {' '}<b>Performance chart.</b> The book and the S&amp;P 500, Nasdaq 100 and Dow, each index
+              measured on its fund (SPY, QQQ, DIA) at the official daily close, and each line can be
+              switched off. The timeframe buttons pick the window &mdash; 1W and 1M start at the last
+              close on or before seven days or one calendar month before the latest close, 3M three
+              months, YTD the last close of the prior year (or the start, in the book&rsquo;s first
+              year), Since start the close before the book&rsquo;s first day &mdash; and every line is
+              re-indexed to 100 at that first close. The line under the chart names the close the
+              prices are as of.
+              {' '}<b>Returns table.</b> Day, 1W, 1M and Since start for the same four series; 1W and 1M
+              use the same window starts as the chart. An index&rsquo;s Day is its latest close (or, on
+              the evening before the official close is loaded, the latest snapshot price) over the prior
+              official close &mdash; the change the market tape shows. QQQ tracks the Nasdaq-100, not
+              the Nasdaq Composite on the tape. Below it: one bar per month from the book&rsquo;s first
+              day holding stock (the current month is marked with an asterisk and is month-to-date),
+              and the best day, worst day and share of up days.
+              {' '}<b>Holdings table.</b> Every name in this month&rsquo;s list plus any name the account
+              still holds that is not on it. Day % and Day P&amp;L are the broker&rsquo;s change since the
+              prior close; Total P&amp;L is since purchase at the broker&rsquo;s average cost. Days held
+              counts calendar days from the first day of the name&rsquo;s current run in the book (read
+              from the daily position records; a sell-out and later buy-back starts a new run) to the
+              latest mark. The 1-yr trend line is the stock&rsquo;s daily closes over the past year from
+              the site&rsquo;s price feed. The totals row adds the positions; its Total P&amp;L % is total
+              P&amp;L over total cost. Sorted by Day P&amp;L to start; risk share, style, held since,
+              average cost and the scoring inputs are under &ldquo;Columns&rdquo;. A name the broker has
+              not filled yet reads <i>not yet bought</i>.
+              {' '}<b>Risk tile.</b> One line for the limits: &ldquo;All positions within limits&rdquo; when the
+              after-close check finds nothing; when a limit is breached, the line counts the breaches and
+              lists each one. Largest single risk is the holding with the largest risk share.
+              {' '}<b>Exposure tile.</b> Invested share and cash at the latest mark, with three views:
+              sector weights, the style tilts against the 500 largest US stocks, and where the
+              book&rsquo;s risk comes from (market, company news, style tilts).
             </p>
             <div className="me-formula" data-mono="code">
               eligible = $100M+ daily dollar volume · price ≥ $5 · volatility ≤ 70% · operating company with SEC filings<br />

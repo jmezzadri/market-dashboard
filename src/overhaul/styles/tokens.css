@@ -2292,6 +2292,16 @@
   --tm-dur-rise: 700ms;
   --tm-dur-hover: 120ms;
   --tm-ping-ring: 6px;
+  /* Paper Portfolio tile grid (2026-12-11) */
+  --tm-tile-gap: 16px;
+  --tm-pill-h: 20px;
+  --tm-sw-h: 2px;
+  --tm-month-h: 36px;
+  --tm-pin-w: 118px;
+  /* chart lines for the three indices — light */
+  --tm-line-spx: #1F63B8;
+  --tm-line-ndx: #7A4FBF;
+  --tm-line-dji: #5F666F;
 }
 :root[data-mt-theme='dark'],
 :root[data-mt-theme='navy'],
@@ -2359,6 +2369,10 @@
   --tm-grey-dim: #24282D;
   --tm-nav-ink: #ECEEF1;
   --tm-nav-ink-2: #B4BBC6;
+  /* chart lines for the three indices — dark */
+  --tm-line-spx: #5AB0FF;
+  --tm-line-ndx: #B99AF0;
+  --tm-line-dji: #9AA0A6;
 }
 
 /* ── The terminal's remap of the cream/v12 names (2026-10-28) ───────────

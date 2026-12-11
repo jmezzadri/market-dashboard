@@ -1,18 +1,18 @@
-/* PaperPortfolioPage — Quality Trend, terminal skin (2026-10-28 redesign,
-   from Joe's approved "MacroTilt Redesign" canvas: Portfolio /
-   PortfolioMobile boards). Dense, data-first; light and dark by the site toggle.
+/* PaperPortfolioPage — Quality Trend, terminal skin.
 
-   Desktop: the title bar, six key figures, then three columns — PERF (growth
-   of $1,000,000 + the returns table) over HOLD (the ledger); ATTR over RISK;
-   TILT, SRC and BT. Phone: title, figures 2×3, chart + returns, a four-
-   column holdings list, risk 2×2, tilts, today's attribution, and one tap
-   row to shock scenarios, sectors and the backtest.
-
-   VISUAL REBUILD ONLY. Every figure is the one v6 computed: liveStats,
-   perfTable, the risk cockpit row, factor loadings, attribution, the book
-   roll-ups, the validated backtest constants. The ledger is the same shared
-   DataTable with the same columns, sorting, column controls and amber rule.
-   Styling lives in src/overhaul/styles/redesign.css.
+   2026-12-11 redesign (Joe): a 12-column tile grid, 16px gaps, every tile a
+   1px border with the same header bar, tiles in a row one height.
+     row 1  key numbers: book value, Day P&L, since start, vs S&P, live max
+            drawdown, volatility, beta
+     row 2  performance chart (8 cols: book, S&P 500, Nasdaq 100, Dow, on/off
+            chips, 1W/1M/3M/YTD/Since start re-indexed to 100, crosshair)
+            + returns table (4 cols)
+     row 3  holdings table, full width, sorted by Day P&L, totals row
+     row 4  contributors and detractors · risk · exposure (tabbed)
+     row 5  shock scenarios · backtest
+   On a phone the tiles stack: key numbers, chart, returns, holdings, risk,
+   contributors, exposure, shock scenarios, backtest. Styling lives in
+   src/overhaul/styles/redesign.css (the pp-* block); values in tokens.css.
 
    ── history ──
    v6 (2026-10-20, Joe: "more of a dashboard/cockpit"). Same data, same
@@ -58,13 +58,9 @@ import DataTable from '../../overhaul/components/DataTable';
 import { ALERT_RULES, primaryFactor } from '../lib/paperRisk';
 import shortName from '../../overhaul/lib/shortName';
 
-/* Monthly equity curve of the VALIDATED backtest run (Feb 2017 – Aug 2026),
-   growth of $1,000,000. CAGR 21.2% vs 15.3%, Sharpe 0.97 vs 0.82. */
-const BT = {"dates":["2017-02-28","2017-03-31","2017-04-28","2017-05-31","2017-06-30","2017-07-31","2017-08-31","2017-09-29","2017-10-31","2017-11-30","2017-12-29","2018-01-31","2018-02-28","2018-03-29","2018-04-30","2018-05-31","2018-06-29","2018-07-31","2018-08-31","2018-09-28","2018-10-31","2018-11-30","2018-12-31","2019-01-31","2019-02-28","2019-03-29","2019-04-30","2019-05-31","2019-06-28","2019-07-31","2019-08-30","2019-09-30","2019-10-31","2019-11-29","2019-12-31","2020-01-31","2020-02-28","2020-03-31","2020-04-30","2020-05-29","2020-06-30","2020-07-31","2020-08-31","2020-09-30","2020-10-30","2020-11-30","2020-12-31","2021-01-29","2021-02-26","2021-03-31","2021-04-30","2021-05-28","2021-06-30","2021-07-30","2021-08-31","2021-09-30","2021-10-29","2021-11-30","2021-12-31","2022-01-31","2022-02-28","2022-03-31","2022-04-29","2022-05-31","2022-06-30","2022-07-29","2022-08-31","2022-09-30","2022-10-31","2022-11-30","2022-12-30","2023-01-31","2023-02-28","2023-03-31","2023-04-28","2023-05-31","2023-06-30","2023-07-31","2023-08-31","2023-09-29","2023-10-31","2023-11-30","2023-12-29","2024-01-31","2024-02-29","2024-03-28","2024-04-30","2024-05-31","2024-06-28","2024-07-31","2024-08-30","2024-09-30","2024-10-31","2024-11-29","2024-12-31","2025-01-31","2025-02-28","2025-03-31","2025-04-30","2025-05-30","2025-06-30","2025-07-31","2025-08-29","2025-09-30","2025-10-31","2025-11-28","2025-12-31","2026-01-30","2026-02-27","2026-03-31","2026-04-30","2026-05-29","2026-06-30","2026-07-31","2026-08-11"],
-"strategy":[1047946,1058227,1068817,1093401,1103635,1123706,1128257,1163338,1199620,1244937,1274535,1354769,1298973,1300723,1291317,1329842,1341976,1352391,1416992,1417318,1289902,1298108,1275438,1361427,1416742,1418202,1481942,1394186,1489759,1518507,1481818,1470529,1502141,1552170,1609670,1618294,1500984,1355677,1543931,1610441,1614739,1697374,1801709,1731618,1721270,1971968,2009068,2006269,2043059,2130276,2258599,2262609,2275137,2280019,2352481,2276415,2419475,2402180,2577995,2437347,2408111,2521315,2400162,2404882,2205161,2378138,2313928,2224302,2338522,2426733,2404847,2545785,2481712,2417020,2411559,2394297,2537891,2612778,2551311,2503818,2434777,2597260,2790924,2848275,2966328,3070764,3110807,3200586,3210232,3277889,3336392,3357575,3459736,3708506,3711512,3703630,3660797,3448310,3336794,3510022,3629421,3760979,3844166,3844696,3922764,4097867,4098688,4271617,4416322,4820595,5104506,5586060,6039621,6117068,6331646],
-"spx":[1039300,1040556,1050923,1065729,1072430,1094487,1097756,1119936,1146336,1181330,1194642,1262172,1216629,1183872,1189631,1218327,1225220,1270888,1310997,1318444,1228776,1251534,1136978,1228287,1267844,1290936,1343699,1258094,1345756,1365468,1343353,1367880,1397407,1447990,1489728,1489572,1367016,1197166,1350303,1414595,1440815,1525838,1636022,1573988,1533158,1700975,1763333,1745231,1793870,1872099,1972166,1985117,2028923,2077107,2141577,2041717,2185295,2168073,2264977,2146189,2085664,2163430,1974821,1978859,1815326,1982314,1902148,1730212,1870376,1972564,1856706,1973408,1922764,1993901,2025222,2034201,2168066,2237989,2201512,2098300,2054001,2241558,2343320,2382953,2508926,2589711,2481077,2603638,2689991,2721687,2779668,2837726,2839168,3006218,2916904,2996690,2837661,2828379,2811175,2988518,3141918,3210531,3277500,3222235,3311169,3332163,3402804,3499466,3419522,3554988,3401962,3612321,3833676,3757891,3915646],
-"years":{"2017":{"strategy":32.2,"spx":19.6},"2018":{"strategy":0.1,"spx":-5.0},"2019":{"strategy":26.2,"spx":31.1},"2020":{"strategy":24.8,"spx":18.5},"2021":{"strategy":28.3,"spx":28.6},"2022":{"strategy":-6.7,"spx":-18.2},"2023":{"strategy":28.0,"spx":26.2},"2024":{"strategy":32.9,"spx":24.9},"2025":{"strategy":10.4,"spx":17.7},"2026":{"strategy":35.2,"spx":13.6}}};
-
+/* The VALIDATED backtest run's statistics (Feb 2017 – Aug 2026), verbatim
+   (LESSONS 8.3). The monthly equity curve that drew the old backtest chart was
+   retired with that chart in the 2026-12-11 redesign. */
 const BT_STATS = { cagr: '21.2%', vol: '19.1%', sharpe: '0.97', sortino: '1.57', maxdd: '−19.3%', ir: '0.58', worst: '−6.7%' };
 const BT_SPX   = { cagr: '15.3%', vol: '15.6%', sharpe: '0.82', sortino: '1.18', maxdd: '−23.9%', worst: '−18.2%' };
 
@@ -310,29 +306,62 @@ function Term({ children, tip, placement = 'top', alignRight = false, labelOpaci
 }
 
 
-/* ── the PERF chart: growth of $1,000,000, book in amber and S&P 500 in
-   grey, end-value price tags on the right edge, crosshair readout on hover
-   and arrow keys (2026-10-28 terminal board). One SVG unit = one CSS pixel
-   (LESSONS 9.20), so the axis labels render on the type scale. The lines
-   draw themselves left to right on load; the tags fade in after. */
-function TmLineChart({ series, dates, height = 240, log = false, yFmt, animate = true }) {
+/* ── the performance chart (2026-12-11 redesign, Joe) ─────────────────────
+   "Performance, indexed to 100": the book and three indices — S&P 500,
+   Nasdaq 100, Dow, each measured on its fund (SPY, QQQ, DIA) — each with an
+   on/off chip. The timeframe buttons (1W, 1M, 3M, YTD, Since start) pick a
+   window and every visible line is re-indexed to 100 at that window's first
+   close, so the lines always start together. Hover (or arrow keys) moves a
+   crosshair that reads out the date and each line's value. One SVG unit = one
+   CSS pixel (LESSONS 9.20); the lines draw themselves left to right whenever
+   the window changes, and the end tags fade in after. */
+const RANGES = [
+  { id: '1w', label: '1W' }, { id: '1m', label: '1M' }, { id: '3m', label: '3M' },
+  { id: 'ytd', label: 'YTD' }, { id: 'since', label: 'Since start' },
+];
+/* The index of the close a window starts from: the last close on or before
+   the date that far back (1W = seven calendar days before the latest close),
+   the last close of the prior year for YTD, the first point for Since start. */
+function windowStart(dates, range) {
+  const n = dates.length;
+  if (n < 2 || range === 'since') return 0;
+  const last = dates[n - 1];
+  let cut;
+  if (range === 'ytd') {
+    cut = `${Number(last.slice(0, 4)) - 1}-12-31`;
+  } else {
+    const d = new Date(`${last}T12:00:00Z`);
+    if (range === '1w') d.setUTCDate(d.getUTCDate() - 7);
+    else d.setUTCMonth(d.getUTCMonth() - (range === '1m' ? 1 : 3));
+    cut = d.toISOString().slice(0, 10);
+  }
+  let k = 0;
+  for (let i = 0; i < n; i++) if (dates[i] <= cut) k = i;
+  return Math.min(k, n - 2);
+}
+
+function PerfChart({ curve, range, on, height }) {
   const [hov, setHov] = useState(null);
   const [wrapRef, W] = useChartWidth(800);
-  const H = height, padL = 12, padR = 64, padT = 10, padB = 22;
-  const all = series.flatMap((s) => s.values).filter((v) => v != null && v > 0);
-  if (!all.length) return null;
-  const t = (v) => (log ? Math.log(v) : v);
-  const lo = Math.min(...all.map(t)), hi = Math.max(...all.map(t));
-  const n = series[0].values.length;
-  const x = (i) => padL + (i / Math.max(n - 1, 1)) * (W - padL - padR);
-  const y = (v) => padT + (1 - (t(v) - lo) / Math.max(hi - lo, 1e-9)) * (H - padT - padB);
-  const path = (vals) => vals.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
-  const gridVals = [0.25, 0.5, 0.75].map((f) => (log ? Math.exp(lo + f * (hi - lo)) : lo + f * (hi - lo)));
-  const fmt = yFmt || ((v) => (v >= 1e6 ? `$${(v / 1e6).toFixed(2)}M` : `$${Math.round(v / 1000).toLocaleString()}k`));
-  const dateLbl = (i) => (dates && dates[i]
-    ? new Date(`${String(dates[i]).slice(0, 10)}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(n > 400 ? { year: 'numeric', day: undefined } : {}) }).toUpperCase()
-    : '');
-  const xTicks = n > 1 ? [0, Math.floor(n / 2), n - 1] : [0];
+  const k0 = windowStart(curve.dates, range);
+  const dates = curve.dates.slice(k0);
+  const series = curve.series.filter((s) => on[s.id]).map((s) => {
+    const b = s.values[k0];
+    return { ...s, vals: s.values.slice(k0).map((v) => (v != null && b ? (v / b) * 100 : null)) };
+  });
+  const n = dates.length;
+  const H = height, padL = 8, padR = 60, padT = 12, padB = 24;
+  const all = series.flatMap((s) => s.vals).filter((v) => v != null);
+  if (!all.length || n < 2) return <div className="tm-empty">Pick at least one line to show.</div>;
+  let lo = Math.min(...all, 100), hi = Math.max(...all, 100);
+  const padY = Math.max((hi - lo) * 0.08, 0.2); lo -= padY; hi += padY;
+  const x = (i) => padL + (i / (n - 1)) * (W - padL - padR);
+  const y = (v) => padT + (1 - (v - lo) / (hi - lo)) * (H - padT - padB);
+  const path = (vals) => vals.map((v, i) => (v == null ? '' : `${i && vals[i - 1] != null ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`)).join('');
+  const step = (hi - lo) / 4;
+  const grid = [1, 2, 3].map((g) => lo + g * step);
+  const fmtD = (d, withYear) => new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(withYear ? { year: 'numeric' } : {}) });
+  const xTicks = n > 2 ? [0, Math.floor((n - 1) / 2), n - 1] : [0, n - 1];
   const idxFromEvent = (e) => {
     const el = wrapRef.current; if (!el) return null;
     const r = el.getBoundingClientRect();
@@ -345,57 +374,89 @@ function TmLineChart({ series, dates, height = 240, log = false, yFmt, animate =
     if (e.key === 'Escape') setHov(null);
   };
   const tipLeftPct = hov != null ? (x(hov) / W) * 100 : 0;
-  const flip = tipLeftPct > 62;
-  // Price tags: keep two tags from overlapping by nudging the lower one down.
-  const tags = series.map((s, i) => ({ s, i, cy: y(s.values[s.values.length - 1]), txt: fmt(s.values[s.values.length - 1]) }))
-    .sort((a, b) => a.cy - b.cy);
-  for (let i = 1; i < tags.length; i++) if (tags[i].cy - tags[i - 1].cy < 20) tags[i].cy = tags[i - 1].cy + 20;
+  const flip = tipLeftPct > 55;
+  const tags = series.map((s) => ({ s, v: s.vals[n - 1] })).filter((t) => t.v != null)
+    .map((t) => ({ ...t, cy: y(t.v) })).sort((a, b) => a.cy - b.cy);
+  for (let i = 1; i < tags.length; i++) if (tags[i].cy - tags[i - 1].cy < 18) tags[i].cy = tags[i - 1].cy + 18;
   return (
-    <div ref={wrapRef} className="tm-chart" tabIndex={0} role="application"
+    <div ref={wrapRef} className="tm-chart pp-chart" tabIndex={0} role="application"
       aria-label="Performance chart — arrow keys move the readout"
       onKeyDown={onKey} onPointerMove={(e) => setHov(idxFromEvent(e))}
       onPointerLeave={() => setHov(null)} onBlur={() => setHov(null)}>
-      <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label="performance chart">
-        {gridVals.map((gv, i) => (
-          <g key={i}>
+      <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label="performance chart, indexed to 100">
+        {grid.map((gv) => (
+          <g key={gv}>
             <line className="tm-chart-grid" x1={padL} x2={W - padR} y1={y(gv)} y2={y(gv)} />
-            {tags.every((tg) => Math.abs(y(gv) - tg.cy) > 14) ? (
-              <text className="tm-chart-lbl" x={W - padR + 6} y={y(gv) + 4}>{fmt(gv)}</text>
-            ) : null}
+            {tags.every((tg) => Math.abs(y(gv) - tg.cy) > 14) ? <text className="tm-chart-lbl" x={W - padR + 6} y={y(gv) + 4}>{gv.toFixed(1)}</text> : null}
           </g>
         ))}
+        <line className="pp-chart-base" x1={padL} x2={W - padR} y1={y(100)} y2={y(100)} />
         {xTicks.map((i) => (
           <text key={i} className="tm-chart-lbl" x={x(i)} y={H - 6}
-            textAnchor={i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}>{dateLbl(i)}</text>
+            textAnchor={i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}>{fmtD(dates[i]).toUpperCase()}</text>
         ))}
         {series.map((s) => (
-          <path key={s.name} className={`tm-chart-line${animate ? ' tm-draw' : ''}`} d={path(s.values)} fill="none" stroke={s.color} strokeWidth={s.width || 2} strokeLinejoin="round" strokeLinecap="round" opacity={s.opacity || 1} pathLength={animate ? 1 : undefined} />
+          <path key={`${s.id}-${range}`} className="tm-chart-line tm-draw" d={path(s.vals)} fill="none" stroke={s.color}
+            strokeWidth={s.id === 'paper' ? 2.25 : 1.5} strokeLinejoin="round" strokeLinecap="round" pathLength={1} />
         ))}
         {tags.map((tg) => (
-          <g key={`${tg.s.name}-tag`} className={animate ? 'tm-pop' : ''}>
-            <rect x={W - padR + 4} y={tg.cy - 9} width={padR - 6} height={18} fill={tg.s.tagBg || tg.s.color} />
-            <text className="tm-chart-tag" x={W - padR + 4 + (padR - 6) / 2} y={tg.cy + 4} textAnchor="middle" fill={tg.s.tagInk || 'var(--tm-page)'}>{tg.txt}</text>
+          <g key={`${tg.s.id}-${range}-tag`} className="tm-pop">
+            <rect x={W - padR + 4} y={tg.cy - 9} width={padR - 6} height={18} fill={tg.s.color} />
+            <text className="tm-chart-tag" x={W - padR + 4 + (padR - 6) / 2} y={tg.cy + 4} textAnchor="middle" fill="var(--tm-page)">{tg.v.toFixed(1)}</text>
           </g>
         ))}
         {hov != null && (
           <g>
             <line x1={x(hov)} x2={x(hov)} y1={padT} y2={H - padB} className="tm-chart-cross" />
-            {series.map((s) => (
-              <circle key={`${s.name}-dot`} cx={x(hov)} cy={y(s.values[hov])} r="4" fill={s.color} className="tm-chart-hovdot" />
-            ))}
+            {series.map((s) => (s.vals[hov] == null ? null
+              : <circle key={`${s.id}-dot`} cx={x(hov)} cy={y(s.vals[hov])} r="4" fill={s.color} className="tm-chart-hovdot" />))}
           </g>
         )}
       </svg>
       {hov != null && (
-        <div className="tm-chart-tip" style={{ left: flip ? undefined : `calc(${tipLeftPct}% + 12px)`, right: flip ? `calc(${100 - tipLeftPct}% + 12px)` : undefined }}>
-          <div className="tm-chart-tip-d">{dateLbl(hov)}</div>
+        <div className="tm-chart-tip" style={{ left: flip ? undefined : `calc(${tipLeftPct}% + var(--sp-12))`, right: flip ? `calc(${100 - tipLeftPct}% + var(--sp-12))` : undefined }}>
+          <div className="tm-chart-tip-d">{fmtD(dates[hov], true)}</div>
           {series.map((s) => (
-            <div key={s.name} className="tm-chart-tip-r"><span className="tm-chart-sw" style={{ background: s.color }} /><b>{fmt(s.values[hov])}</b><span>{s.name}</span></div>
+            <div key={s.id} className="tm-chart-tip-r"><span className="tm-chart-sw" style={{ background: s.color }} /><b>{s.vals[hov] == null ? '—' : s.vals[hov].toFixed(1)}</b><span>{s.name}</span></div>
           ))}
         </div>
       )}
     </div>
   );
+}
+
+/* ── the 1-yr trend sparkline in the holdings table ───────────────────────
+   One line, neutral ink (green and red are kept for the P&L columns), the
+   stock's daily closes over the past year from prices_eod. */
+function Sparkline({ values }) {
+  if (!values || values.length < 2) return <span className="fl">—</span>;
+  const W = 84, H = 22, p = 2;
+  const lo = Math.min(...values), hi = Math.max(...values);
+  const d = values.map((v, i) => `${i ? 'L' : 'M'}${(p + (i / (values.length - 1)) * (W - 2 * p)).toFixed(1)},${(p + (1 - (v - lo) / Math.max(hi - lo, 1e-9)) * (H - 2 * p)).toFixed(1)}`).join('');
+  return (
+    <svg className="pp-spark" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true">
+      <path d={d} fill="none" className="pp-spark-line" />
+    </svg>
+  );
+}
+
+/* One year of daily closes per holding, read once per set of names — not on
+   the 60-second poll. One small query per stock: a single query across all
+   twenty names sorted by date runs past the database's statement timeout. */
+function useSparklines(symbols) {
+  const key = [...symbols].sort().join(',');
+  const [spark, setSpark] = useState({});
+  useEffect(() => {
+    if (!key) return undefined;
+    let dead = false;
+    const since = new Date(Date.now() - 366 * 86_400_000).toISOString().slice(0, 10);
+    Promise.all(key.split(',').map((s) => supabase.from('prices_eod').select('trade_date,close')
+      .eq('ticker', s).gte('trade_date', since).order('trade_date').limit(400)
+      .then((q) => [s, (q.data || []).map((r) => Number(r.close)).filter((v) => Number.isFinite(v) && v > 0)], () => [s, []])))
+      .then((pairs) => { if (!dead) setSpark(Object.fromEntries(pairs)); });
+    return () => { dead = true; };
+  }, [key]);
+  return spark;
 }
 
 /* ── live stats from qt_nav_daily ─────────────────────────────────────────
@@ -459,86 +520,87 @@ function liveStats(nav, spyBase = null) {
   return out;
 }
 
-/* ── headline performance table (Joe, 2026-10-07) ─────────────────────────
-   Four rows — the book and three indices — across Day / YTD / Inception, each
-   in dollars and percent. Every row is the SAME object: what $1,000,000 is
-   worth now. For the book that is the account's equity; for an index it is
-   $1,000,000 put into that index's fund at the close before the book's first
-   day (the same starting bell liveStats uses for the S&P). One series per row
-   means every dollar and percent in a row comes off one base (LESSONS 4.24)
-   and the six cells of a row cannot disagree with each other:
+/* ── the returns table and the chart's lines (2026-12-11 redesign) ─────────
+   Four rows — the book and three indices, each index measured on its fund's
+   official daily close (S&P 500 = SPY, Nasdaq 100 = QQQ, Dow = DIA) — across
+   Day, 1W, 1M and Since start. Every row is one series, "what $1,000,000 is
+   worth": the account's equity for the book; for an index, $1,000,000 put
+   into its fund at the close before the book's first day. The chart draws the
+   same series, so a line's end and its row agree.
 
-     Day        worth now − worth at the prior close
-     YTD        worth now − worth at the last close of the prior year; in the
-                book's first calendar year there is no such close, so YTD runs
-                from the book's start for EVERY row — never the index's full
-                calendar year against five weeks of the book
-     Inception  worth now − $1,000,000
-
+     1W, 1M     worth now ÷ worth at the window's first close (the last close
+                on or before seven days / one month before the latest) − 1
+     Since      worth now ÷ $1,000,000 − 1
+     Day        BOOK: the broker's day P&L summed over the positions — each
+                position's change since the prior official close — over the
+                book's value at that close (equity − the day P&L). The same
+                sum is the Day P&L total under the holdings table and the Day
+                P&L key number, so the three cannot disagree. A position
+                without a day figure falls back to the change in equity since
+                the previous mark.
+                INDEX: the latest close (or, before the day's official close
+                is loaded, the latest snapshot price) over the prior official
+                close — the same day change the market tape shows.
    A row whose latest mark is missing renders dashes, never a stale figure. */
 const START_CAPITAL = 1_000_000;
 const PERF_ROWS = [
-  { id: 'paper', label: 'Paper' },
-  // Each row names the FUND it is computed from (2026-10-29 audit: "Nasdaq
-  // 100" here and "NASDAQ" — the Composite — on the banner read as the same
-  // number disagreeing).
-  { id: 'spx', label: 'SPY', col: 'spy_close', snap: 'spy_snap' },
-  { id: 'ndx', label: 'QQQ', col: 'qqq_close', snap: 'qqq_snap' },
-  { id: 'dji', label: 'DIA', col: 'dia_close', snap: 'dia_snap' },
+  { id: 'paper', label: 'Book' },
+  { id: 'spx', label: 'S&P 500', col: 'spy_close' },
+  { id: 'ndx', label: 'Nasdaq 100', col: 'qqq_close' },
+  { id: 'dji', label: 'Dow', col: 'dia_close' },
 ];
+const LINE_COLOR = { paper: 'var(--tm-amber)', spx: 'var(--tm-line-spx)', ndx: 'var(--tm-line-ndx)', dji: 'var(--tm-line-dji)' };
 function perfTable(nav, heldIdx) {
   if (!nav || !nav.length) return null;
-  const i0 = heldIdx > 0 ? heldIdx : 0;
-  const held = nav.slice(i0);
-  const n = held.length;
-  const year = String(held[n - 1].d).slice(0, 4);
-  const y0 = held.findIndex((r) => String(r.d).slice(0, 4) === year);
-  const ytdFromStart = y0 <= 0;
   const num = (v) => (v == null || !Number.isFinite(Number(v)) || Number(v) <= 0 ? null : Number(v));
-  const rows = PERF_ROWS.map((def) => {
-    let worth;
+  // The curve starts one row before the first held day — the last cash row,
+  // the close the book started from — so "Since start" is the chart's first
+  // point. With no cash row the first held day starts the curve.
+  const i0 = heldIdx > 0 ? heldIdx - 1 : 0;
+  const rows = nav.slice(i0);
+  const n = rows.length;
+  const dates = rows.map((r) => String(r.d).slice(0, 10));
+  const series = PERF_ROWS.map((def) => {
+    let values;
     if (!def.col) {
-      worth = held.map((r) => num(r.equity));
+      values = rows.map((r, i) => (i === 0 && heldIdx > 0 ? START_CAPITAL : num(r.equity)));
     } else {
-      // Baseline: the last mark BEFORE the first held day; with no pre-launch
-      // row, the first mark inside the window (a lone row then reads dashes
-      // rather than benchmarking against itself).
-      let base = null;
-      for (let i = i0 - 1; i >= 0 && base == null; i--) base = num(nav[i][def.col]);
-      if (base == null && n >= 2) base = num(held[0][def.col]);
-      worth = held.map((r) => (base != null && num(r[def.col]) != null
-        ? START_CAPITAL * (num(r[def.col]) / base) : null));
+      const base = rows.map((r) => num(r[def.col])).find((v) => v != null) ?? null;
+      let last = null;
+      values = rows.map((r) => {
+        const v = num(r[def.col]);
+        if (v != null) last = v;
+        return base != null && last != null ? START_CAPITAL * (last / base) : null;
+      });
     }
-    const cur = worth[n - 1];
-    // Most recent known worth strictly before index i; the start before that.
-    const before = (i) => {
-      for (let j = i - 1; j >= 0; j--) if (worth[j] != null) return worth[j];
-      return START_CAPITAL;
-    };
-    const cell = (from) => (cur == null || from == null
-      ? { usd: null, pct: null }
-      : { usd: cur - from, pct: cur / from - 1 });
-    // DAY, every row on the same basis: the latest snapshot's marks against
-    // the previous snapshot's marks (2026-11-09). An index row falls back to
-    // the official closes only when a snapshot mark is missing.
-    let day;
-    if (def.snap && n >= 2) {
-      const a = num(held[n - 1][def.snap]);
-      const b = num(held[n - 2][def.snap]);
-      day = a != null && b != null
-        ? { usd: START_CAPITAL * (a / b - 1), pct: a / b - 1 }
-        : cell(before(n - 1));
-    } else {
-      day = cell(before(n - 1));
+    return { ...def, name: def.label, color: LINE_COLOR[def.id], values };
+  });
+  const latest = nav[nav.length - 1];
+  const prevRow = nav.length >= 2 ? nav[nav.length - 2] : null;
+  const pos = (latest.positions || []).filter((p) => Number(p.qty) > 0);
+  const posDay = pos.length && pos.every((p) => Number.isFinite(Number(p.upl_day)))
+    ? pos.reduce((t, p) => t + Number(p.upl_day), 0) : null;
+  const ret = (vals, k) => (vals[n - 1] != null && vals[k] != null ? vals[n - 1] / vals[k] - 1 : null);
+  const out = series.map((s) => {
+    let day = { usd: null, pct: null };
+    if (s.id === 'paper') {
+      const eq = num(latest.equity);
+      if (posDay != null && eq != null) day = { usd: posDay, pct: posDay / (eq - posDay) };
+      else if (eq != null && prevRow && num(prevRow.equity) != null) day = { usd: eq - Number(prevRow.equity), pct: eq / Number(prevRow.equity) - 1 };
+    } else if (prevRow) {
+      const a = num(latest[s.col]) ?? num(latest[s.col.replace('_close', '_snap')]);
+      const b = num(prevRow[s.col]);
+      if (a != null && b != null) day = { usd: START_CAPITAL * (a / b - 1), pct: a / b - 1 };
     }
+    const cell = (k) => ({ pct: n >= 2 ? ret(s.values, k) : null });
     return {
-      ...def,
-      day,
-      ytd: cell(ytdFromStart ? START_CAPITAL : before(y0)),
-      since: cell(START_CAPITAL),
+      ...s, day,
+      w1: cell(windowStart(dates, '1w')),
+      m1: cell(windowStart(dates, '1m')),
+      since: { usd: s.values[n - 1] != null ? s.values[n - 1] - START_CAPITAL : null, pct: s.values[n - 1] != null ? s.values[n - 1] / START_CAPITAL - 1 : null },
     };
   });
-  return { rows, ytdFromStart, year };
+  return { rows: out, curve: { dates, series } };
 }
 
 export default function PaperPortfolioPage({ onOpenTicker }) {
@@ -923,29 +985,6 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
     return { secList, caps, medMcap, worstDtl, wavgAddv, covered: mcaps.length, nIndustries };
   }, [book, marks, equity]);
 
-  const liveCurve = useMemo(() => {
-    if (!heldNav || heldNav.length < 2) return null;
-    // Both series indexed to 100 at INCEPTION — strategy off $1.0M, S&P off its
-    // pre-launch close — so the chart and the header agree on the same origin.
-    return {
-      strategy: heldNav.map((r) => (Number(r.equity) / 1_000_000) * 100),
-      spx: (() => {
-        const b = spyBase ?? heldNav.find((r) => r.spy_close != null)?.spy_close;
-        if (!b) return null;
-        return heldNav.map((r) => (r.spy_close != null ? (Number(r.spy_close) / Number(b)) * 100 : null))
-          .map((v, i, a) => v ?? a[i - 1] ?? 100);
-      })(),
-    };
-  }, [heldNav, spyBase]);
-
-  const btSlice = useMemo(() => {
-    const yrs = { '1Y': 12, '3Y': 36, '5Y': 60 }[btRange];
-    if (!yrs) return BT;
-    const k = Math.max(BT.dates.length - yrs, 0);
-    const rebase = (arr) => { const b = arr[k]; return arr.slice(k).map((v) => (v / b) * 1_000_000); };
-    return { dates: BT.dates.slice(k), strategy: rebase(BT.strategy), spx: rebase(BT.spx) };
-  }, [btRange]);
-
   const needs = (have, want) => `needs ${Math.max(want - have, 0)} more trading days`;
   const fillCell = (r) => {
     const o = orders[r.symbol]; const m = marks[r.symbol];
@@ -973,101 +1012,97 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
   const cockpit = useRiskCockpit({ latestNav, rebalDate });
   const riskAsOf = cockpit.asOf ? fmtDate(cockpit.asOf).replace(/, \d{4}$/, '') : null;
 
+  // The rows of the holdings table: this month's list, plus any name the
+  // account still holds that is not on it (on a rebalance morning, last
+  // month's names until their sells fill) — so the totals row adds up to the
+  // stock the account actually owns.
+  const ledgerRows = useMemo(() => {
+    if (!book) return null;
+    const inBook = new Set(book.map((r) => r.symbol));
+    const extra = Object.keys(marks).filter((s) => !inBook.has(s)).map((s) => ({ symbol: s, company: null }));
+    return [...book, ...extra];
+  }, [book, marks]);
+  const spark = useSparklines(ledgerRows ? ledgerRows.map((r) => r.symbol) : []);
   const filteredBook = useMemo(() => {
-    if (!book) return [];
+    if (!ledgerRows) return [];
     const q = query.trim().toUpperCase();
-    return q ? book.filter((r) => r.symbol.toUpperCase().includes(q) || String(r.company || '').toUpperCase().includes(q)) : book;
-  }, [book, query]);
+    return q ? ledgerRows.filter((r) => r.symbol.toUpperCase().includes(q) || String(r.company || '').toUpperCase().includes(q)) : ledgerRows;
+  }, [ledgerRows, query]);
 
-  // The ledger's columns. Risk % and Factor sit beside price and P&L (Joe,
-  // 2026-10-20); the scoring inputs stay one click away under "Columns".
-  // Default widths of the visible columns must sum to LESS than the table
-  // wrapper's inner width at 1366 — 584px, the 604px card minus its 10px
-  // padding each side (LESSONS 9.28.4; the old 594 total already scrolled
-  // the P&L % column off the edge at 1366 before Held since was added):
-  // 110+56+68+82+66+64+76+58 = 580, which is why Days held is a hidden
-  // column rather than a second line in the Held since cell. The table id was bumped to -v2 when Held since was added (2026-11-02)
-  // so a saved layout carrying the old, wider defaults does not keep the P&L
-  // columns clipped.
+  // The holdings table (2026-12-11 redesign, Joe): Name, Weight, Price, Day %,
+  // Day P&L $, Total P&L $, Total P&L %, Value, Days held, 1-yr trend. Sorted
+  // by Day P&L to start; a totals row closes it. Green and red are used on the
+  // four P&L columns only. Every other measure the old ledger carried stays
+  // one click away under "Columns". The table id moved to -v3 so a layout
+  // saved against the old columns does not hide the new ones.
   const holdingsColumns = useMemo(() => {
     const rs = cockpit.risk?.riskShare || {};
     const fz = cockpit.factorZ || {};
     const num = (v) => (v == null ? null : Number(v));
+    const m = (r) => marks[r.symbol];
+    const mNum = (r, k) => (m(r) && Number.isFinite(Number(m(r)[k])) ? Number(m(r)[k]) : null);
+    const pl = (v) => (v == null ? 'muted' : v > 0 ? 'up' : v < 0 ? 'dn' : '');
+    const dash = <span className="fl">—</span>;
+    const trendRet = (r) => { const v = spark[r.symbol]; return v && v.length > 1 ? v[v.length - 1] / v[0] - 1 : null; };
     return [
-      { key: 'rank', label: '#', tip: TIPS.rank, align: 'r', width: 40, hidden: true, sortValue: (r) => num(r.rank), render: (r) => <span style={{ color: INK3 }}>{r.rank}</span> },
-      { key: 'company', label: 'Name', align: 'l', width: 110, noHide: true, sortValue: (r) => r.symbol,
+      { key: 'company', label: 'Name', align: 'l', width: 200, noHide: true, sortValue: (r) => r.symbol,
         render: (r) => (
-          <button type="button" onClick={() => onOpenTicker && onOpenTicker(r.symbol)}
-            title={r.company || undefined}
-            style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', font: 'inherit', color: 'inherit', textAlign: 'left', maxWidth: '100%', overflow: 'hidden', whiteSpace: 'normal', lineHeight: 1.25, display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2 }}>
-            <span style={{ fontWeight: 'var(--fw-700)' }}>{r.symbol}</span>
-            <span style={{ color: INK3, marginLeft: 'var(--sp-5)', fontSize: 'var(--v13-t1)' }}>
-              {shortName(r.company)}
-            </span>
+          <button type="button" className="pp-name" onClick={() => onOpenTicker && onOpenTicker(r.symbol)} title={r.company || undefined}>
+            <span className="pp-name-t">{r.symbol}</span>
+            <span className="pp-name-co">{r.company ? shortName(r.company) : ''}</span>
           </button>
         ) },
-      { key: 'weight', label: 'Weight', tip: TIPS.weight, align: 'r', width: 56, sortValue: (r) => (marks[r.symbol] ? Number(marks[r.symbol].mv) / equity : null),
-        render: (r) => (marks[r.symbol] ? fmtPctPlain(Number(marks[r.symbol].mv) / equity, 1) : <span style={{ color: INK3 }}>—</span>) },
-      { key: 'risk', label: 'Risk share', tip: RISK_TIPS.mctr, align: 'r', width: 68, sortValue: (r) => (rs[r.symbol] != null ? rs[r.symbol] : null),
-        render: (r) => (rs[r.symbol] != null ? fmtPctPlain(rs[r.symbol], 1) : <span style={{ color: INK3 }}>—</span>),
-        cellClass: (r) => {
-          const w = marks[r.symbol] ? Number(marks[r.symbol].mv) / equity : null;
-          return rs[r.symbol] != null && w && rs[r.symbol] / w >= ALERT_RULES.concentration ? 'warn' : '';
-        } },
-      { key: 'factor', label: 'Style', tip: RISK_TIPS.factor, align: 'l', width: 82, sortValue: (r) => (primaryFactor(fz[r.symbol])?.label ?? null),
-        render: (r) => { const p = primaryFactor(fz[r.symbol]); return p ? <span style={{ color: p.key ? INK : INK3 }}>{p.label}</span> : <span style={{ color: INK3 }}>—</span>; } },
-      { key: 'held', label: 'Held since', tip: TIPS.held, align: 'r', width: 66, sortValue: (r) => (heldSince[r.symbol] ? Date.parse(`${heldSince[r.symbol]}T12:00:00Z`) : null),
-        render: (r) => {
-          const from = heldSince[r.symbol];
-          if (!from) return <span style={{ color: INK3 }}>{pendingBuy(r.symbol) ? 'not yet bought' : '—'}</span>;
-          const isNew = daysHeld(r.symbol) === 0;
-          return <span style={isNew ? { color: GOLD, fontWeight: 'var(--fw-700)' } : undefined}>{fmtDate(from).replace(/, \d{4}$/, '')}</span>;
-        } },
-      { key: 'days', label: 'Days held', tip: TIPS.days, align: 'r', width: 64, hidden: true, sortValue: (r) => daysHeld(r.symbol),
-        render: (r) => { const n = daysHeld(r.symbol); return n == null ? <span style={{ color: INK3 }}>—</span> : String(n); } },
-      { key: 'last', label: 'Price', tip: TIPS.last, align: 'r', width: 64, sortValue: (r) => (marks[r.symbol] ? Number(marks[r.symbol].price) : null),
-        render: (r) => (marks[r.symbol] ? fmtUsd(marks[r.symbol].price, 2) : pendingBuy(r.symbol) ? pendingCell : <span style={{ color: INK3 }}>—</span>) },
-      { key: 'pnl', label: 'P&L $', tip: TIPS.pnl, align: 'r', width: 76, sortValue: (r) => (marks[r.symbol] ? Number(marks[r.symbol].upl) : null),
-        cellClass: (r) => (marks[r.symbol] ? (Number(marks[r.symbol].upl) >= 0 ? 'up' : 'dn') : 'muted'),
-        render: (r) => (marks[r.symbol] ? fmtSignedUsd(Number(marks[r.symbol].upl)) : pendingBuy(r.symbol) ? pendingCell : '—') },
-      { key: 'pnlpc', label: 'P&L %', tip: TIPS.pnl, align: 'r', width: 58, sortValue: (r) => (marks[r.symbol] ? Number(marks[r.symbol].uplpc) : null),
-        cellClass: (r) => (marks[r.symbol] ? (Number(marks[r.symbol].uplpc) >= 0 ? 'up' : 'dn') : 'muted'),
-        render: (r) => (marks[r.symbol] ? fmtPct(marks[r.symbol].uplpc, 1) : pendingBuy(r.symbol) ? pendingCell : '—') },
-      { key: 'value', label: 'Value', tip: TIPS.value, align: 'r', width: 80, hidden: true, sortValue: (r) => (marks[r.symbol] ? Number(marks[r.symbol].mv) : Number(r.target_dollars)),
-        render: (r) => (marks[r.symbol] ? fmtUsd(marks[r.symbol].mv) : fmtUsd(r.target_dollars)) },
-      { key: 'cost', label: 'Avg cost', tip: TIPS.cost, align: 'r', width: 76, hidden: true,
-        sortValue: (r) => { const m = marks[r.symbol]; const o = orders[r.symbol]; return m?.avg_entry ? Number(m.avg_entry) : (o?.status === 'filled' ? Number(o.filled_avg_price) : null); },
+      { key: 'weight', label: 'Weight', tip: TIPS.weight, align: 'r', width: 72, sortValue: (r) => (mNum(r, 'mv') != null ? mNum(r, 'mv') / equity : null),
+        render: (r) => (mNum(r, 'mv') != null ? fmtPctPlain(mNum(r, 'mv') / equity, 1) : dash) },
+      { key: 'last', label: 'Price', tip: TIPS.last, align: 'r', width: 84, sortValue: (r) => mNum(r, 'price'),
+        render: (r) => (mNum(r, 'price') != null ? fmtUsd(mNum(r, 'price'), 2) : pendingBuy(r.symbol) ? pendingCell : dash) },
+      { key: 'daypc', label: 'Day %', tip: 'The stock’s move since the prior close.', align: 'r', width: 72, sortValue: (r) => mNum(r, 'upl_day_pc'),
+        cellClass: (r) => pl(mNum(r, 'upl_day_pc')), render: (r) => (mNum(r, 'upl_day_pc') != null ? fmtPct(mNum(r, 'upl_day_pc'), 2) : '—') },
+      { key: 'dayusd', label: 'Day P&L $', tip: 'What the position made or lost since the prior close.', align: 'r', width: 92, sortValue: (r) => mNum(r, 'upl_day'),
+        cellClass: (r) => pl(mNum(r, 'upl_day')), render: (r) => (mNum(r, 'upl_day') != null ? fmtSignedUsd(mNum(r, 'upl_day')) : '—') },
+      { key: 'pnl', label: 'Total P&L $', tip: TIPS.pnl, align: 'r', width: 96, sortValue: (r) => mNum(r, 'upl'),
+        cellClass: (r) => pl(mNum(r, 'upl')), render: (r) => (mNum(r, 'upl') != null ? fmtSignedUsd(mNum(r, 'upl')) : '—') },
+      { key: 'pnlpc', label: 'Total P&L %', tip: TIPS.pnl, align: 'r', width: 90, sortValue: (r) => mNum(r, 'uplpc'),
+        cellClass: (r) => pl(mNum(r, 'uplpc')), render: (r) => (mNum(r, 'uplpc') != null ? fmtPct(mNum(r, 'uplpc'), 1) : '—') },
+      { key: 'value', label: 'Value', tip: TIPS.value, align: 'r', width: 96, sortValue: (r) => mNum(r, 'mv'),
+        render: (r) => (mNum(r, 'mv') != null ? fmtUsd(mNum(r, 'mv')) : dash) },
+      { key: 'days', label: 'Days held', tip: TIPS.days, align: 'r', width: 72, sortValue: (r) => daysHeld(r.symbol),
+        render: (r) => { const d = daysHeld(r.symbol); return d == null ? dash : String(d); } },
+      { key: 'trend', label: '1-yr trend', tip: 'The stock’s daily closes over the past year.', align: 'r', width: 104, sortValue: trendRet,
+        render: (r) => <Sparkline values={spark[r.symbol]} /> },
+      { key: 'risk', label: 'Risk share', tip: RISK_TIPS.mctr, align: 'r', width: 76, hidden: true, sortValue: (r) => (rs[r.symbol] != null ? rs[r.symbol] : null),
+        render: (r) => (rs[r.symbol] != null ? fmtPctPlain(rs[r.symbol], 1) : dash) },
+      { key: 'factor', label: 'Style', tip: RISK_TIPS.factor, align: 'l', width: 90, hidden: true, sortValue: (r) => (primaryFactor(fz[r.symbol])?.label ?? null),
+        render: (r) => { const p = primaryFactor(fz[r.symbol]); return p ? p.label : dash; } },
+      { key: 'held', label: 'Held since', tip: TIPS.held, align: 'r', width: 84, hidden: true, sortValue: (r) => (heldSince[r.symbol] ? Date.parse(`${heldSince[r.symbol]}T12:00:00Z`) : null),
+        render: (r) => (heldSince[r.symbol] ? fmtDate(heldSince[r.symbol]).replace(/, \d{4}$/, '') : dash) },
+      { key: 'cost', label: 'Avg cost', tip: TIPS.cost, align: 'r', width: 84, hidden: true,
+        sortValue: (r) => { const o = orders[r.symbol]; return mNum(r, 'avg_entry') ?? (o?.status === 'filled' ? Number(o.filled_avg_price) : null); },
         render: (r) => fillCell(r) },
-      { key: 'sector', label: 'Sector', tip: TIPS.sector, align: 'l', width: 120, hidden: true, sortValue: (r) => r.sector || null,
-        render: (r) => <span title={undefined}>{r.sector || '—'}{r.industry ? <span style={{ color: INK3 }}> · {r.industry}</span> : null}</span> },
-      { key: 'trend1y', label: '1-yr trend', tip: TIPS.trend1y, align: 'r', width: 76, hidden: true, sortValue: (r) => num(r.mom12),
-        render: (r) => (r.mom12 == null ? '—' : `${r.mom12 > 0 ? '+' : ''}${Math.round(r.mom12 * 100)}%`) },
-      { key: 'profitability', label: 'Profitability', tip: TIPS.profitability, align: 'r', width: 86, hidden: true, sortValue: (r) => num(r.gp_a),
+      { key: 'sector', label: 'Sector', tip: TIPS.sector, align: 'l', width: 130, hidden: true, sortValue: (r) => r.sector || null,
+        render: (r) => r.sector || '—' },
+      { key: 'profitability', label: 'Profitability', tip: TIPS.profitability, align: 'r', width: 90, hidden: true, sortValue: (r) => num(r.gp_a),
         render: (r) => (r.gp_a == null ? '—' : Number(r.gp_a).toFixed(2)) },
-      { key: 'buybacks', label: 'Buybacks', tip: TIPS.buybacks, align: 'r', width: 76, hidden: true, sortValue: (r) => num(r.iss),
-        cellClass: (r) => (r.iss != null && Number(r.iss) < 0 ? 'dn' : ''),
+      { key: 'buybacks', label: 'Buybacks', tip: TIPS.buybacks, align: 'r', width: 84, hidden: true, sortValue: (r) => num(r.iss),
         render: (r) => (r.iss == null ? '—' : fmtPct(Number(r.iss), 1)) },
-      { key: 'exit', label: 'Exit days', tip: TIPS.dtl, align: 'r', width: 76, hidden: true, sortValue: (r) => (dtlBySym[r.symbol] ?? null),
-        cellClass: (r) => (dtlBySym[r.symbol] != null && dtlBySym[r.symbol] > ALERT_RULES.liquidityDays ? 'warn' : ''),
+      { key: 'exit', label: 'Days to sell', tip: TIPS.dtl, align: 'r', width: 84, hidden: true, sortValue: (r) => (dtlBySym[r.symbol] ?? null),
         render: (r) => (dtlBySym[r.symbol] == null ? '—' : dtlBySym[r.symbol] < 0.1 ? '< 0.1' : dtlBySym[r.symbol].toFixed(1)) },
-      { key: 'addv', label: 'Daily $ vol', tip: 'Average dollars traded per day over the last three months — how easily the name can be bought or sold.', align: 'r', width: 84, hidden: true, sortValue: (r) => (Number.isFinite(Number(r.addv)) ? Number(r.addv) : null),
-        render: (r) => (Number.isFinite(Number(r.addv)) ? `$${(Number(r.addv) / 1e6).toFixed(0)}M` : '—') },
-      { key: 'insider', label: 'Insider', tip: TIPS.insider, align: 'r', width: 64, hidden: true, sortValue: (r) => num(r.insider) || null,
-        render: (r) => (Number(r.insider) > 0 ? <span style={{ color: GOLD }}>{Number(r.insider).toFixed(2)}</span> : <span style={{ color: INK3 }}>·</span>) },
     ];
-  }, [cockpit.risk, cockpit.factorZ, marks, orders, equity, onOpenTicker, fillCell, dtlBySym, heldSince, daysHeld]);
+  }, [cockpit.risk, cockpit.factorZ, marks, orders, equity, onOpenTicker, fillCell, dtlBySym, heldSince, daysHeld, spark]);
 
 
-  // Phone layout: the holdings ledger becomes a four-column tap list and the
-  // secondary panels sit behind one tap row (the approved PortfolioMobile board).
+  // Phone width: the chart is drawn shorter.
   const [phone, setPhone] = useState(() => (typeof window !== 'undefined' ? window.innerWidth <= 860 : false));
   useEffect(() => {
     const on = () => setPhone(window.innerWidth <= 860);
     window.addEventListener('resize', on);
     return () => window.removeEventListener('resize', on);
   }, []);
-  const [moreOpen, setMoreOpen] = useState(false);
-  const [btOpen, setBtOpen] = useState(false);
+  // Tile state: chart window and lines, the two tabbed tiles.
+  const [range, setRange] = useState('since');
+  const [lineOn, setLineOn] = useState({ paper: true, spx: true, ndx: true, dji: true });
+  const [attrTab, setAttrTab] = useState('day');
+  const [expTab, setExpTab] = useState('sector');
 
   if (loading) {
     return (
@@ -1080,33 +1115,20 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
     );
   }
 
-  // In the book's first calendar year the YTD column was the inception
-  // return under another name, and on the index rows it printed SPY "YTD
-  // -6.56%" while every stock page's S&P YTD read +5.1% (health sweep
-  // 2026-11-27). It joins in January, when the book has a prior-year close.
-  const ytdShown = !(perf && perf.ytdFromStart);
-  const periods = [
-    { id: 'day', label: 'DAY' },
-    ...(ytdShown ? [{ id: 'ytd', label: 'YTD' }] : []),
-    { id: 'since', label: 'INCEPT' },
-  ];
-  const retCls = ytdShown ? '' : ' tm-ret2';
-  const perfRows = perf ? perf.rows : PERF_ROWS.map((r) => ({ ...r, day: {}, ytd: {}, since: {} }));
-  const cellPct = (c) => (c?.pct == null ? '—' : fmtPct(c.pct, 2));
-  const cellCls = (c) => (c?.pct == null ? 'fl' : c.pct >= 0 ? 'up' : 'down');
+  const perfRows = perf ? perf.rows : PERF_ROWS.map((r) => ({ ...r, day: {}, w1: {}, m1: {}, since: {} }));
+  const bookRow = perfRows[0];
+  const signPct = (v, dp = 2) => (v == null || !Number.isFinite(Number(v)) ? '—' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(Number(v) * 100).toFixed(dp)}%`);
+  const signCls = (v) => (v == null || !Number.isFinite(Number(v)) ? 'fl' : v > 0 ? 'up' : v < 0 ? 'down' : 'fl');
   const cr = cockpit.risk; const dc = cockpit.decomp;
-  const riskNote = cockpit.status === 'loading' ? 'loading…'
-    : cockpit.status === 'error' ? 'risk figures could not be loaded — refresh to retry'
-      : cockpit.row == null ? 'risk figures print after the first close'
+  const riskNote = cockpit.status === 'loading' ? 'Loading…'
+    : cockpit.status === 'error' ? 'Risk figures could not be loaded. Refresh to retry.'
+      : cockpit.row == null ? 'Risk figures print after the first close.'
         : null;
-  const needsDays = (want) => `prints after ${Math.max(want - (cockpit.have || 0), 0)} more sessions of price history`;
+  const needsDays = (want) => `Prints after ${Math.max(want - (cockpit.have || 0), 0)} more sessions of price history.`;
+  const startLbl = inceptionShort || 'the start';
 
-  // Monthly returns, one cell per month, starting with the book's first HELD
-  // day — the same start as the stats and the chart. The cash rows before
-  // launch are account setup, not months the book was invested: "AUG 0.0%"
-  // for a book that began Sep 1 is a month that did not happen. The last
-  // cash row is the base the first month is measured from (2026-10-30: the
-  // 10-29 fix assumed one cash row; the epoch has several).
+  // Monthly returns, one per month, from the book's first HELD day (the cash
+  // rows before launch are account setup, not a month the book was invested).
   const monthly = (() => {
     const months = {};
     const series = nav && heldIdx > 0 ? nav.slice(heldIdx - 1) : (nav || []);
@@ -1117,117 +1139,98 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
       months[key] = (1 + (months[key] ?? 0)) * (cur / prev) - 1;
     });
     if (series.length >= 1 && !(heldIdx > 0)) {
-      // No cash row before the first held day: day one is measured from the
-      // $1,000,000 the book started with.
       const first = series[0];
       const key = String(first.d).slice(0, 7);
-      const dayOne = Number(first.equity) / 1_000_000 - 1;
-      months[key] = (1 + dayOne) * (1 + (months[key] ?? 0)) - 1;
+      months[key] = (1 + Number(first.equity) / START_CAPITAL - 1) * (1 + (months[key] ?? 0)) - 1;
     }
     const keys = Object.keys(months).sort();
     return { months, keys, n: keys.length };
   })();
   const todayMonth = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }).slice(0, 7);
   const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const oneYear = new Set(monthly.keys.map((k) => k.slice(0, 4))).size <= 1;
-  const monthLbl = (k) => `${MN[Number(k.slice(5, 7)) - 1].toUpperCase()}${oneYear ? '' : ` ${k.slice(2, 4)}`}`;
+  const monthMax = Math.max(...monthly.keys.map((k) => Math.abs(monthly.months[k])), 0.0001);
 
-  // The backtest's own statistics — a different book (40 names, 2017–26).
+  // The backtest's own statistics — a simulated history, not the live book.
   const btRows = [
     ['ret', 'Return per year', BT_STATS.cagr, BT_SPX.cagr], ['vol', 'Volatility', BT_STATS.vol, BT_SPX.vol],
-    ['sharpe', 'Sharpe', BT_STATS.sharpe, BT_SPX.sharpe], ['sortino', 'Sortino', BT_STATS.sortino, BT_SPX.sortino],
-    ['maxdd', 'Max drawdown', BT_STATS.maxdd, BT_SPX.maxdd], ['worst', 'Worst year', BT_STATS.worst, BT_SPX.worst],
-    ['ir', 'Information ratio', BT_STATS.ir, '—'],
+    ['sharpe', 'Sharpe ratio', BT_STATS.sharpe, BT_SPX.sharpe], ['sortino', 'Sortino ratio', BT_STATS.sortino, BT_SPX.sortino],
+    ['maxdd', 'Backtest max drawdown', BT_STATS.maxdd, BT_SPX.maxdd], ['worst', 'Worst year', BT_STATS.worst, BT_SPX.worst],
   ];
 
   const rsSorted = Object.entries(cockpit.risk?.riskShare || {}).map(([s, v]) => ({ s, v: Number(v) })).filter((x) => Number.isFinite(x.v)).sort((a, b) => b.v - a.v);
   const topRisk = rsSorted[0] || null;
   const bookBeta = dc?.beta ?? ls?.beta ?? null;
-  const nSectors = bookMeta ? bookMeta.secList.length : null;
-  /* The holdings header counts what the table shows. Filtered to one name it
-     used to keep reading "20 NAMES · 5 SECTORS" over a one-row table
-     (2026-10-29); now it says "SHOWING 1 OF 20 NAMES" and counts the sectors
-     and industries of the rows in view. */
-  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 'S'}`;
-  const holdTitle = (() => {
-    if (nothingHeld) return `TARGET BOOK · ${book?.length ?? 0} NAMES SCORED, NOT OWNED`;
-    if (query.trim() && book) {
-      const secs = new Set(filteredBook.map((r) => r.sector || 'Unclassified')).size;
-      const inds = new Set(filteredBook.map((r) => r.industry).filter(Boolean)).size;
-      return `HOLDINGS · SHOWING ${filteredBook.length} OF ${plural(book.length, 'NAME')} · ${plural(secs, 'SECTOR')} · ${inds} OF 74 INDUSTRIES`;
-    }
-    return `HOLDINGS · ${plural(nHeld, 'NAME')}${nSectors != null ? ` · ${plural(nSectors, 'SECTOR')}` : ''}${bookMeta ? ` · ${bookMeta.nIndustries} OF 74 INDUSTRIES` : ''}`;
-  })();
-  const marksN = (ls?.n ?? 0) + 1;
-  const signPct = (v, dp = 2) => (v == null || !Number.isFinite(Number(v)) ? '—' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(Number(v) * 100).toFixed(dp)}%`);
-  const signCls = (v) => (v == null || !Number.isFinite(Number(v)) ? 'fl' : v > 0 ? 'up' : v < 0 ? 'down' : 'fl');
   const alerts = cockpit.alerts || null;
   const nAlerts = alerts ? alerts.length : null;
-  /* The cash rule is a leverage rule (LESSONS 9.28 rule 5): the risk job
-     alerts at gross exposure of 105% of equity, never on a small margin
-     debit. Until 2026-10-29 the all-clear sentence said "cash positive" —
-     printed beside a −$213 cash balance in the Exposure tile. It now states
-     the rule the risk job actually checked, with the figure it checked when
-     the row carries one. */
-  const grossChecked = Number(cockpit.row?.detail?.gross_exposure);
-  // 2026-11-16 weekly check: this sentence printed the risk job's figure
-  // (101.3%) beside the Exposure tile's (101.4%) — one concept, two moments.
-  // While the latest mark is itself under the limit the sentence prints the
-  // tile's figure (LESSONS 4.5); otherwise it falls back to what was checked.
-  const grossShown = latestNav && invested > 0 && invested < 1.05 ? invested : grossChecked;
-  const grossLine = Number.isFinite(grossShown)
-    ? `invested ${fmtPctPlain(grossShown, 1)} of equity, under the 105% borrowing limit`
-    : 'invested under the 105% borrowing limit';
 
+  // "Prices as of <day> <date> close" — the one line under the chart. While
+  // the market is open and the latest mark is live, it gives the time instead.
+  const asOfDay = latestNav ? new Date(`${String(latestNav.d).slice(0, 10)}T12:00:00`)
+    .toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '') : null;
+  const asOfLine = !latestNav ? null
+    : markIsLivePrice ? `Prices as of ${fmtTimeET(latestNav.created_at)}, ${asOfDay}`
+      : `Prices as of ${asOfDay} close`;
+  // The day the Day figures belong to: "Today" only when it is today's session.
+  const dayWord = markIsToday ? 'Today' : (asOfDay || 'Last session');
+
+  const vsSpx = ls?.since != null && ls?.spxSince != null ? ls.since - ls.spxSince : null;
   const kpis = [
-    { l: 'PORTFOLIO VALUE', v: fmtUsd(equity), s: priceBasis ? (bookIsLive ? priceBasis : `final · ${priceBasis}`) : 'at inception', cls: '' },
-    { l: `TOTAL RETURN${inceptionShort ? ` SINCE ${inceptionShort.toUpperCase()}` : ''}`, v: ls ? signPct(ls.since) : '—', s: ls?.spxSince != null ? `S&P 500 ${signPct(ls.spxSince)} over the same period` : 'S&P 500 comparison prints with the first mark', cls: ls ? signCls(ls.since) : 'fl' },
-    { l: 'EXPOSURE', v: latestNav ? fmtPctPlain(invested, 1) : '—', s: `Gross, net long · cash ${fmtUsd(cash)}`, cls: '' },
-    { l: 'INFORMATION RATIO', v: ls?.ir != null ? ls.ir.toFixed(2) : '—', s: ls?.ir == null ? needs(ls?.n ?? 0, 20) : 'vs S&P 500, annualized', cls: '' },
-    { l: 'SHARPE RATIO', v: ls?.sharpe != null ? ls.sharpe.toFixed(2) : '—', s: ls?.sharpe == null ? `${ls?.n ?? 0} of 60 daily returns; prints at 60` : 'since inception · vs ~4% cash', cls: ls?.sharpe == null ? 'fl' : '' },
-    { l: '10-DAY VALUE AT RISK', v: cr ? `−${fmtUsd(cr.var10 * equity)}` : '—', s: cr ? `${fmtPctPlain(cr.var10, 1)} of the book · 99% · as of ${riskAsOf}` : (riskNote || needsDays(250)), cls: cr ? 'down' : 'fl' },
+    { l: 'Book value', v: latestNav ? fmtUsd(equity) : '—', s: `Started at $1,000,000${inceptionShort ? ` on ${inceptionShort}` : ''}` },
+    { l: `Day P&L · ${dayWord}`, v: bookRow.day?.usd != null ? fmtSignedUsd(bookRow.day.usd) : '—', v2: bookRow.day?.pct != null ? signPct(bookRow.day.pct) : null, cls: signCls(bookRow.day?.usd) },
+    { l: 'Since start', v: ls ? signPct(ls.since) : '—', s: `since ${startLbl}`, cls: ls ? signCls(ls.since) : 'fl' },
+    { l: 'vs S&P since start', v: vsSpx != null ? `${vsSpx > 0 ? '+' : vsSpx < 0 ? '−' : ''}${Math.abs(vsSpx * 100).toFixed(2)} points` : '—', s: ls?.spxSince != null ? `S&P 500 ${signPct(ls.spxSince)}` : 'Prints with the second close', cls: signCls(vsSpx) },
+    { l: 'Live max drawdown', v: ls ? fmtPctPlain(ls.maxdd) : '—', s: `since ${startLbl}`, cls: ls && ls.maxdd < 0 ? 'down' : 'fl' },
+    { l: 'Volatility', v: ls?.vol != null ? fmtPctPlain(ls.vol) : '—', s: ls?.vol != null ? 'annualized' : 'Prints after 20 sessions', cls: ls?.vol == null ? 'fl' : '' },
+    { l: 'Beta', v: bookBeta != null ? bookBeta.toFixed(2) : '—', s: 'vs S&P 500', cls: bookBeta == null ? 'fl' : '' },
   ];
 
-  const attrBlock = (title, blk) => (
-    <div key={title}>
-      <div className="tm-ghead">{title}</div>
-      <div className="tm-attrcols">
-        {[blk.top, blk.bottom].map((rows, k) => (
-          <div key={k} className="tm-attr-col">
-            {rows.map((p) => (
-              <button key={p.s} type="button" className="tm-row tm-attr-row rd-num" onClick={() => onOpenTicker && onOpenTicker(p.s)}>
-                <span className="tm-attr-t">{p.s}</span>
-                <span className={signCls(p.bp)}>{p.bp > 0 ? '+' : p.bp < 0 ? '−' : ''}{Math.abs(p.bp).toFixed(1)}</span>
-                <span className={signCls(p.bp)}>{fmtSignedUsd(p.usd)}</span>
-              </button>
-            ))}
-          </div>
-        ))}
-      </div>
+  const tabs = (value, set, items, label) => (
+    <div className="pp-tabs" role="tablist" aria-label={label}>
+      {items.map(([id, text]) => (
+        <button key={id} type="button" role="tab" aria-selected={value === id} className={`tm-pill pp-tab${value === id ? ' on' : ''}`} onClick={() => set(id)}>{text}</button>
+      ))}
+    </div>
+  );
+  const head = (code, title, right = null) => (
+    <div className="tm-phead pp-head"><span className="tm-code">{code}</span><span className={`tm-ptitle${right ? '' : ' tm-ptitle--grow'}`}>{title}</span>{right ? <><span className="tm-pfill" />{right}</> : null}</div>
+  );
+
+  // Contributors and detractors: top 5 and bottom 5, Today or Since start.
+  const attrSet = attribution ? (attrTab === 'day' ? attribution.day : attribution.since) : null;
+  const attrList = (rows, title) => (
+    <div className="pp-attr-col">
+      <div className="pp-subhead">{title}</div>
+      {rows.map((p) => (
+        <button key={p.s} type="button" className="tm-row pp-attr-row rd-num" onClick={() => onOpenTicker && onOpenTicker(p.s)}>
+          <span className="pp-attr-t">{p.s}</span>
+          <span className={signCls(p.usd)}>{fmtSignedUsd(p.usd)}</span>
+          <span className={signCls(p.bp)}>{p.bp > 0 ? '+' : p.bp < 0 ? '−' : ''}{Math.abs(p.bp).toFixed(0)} bp</span>
+        </button>
+      ))}
     </div>
   );
 
   const riskCells = [
-    ['VOLATILITY', ls?.vol != null ? fmtPctPlain(ls.vol) : '—', ls?.vol == null ? needs(ls?.n ?? 0, 20) : 'annualized', ''],
-    ['BETA VS S&P', bookBeta != null ? bookBeta.toFixed(2) : '—', dc?.beta != null ? '1-yr daily' : (ls?.beta != null ? 'daily marks' : needs(ls?.n ?? 0, 20)), ''],
-    ['TRACKING ERROR', ls?.te != null ? fmtPctPlain(ls.te) : '—', ls?.te == null ? needs(ls?.n ?? 0, 20) : 'annualized', ''],
-    ['MAX DRAWDOWN', ls ? fmtPctPlain(ls.maxdd) : '—', 'mark-to-mark', ls && ls.maxdd < 0 ? 'down' : ''],
-    ['OFF PEAK', ls ? fmtPctPlain(ls.ddFromPeak, 2) : '—', 'vs own high', ls && ls.ddFromPeak < 0 ? 'down' : ''],
-    ['TOP RISK SHARE', topRisk ? fmtPctPlain(topRisk.v, 1) : '—', topRisk ? `${topRisk.s} · ${fmtPctPlain(weights.find((w) => w.s === topRisk.s)?.w ?? 0, 1)} weight` : (riskNote || needsDays(250)), topRisk ? 'is-amber' : ''],
+    ['Volatility', ls?.vol != null ? fmtPctPlain(ls.vol) : '—', 'annualized', ''],
+    ['Beta vs S&P', bookBeta != null ? bookBeta.toFixed(2) : '—', 'past year, daily', ''],
+    ['Tracking error', ls?.te != null ? fmtPctPlain(ls.te) : '—', 'annualized', ''],
+    [`Live max drawdown (since ${startLbl})`, ls ? fmtPctPlain(ls.maxdd) : '—', 'worst fall from a high', ls && ls.maxdd < 0 ? 'down' : ''],
+    ['Off peak', ls ? fmtPctPlain(ls.ddFromPeak, 2) : '—', 'below the book’s high', ls && ls.ddFromPeak < 0 ? 'down' : ''],
+    ['Largest single risk', topRisk ? topRisk.s : '—', topRisk ? `${fmtPctPlain(topRisk.v, 1)} of the book’s risk` : (riskNote || needsDays(250)), ''],
   ];
 
   const tiltRows = FACTOR_ORDER.map((f) => {
     const L = cockpit.factorLoading?.[f];
     const a = L?.active;
     const w = a == null ? 0 : Math.min(Math.abs(a) / 2.5, 1) * 50;
-    return { f, name: FACTOR_NAMES[f], a, w, left: a == null ? 50 : a >= 0 ? 50 : 50 - w, L };
+    return { f, name: FACTOR_NAMES[f], a, w, left: a == null ? 50 : a >= 0 ? 50 : 50 - w };
   });
   const srcRows = dc ? [
-    ['The whole market moving', dc.market, 'market'], ['Company-specific news', dc.specific, 'specific'], ['The book’s style tilts', dc.style, 'style'],
+    ['The whole market', dc.market, 'market'], ['Company news', dc.specific, 'specific'], ['Style tilts', dc.style, 'style'],
   ] : null;
   const shockRows = cockpit.shocks ? [
-    ...cockpit.shocks.map((e) => ({ k: e.id, n: e.label, a: e.index, b: e.book, c: e.book_brake, tip: RISK_TIPS.stress })),
-    ...(cockpit.vix ? [{ k: 'vix', n: `VIX spike to 40 (from ${Number(cockpit.vix.vix_now ?? cockpit.vix.vixNow).toFixed(1)})`, a: cockpit.vix.index, b: cockpit.vix.book, c: cockpit.vix.book, tip: RISK_TIPS.vixshock }] : []),
+    ...cockpit.shocks.map((e) => ({ k: e.id, n: e.label, a: e.index, b: e.book, c: e.book_brake })),
+    ...(cockpit.vix ? [{ k: 'vix', n: 'VIX jumps to 40', a: cockpit.vix.index, b: cockpit.vix.book, c: cockpit.vix.book }] : []),
   ] : null;
 
   const notice = (
@@ -1237,405 +1240,258 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
           <div className="tm-phead"><span className="tm-code tm-code--red">RETIRED</span><span className="tm-ptitle">NOTHING HERE IS TRADING</span></div>
           <div className="tm-notice-body">
             <b>The paper account today holds $1,000,000 in cash and owns nothing.</b> Every number below belongs to a DIFFERENT,
-            now-deleted account — the one that ran {bookRan || 'until it was closed'}. It is history, not a position, and nobody is down any money today.
-            {' '}Quality Trend was retired on {RETIRED_ON}. Read the closing figure with one caveat: the book was liquidated in error on its
-            final day, so a large part of that last move is an operating mistake rather than the strategy losing money.
+            now-deleted account — the one that ran {bookRan || 'until it was closed'}. It is history, not a position.
+            {' '}Quality Trend was retired on {RETIRED_ON}.
           </div>
         </section>
       )}
       {nothingHeld && !err && book && book.length ? (
         <section className="tm-panel tm-notice rd-rise d1">
-          <div className="tm-notice-body"><b>These are not holdings.</b> The account holds no shares — the list is what the model scored, i.e. what it intends to buy.</div>
+          <div className="tm-notice-body"><b>These are not holdings.</b> The account holds no shares; the list is what the model intends to buy.</div>
         </section>
       ) : null}
     </>
   );
 
-  const returnsBlock = (
-    <div className="tm-returns">
-      <div className={`tm-cols tm-cols--ret${retCls} rd-num`}><span>RETURNS</span>{periods.map((p) => <span key={p.id} className="r">{p.label}</span>)}</div>
-      {perfRows.map((r) => (
-        <div key={r.id} className={`tm-row tm-row--ret${retCls} rd-num`}>
-          <span className={r.id === 'paper' ? 'is-amber' : ''}>{r.id === 'paper' ? 'Book' : r.label}</span>
-          {periods.map((p) => <span key={p.id} className={`r ${cellCls(r[p.id])}`}>{cellPct(r[p.id])}</span>)}
-        </div>
-      ))}
-      <div className="tm-retstats rd-num">
-        <div><div className="tm-k">BEST DAY</div><div className={`tm-v ${ls?.bestDay != null ? signCls(ls.bestDay) : 'fl'}`}>{ls?.bestDay != null ? signPct(ls.bestDay) : '—'}</div></div>
-        <div><div className="tm-k">WORST DAY</div><div className={`tm-v ${ls?.worstDay != null ? signCls(ls.worstDay) : 'fl'}`}>{ls?.worstDay != null ? signPct(ls.worstDay) : '—'}</div></div>
-        <div><div className="tm-k">UP DAYS</div><div className="tm-v">{ls?.pctUp != null ? fmtPctPlain(ls.pctUp, 0) : '—'}</div></div>
-      </div>
-      {/* 2026-11-02 (Joe): the old cell crammed every month's label into one
-          truncated header ("SEP / OCT…") and let the values wrap onto a second
-          line with no label. One labelled cell per month instead; the current
-          month says it is month-to-date. */}
-      {monthly.n > 0 && (
-        <div className="tm-monthrow rd-num">
-          <div className="tm-k">MONTHLY RETURNS</div>
-          <div className="tm-monthcells">
-            {monthly.keys.map((k, i) => (
-              <div key={k} className="tm-mcell">
-                <div className="tm-mlbl">{monthLbl(k)}{i === monthly.n - 1 && k === todayMonth ? ' · MTD' : ''}</div>
-                <div className={`tm-mval ${signCls(monthly.months[k])}`}>{signPct(monthly.months[k], 1)}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-      {dayBasis && <div className="tm-pnote tm-pnote--block">Day, every row: {dayBasis}.</div>}
-      {perf && perf.ytdFromStart && <div className="tm-pnote tm-pnote--block">Index rows: $1,000,000 in each index’s fund (SPY, QQQ, DIA) at the close before the book’s first day. INCEPT runs from {inceptionShort || 'the book’s first day'} for every row; a YTD column joins in January, once the book has a prior-year close.</div>}
-    </div>
-  );
+  // Totals row of the holdings table: the stock the account owns.
+  const held = (latestNav?.positions || []).filter((p) => Number(p.qty) > 0);
+  const tot = (k) => (held.length && held.every((p) => Number.isFinite(Number(p[k]))) ? held.reduce((t, p) => t + Number(p[k]), 0) : null);
+  const totMv = tot('mv'), totUpl = tot('upl'), totDay = tot('upl_day');
+  const plCls = (v) => (v == null ? '' : v > 0 ? 'up' : v < 0 ? 'dn' : '');
+  const holdSummary = held.length ? [{
+    label: 'Total',
+    cells: {
+      weight: { value: totMv != null ? fmtPctPlain(totMv / equity, 1) : '—' },
+      // The book's Day % (the key number and the returns table's Book row):
+      // the same dollars over the book's value at the prior close, cash
+      // included — so the page prints one Day % for one Day P&L.
+      daypc: { value: bookRow.day?.pct != null ? fmtPct(bookRow.day.pct, 2) : '—', cls: plCls(totDay) },
+      dayusd: { value: totDay != null ? fmtSignedUsd(totDay) : '—', cls: plCls(totDay) },
+      pnl: { value: totUpl != null ? fmtSignedUsd(totUpl) : '—', cls: plCls(totUpl) },
+      pnlpc: { value: totUpl != null && totMv != null ? fmtPct(totUpl / (totMv - totUpl), 1) : '—', cls: plCls(totUpl) },
+      value: { value: totMv != null ? fmtUsd(totMv) : '—' },
+    },
+  }] : [];
 
-  const holdingsPhone = (
-    <div className="tm-hold-phone">
-      <div className="tm-cols tm-cols--hp rd-num"><span>NAME</span><span className="r">WEIGHT</span><span className="r">P&amp;L $</span><span className="r">P&amp;L %</span></div>
-      {(book || []).slice().sort((a, b) => (marks[b.symbol] ? Number(marks[b.symbol].mv) : 0) - (marks[a.symbol] ? Number(marks[a.symbol].mv) : 0)).map((r) => {
-        const m = marks[r.symbol];
-        return (
-          <button key={r.symbol} type="button" className="tm-row tm-row--hp rd-num" onClick={() => onOpenTicker && onOpenTicker(r.symbol)}>
-            <span className="tm-hp-name">
-              <span className="is-amber">{r.symbol}</span>
-              {heldSince[r.symbol] && (
-                <span className="tm-hp-since" style={daysHeld(r.symbol) === 0 ? { color: GOLD, fontWeight: 'var(--fw-700)' } : undefined}>
-                  {fmtDate(heldSince[r.symbol]).replace(/, \d{4}$/, '')}
-                </span>
-              )}
-              <span className="tm-hp-co">{shortName(r.company)}</span>
-            </span>
-            <span className="r">{m ? fmtPctPlain(Number(m.mv) / equity, 1) : '—'}</span>
-            <span className={`r ${m ? signCls(Number(m.upl)) : 'fl'}`}>{m ? fmtSignedUsd(Number(m.upl)) : pendingBuy(r.symbol) ? pendingCell : '—'}</span>
-            <span className={`r ${m ? signCls(Number(m.uplpc)) : 'fl'}`}>{m ? fmtPct(m.uplpc, 1) : '—'}</span>
-          </button>
-        );
-      })}
-      <div className="tm-pnote tm-pnote--block">
-        The date beside each ticker is the first day of its current run in the book; a gold date is a name bought on {latestMarkD ? fmtDate(latestMarkD) : 'the day of the latest mark'}.
-      </div>
-    </div>
-  );
-
-  const riskPanel = (
-    <section className="tm-panel rd-rise d4" aria-label="Risk measures">
-      <div className="tm-phead">
-        <span className="tm-code">RISK</span><span className="tm-ptitle">RISK MEASURES{riskAsOf ? ` · AFTER ${riskAsOf.toUpperCase()} CLOSE` : ''}</span>
-        <span className="tm-pfill" />
-        {phone && nAlerts != null && <span className={`tm-alerts ${nAlerts ? 'is-red' : 'is-green'}`}>{nAlerts} ALERT{nAlerts === 1 ? '' : 'S'}</span>}
-      </div>
-      {!phone && (
-        <div className="tm-alertline">
-          {nAlerts != null ? <span className={`tm-alerts ${nAlerts ? 'is-red' : 'is-green'}`}>{nAlerts} ALERT{nAlerts === 1 ? '' : 'S'}</span> : <span className="tm-alerts is-grey">—</span>}
-          <span className="tm-alerttext">
-            {alerts
-              ? (alerts.length
-                ? alerts.map((a, i) => <span key={`${a.code}-${a.sym || i}`}>{i ? ' · ' : ''}{a.sym ? <button type="button" className="tm-tklink" onClick={() => onOpenTicker && onOpenTicker(a.sym)}>{a.sym}</button> : null}{a.sym ? ' ' : ''}{a.text.replace(new RegExp(`^${a.sym} `), '')}</span>)
-                : `Every name inside its risk, weight and liquidity limits; ${grossLine}; crash brake off.`)
-              : (riskNote || 'Alerts print with the risk figures.')}
-          </span>
-        </div>
-      )}
-      <div className="tm-riskgrid rd-num">
-        {riskCells.map(([k, v, s, cls]) => (
-          <div key={k} className="tm-riskcell"><div className="tm-k">{k}</div><div className={`tm-v ${cls}`}>{v}</div><div className="tm-s">{s}</div></div>
-        ))}
-      </div>
-      {!phone && (
-        <>
-          <div className="tm-ghead">SHOCK SCENARIOS · IF IT HAPPENED AGAIN</div>
-          {shockRows ? (
-            <>
-              <div className="tm-cols tm-cols--shock rd-num"><span>SCENARIO</span><span className="r">S&amp;P 500</span><span className="r">NO BRAKE</span><span className="r">WITH BRAKE</span></div>
-              {shockRows.map((e) => (
-                <div key={e.k} className="tm-row tm-row--shock rd-num">
-                  <span className="tm-c-name"><Term tip={e.tip} placement="bottom" wide labelOpacity={0.95}>{e.n}</Term></span>
-                  <span className="r fl">{e.a == null ? '—' : fmtPct(e.a, 1)}</span>
-                  <span className="r fl">{e.b == null ? '—' : fmtPct(e.b, 1)}</span>
-                  <span className={`r tm-strong ${e.c == null ? 'fl' : e.c < 0 ? 'down' : ''}`}>{e.c == null ? 'n/a*' : fmtPct(e.c, 1)}</span>
-                </div>
-              ))}
-              <div className="tm-pnote tm-pnote--block">{SHOCK_NOTE}{cockpit.vix ? ' The VIX line uses how much the fund has historically fallen when fear jumped; a one-day jump does not trip the brake, so the book takes the full fall either way.' : ''}</div>
-              {shockRows.some((e) => e.c == null) ? <div className="tm-pnote tm-pnote--block">{SHOCK_NA}</div> : null}
-            </>
-          ) : <div className="tm-empty">{riskNote || needsDays(250)}</div>}
-        </>
-      )}
-    </section>
-  );
-
-  const tiltBlock = (
-    <div className="tm-tilts">
-      {cockpit.factorLoading && FACTOR_ORDER.some((f) => cockpit.factorLoading[f]) ? tiltRows.map((t) => (
-        <div key={t.f} className="tm-tilt rd-num">
-          <span className="tm-tilt-n"><Term tip={RISK_TIPS[t.f]} placement="bottom" wide labelOpacity={0.95}>{t.name}</Term></span>
-          <span className="tm-tilt-bar" aria-hidden="true"><span className="tm-tilt-mid" />{t.a != null && <span className={`tm-tilt-fill tm-grow ${t.a >= 0 ? 'is-pos' : 'is-neg'}`} style={{ left: `${t.left}%`, width: `${t.w}%` }} />}</span>
-          <span className={`tm-tilt-v ${t.a == null ? 'fl' : t.a >= 0 ? 'is-amber' : 'is-slate'}`}>{t.a == null ? '—' : `${t.a >= 0 ? '+' : '−'}${Math.abs(t.a).toFixed(2)}`}</span>
-        </div>
-      )) : <div className="tm-empty">{cockpit.status === 'loading' ? 'Loading…' : 'Factor scores print with the next monthly scoring.'}</div>}
-      <div className="tm-pnote tm-pnote--block">±1 = one standard deviation of that universe. Amber = more than the index, slate = less.{rebalDate ? ` Scored ${fmtDate(rebalDate)}.` : ''}</div>
-    </div>
-  );
-
-  const srcBlock = (
-    <>
-      <div className="tm-src">
-        {srcRows ? srcRows.map(([n, v, k]) => (
-          <div key={k} className="tm-srcrow rd-num">
-            <div className="tm-srchead"><span><Term tip={RISK_TIPS[k]} placement="bottom" wide labelOpacity={0.95}>{n}</Term></span><b>{fmtPctPlain(v, 1)}</b></div>
-            <div className="tm-srcbar"><div className="tm-srcfill tm-grow" style={{ width: `${Math.max(0, Math.min(100, v * 100))}%` }} /></div>
-          </div>
-        )) : <div className="tm-empty">{riskNote || needsDays(250)}</div>}
-        {dc && <div className="tm-pnote tm-pnote--block">Shares of the book’s day-to-day swings. The market alone explains {fmtPctPlain(dc.r2Market, 0)} of its daily moves.</div>}
-      </div>
-      <div className="tm-ghead">SECTOR · SHARE OF BOOK</div>
-      <div className="tm-sectors">
-        {bookMeta ? bookMeta.secList.map((sec) => (
-          <div key={sec.name} className="tm-sector rd-num">
-            <span className="tm-sector-n">{sec.name}</span>
-            <span className="tm-sector-bar"><span className="tm-sector-fill tm-grow" style={{ width: `${(sec.weight / (bookMeta.secList[0]?.weight || 1)) * 100}%` }} /></span>
-            <span className="tm-sector-v">{fmtPctPlain(sec.weight, 1)} · {sec.n}</span>
-          </div>
-        )) : <div className="tm-empty">Loading…</div>}
-      </div>
-    </>
-  );
-
-  const btBlock = (
-    <>
-      <div className="tm-cols tm-cols--bt rd-num"><span>ANNUALIZED</span><span className="r">BOOK</span><span className="r">S&amp;P 500</span></div>
-      {btRows.map(([k, label, a, b]) => (
-        <div key={k} className="tm-row tm-row--bt rd-num">
-          <span className="tm-c-name">{label}</span>
-          <span className="r tm-strong">{a}</span>
-          <span className="r fl">{b}</span>
-        </div>
-      ))}
-      <div className="tm-pnote tm-pnote--block">40 names, survivorship-free, after 40bp of costs. A backtest is not a live record and the live book should be expected to run below it.</div>
-      {btOpen && (
-        <div className="tm-btdetail">
-          <div className="tm-ghead">GROWTH OF $1,000,000 · LOG SCALE</div>
-          <div className="tm-btrange">
-            {['1Y', '3Y', '5Y', 'All'].map((r) => (
-              <button key={r} type="button" className={`tm-pill${btRange === r ? ' on' : ''}`} onClick={() => setBtRange(r)}>{r}</button>
-            ))}
-          </div>
-          <div className="tm-chartwrap">
-            <TmLineChart log height={220} animate={false}
-              series={[
-                { name: 'Book', color: 'var(--tm-amber)', values: btSlice.strategy, width: 2 },
-                { name: 'S&P 500', color: 'var(--tm-text-5)', values: btSlice.spx, width: 1.75, tagBg: 'var(--tm-midline)', tagInk: 'var(--tm-num)' },
-              ]}
-              dates={btSlice.dates}
-            />
-          </div>
-          <div className="tm-ghead">CALENDAR YEARS</div>
-          <div className="tm-cols tm-cols--bt rd-num"><span>YEAR</span><span className="r">BOOK</span><span className="r">S&amp;P 500</span></div>
-          {Object.entries(BT.years).map(([y, r]) => (
-            <div key={y} className="tm-row tm-row--bt rd-num">
-              <span className="tm-c-name">{y === '2026' ? '2026*' : y}</span>
-              <span className={`r ${r.strategy >= 0 ? (r.strategy >= r.spx ? 'tm-strong' : '') : 'down'}`}>{r.strategy > 0 ? '+' : ''}{r.strategy.toFixed(1)}%</span>
-              <span className={`r ${r.spx >= 0 ? 'fl' : 'down'}`}>{r.spx > 0 ? '+' : ''}{r.spx.toFixed(1)}%</span>
-            </div>
-          ))}
-          <div className="tm-pnote tm-pnote--block">*2026 through Aug 11. Bold = beat the index that year.</div>
-        </div>
-      )}
-    </>
-  );
+  const holdTitle = nothingHeld
+    ? `TARGET LIST · ${book?.length ?? 0} NAMES, NOT YET OWNED`
+    : `HOLDINGS · ${nHeld} ${nHeld === 1 ? 'STOCK' : 'STOCKS'}${query.trim() ? ` · SHOWING ${filteredBook.length}` : ''}`;
 
   return (
     <div className="mt-terminal tm-paper">
-      <main className="tm-main">
+      <main className="tm-main pp-main">
 
         {/* ── title bar ───────────────────────────────────────────────── */}
         <section className="tm-titlebar rd-rise d1" aria-label="Quality Trend paper book">
           <div className="tm-titleleft">
             <span className="tm-title">QUALITY TREND</span>
-            <span className="tm-tag">{phone ? 'PAPER' : 'PAPER BOOK'}</span>
+            <span className="tm-tag">PAPER BOOK</span>
           </div>
-          <div className="tm-titledesc">
-            An AI-driven automated portfolio rebalancer — high-quality names with strong momentum.{' '}
-            <Link to="/methodology#portfolio" className="tm-plink">Methodology ▸</Link>
-          </div>
+          <div className="tm-titledesc">High-quality stocks with strong momentum, rebalanced every month.</div>
           <div className="tm-pfill" />
-          <div className="tm-marks rd-num">{priceBasisHead ? priceBasisHead.toUpperCase() : 'NO MARKS YET'}{ls ? ` · ${marksN} DAILY ${marksN === 1 ? 'MARK' : 'MARKS'}${inceptionShort ? ` SINCE ${inceptionShort.toUpperCase()}` : ''}` : ''}</div>
+          <div className="tm-marks rd-num">{priceBasisHead ? priceBasisHead.toUpperCase() : 'NO PRICES YET'}</div>
+          <Link to="/methodology#portfolio" className="tm-plink pp-howlink">How this is calculated ▸</Link>
         </section>
 
         {notice}
 
-        {/* ── six key figures ─────────────────────────────────────────── */}
-        <section className="tm-kpis rd-rise d2" aria-label="Key figures">
-          {kpis.map((k) => (
-            <div key={k.l} className="tm-kpi">
-              <div className="tm-k">{k.l}</div>
-              <div className={`tm-kpi-v rd-num ${k.cls}`}>{k.v}</div>
-              <div className="tm-s">{k.s}</div>
-            </div>
-          ))}
-        </section>
-
-        {phone ? (
-          <>
-            <section className="tm-panel rd-rise d3" aria-label="Performance">
-              <div className="tm-phead"><span className="tm-code">PERF</span><span className="tm-ptitle">GROWTH OF $1M</span><span className="tm-pfill" /><span className="tm-legend"><span className="is-amber">━ BOOK</span> <span className="fl">━ S&amp;P</span></span></div>
-              <div className="tm-chartwrap">
-                {liveCurve ? (
-                  <TmLineChart height={220}
-                    series={[
-                      { name: 'Book', color: 'var(--tm-amber)', values: liveCurve.strategy, width: 2.25 },
-                      ...(liveCurve.spx ? [{ name: 'S&P 500', color: 'var(--tm-text-5)', values: liveCurve.spx, width: 1.75, tagBg: 'var(--tm-midline)', tagInk: 'var(--tm-num)' }] : []),
-                    ]}
-                    dates={heldNav.map((r) => r.d)} yFmt={(v) => v.toFixed(1)} />
-                ) : <div className="tm-empty">The live line starts drawing at the second daily mark.</div>}
+        <div className="pp-grid">
+          {/* ── row 1: key numbers ───────────────────────────────────── */}
+          <section className="tm-kpis pp-kpis pp-span-12 pp-o-kpis rd-rise d2" aria-label="Key numbers">
+            {kpis.map((k) => (
+              <div key={k.l} className="tm-kpi">
+                <div className="tm-k">{k.l.toUpperCase()}</div>
+                <div className={`tm-kpi-v rd-num ${k.cls || ''}`}>{k.v}{k.v2 ? <span className="pp-kpi-v2"> {k.v2}</span> : null}</div>
+                {k.s ? <div className="tm-s">{k.s}</div> : null}
               </div>
-              {returnsBlock}
-            </section>
-            <section className="tm-panel rd-rise d3" aria-label="Holdings">
-              <div className="tm-phead"><span className="tm-code">HOLD</span><span className="tm-ptitle">{nothingHeld ? `TARGET BOOK · ${book?.length ?? 0} NAMES SCORED, NOT OWNED` : `HOLDINGS · ${nHeld} NAMES`}</span></div>
-              {err ? <div className="tm-empty">The book could not be loaded ({err}). Refresh to retry.</div> : !book ? <div className="tm-empty">Loading…</div> : holdingsPhone}
-            </section>
-            {riskPanel}
-            <section className="tm-panel rd-rise d4" aria-label="Style tilts">
-              <div className="tm-phead"><span className="tm-code">TILT</span><span className="tm-ptitle">STYLE TILTS VS 500 LARGEST US STOCKS</span></div>
-              {tiltBlock}
-            </section>
-            <section className="tm-panel rd-rise d4" aria-label="Attribution">
-              <div className="tm-phead"><span className="tm-code">ATTR</span><span className="tm-ptitle">{attribution?.day ? `${daySession === 'today' ? 'TODAY' : daySession.toUpperCase()} · BP OF BOOK` : 'SINCE ENTRY · BP OF BOOK'}</span></div>
-              {attribution ? (attribution.day ? attrBlock('TOP 5 / BOTTOM 5', attribution.day) : attribution.since ? attrBlock('TOP 5 / BOTTOM 5', attribution.since) : null) : <div className="tm-empty">Populates from the first broker marks.</div>}
-            </section>
-            <button type="button" className="tm-morebtn" onClick={() => setMoreOpen((v) => !v)} aria-expanded={moreOpen}>
-              {moreOpen ? 'HIDE' : 'SHOCK SCENARIOS · SECTORS · BACKTEST ▸'}
-            </button>
-            {moreOpen && (
-              <>
-                <section className="tm-panel" aria-label="Shock scenarios">
-                  <div className="tm-phead"><span className="tm-code">RISK</span><span className="tm-ptitle">SHOCK SCENARIOS · IF IT HAPPENED AGAIN</span></div>
-                  {shockRows ? (
-                    <>
-                      <div className="tm-cols tm-cols--shock rd-num"><span>SCENARIO</span><span className="r">S&amp;P 500</span><span className="r">NO BRAKE</span><span className="r">WITH BRAKE</span></div>
-                      {shockRows.map((e) => (
-                        <div key={e.k} className="tm-row tm-row--shock rd-num"><span className="tm-c-name">{e.n}</span><span className="r fl">{e.a == null ? '—' : fmtPct(e.a, 1)}</span><span className="r fl">{e.b == null ? '—' : fmtPct(e.b, 1)}</span><span className={`r tm-strong ${e.c == null ? 'fl' : e.c < 0 ? 'down' : ''}`}>{e.c == null ? 'n/a*' : fmtPct(e.c, 1)}</span></div>
-                      ))}
-                      <div className="tm-pnote tm-pnote--block">{SHOCK_NOTE}</div>
-                      {shockRows.some((e) => e.c == null) ? <div className="tm-pnote tm-pnote--block">{SHOCK_NA}</div> : null}
-                    </>
-                  ) : <div className="tm-empty">{riskNote || needsDays(250)}</div>}
-                </section>
-                <section className="tm-panel" aria-label="Where the risk comes from">
-                  <div className="tm-phead"><span className="tm-code">SRC</span><span className="tm-ptitle">WHERE THE RISK COMES FROM</span></div>
-                  {srcBlock}
-                </section>
-                <section className="tm-panel" aria-label="Backtest">
-                  <div className="tm-phead"><span className="tm-code">BT</span><span className="tm-ptitle">BACKTEST · FEB 2017 – AUG 2026</span><span className="tm-pfill" /><button type="button" className="tm-plink" onClick={() => setBtOpen((v) => !v)}>{btOpen ? 'LESS ▴' : 'DETAIL ▸'}</button></div>
-                  {btBlock}
-                </section>
-              </>
-            )}
-          </>
-        ) : (
-          <div className="tm-paper-grid">
-            {/* ── left: PERF + HOLD ──────────────────────────────────────── */}
-            <div className="tm-col">
-              <section className="tm-panel rd-rise d3" aria-label="Performance">
-                <div className="tm-phead"><span className="tm-code">PERF</span><span className="tm-ptitle">GROWTH OF $1,000,000 · INDEXED TO 100</span><span className="tm-pfill" /><span className="tm-legend"><span className="is-amber">━ BOOK</span> <span className="fl">━ S&amp;P 500</span></span></div>
-                <div className="tm-perf">
-                  <div className="tm-chartwrap">
-                    {liveCurve ? (
-                      <TmLineChart height={236}
-                        series={[
-                          { name: 'Book', color: 'var(--tm-amber)', values: liveCurve.strategy, width: 2.25 },
-                          ...(liveCurve.spx ? [{ name: 'S&P 500', color: 'var(--tm-text-5)', values: liveCurve.spx, width: 1.75, tagBg: 'var(--tm-midline)', tagInk: 'var(--tm-num)' }] : []),
-                        ]}
-                        dates={heldNav.map((r) => r.d)} yFmt={(v) => v.toFixed(1)} />
-                    ) : <div className="tm-empty">The live line starts drawing at the second daily mark.</div>}
-                  </div>
-                  {returnsBlock}
-                </div>
-              </section>
+            ))}
+          </section>
 
-              <section className="tm-panel rd-rise d4" aria-label="Holdings">
-                <div className="tm-phead">
-                  <span className="tm-code">HOLD</span>
-                  <span className={`tm-ptitle${bookIsLive ? ' tm-ptitle--grow' : ''}`}>{holdTitle}</span>
-                  {!bookIsLive && <span className="tm-pfill" />}
-                  {/* The price stamp is said once, at the top of the page (Muse
-                      2026-10-29: one page-level as-of). Repeated here it pushed
-                      the holdings title into an ellipsis at desktop width. A
-                      closed book still says its holdings are final. */}
-                  {!bookIsLive && <span className="tm-pnote">{`final holdings · ${priceBasis || ''}`}</span>}
+          {/* ── row 2: chart (8) + returns (4) ───────────────────────── */}
+          <section className="tm-panel pp-tile pp-span-8 pp-o-chart rd-rise d3" aria-label="Performance">
+            {head('PERF', 'PERFORMANCE, INDEXED TO 100', tabs(range, setRange, RANGES.map((r) => [r.id, r.label]), 'Timeframe'))}
+            <div className="pp-chips" aria-label="Lines on the chart">
+              {(perf ? perf.curve.series : []).map((s) => (
+                <button key={s.id} type="button" aria-pressed={lineOn[s.id]} className={`pp-chip${lineOn[s.id] ? ' on' : ''}`}
+                  onClick={() => setLineOn((o) => ({ ...o, [s.id]: !o[s.id] }))}>
+                  <span className="pp-chip-sw" style={{ background: s.color }} />{s.name}
+                </button>
+              ))}
+            </div>
+            <div className="tm-chartwrap pp-chartwrap">
+              {perf && perf.curve.dates.length >= 2
+                ? <PerfChart curve={perf.curve} range={range} on={lineOn} height={phone ? 220 : 300} />
+                : <div className="tm-empty">The chart starts drawing at the second close.</div>}
+            </div>
+            {asOfLine && <div className="pp-asof rd-num">{asOfLine}</div>}
+          </section>
+
+          <section className="tm-panel pp-tile pp-span-4 pp-o-returns rd-rise d3" aria-label="Returns">
+            {head('RET', 'RETURNS')}
+            <div className="pp-ret rd-num">
+              <div className="tm-cols pp-ret-row pp-ret-cols"><span /><span className="r">DAY</span><span className="r">1W</span><span className="r">1M</span><span className="r">SINCE START</span></div>
+              {perfRows.map((r) => (
+                <div key={r.id} className="tm-row pp-ret-row">
+                  <span className="pp-ret-name"><span className="pp-chip-sw" style={{ background: LINE_COLOR[r.id] }} />{r.label}</span>
+                  {['day', 'w1', 'm1', 'since'].map((c) => <span key={c} className={`r ${signCls(r[c]?.pct)}`}>{r[c]?.pct == null ? '—' : signPct(r[c].pct)}</span>)}
                 </div>
-                <div className="tm-holdbody">
-                  {err ? (
-                    <div className="tm-empty">The book could not be loaded ({err}). Refresh to retry.</div>
-                  ) : !book ? (
-                    <div className="tm-empty">Loading…</div>
-                  ) : (
+              ))}
+            </div>
+            <div className="pp-subhead">MONTHLY RETURNS</div>
+            <div className="pp-months rd-num">
+              {monthly.keys.map((k) => {
+                const v = monthly.months[k];
+                return (
+                  <div key={k} className="pp-month" title={`${MN[Number(k.slice(5, 7)) - 1]} ${k.slice(0, 4)}: ${signPct(v, 1)}`}>
+                    <div className={`pp-month-v ${signCls(v)}`}>{signPct(v, 1)}</div>
+                    <div className="pp-month-track"><div className={`pp-month-bar tm-grow-h ${v >= 0 ? 'is-up' : 'is-down'}`} style={{ height: `${(Math.abs(v) / monthMax) * 100}%` }} /></div>
+                    <div className="pp-month-l">{MN[Number(k.slice(5, 7)) - 1].toUpperCase()}{k === todayMonth ? '*' : ''}</div>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="pp-stats rd-num">
+              <div><div className="tm-k">BEST DAY</div><div className={`tm-v ${signCls(ls?.bestDay)}`}>{ls?.bestDay != null ? signPct(ls.bestDay) : '—'}</div></div>
+              <div><div className="tm-k">WORST DAY</div><div className={`tm-v ${signCls(ls?.worstDay)}`}>{ls?.worstDay != null ? signPct(ls.worstDay) : '—'}</div></div>
+              <div><div className="tm-k">UP DAYS</div><div className="tm-v">{ls?.pctUp != null ? fmtPctPlain(ls.pctUp, 0) : '—'}</div></div>
+            </div>
+          </section>
+
+          {/* ── row 3: holdings, full width ──────────────────────────── */}
+          <section className="tm-panel pp-tile pp-span-12 pp-o-hold rd-rise d4" aria-label="Holdings">
+            {head('HOLD', holdTitle)}
+            <div className="tm-holdbody pp-hold">
+              {err && !book ? (
+                <div className="tm-empty">The book could not be loaded. Refresh to retry.</div>
+              ) : !book ? (
+                <div className="tm-empty">Loading…</div>
+              ) : (
+                <>
+                  <DataTable
+                    id="paper-holdings-v3"
+                    columns={holdingsColumns}
+                    rows={filteredBook}
+                    rowKey={(r) => r.symbol}
+                    initialSort={{ key: 'dayusd', dir: 'desc' }}
+                    summary={query.trim() ? [] : holdSummary}
+                    toolbarLeft={
+                      <input className="tm-search" type="search" placeholder="Filter holdings…"
+                        value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Filter holdings" />
+                    }
+                  />
+                  {query && filteredBook.length === 0 && <div className="tm-empty">No holdings match “{query}”.</div>}
+                </>
+              )}
+            </div>
+          </section>
+
+          {/* ── row 4: contributors · risk · exposure ────────────────── */}
+          <section className="tm-panel pp-tile pp-span-4 pp-o-attr rd-rise d4" aria-label="Contributors and detractors">
+            {head('ATTR', 'CONTRIBUTORS AND DETRACTORS')}
+            <div className="pp-tabbar">{tabs(attrTab, setAttrTab, [['day', dayWord], ['since', 'Since start']], 'Period')}</div>
+            {attrSet ? (
+              <div className="pp-attr">
+                {attrList(attrSet.top, 'TOP 5')}
+                {attrList(attrSet.bottom, 'BOTTOM 5')}
+              </div>
+            ) : <div className="tm-empty">{attribution ? 'No day figures in the latest prices yet.' : 'Prints with the first broker prices.'}</div>}
+          </section>
+
+          <section className="tm-panel pp-tile pp-span-4 pp-o-risk rd-rise d4" aria-label="Risk">
+            {head('RISK', 'RISK')}
+            <div className="pp-riskgrid rd-num">
+              {riskCells.map(([k, v, s, cls]) => (
+                <div key={k} className="pp-riskcell"><div className="tm-k pp-k-wrap">{k.toUpperCase()}</div><div className={`tm-v ${cls}`}>{v}</div><div className="tm-s">{s}</div></div>
+              ))}
+            </div>
+            <div className="pp-limits">
+              {nAlerts == null ? <span className="fl">{riskNote || 'Limits are checked after each close.'}</span>
+                : nAlerts === 0 ? <><span className="pp-dot is-ok" />All positions within limits</>
+                  : (
                     <>
-                      <DataTable
-                        id="paper-cockpit-holdings-v2"
-                        columns={holdingsColumns}
-                        rows={filteredBook}
-                        rowKey={(r) => r.symbol}
-                        initialSort={{ key: 'weight', dir: 'desc' }}
-                        toolbarLeft={
-                          <input className="tm-search" type="search" placeholder="Filter holdings…"
-                            value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Filter holdings" />
-                        }
-                      />
-                      {query && filteredBook.length === 0 && (
-                        <div className="tm-empty">No holdings match “{query}”.</div>
-                      )}
-                      {!nothingHeld && nPending > 0 && (
-                        <div className="tm-pnote tm-pnote--block">
-                          {nPending === 1 ? 'One name' : `${nPending} names`} in this month’s book {nPending === 1 ? 'has' : 'have'} not been bought yet: the list is scored on the first trading day of the month and its buy orders go in while the market is open. Price and P&L appear once the broker fills them; until then the account still holds last month’s names in their place.
-                        </div>
-                      )}
-                      <div className="tm-pnote tm-pnote--block">
-                        Risk = the stock’s share of the book’s day-to-day swings (the names add to 100%); amber = more than double its share of the money. Style = the tilt the stock brings most strongly. Marks and P&L are the paper broker’s official records at the last sync. Held since = the first day of the name’s current run in the book, from the daily position records; a gold date is a name bought on {latestMarkD ? fmtDate(latestMarkD) : 'the day of the latest mark'}, and Days held (under “Columns”) counts to that date. Columns can be sorted, dragged, resized and shown or hidden under “Columns”.
-                      </div>
+                      <div><span className="pp-dot is-bad" />{nAlerts} {nAlerts === 1 ? 'limit' : 'limits'} breached</div>
+                      <ul className="pp-breaches">
+                        {alerts.map((a, i) => (
+                          <li key={`${a.code}-${a.sym || i}`}>{a.sym ? <button type="button" className="tm-tklink" onClick={() => onOpenTicker && onOpenTicker(a.sym)}>{a.sym}</button> : null}{a.sym ? ' ' : ''}{a.text.replace(new RegExp(`^${a.sym} `), '')}</li>
+                        ))}
+                      </ul>
                     </>
                   )}
+            </div>
+          </section>
+
+          <section className="tm-panel pp-tile pp-span-4 pp-o-exp rd-rise d4" aria-label="Exposure">
+            {head('EXP', 'EXPOSURE')}
+            <div className="pp-tabbar">{tabs(expTab, setExpTab, [['sector', 'Sector'], ['style', 'Style tilts'], ['src', 'Where the risk comes from']], 'Exposure view')}</div>
+            <div className="pp-invested rd-num">Invested {latestNav ? fmtPctPlain(invested, 1) : '—'} · Cash {latestNav ? fmtUsd(cash) : '—'}</div>
+            {expTab === 'sector' && (
+              <div className="tm-sectors">
+                {bookMeta ? bookMeta.secList.map((sec) => (
+                  <div key={sec.name} className="tm-sector rd-num">
+                    <span className="tm-sector-n">{sec.name}</span>
+                    <span className="tm-sector-bar"><span className="tm-sector-fill tm-grow" style={{ width: `${(sec.weight / (bookMeta.secList[0]?.weight || 1)) * 100}%` }} /></span>
+                    <span className="tm-sector-v">{fmtPctPlain(sec.weight, 1)} · {sec.n}</span>
+                  </div>
+                )) : <div className="tm-empty">Loading…</div>}
+              </div>
+            )}
+            {expTab === 'style' && (
+              <div className="tm-tilts">
+                <div className="tm-tilt pp-tilt-key"><span /><span className="pp-tilt-key-mid"><span>◂ Less than the market</span><span>More ▸</span></span><span /></div>
+                {cockpit.factorLoading && FACTOR_ORDER.some((f) => cockpit.factorLoading[f]) ? tiltRows.map((t) => (
+                  <div key={t.f} className="tm-tilt rd-num">
+                    <span className="tm-tilt-n"><Term tip={RISK_TIPS[t.f]} placement="bottom" wide labelOpacity={0.95}>{t.name}</Term></span>
+                    <span className="tm-tilt-bar" aria-hidden="true"><span className="tm-tilt-mid" />{t.a != null && <span className={`tm-tilt-fill tm-grow ${t.a >= 0 ? 'is-pos' : 'is-neg'}`} style={{ left: `${t.left}%`, width: `${t.w}%` }} />}</span>
+                    <span className={`tm-tilt-v ${t.a == null ? 'fl' : t.a >= 0 ? 'is-amber' : 'is-slate'}`}>{t.a == null ? '—' : `${t.a >= 0 ? '+' : '−'}${Math.abs(t.a).toFixed(2)}`}</span>
+                  </div>
+                )) : <div className="tm-empty">{cockpit.status === 'loading' ? 'Loading…' : 'Style tilts print with the next monthly scoring.'}</div>}
+              </div>
+            )}
+            {expTab === 'src' && (
+              <div className="tm-src">
+                {srcRows ? srcRows.map(([n, v, k]) => (
+                  <div key={k} className="tm-srcrow rd-num">
+                    <div className="tm-srchead"><span><Term tip={RISK_TIPS[k]} placement="bottom" wide labelOpacity={0.95}>{n}</Term></span><b>{fmtPctPlain(v, 1)}</b></div>
+                    <div className="tm-srcbar"><div className="tm-srcfill tm-grow" style={{ width: `${Math.max(0, Math.min(100, v * 100))}%` }} /></div>
+                  </div>
+                )) : <div className="tm-empty">{riskNote || needsDays(250)}</div>}
+              </div>
+            )}
+          </section>
+
+          {/* ── row 5: shock scenarios · backtest ────────────────────── */}
+          <section className="tm-panel pp-tile pp-span-6 pp-o-shock rd-rise d5" aria-label="Shock scenarios">
+            {head('SHOCK', 'SHOCK SCENARIOS · IF IT HAPPENED AGAIN')}
+            {shockRows ? (
+              <div className="rd-num">
+                <div className="tm-cols pp-tbl4"><span>SCENARIO</span><span className="r">S&amp;P 500</span><span className="r">BOOK, NO BRAKE</span><span className="r">BOOK, WITH BRAKE</span></div>
+                {shockRows.map((e) => (
+                  <div key={e.k} className="tm-row pp-tbl4">
+                    <span className="pp-wrap">{e.n}</span>
+                    <span className="r fl">{e.a == null ? '—' : fmtPct(e.a, 1)}</span>
+                    <span className="r fl">{e.b == null ? '—' : fmtPct(e.b, 1)}</span>
+                    <span className={`r tm-strong ${e.c == null ? 'fl' : e.c < 0 ? 'down' : ''}`}>{e.c == null ? <span title="No brake history for this episode">n/a</span> : fmtPct(e.c, 1)}</span>
+                  </div>
+                ))}
+              </div>
+            ) : <div className="tm-empty">{riskNote || needsDays(250)}</div>}
+          </section>
+
+          <section className="tm-panel pp-tile pp-span-6 pp-o-bt rd-rise d5" aria-label="Backtest">
+            {head('BT', 'BACKTEST: MODEL HISTORY, FEB 2017 TO AUG 2026')}
+            <div className="rd-num">
+              <div className="tm-cols pp-tbl3"><span>PER YEAR</span><span className="r">BOOK</span><span className="r">S&amp;P 500</span></div>
+              {btRows.map(([k, label, a, b]) => (
+                <div key={k} className="tm-row pp-tbl3">
+                  <span className="pp-wrap">{label}</span>
+                  <span className="r tm-strong">{a}</span>
+                  <span className="r fl">{b}</span>
                 </div>
-              </section>
+              ))}
             </div>
-
-            {/* ── middle: ATTR + RISK ────────────────────────────────────── */}
-            <div className="tm-col">
-              <section className="tm-panel rd-rise d3" aria-label="Contributors and detractors">
-                <div className="tm-phead"><span className="tm-code">ATTR</span><span className="tm-ptitle">CONTRIBUTORS &amp; DETRACTORS · BP</span></div>
-                {attribution ? (
-                  <>
-                    {attribution.day ? attrBlock(`${daySession === 'today' ? 'TODAY' : daySession.toUpperCase()} · TOP 5 / BOTTOM 5`, attribution.day) : null}
-                    {attribution.since ? attrBlock('SINCE ENTRY · TOP 5 / BOTTOM 5', attribution.since) : null}
-                    {!attribution.day && <div className="tm-pnote tm-pnote--block">Session movers print while the market is open; the after-close snapshot carries each position’s total P&amp;L only.</div>}
-                  </>
-                ) : <div className="tm-empty">Populates from the first broker marks.</div>}
-              </section>
-              {riskPanel}
-            </div>
-
-            {/* ── right: TILT + SRC + BT ─────────────────────────────────── */}
-            <div className="tm-col">
-              <section className="tm-panel rd-rise d3" aria-label="Style tilts">
-                <div className="tm-phead"><span className="tm-code">TILT</span><span className="tm-ptitle">STYLE TILTS VS 500 LARGEST US STOCKS</span></div>
-                {tiltBlock}
-              </section>
-              <section className="tm-panel rd-rise d4" aria-label="Where the risk comes from">
-                <div className="tm-phead"><span className="tm-code">SRC</span><span className="tm-ptitle">WHERE THE RISK COMES FROM</span></div>
-                {srcBlock}
-              </section>
-              <section className="tm-panel rd-rise d5" aria-label="Backtest">
-                <div className="tm-phead"><span className="tm-code">BT</span><span className="tm-ptitle">BACKTEST · FEB 2017 – AUG 2026</span><span className="tm-pfill" /><button type="button" className="tm-plink" onClick={() => setBtOpen((v) => !v)}>{btOpen ? 'LESS ▴' : 'DETAIL ▸'}</button></div>
-                {btBlock}
-              </section>
-            </div>
-          </div>
-        )}
-
-        <p className="tm-footnote">
-          Marks and P&amp;L are the paper broker’s official records at the last sync. Scored on 12- and 6-month momentum (skipping the most recent month),
-          trend consistency, drawdown resilience, gross profitability, cash generation and buybacks from point-in-time SEC filings, plus a bonus for meaningful
-          insider buying. Risk figures are computed once after each close from one year of daily closes at that close’s weights; this page never estimates prices itself.
-        </p>
+            <div className="pp-asof">Simulated history, not the live book.</div>
+          </section>
+        </div>
       </main>
     </div>
   );
