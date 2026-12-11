@@ -3120,6 +3120,16 @@ He was right twice over. I fixed the collision he pointed at and never scrolled 
 
 **Applies to:** every chart component; the sweep reads axis labels on the Max window of at least one long-history stock.
 
+### 9.53 (2026-12-11, health sweep) — A table that scrolls on a phone must show a figure before the scroll; an edge scan that stops at the scroller misses it
+
+**What happened:** On Methodology at 390px the crash-brake study table (Feb 2017 – Sep 2026, five rules by eight figures) put its widest label on one line, so the label column alone was 418px inside a 308px card. A reader saw five row names, no numbers, and the live rule's label cut mid-word ("below 0.8("), with nothing to say the card scrolls. The sweep's overflow scan stays quiet on it, because the wrapper is a legitimate horizontal scroller; only the leaf-past-the-viewport check and a look at the screenshot caught it.
+
+**Fix:** the table carries `me-brake`; under 640px its label column is capped at 132px, wraps, and stays pinned while the figures scroll beside it; figures never wrap. Desktop is unchanged. Checked on the build at 390 light and dark (scrolled and unscrolled) and 1440.
+
+**Rule:** (1) A table that scrolls inside a phone card shows its label column and at least one figure column before any scroll; a long label wraps, it never sets the column width. (2) The sweep reads leaf-past-viewport hits inside scrollers too, then looks at the card: a scroller that hides every number is a red even though nothing overflows the page.
+
+**Applies to:** every table on a phone; the weekday sweep's DOM scan.
+
 # 10 · THE PUBLISHED BOOK — trade ideas & notes
 
 ### 9.43 (2026-11-27, health sweep) — A column label is a claim about every row; a fix for one surface is checked on its siblings
