@@ -1,64 +1,53 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "edition": "midday",
   "label": "Midday Update",
-  "written_at": "2026-12-10T11:34:21-05:00",
-  "headline": "S&P -1.8% at 11:33, VIX 23.4 +12.9%, core CPI 2.9% y/y vs 2.8% expected",
-  "stance": "Stocks fell further after CPI matched forecasts month on month. The 10y is up just 1.5bp, so AI funding worries are leading the drop.",
+  "written_at": "2026-12-11T11:34:19-05:00",
+  "headline": "Brent -6.2% to $84.62 at 11:23, S&P +1.1% at 11:33 as Israel's new PM lifts Iran peace hopes",
+  "stance": "The oil drop the morning flagged has deepened, and stocks are recovering part of Thursday's loss. Lower yields help, but a Fed official warned inflation is getting worse.",
   "trigger": {
-    "gate": "Equities",
-    "detail": "S&P 500 7,126, -1.81% vs Wednesday's close; VIX 23.4, +12.9% (11:33 ET)"
+    "gate": "Oil and dollar",
+    "detail": "Brent $84.62 at 11:23, -6.2% vs Thursday's close; S&P 7,124 at 11:33, +1.1%, also fired"
   },
   "scorecard": [
     {
-      "call": "A hot core print would back the two 2027 hikes.",
-      "actual": "Core +0.2% m/m as expected; core 2.9% y/y vs 2.8% expected (8:30)."
+      "call": "Stock futures little changed after Thursday's AI-led selloff",
+      "actual": "S&P 500 at 7,124 at 11:33, +1.1%; VIX 23.7, -9.8%"
     },
     {
-      "call": "Rates, not earnings, are moving tech this morning.",
-      "actual": "Wrong so far. 10y +1.5bp at 11:18 while the Nasdaq fell about 2% (11:13)."
+      "call": "Oil -4% overnight on Iran de-escalation hopes",
+      "actual": "The drop deepened: Brent $84.62 at 11:23, -6.2% vs Thursday's close"
     },
     {
-      "call": "Futures lower ahead of CPI.",
-      "actual": "Right, and the drop grew after the open. Dow -1,000 points at 11:31."
+      "call": "Cheaper oil weakens the case for 2027 hikes",
+      "actual": "10y 4.87% at 11:18, -5.9bp. Goolsbee says inflation is getting worse (11:23)."
     }
   ],
   "bullets": [
-    "Headline CPI -0.1% m/m, 3.7% y/y, both as expected (8:30). Jobless claims 193K, prior 181K (8:30).",
-    "DXY 105.43, +0.75% at 11:23. USD/CAD at its highest since April 2025 (10:31).",
-    "Brent $89.57, -0.1% at 11:23. MOVE 83.7, -5 points at 11:18.",
-    "AI data center funding is the open question this afternoon, more than the Fed path."
+    "Gadi Eisenkot replaced Netanyahu as Israel's prime minister (~9:28am ET). Traders are betting on an end to the Iran war (~9:11am ET).",
+    "The House advanced a resolution to halt the Iran war (~8:20am ET). The US tightened sanctions on Iranian crude exports (~11:00am ET).",
+    "Airline shares up 10% to 14%, energy producers down sharply (~11:28am ET). Oil is driving this afternoon's sector split.",
+    "Nasdaq +1% (~11:24am ET), but the S&P is still on course for a losing week after Thursday's -2.9%.",
+    "Markets price 53bp of Fed hikes by end-2027, 72% odds at the next meeting (~7:46am ET). Goolsbee's warning (11:23) cuts against cheaper oil."
   ],
   "items": [
     {
-      "head": "Blue Owl shelves $25bn data center deal",
-      "body": "Buyers balked at the valuation; shares fell (11:13)."
+      "head": "Planet Labs -13% pre-market",
+      "body": "Third-quarter results beat expectations, but the shares fell to a 52-week low (~7:19am ET)."
     },
     {
-      "head": "Nvidia files late quarterly report",
-      "body": "Shares rose after the filing (10:41). Jensen Huang heads back to Capitol Hill."
-    },
-    {
-      "head": "Target -4% on downgrade to Sell",
-      "body": "Broker cites competition and consumer perception (11:27)."
+      "head": "Johnson Outdoors at a 52-week low",
+      "body": "Fourth-quarter results were weaker than expected as costs rose and sales shrank (~10:03am ET)."
     }
   ],
   "watch": [
     {
-      "head": "WASDE, Dec 10, 12:00",
-      "body": "USDA's monthly grain and oilseed balance sheets."
+      "head": "Government funding deadline tonight",
+      "body": "The Senate takes up the funding bill hours before the deadline (~9:32am ET). Congress looks set to avert a shutdown (~10:47am ET)."
     },
     {
-      "head": "Fed balance sheet, Dec 10, 4:30",
-      "body": "Weekly reserve balances and Treasury cash."
-    },
-    {
-      "head": "Government funding deadline, Dec 11",
-      "body": "Funding lapses at the end of Friday unless Congress passes a stopgap."
-    },
-    {
-      "head": "PPI, Dec 15, 8:30",
-      "body": "November producer prices, with the Empire State survey."
+      "head": "Brent below $85 into the weekend",
+      "body": "Any setback in Israeli or US moves toward ending the Iran war would test today's 6% drop."
     }
   ]
 }
