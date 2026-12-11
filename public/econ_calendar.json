@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-10T08:56:50Z",
+  "generated_at": "2026-12-11T02:47:42Z",
   "window": {
-    "from": "2026-12-03",
-    "to": "2027-02-18"
+    "from": "2026-12-04",
+    "to": "2027-02-19"
   },
   "counts": {
-    "total": 57,
-    "tier1": 22
+    "total": 53,
+    "tier1": 21
   },
   "sources": [
     "FRED release calendar (api.stlouisfed.org) \u2014 BLS, BEA, Census and Federal Reserve releases",
@@ -32,55 +32,11 @@
   "problems": [
     "release 192 (Job openings (JOLTS)): FRED returned no dates in the window",
     "release 229 (Construction spending): FRED returned no dates in the window",
-    "NAR existing home sales: schedule ends 2026-12-09, window runs to 2027-02-18",
+    "NAR existing home sales: schedule ends 2026-12-09, window runs to 2027-02-19",
     "NASS calendar parsed to zero rows across the window",
     "sovereign review calendar 2027 not on file \u2014 the agencies publish it in early December; add SOVEREIGN_REVIEWS[2027] from the S&P / Moody's / Fitch EU sovereign calendars"
   ],
   "events": [
-    {
-      "date": "2026-12-03",
-      "time_et": "8:30 AM",
-      "name": "Jobless claims",
-      "short": "Claims",
-      "tier": 2,
-      "category": "Labor",
-      "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-03",
-      "time_et": "10:00 AM",
-      "name": "ISM Services",
-      "short": "ISM Svc",
-      "tier": 1,
-      "category": "Surveys",
-      "blurb": "Services-sector survey \u2014 the larger share of the economy.",
-      "source": "ISM published schedule (computed)",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-03",
-      "time_et": "10:00 AM",
-      "name": "Factory orders",
-      "short": "Factory",
-      "tier": 3,
-      "category": "Growth",
-      "blurb": "Full manufacturers' shipments, inventories and orders.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-03",
-      "time_et": "4:30 PM",
-      "name": "Fed balance sheet (H.4.1)",
-      "short": "H.4.1",
-      "tier": 3,
-      "category": "Liquidity",
-      "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
     {
       "date": "2026-12-04",
       "time_et": "8:30 AM",
