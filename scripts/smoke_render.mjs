@@ -60,7 +60,7 @@ const SURFACES = [
   {
     path: "/paper",
     name: "Paper",
-    mustInclude: ["Paper portfolio", "Portfolio value"],
+    mustInclude: ["Paper portfolio", "Book value", "Performance, indexed to 100", "Holdings"],
     mustMatch: [PRICE],
     minPriceHits: 5,
   },

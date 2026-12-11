@@ -41,6 +41,7 @@
      rowKey    (row) => string
      initialSort { key, dir:'asc'|'desc' }
      summary   [{ label, labelTip, at: <columnKey>, value, valueClass, strong }]
+               or a totals row: [{ label, cells: { <columnKey>: { value, cls } } }]
      onRowClick optional
      layout / onLayoutChange   caller-owned layout (e.g. saved to the signed-in
                                user); when absent the browser keeps it
@@ -448,6 +449,20 @@ export default function DataTable({
           {summary.length > 0 && (
             <tfoot>
               {summary.map((s, si) => {
+                // A totals row (2026-12-11, Paper holdings): `cells` carries a
+                // value per COLUMN KEY; the label sits in the first visible
+                // column and every other column gets its own cell, so each
+                // total stays under its column however the reader arranges them.
+                if (s.cells) {
+                  return (
+                    <tr key={s.label} className={`dt-foot dt-foot--cells strong${si === 0 ? ' first' : ''}`}>
+                      {showDragCol && <td className="dt-drag off" aria-hidden="true" />}
+                      {visible.map((c, ci) => (ci === 0
+                        ? <td key={c.key} className="dt-foot-label">{s.label}</td>
+                        : <td key={c.key} className={`${c.align === 'r' ? 'r' : ''} ${s.cells[c.key]?.cls || ''}`}>{s.cells[c.key]?.value ?? ''}</td>))}
+                    </tr>
+                  );
+                }
                 // The label spans every column BEFORE its value's column, so a
                 // summary label is never clipped by the width of column one
                 // (which is usually a narrow ticker column).
