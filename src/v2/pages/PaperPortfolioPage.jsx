@@ -781,7 +781,7 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
   // that has not gone in or filled yet.
   const pendingBuy = (sym) => !marks[sym] && orders[sym]?.status !== 'filled';
   const nPending = (book || []).filter((r) => pendingBuy(r.symbol)).length;
-  const pendingCell = <span style={{ color: INK3, fontSize: 'var(--v13-t1)', whiteSpace: 'nowrap' }}>not yet bought</span>;
+  const pendingCell = <span className="pp-pending" style={{ color: INK3, whiteSpace: 'nowrap' }}>not yet bought</span>;
 
   // "Aug 17 – Aug 25, 2026" — the dates of the epoch actually being shown, read
   // off the rows themselves. Nothing about the book's window is hardcoded any

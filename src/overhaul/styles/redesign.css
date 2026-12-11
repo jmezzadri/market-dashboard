@@ -807,7 +807,8 @@ html[data-skin='terminal'], html[data-skin='terminal'] body, html[data-skin='ter
   .mt-overhaul .tm-paper .pp-hold .dt-table td:first-child { position: sticky; left: 0; z-index: 1; background: var(--tm-panel); box-shadow: 1px 0 0 var(--tm-border-2); }
   .mt-overhaul .tm-paper .pp-hold .dt-table td { padding: var(--sp-8) var(--sp-6); }
   .mt-overhaul .tm-paper .pp-hold col[data-col='company'] { width: var(--tm-pin-w) !important; }
-  .mt-overhaul .tm-paper .pp-name-co { max-width: var(--tm-pin-w); font-size: var(--v13-t2) !important; }
+  .mt-overhaul .tm-paper .dt-table td:first-child .pp-name-co { max-width: var(--tm-pin-w); font-size: var(--v13-t3); }
+  .mt-overhaul .pp-month-v, .mt-overhaul .pp-chip, .mt-overhaul .tm-paper .pp-pending { font-size: var(--v13-t3); }
   .mt-overhaul .tm-paper .pp-ret-row { grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)); gap: var(--sp-4); padding-left: var(--sp-8); padding-right: var(--sp-8); }
   .mt-overhaul .tm-paper .pp-ret-name .pp-chip-sw { display: none; }
   .mt-overhaul .tm-paper .pp-ret-name { white-space: normal; line-height: 1.2; }
