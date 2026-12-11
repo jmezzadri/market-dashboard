@@ -1,105 +1,105 @@
 {
- "as_of": "2026-12-09",
- "basket_median": 0.8571,
+ "as_of": "2026-12-10",
+ "basket_median": 0.8464,
  "bdcs": [
   {
    "ticker": "ARCC",
-   "date": "2026-12-09",
-   "close": 18.57,
+   "date": "2026-12-10",
+   "close": 18.29,
    "nav": 19.31,
    "nav_period_end": "2026-09-30",
    "nav_filed": "2026-10-27",
-   "price_to_nav": 0.9617
+   "price_to_nav": 0.9472
   },
   {
    "ticker": "OBDC",
-   "date": "2026-12-09",
-   "close": 10.41,
+   "date": "2026-12-10",
+   "close": 10.22,
    "nav": 14.32,
    "nav_period_end": "2026-09-30",
    "nav_filed": "2026-11-04",
-   "price_to_nav": 0.727
+   "price_to_nav": 0.7137
   },
   {
    "ticker": "FSK",
-   "date": "2026-12-09",
-   "close": 10.98,
+   "date": "2026-12-10",
+   "close": 10.83,
    "nav": 18.28,
    "nav_period_end": "2026-09-30",
    "nav_filed": "2026-11-05",
-   "price_to_nav": 0.6007
+   "price_to_nav": 0.5925
   },
   {
    "ticker": "BXSL",
-   "date": "2026-12-09",
-   "close": 22.12,
+   "date": "2026-12-10",
+   "close": 21.92,
    "nav": 25.25,
    "nav_period_end": "2026-09-30",
    "nav_filed": "2026-11-04",
-   "price_to_nav": 0.876
+   "price_to_nav": 0.8681
   },
   {
    "ticker": "GBDC",
-   "date": "2026-12-09",
-   "close": 12.0,
+   "date": "2026-12-10",
+   "close": 11.85,
    "nav": 14.0,
    "nav_period_end": "2026-09-30",
    "nav_filed": "2026-11-17",
-   "price_to_nav": 0.8571
+   "price_to_nav": 0.8464
   },
   {
    "ticker": "TSLX",
-   "date": "2026-12-09",
-   "close": 16.64,
+   "date": "2026-12-10",
+   "close": 16.43,
    "nav": 16.19,
    "nav_period_end": "2026-09-30",
    "nav_filed": "2026-11-03",
-   "price_to_nav": 1.0278
+   "price_to_nav": 1.0148
   },
   {
    "ticker": "OCSL",
-   "date": "2026-12-09",
-   "close": 11.58,
+   "date": "2026-12-10",
+   "close": 11.39,
    "nav": 15.63,
    "nav_period_end": "2026-09-30",
    "nav_filed": "2026-11-17",
-   "price_to_nav": 0.7409
+   "price_to_nav": 0.7287
   },
   {
    "ticker": "MAIN",
-   "date": "2026-12-09",
-   "close": 56.63,
+   "date": "2026-12-10",
+   "close": 55.81,
    "nav": 34.22,
    "nav_period_end": "2026-09-30",
    "nav_filed": "2026-11-06",
-   "price_to_nav": 1.6549
+   "price_to_nav": 1.6309
   },
   {
    "ticker": "HTGC",
-   "date": "2026-12-09",
-   "close": 15.37,
+   "date": "2026-12-10",
+   "close": 15.18,
    "nav": 12.26,
    "nav_period_end": "2026-09-30",
    "nav_filed": "2026-10-29",
-   "price_to_nav": 1.2537
+   "price_to_nav": 1.2382
   },
   {
    "ticker": "PSEC",
-   "date": "2026-12-09",
-   "close": 1.19,
+   "date": "2026-12-10",
+   "close": 1.17,
    "nav": 5.36,
    "nav_period_end": "2026-09-30",
    "nav_filed": "2026-11-04",
-   "price_to_nav": 0.222
+   "price_to_nav": 0.2183
   },
   {
    "ticker": "BBDC",
-   "date": "2026-12-09",
-   "close": 8.0,
+   "date": "2026-12-10",
+   "close": 7.82,
    "nav": 10.92,
    "nav_period_end": "2026-09-30",
    "nav_filed": "2026-11-05",
-   "price_to_nav": 0.7326
+   "price_to_nav": 0.7161
   }
  ]
 }
