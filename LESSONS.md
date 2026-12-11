@@ -3130,6 +3130,16 @@ He was right twice over. I fixed the collision he pointed at and never scrolled 
 
 **Applies to:** every table on a phone; the weekday sweep's DOM scan.
 
+### 9.54 (2026-12-11, health sweep) — 0.11 again, inside a pop-up: a chart's start year is the shortest series it joins, so check what it joins
+
+**What happened:** The engine track record (Home "See the track record", Macro Landscape "See it against the market") read "The line is the S&P 500 on a log scale since 2006" directly above a drawdown table titled "full backtest window, 1986 onward". Nobody typed 2006: the chart walks the live engine history (from November 2003, when the MOVE record allows a five-year rank) and keeps only weeks the site's S&P series covers — and that series is fetched from `START = "2006-01-01"` in `fetch_history.py`, the cutoff 0.11 forbids. The year was computed, so a grep for a hard-coded 2006 never finds it.
+
+**Fix:** the chart now runs from 1986 on the same backtest file its table reads: before the index series begins, the line is the backtest's S&P 500 (dividends included) scaled to join the index at its first week, and each week takes the live engine's state where the live history has one, else the backtest's replay. The lede says both in plain words. A 40-year axis is labelled every five years (every three ran the years together at 390). Checked on the build at 1440 and 390.
+
+**Rule:** (1) Any start year printed from data is the start of the SHORTEST series in the join; when it reads 2006, trace it to `START` in `fetch_history.py` before accepting it. (2) Open: `fetch_history.py` (repo root, outside the ops-code-commit allowlist) still fetches ^GSPC, ^IXIC and ^DJI from 2006, so the index drills' Max window stops there; the next session that can push the root file moves those three to their full Yahoo history.
+
+**Applies to:** every chart and caption that prints a start year; Lead Developer.
+
 # 10 · THE PUBLISHED BOOK — trade ideas & notes
 
 ### 9.43 (2026-11-27, health sweep) — A column label is a claim about every row; a fix for one surface is checked on its siblings
