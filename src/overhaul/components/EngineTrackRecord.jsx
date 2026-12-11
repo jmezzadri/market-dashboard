@@ -32,8 +32,38 @@ export default function EngineTrackRecord({ weeks = [], spx = [] }) {
       if (!p || p[0] > w.date || !Number.isFinite(p[1])) continue;
       out.push({ date: w.date, v: p[1], st: w.stress_state });
     }
+    /* 2026-12-11 (LESSONS 0.11, 9.54): the index series on the site starts in
+       2006 and the live engine history in November 2003, so this chart read
+       "since 2006" under a drawdown table that says "1986 onward". The
+       weeks before the index series come from the same backtest file the
+       table reads: its S&P 500 line (dividends included), scaled to join the
+       index at its first week, and the live engine's state for any week it
+       has, else the backtest's replay of the rule. */
+    const btw = bt?.weekly || [];
+    if (out.length && btw.length) {
+      const first = out[0].date;
+      const live = {}; weeks.forEach((w) => { live[w.date] = w.stress_state; });
+      let join = null;
+      for (const w of btw) { if (w.date <= first && Number(w.spy_cumulative) > 0) join = w; }
+      if (join) {
+        const k = out[0].v / Number(join.spy_cumulative);
+        const pre = btw
+          .filter((w) => w.date < first && Number(w.spy_cumulative) > 0)
+          .map((w) => ({ date: w.date, v: Number(w.spy_cumulative) * k, st: live[w.date] || w.stress_state, bt: true }));
+        return pre.concat(out);
+      }
+    }
     return out;
-  }, [weeks, spx]);
+  }, [weeks, spx, bt]);
+  const joinYear = useMemo(() => {
+    const r = rows.find((x) => !x.bt);
+    return rows.length && rows[0].bt && r ? r.date.slice(0, 4) : null;
+  }, [rows]);
+  const liveFrom = useMemo(() => {
+    const d = weeks[0]?.date;
+    if (!d || !rows.length || rows[0].date >= d) return null;
+    return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  }, [weeks, rows]);
 
   const W = 1000, H = 300, PADL = 4, PADB = 22;
   const geom = useMemo(() => {
@@ -52,10 +82,14 @@ export default function EngineTrackRecord({ weeks = [], spx = [] }) {
     });
     if (cur) bands.push(cur);
     const ticks = [];
+    // A 40-year axis labelled every 3 years ran its years together at 390px;
+    // label every 5 once the chart spans more than 24 years.
+    const nYrs = Number(rows[rows.length - 1].date.slice(0, 4)) - Number(rows[0].date.slice(0, 4));
+    const step = nYrs > 24 ? 5 : 3;
     let lastYr = null;
     rows.forEach((r, i) => {
       const yr = r.date.slice(0, 4);
-      if (yr !== lastYr && Number(yr) % 3 === 0) { ticks.push({ x: x(i), label: yr }); lastYr = yr; }
+      if (yr !== lastYr && Number(yr) % step === 0) { ticks.push({ x: x(i), label: yr }); lastYr = yr; }
       else if (yr !== lastYr) lastYr = yr;
     });
     return { x, y, line, bands, ticks };
@@ -70,10 +104,12 @@ export default function EngineTrackRecord({ weeks = [], spx = [] }) {
       <div className="mt-eyebrow">The engine · track record</div>
       <h3>Every stretch the engine spent defensive, against the S&amp;P 500</h3>
       <p className="eng-lede">
-        The line is the S&amp;P 500 on a log scale since {rows[0]?.date.slice(0, 4) || '2006'}. Shaded stretches are
+        The line is the S&amp;P 500 on a log scale since {rows[0]?.date.slice(0, 4) || '—'}. Shaded stretches are
         the weeks the stress signal had the engine out of full equity — amber at the watch line, red at the
         de-risk line. A de-risk only starts after two consecutive Fridays above the line, which is what keeps
         one-week volatility spikes from turning into a round trip.
+        {joinYear ? ` Before ${joinYear} the line is the backtest's S&P 500 with dividends, joined to the index at its first week.` : ''}
+        {liveFrom ? ` Shading before ${liveFrom} is the backtest's replay of the same rule.` : ''}
       </p>
       {geom ? (
         <>
