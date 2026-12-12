@@ -6,17 +6,17 @@
   "next_refresh": "2026-12-18",
   "stress": {
     "state": "Risk On",
-    "move_value": 86.1,
-    "move_percentile_5y": 0.28,
+    "move_value": 87.6,
+    "move_percentile_5y": 0.291,
     "watch_threshold_value": 115.8,
     "risk_off_threshold_value": 123.7,
     "trailing_window_weeks": 261
   },
   "yield_regime": {
     "state": "Neutral",
-    "delta_y_3m_bp": -4.0,
-    "delta_y_3m_bp_live": 9.0,
-    "live_as_of": "2026-12-09",
+    "delta_y_3m_bp": -3.0,
+    "delta_y_3m_bp_live": -2.0,
+    "live_as_of": "2026-12-10",
     "delta_y_3m_percentile_5y": 0.318,
     "inflationary_threshold_bp": 37.0,
     "deflationary_threshold_bp": -6.0,
