@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-11T10:28:44Z",
+  "generated_at": "2026-12-12T02:40:37Z",
   "window": {
-    "from": "2026-12-04",
-    "to": "2027-02-19"
+    "from": "2026-12-05",
+    "to": "2027-02-20"
   },
   "counts": {
-    "total": 53,
-    "tier1": 21
+    "total": 51,
+    "tier1": 20
   },
   "sources": [
     "FRED release calendar (api.stlouisfed.org) \u2014 BLS, BEA, Census and Federal Reserve releases",
@@ -30,35 +30,15 @@
     "Consensus expectations are not shown \u2014 there is no free source for them (June 2026 decision: no paid vendor)."
   ],
   "problems": [
+    "release 50 (Jobs report): FRED returned no dates in the window",
     "release 192 (Job openings (JOLTS)): FRED returned no dates in the window",
     "release 229 (Construction spending): FRED returned no dates in the window",
-    "NAR existing home sales: schedule ends 2026-12-09, window runs to 2027-02-19",
+    "NAR existing home sales: schedule ends 2026-12-09, window runs to 2027-02-20",
+    "UMich prelim derivation produced zero events in window",
     "NASS calendar parsed to zero rows across the window",
     "sovereign review calendar 2027 not on file \u2014 the agencies publish it in early December; add SOVEREIGN_REVIEWS[2027] from the S&P / Moody's / Fitch EU sovereign calendars"
   ],
   "events": [
-    {
-      "date": "2026-12-04",
-      "time_et": "8:30 AM",
-      "name": "Jobs report",
-      "short": "Jobs",
-      "tier": 1,
-      "category": "Labor",
-      "blurb": "Nonfarm payrolls, the unemployment rate and average hourly earnings.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-04",
-      "time_et": "10:00 AM",
-      "name": "Consumer sentiment (Michigan, preliminary)",
-      "short": "UMich prelim",
-      "tier": 2,
-      "category": "Surveys",
-      "blurb": "University of Michigan consumer sentiment, preliminary reading \u2014 the first look at household inflation expectations for the month.",
-      "source": "UMich release schedule (computed: two Fridays before the final)",
-      "time_source": "published release policy"
-    },
     {
       "date": "2026-12-07",
       "time_et": "3:00 PM",
