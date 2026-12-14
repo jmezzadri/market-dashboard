@@ -717,7 +717,9 @@ export default function MethodologyPage() {
               before the same date one week, one month, three months and one year earlier — calendar spans, so a
               holiday week is still Friday to Friday (the stock pages use the same rule); <b>YTD</b> is measured from the last close of the previous calendar year. These
               are price changes: dividends are not added back, here and in the Performance panel of every stock
-              page. A change that rounds to zero prints as 0.0%, in neither colour.
+              page. That panel sets each span beside the S&amp;P 500&rsquo;s price change over the same span, measured
+              with SPY, and the difference between the two; SPY&rsquo;s own page shows its returns alone, since it is
+              the yardstick. A change that rounds to zero prints as 0.0%, in neither colour.
             </p>
             <p className="me-body-p">
               <b>Technicals.</b> The <b>52-week high</b> and <b>low</b> are the highest and lowest prices traded

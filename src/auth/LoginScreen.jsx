@@ -478,10 +478,13 @@ export default function LoginScreen() {
         {/* Kept in step with RequireAuth in OverhaulApp.jsx — this sentence has
             been wrong twice already because the gate moved and the copy did
             not. If you change what is behind sign-in, change this line in the
-            same commit. As of 2026-10-08: the Bugs board, and nothing else. */}
+            same commit. As of 2026-11-11: the Watchlist (lists are saved to the
+            reader's sign-in) and the Bugs board. The sentence stayed "only the
+            Bugs board" for a month after the Watchlist was gated (weekly check
+            2026-12-14). */}
         <p className="lg-note">
-          Only the Bugs board requires sign-in. The morning brief, the macro dashboard,
-          paper portfolio and methodology are all public.
+          Your watchlists are saved to your sign-in, so the Watchlist needs one. The morning
+          brief, the macro dashboard, paper portfolio and methodology are all public.
         </p>
       </div>
     </main>

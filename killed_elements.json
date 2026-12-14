@@ -233,6 +233,30 @@
       "reason": "Free credit ran out 2026-11-12 11:57 ET; Joe will not pay. Replaced the same day by the free news-wire edge function (publishers' public feeds, publisher's own publication time). Removed from both brief playbooks, the task document and the Midday Update and Market Close task prompts in the same change. Never call it and never re-attach it as a source.",
       "status": "removed",
       "residue": []
+    },
+    {
+      "id": "site-trade_ideas-biweekly",
+      "name": "Trade Idea (Home tile, note, daily candidate sweep, skip-day tables)",
+      "killed": "2026-12-08",
+      "reason": "Joe, 2026-12-08: the Trade Idea and the Macro Scorecard are retired from the site. Home tile and note, the builder and its tests, the served trade_ideas.json, the manifest entry, the health row trade_ideas and the brief-email references were deleted in one change. Do NOT rebuild, re-route, re-document or schedule it.",
+      "status": "removed",
+      "residue": []
+    },
+    {
+      "id": "page.macro-scorecard",
+      "name": "Macro Scorecard (page /scorecard, top-bar link, scorer, trade_idea_scores.json, workflow TRADE-IDEA-SCORECARD-DAILY)",
+      "killed": "2026-12-08",
+      "reason": "Retired with the Trade Idea, its only source of calls. Page, top-bar and footer links, Methodology section, styles, scorer and tests, the served scores file and the daily workflow deleted in the same change. /scorecard redirects to Home so old links land. The top bar is Home, Macro Landscape, Paper Portfolio, Watchlist. A weekly check that reports the page missing is reporting the retirement, not a fault.",
+      "status": "removed",
+      "residue": []
+    },
+    {
+      "id": "site-thesis_reviews-weekly",
+      "name": "Weekly thesis review (Monday review of open calls, its email, thesis_reviews.json, thesis_checks.json, workflow THESIS-REVIEW-WEEKLY)",
+      "killed": "2026-12-08",
+      "reason": "Only reader was the retired Macro Scorecard. Workflow, tests, both served files, the manifest entry and the health row thesis_reviews deleted in the same change. No Monday review is run or emailed.",
+      "status": "removed",
+      "residue": []
     }
   ]
 }

@@ -838,17 +838,24 @@ export default function TickerPage() {
               <div className="mt-eyebrow">Performance</div>
               {/* Price return: closes only, dividends not added back (2026-12-07: this read
                   "total return" while Methodology and the code both say price). */}
-              <span className="tk-panelnote">price return · vs S&amp;P 500</span>
+              {/* SPY is the S&P 500 yardstick itself: on its own page there is nothing
+                  to compare it with, so the two comparison columns are left out
+                  rather than printed as dashes (weekly check 2026-12-14). */}
+              <span className="tk-panelnote">{sym === 'SPY' ? 'price return' : <>price return · vs S&amp;P 500</>}</span>
             </div>
             <table className="tk-ptable num">
-              <thead><tr><th /><th>{sym}</th><th>S&amp;P</th><th>+/−</th></tr></thead>
+              <thead><tr><th /><th>{sym}</th>{sym !== 'SPY' && <><th>S&amp;P</th><th>+/−</th></>}</tr></thead>
               <tbody>
                 {perf.map((r) => (
                   <tr key={r.label}>
                     <td className="tk-ptable-l">{r.label}</td>
                     <td className={toneOf(r.ret)}>{fmtPctFraction(r.ret)}</td>
-                    <td className={toneOf(r.bench)}>{fmtPctFraction(r.bench)}</td>
-                    <td className={toneOf(r.rel)}>{fmtPctFraction(r.rel)}</td>
+                    {sym !== 'SPY' && (
+                      <>
+                        <td className={toneOf(r.bench)}>{fmtPctFraction(r.bench)}</td>
+                        <td className={toneOf(r.rel)}>{fmtPctFraction(r.rel)}</td>
+                      </>
+                    )}
                   </tr>
                 ))}
               </tbody>
