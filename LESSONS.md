@@ -3150,6 +3150,14 @@ He was right twice over. I fixed the collision he pointed at and never scrolled 
 
 **Applies to:** every chart and caption that prints a start year; Lead Developer.
 
+### 9.55 (2026-12-14, health sweep) — A quote older than the close on the page is not shown; a fractional volume is rounded
+
+**What happened:** /ticker/CCRP (a bond fund that trades a few shares a day) read "Last trade Nov 6 $18.96 +0.08%" under its Dec 11 close, and "avg 735.737" under Volume. 9.39 named an old quote by its own day but still printed it, with the headline's Dec 11 move beside it; and the vendor's volumes carry fractions, which `fmtVol` printed as they came for anything under 1,000.
+
+**Fix:** with the market closed, a quote whose New York day is before the close the page shows is dropped and the line reads "close Dec 11 · prev 18.94"; `fmtVol` rounds to whole shares. Checked on the build at 1440 light and 390 navy (CCRP), and that SPCX and AAPL still show their pre-market quotes.
+
+**Rule:** a secondary figure is shown only if it is newer than the headline it sits under; and a count is printed as a whole number.
+
 # 10 · THE PUBLISHED BOOK — trade ideas & notes
 
 ### 9.43 (2026-11-27, health sweep) — A column label is a claim about every row; a fix for one surface is checked on its siblings

@@ -790,7 +790,14 @@ export default function MethodologyPage() {
               <b>Company names.</b> Every page names a company the same way: the registered name without
               its share class or legal suffix. A registered name filed in capitals is set in ordinary
               capitals, keeping the company&rsquo;s own spelling where it has one (RingCentral, HubSpot,
-              AbbVie, CBRE).
+              AbbVie, CBRE). A fund&rsquo;s &ldquo;Exchange-Traded Fund&rdquo; is written ETF.
+            </p>
+            <p className="me-body-p">
+              <b>The line under a stock&rsquo;s price.</b> While the market is closed it shows the latest
+              trade after the last close and says what it is (pre-market, after hours, or the last trade of
+              the session), with its change from that close. A quote older than the close the page shows
+              &mdash; a fund that has not traded for weeks &mdash; is left out, and the line names the close
+              and the close before it instead. Volumes are whole shares.
             </p>
             <h3 className="me-h3" id="watchlist-table" style={{ scrollMarginTop: 120 }}>
               Sorting, ordering and views
