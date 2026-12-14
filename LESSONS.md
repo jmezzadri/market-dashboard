@@ -1578,6 +1578,16 @@ They are not the same series and they are nowhere near each other:
 
 **Applies to:** Lead Developer, Data Steward — every SEC feed and every health stamp read back from a table.
 
+### 4.66 (2026-12-14, health sweep) — A table's first row is not a listing date; a panel that began on a day looks like 8,000 IPOs on that day
+
+**What happened:** The weekday sweep added MINT (a PIMCO fund trading since 2009) to the test Watchlist and its YTD and 52-week cells printed "—". Reading `prices_eod`: the full Massive panel (every US listing, ~12,000 a day) starts on 2026-04-27; before that the table holds only the ~3,600-name deep universe from the yfinance bootstrap. 8,405 tickers therefore had a first close of 2026-04-27, and every surface that measures "since the first close" took it as the day the stock listed: /ticker/BRK.A read "Since listing (Apr 27) +18.7%" while its own Company panel gave a decades-old listing date, risk figures read "since listing", and the Watchlist printed dashes for YTD and 52-week figures on established funds (MINT, MARW, PDI, PHYS, DNP …). No check could see it: every row on file was correct, the hole was the rows that were never written.
+
+**Fix:** PANEL-GAP-BACKFILL (`scripts/backfill_panel_gap.py`) walks every weekday from 2025-12-01 to 2026-04-24, takes Massive's grouped daily bars (the same split-adjusted call MASSIVE-DAILY makes) and inserts only the (ticker, day) rows that are missing (`resolution=ignore-duplicates`), so the deep history and the canonical rows are never touched; a day already holding the full panel is skipped, so a re-run is cheap. It runs once when it lands on main and rebuilds `stock_facts` at the end. Same run: `shortName()` prints "Exchange-Traded Fund" as "ETF" (MINT was cut to "…Maturity Active…").
+
+**Rule:** (1) "Since listing" is a claim about the stock, so it needs the stock's listing date, not the first row of our own table: before a page says it, the history start must agree with the reference listing date. (2) When a table's coverage widens on a date, either backfill the new names for at least a year behind that date in the same change, or every year-based figure for those names is wrong for a year. (3) The sweep reads a "—" on an established name as a red, and asks "is the data missing, or was it never fetched?" by checking the first date on file for that ticker.
+
+**Applies to:** Lead Developer, Data Steward — every producer that widens a universe, and every figure measured from a first close.
+
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 
 **What happened:** Joe received 7–8 paper-trading emails in one day instead of 2: the morning workflow deliberately fires every 30 minutes as insurance against late scheduling, and order submission was rerun-safe — but every fire re-sent its email.
