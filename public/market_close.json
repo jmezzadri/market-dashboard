@@ -1,32 +1,32 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-14",
   "edition": "close",
   "label": "Market Close",
-  "written_at": "2026-12-11T18:42:52-05:00",
-  "headline": "Brent -8.3% to $82.74, Nasdaq +1.1%, S&P +0.3%, Dow -0.3%, 10y 4.88% -5bp",
-  "stance": "Oil fell 8% on Iran peace hopes and the Nasdaq rebounded, but the Dow and small caps closed lower. Fed officials called for more hikes.",
+  "written_at": "2026-12-14T18:43:00-05:00",
+  "headline": "S&P -1.2%, Nasdaq 100 -1.4%, chip stocks -2.8%, 10y 4.86%, Oracle +1.4% after hours",
+  "stance": "Stocks gave up an early rally and closed near the lows, led down by chip stocks. Oracle beat after the close and trades modestly higher.",
   "trigger": null,
   "scorecard": [
     {
-      "call": "Midday: S&P +1.1% at 11:33",
-      "actual": "S&P closed +0.28% at 7,066, giving back most of it. Dow -0.3%."
+      "call": "Morning: futures higher after two losing weeks",
+      "actual": "Nasdaq 100 +1.47% at its session high. Closed -1.37%, S&P -1.15% at 6,985."
     },
     {
-      "call": "Midday: Brent $84.62 at 11:23, -6.2%",
-      "actual": "The drop deepened: Brent $82.74 at 4:59pm, -8.3%."
+      "call": "Morning: oil rising overnight on Houthi attacks on Saudi targets",
+      "actual": "Brent hit $86.13 at 5:45am, then faded. $84.50 at 6:26pm, -0.3% on the day."
     },
     {
-      "call": "Morning: cheaper oil weakens the case for 2027 hikes",
-      "actual": "10y 4.88% at the close, -4.6bp. Cook said at least 2 or 3 more hikes are needed (~3:22pm ET)."
+      "call": "Morning: Treasuries higher overnight",
+      "actual": "Held. 10y 4.86% at 3:00pm, -2bp, after 4.90% at 9:50am."
     }
   ],
   "sections": [
     {
       "title": "Macro & Rates",
       "bullets": [
-        "WTI $76.95 at 4:59pm, -6.1%. US oil rig count rose to 608 (~1:14pm ET).",
-        "Waller pressed the case for more hikes (~2:52pm ET). He backed 25bp, not 50bp, citing a hawkish dot plot (~2:14pm ET).",
-        "10y now below its level at the September hike (~4:41pm ET). DXY 105.49, -0.2%."
+        "Musalem says core inflation is near 3.5% and the economy can support rate hikes (~8:48am ET).",
+        "DXY 105.93 at 6:04pm, +0.4%. Gold $3,676.70 at 6:32pm, below Friday's settle.",
+        "Canada November CPI 2.4% year on year, 2.6% expected (~8:30am ET)."
       ],
       "positioning": null,
       "single_name": null
@@ -34,9 +34,9 @@
     {
       "title": "Equity Markets",
       "bullets": [
-        "Nasdaq 100 +1.28%, Russell 2000 -0.3% at the close. S&P and Nasdaq still fell for the week (~4:20pm ET).",
-        "Energy stocks -4.8%, airline stocks +7.2%, chip stocks +3.3% at the close, by sector fund.",
-        "VIX 23.25 at the close, from 26.23 Thursday."
+        "All five major US indices opened higher, then all closed lower as chip stocks fell (~4:38pm ET).",
+        "Chip stocks -2.8%, energy stocks -0.9% at the close, by sector fund. Russell 2000 -1.0%.",
+        "VIX 24.61 at the close, from 23.25 Friday."
       ],
       "positioning": null,
       "single_name": null
@@ -44,8 +44,7 @@
     {
       "title": "Credit & Liquidity",
       "bullets": [
-        "CP spread 22bp Friday, from 27bp in this morning's read.",
-        "High-yield bond fund +0.2%, investment-grade bond fund flat at the close."
+        "High-yield bond fund flat, investment-grade bond fund +0.2% at the close."
       ],
       "positioning": null,
       "single_name": null
@@ -53,30 +52,30 @@
   ],
   "items": [
     {
-      "head": "Netflix wins US World Cup rights",
-      "body": "Bid about $3.8bn for the 2030 and 2034 tournaments, beating Amazon and Fox-Univision (~6:39pm ET)."
+      "head": "Oracle beats, cloud revenue +80%",
+      "body": "Revenue $22.1bn, +38% (4:05pm ET). Backlog slipped to $638bn (~4:21pm ET). Shares +1.4% at 6:42pm."
     },
     {
-      "head": "Nvidia quarterly filing delayed",
-      "body": "The delay renews scrutiny of Trump's role in Jensen Huang's return as CEO (~5:29pm ET)."
+      "head": "Cloudflare signs ~$8bn deal with an AI company",
+      "body": "Announced after the close (~4:45pm ET). Shares +4.5% at 6:42pm."
+    },
+    {
+      "head": "Dave & Buster's revenue beats estimates",
+      "body": "Third-quarter results after the close (~4:27pm ET). Shares +12% at 6:38pm."
     }
   ],
   "watch": [
     {
-      "head": "Government funding deadline tonight",
-      "body": "Sen. Scott dropped his daylight saving demand, clearing the way for a funding deal (~5:52pm ET)."
-    },
-    {
-      "head": "Lisa Cook hearing, Dec 14",
-      "body": "Her lawyer questioned the Justice Department's role in Monday's committee hearing (~12:46pm ET)."
-    },
-    {
-      "head": "PPI, Dec 15, 8:30",
-      "body": "First inflation data after this week's Fed hike. Empire State survey at the same time."
+      "head": "PPI and Empire State, Dec 15, 8:30",
+      "body": "First producer price data since last week's Fed hike."
     },
     {
       "head": "Retail sales, Dec 16, 8:30",
-      "body": "Then BoE and ECB decisions Dec 17, and the Bank of Japan overnight into Dec 18."
+      "body": "Industrial production follows at 9:15."
+    },
+    {
+      "head": "ECB and Bank of England, Dec 17",
+      "body": "Bank of England at 7:00, ECB at 8:15."
     }
   ]
 }
