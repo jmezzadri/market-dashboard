@@ -30,8 +30,13 @@ function unShout(s) {
     ? w : w[0] + w.slice(1).toLowerCase()));
 }
 
+/* Health sweep 2026-12-14: fund names spell out "Exchange-Traded Fund"
+   ("PIMCO Enhanced Short Maturity Active Exchange-Traded Fund"), so the
+   Watchlist cut MINT to "…Maturity Active…". It is printed as "ETF", the way
+   every other fund name on the site already reads. */
 export default function shortName(name) {
   const s = String(name || '')
+    .replace(/\bExchange[- ]Traded Fund\b/gi, 'ETF')
     .replace(/,?\s+(Common Stock|Ordinary Shares?|Class [A-C]\b.*|Inc\.?|Corp\.?|Corporation|Incorporated|Holdings?|plc|Ltd\.?|N\.V\.|S\.A\.B\.?(\s+de\s+C\.V\.?)?|S\.A\.)(\s.*)?$/i, '')
     .replace(/[\s,.]+$/, '');
   return unShout(s || String(name || ''));
