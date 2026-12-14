@@ -173,7 +173,7 @@ function fmtVol(v) {
   if (n >= 1e9) return `${(n / 1e9).toFixed(1)}B`;
   if (n >= 1e6) return `${(n / 1e6).toFixed(1)}M`;
   if (n >= 1e3) return `${(n / 1e3).toFixed(0)}K`;
-  return n.toLocaleString();
+  return Math.round(n).toLocaleString();   // the vendor's volumes carry fractions (CCRP read "avg 735.737", 2026-12-14)
 }
 function fmtPct(v, decimals = 1) {
   if (v == null || !Number.isFinite(Number(v))) return '—';
@@ -417,6 +417,12 @@ export default function TickerPage() {
      demotes to the small reference line. Closed market, uncovered names, or
      a missing base keep the close-first block unchanged. */
   const liveHero = lseLive.marketOpen === true && livePrice != null && livePct != null;
+  /* A closed-market quote OLDER than the close this page already shows is not
+     news: CCRP (one trade a day) read "Last trade Nov 6 $18.96 +0.08%" under
+     its Dec 11 close, the +0.08% being Dec 11's move (health sweep
+     2026-12-14). Such a quote is dropped and the line names the close. */
+  const quoteDay = liveQ?.barTs ? (() => { const t = new Date(liveQ.barTs); return Number.isNaN(t.getTime()) ? null : t.toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); })() : null;
+  const staleQuote = lseLive.marketOpen !== true && !!(quoteDay && priceAsOf && quoteDay < priceAsOf);
   const marketcap = (refShares > 0 && (liveHero ? livePrice : price) > 0)
     ? refShares * (liveHero ? livePrice : price)
     : (deep?.ref?.market_cap ?? null);
@@ -643,7 +649,7 @@ export default function TickerPage() {
                 </div>
               )}
               <div className="tk-liveline num">
-                {liveQ ? (
+                {liveQ && !staleQuote ? (
                   <>
                     <FreshnessChip elementId="market-lse_intraday-live" variant="dot" />
                     {livePrice != null ? (
