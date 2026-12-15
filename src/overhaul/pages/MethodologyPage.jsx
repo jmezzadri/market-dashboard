@@ -702,8 +702,8 @@ export default function MethodologyPage() {
               day&rsquo;s. The page does not wait for it: for each stock on your list it reads that
               day&rsquo;s own closing price, the same one the stock&rsquo;s own page shows, and carries the
               stored record forward to it. <b>Last close</b>, <b>Day</b> and volume are that session&rsquo;s
-              own figures. Each return is the stored return compounded with the move since, so until the
-              morning rebuild its window is one session longer than its label. The 52-week high and low
+              own figures. Each return is measured to that close from the same starting close the stock&rsquo;s
+              page uses, and market cap and dividend yield are re-priced at it. The 52-week high and low
               widen if the session set one, and the comparison with the 50-day and 200-day averages uses
               the new close against the stored average.
             </p>

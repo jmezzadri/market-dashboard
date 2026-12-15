@@ -2046,10 +2046,10 @@ def _cape_from_price(spx_pts, prior=None):
     CAPE is price over ten years of inflation-adjusted earnings; the earnings
     leg moves slowly, so last published CAPE x (S&P now / S&P then) tracks the
     published figure (tested: scaled from Oct 16 to Nov 23, 2026 it read 38.79
-    against a published 38.21, 1.5% high). Dates multpl published are
-    never touched; the first scaled date is kept in "est_from", and every run
-    re-scales from the last PUBLISHED point, so nothing compounds. Returns the
-    whole series, or None."""
+    against a published 38.21, 1.5% high). Every run scales from "anchor", the
+    last PUBLISHED reading [date, S&P / CAPE], so nothing compounds. Adds the
+    first session of each month since, and the newest. Returns the whole
+    series, or None."""
     from datetime import date as _date
     if prior is None:
         try:
@@ -2060,21 +2060,50 @@ def _cape_from_price(spx_pts, prior=None):
     est_from = prior.get("est_from")
     held = [p for p in (prior.get("points") or []) if p[1] and not (est_from and p[0] >= est_from)]
     spx = {str(d): float(v) for d, v in spx_pts if v}
-    ref = [p for p in held if p[0] in spx][-5:]
-    if not held or not ref:
+    anchor = prior.get("anchor")
+    if not anchor:
+        ref = [p for p in held if p[0] in spx][-5:]
+        if not ref:
+            return None
+        ratios = sorted(spx[d] / v for d, v in ref)
+        anchor = [ref[-1][0], round(ratios[len(ratios) // 2], 4)]
+    last, ratio = anchor
+    days = sorted(d for d in spx if d > last)
+    if not held or not days:
         return None
-    ratios = sorted(spx[d] / v for d, v in ref)
-    ratio = ratios[len(ratios) // 2]
-    last = held[-1][0]
-    new = [[d, round(spx[d] / ratio, 2)] for d in sorted(spx) if d > last]
-    if not new:
-        return None
-    age = (_date.fromisoformat(new[-1][0]) - _date.fromisoformat(last)).days
+    age = (_date.fromisoformat(days[-1]) - _date.fromisoformat(last)).days
     if age > CAPE_EST_MAX_DAYS:
         print(f"  CAPE: last published reading {last} is {age} days old - not scaled further")
         return None
-    print(f"  CAPE: {len(new)} session(s) after {last} scaled by the S&P 500 close (latest {new[-1]})")
-    return {"freq": "M", "unit": "ratio", "points": held + new, "est_from": new[0][0]}
+    firsts = {}
+    for d in days:
+        if d[:7] > last[:7]:
+            firsts.setdefault(d[:7], d)
+    new = [[d, round(spx[d] / ratio, 2)] for d in sorted(set(firsts.values()) | {days[-1]})]
+    print(f"  CAPE: last published {last}; scaled by the S&P 500 close since (latest {new[-1]})")
+    return {"freq": "M", "unit": "ratio", "points": held + new, "est_from": new[0][0], "anchor": anchor}
+
+
+def _cape_monthly(entry):
+    """One point a month: the month's first reading (multpl's own table), and
+    the newest reading for the month in progress. The point-union keeps every
+    daily reading ever scraped, so by December 2026 the "3-year range" was 81
+    daily points and 28 monthly ones, and CAPE at 36.9 read "cheap, 13th
+    percentile" of mostly one autumn (LESSONS 4.29, 4.68)."""
+    pts = entry.get("points") or []
+    if not pts:
+        return entry
+    cur = pts[-1][0][:7]
+    first = {}
+    for d, v in pts:
+        if d[:7] != cur:
+            first.setdefault(d[:7], [d, v])
+    entry["points"] = [first[m] for m in sorted(first)] + [pts[-1]]
+    if entry.get("est_from"):
+        # every point the next run must re-scale rather than keep as published
+        est = [p[0] for p in entry["points"] if p[0] > entry["anchor"][0]]
+        entry["est_from"] = est[0] if est else None
+    return entry
 
 
 def _cape_fallback_monthly():
@@ -2345,6 +2374,9 @@ def main():
                           f"{', '.join(regressed)}")
         except Exception as _ce:
             print(f"  carry-forward step skipped: {_ce}")
+        # After the union, which would restore every daily reading ever held.
+        if isinstance(data.get("cape"), dict):
+            data["cape"] = _cape_monthly(data["cape"])
         # ── A US cash-session index has no close on an NYSE holiday ──────────
         # Yahoo's ^VIX history carries a bar dated each US holiday since May
         # 2026 (05-25, 09-07, 11-26): Cboe's overnight session for the next
