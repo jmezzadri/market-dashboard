@@ -46,6 +46,10 @@ const CORS = {
 };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: CORS });
 
+// Our symbols are the exchange's (BRK.B, BF.B); Yahoo writes the class after a
+// dash (BRK-B). Sent as ours, every such stock answered 404 (2026-12-15).
+const yahooSymbol = (t: string) => t.replace(/\.([A-Z])$/, "-$1");
+
 function sb(pathAndQuery: string, init: RequestInit = {}) {
   return fetch(`${SUPABASE_URL}/rest/v1/${pathAndQuery}`, {
     ...init,
@@ -86,7 +90,7 @@ Deno.serve(async (req: Request) => {
     // Yahoo pull: floor → today (raw close = current split basis, no dividend adjustment).
     const p1 = Math.floor(Date.parse(FLOOR_ISO) / 1000);
     const p2 = Math.floor(Date.now() / 1000);
-    const url = `${YAHOO_BASE}/${encodeURIComponent(ticker)}?period1=${p1}&period2=${p2}&interval=1d&includeAdjustedClose=false`;
+    const url = `${YAHOO_BASE}/${encodeURIComponent(yahooSymbol(ticker))}?period1=${p1}&period2=${p2}&interval=1d&includeAdjustedClose=false`;
     const yr = await fetch(url, {
       headers: { "User-Agent": "Mozilla/5.0 (compatible; MacroTilt History Backfill/1.0)", Accept: "application/json" },
     });

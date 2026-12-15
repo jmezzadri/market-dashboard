@@ -54,6 +54,10 @@ function json(body: unknown, status = 200): Response {
   });
 }
 
+// Our symbols are the exchange's (BRK.B, BF.B); Yahoo writes the class after a
+// dash (BRK-B). Sent as ours, every such stock answered 404 (2026-12-15).
+const yahooSymbol = (t: string) => t.replace(/\.([A-Z])$/, "-$1");
+
 type Bar = {
   trade_date: string;
   open: number | null;
@@ -87,7 +91,7 @@ async function fetchYahooLatest(ticker: string): Promise<Bar[] | null> {
   // even after a weekend or holiday.
   const now = Math.floor(Date.now() / 1000);
   const start = now - 5 * 86400;
-  const url = `${YAHOO_BASE}/${encodeURIComponent(ticker)}?period1=${start}&period2=${now}&interval=1d&includeAdjustedClose=false`;
+  const url = `${YAHOO_BASE}/${encodeURIComponent(yahooSymbol(ticker))}?period1=${start}&period2=${now}&interval=1d&includeAdjustedClose=false`;
   const r = await fetch(url, {
     headers: {
       "User-Agent": "Mozilla/5.0 (compatible; MacroTilt EOD-Same-Day Fallback/1.0)",

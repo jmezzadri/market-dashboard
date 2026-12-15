@@ -1640,6 +1640,16 @@ They are not the same series and they are nowhere near each other:
 
 **Applies to:** Lead Developer, UX Designer.
 
+### 4.72 (2026-12-15, health sweep) — Two vendors, two spellings of one stock: class shares need a translation at every vendor call
+
+**What happened:** /ticker/BRK.A showed five dashes under Technicals. Our symbols write the share class after a dot (BRK.B, BF.B, HEI.A), Yahoo after a dash. Three callers sent ours and got 404: the Technicals panel, the same-day close, and the deep-history backfill. So for 39 class shares the stock page and the Watchlist also showed the prior close every evening, with no error on the page.
+
+**Fix:** `yahooSymbol()` in all three; both edge functions deployed and tested (BRK.B and BF.B returned the Dec 14 close, BRK.A gained history back to 1996).
+
+**Rule:** (1) A new vendor call is tested with one class share (BRK.B) as well as AAPL. (2) The sweep's random stock pages include one class share.
+
+**Applies to:** Lead Developer — every call that puts a stock symbol in a vendor's URL.
+
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 
 **What happened:** Joe received 7–8 paper-trading emails in one day instead of 2: the morning workflow deliberately fires every 30 minutes as insurance against late scheduling, and order submission was rerun-safe — but every fire re-sent its email.
