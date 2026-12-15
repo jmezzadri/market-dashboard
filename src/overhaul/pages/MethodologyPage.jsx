@@ -957,6 +957,9 @@ export default function MethodologyPage() {
               session as closed from its 5 PM ET settlement, and a price that has already moved into the
               next session (futures and the dollar index reopen at 6 PM ET) is never filed as that day's
               close — until the settlement is read, the tile shows the previous one, labelled with its day.
+              When a futures contract expires, the last ten days are read from the new front contract, so a
+              change never compares two contracts. Stock price history is kept on today's share basis: after
+              a split or stock dividend, past prices are replaced with the vendor's adjusted ones.
               The canonical "data is complete" run is the morning one.
             </p>
             <p className="me-body-p">

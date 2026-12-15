@@ -1129,7 +1129,7 @@
     }
    ],
    "current_status": "live_pending_first_workflow_run",
-   "failure_mode": "Falls back to _cape_fallback_monthly hardcoded anchor on scrape failure.",
+   "failure_mode": "When multpl.com cannot be read, the last published reading is scaled by the S&P 500 close (_cape_from_price, at most 120 days).",
    "owner": "Senior Quant \u2014 Phase 2 priority",
    "release_calendar": "us-business-day",
    "dependencies": [],

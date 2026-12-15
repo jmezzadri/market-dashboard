@@ -62,7 +62,7 @@ on:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -78,14 +78,14 @@ jobs:
           PYTHONUNBUFFERED:          "1"
         run: |
           python3 scripts/backfill_massive_initial.py
-      - name: Retro-adjust split seams (LESSONS 4.20)
+      - name: Re-base split stocks on the vendor's adjusted history (LESSONS 4.21, 4.69)
         env:
+          MASSIVE_API_KEY:           ${{ secrets.MASSIVE_API_KEY }}
           SUPABASE_URL:              ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           SPLIT_ADJUST_DAYS:         "10"
           PYTHONUNBUFFERED:          "1"
         run: |
-          pip install --quiet requests
           python3 scripts/adjust_splits_retroactive.py
 
       # 2026-10-23 (health sweep): the Paper page's risk figures are computed by

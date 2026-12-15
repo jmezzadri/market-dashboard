@@ -256,7 +256,7 @@ INDEX_CLOSE_GRACE_MIN = 20
 # just under the 3-point roll guard on the page, so nothing hid it. The fix
 # reads the front contract by name for the recent dates and lets it win.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from futures_contracts import brent_front_symbol, cme_candidate_symbols  # noqa: E402  (stdlib-only helper)
+from futures_contracts import _FUT_MONTH_CODES, brent_front_symbol, cme_candidate_symbols  # noqa: E402  (stdlib-only helper)
 
 
 BRENT_FRONT_DAYS = 10
@@ -365,53 +365,85 @@ def _contract_bars(sym):
     return daily_bars(res[0])
 
 
+SPLICE_REBASE_DAYS = 10  # one contract across every one-day and one-week change
+
+
+def _in_delivery(sym, d):
+    """True when the contract's own month is date d's month: from then its
+    daily "close" on Yahoo is a last thin trade, not the settlement."""
+    import datetime as _dtm
+    d = _dtm.date.fromisoformat(str(d)[:10])
+    core = sym.split(".")[0]
+    return (_FUT_MONTH_CODES.index(core[-3]) + 1, int(core[-2:])) == (d.month, d.year % 100)
+
+
+def _rebase(ticker, pts, sym, bars, why):
+    """The last SPLICE_REBASE_DAYS days read from ONE contract (the rule Brent
+    has had since 4.61), so no short change compares two contracts."""
+    import datetime as _dtm
+    since = (_dtm.date.fromisoformat(str(pts[-1][0])) - _dtm.timedelta(days=SPLICE_REBASE_DAYS)).isoformat()
+    out, n = [], 0
+    for d, v in pts:
+        b = bars.get(str(d)) if str(d) >= since else None
+        if b is not None and v and abs(b / v - 1) > SPLICE_DIFF:
+            v, n = b, n + 1
+        out.append([d, v])
+    if n:
+        print(f"  {ticker} {why}: {n} point(s) since {since} read from {sym}")
+    return out
+
+
 def futures_splice_fix(ticker, pts, fetcher=None):
-    """Return pts with the newest point read from the contract the history is
-    made of. Only the newest point can change, and only when (a) a named
-    contract matches the continuous series on the previous date and (b) that
-    contract's own bar on the newest date differs from the continuous one."""
+    """Make the recent points of a continuous future ONE contract's points.
+
+    - The newest bar is the history's own contract: nothing spliced. (Once the
+      contract is out of its delivery month, the days before the roll are read
+      from it too, so the roll never prints as a price move.)
+    - The history's contract is not in its delivery month and disagrees with the
+      newest bar: its own bar is the right one (4.63).
+    - 2026-12-15 (health sweep, LESSONS 4.67): in the delivery month that
+      contract's own bar is NOT a settlement (silver Dec 14 was stored as 42.785
+      over a correct 41.73), and on and after its last trading day it has no bar
+      at all (wheat Dec 14 read 557.00, March, over December's 534.75: +4.2% on a
+      day wheat fell 1.1%). When the newest bar is positively a later contract's,
+      the window is read from that contract; otherwise the continuous bar stays.
+    A contract that cannot be fetched changes nothing."""
     if not ticker.endswith("=F") or len(pts) < 2:
         return pts
-    root = ticker[:-2]
     d_last, v_last = str(pts[-1][0]), pts[-1][1]
     d_prev, v_prev = str(pts[-2][0]), pts[-2][1]
-    syms = cme_candidate_symbols(root, d_last)
+    # From the PREVIOUS date's month: on the first session of a month the
+    # history can still be last month's contract.
+    syms = cme_candidate_symbols(ticker[:-2], d_prev, n=5)
     if not syms or not v_prev or not v_last:
         return pts
     fetcher = fetcher or _contract_bars
     seen = {}
     for sym in syms:
         try:
-            bars = {str(d): v for d, v in fetcher(sym)}
+            seen[sym] = {str(d): v for d, v in fetcher(sym)}
         except Exception as e:  # noqa: BLE001 - an unknown or expired contract is just not this one
             print(f"  {ticker} contract check: {sym} unavailable ({e})")
-            continue
-        seen[sym] = bars
-        hp = bars.get(d_prev)
-        if hp is None or abs(hp / v_prev - 1) > SPLICE_MATCH:
-            continue                       # not the contract the history is made of
-        hl = bars.get(d_last)
-        if hl is None or abs(hl / v_last - 1) <= SPLICE_DIFF:
-            return pts                     # same contract (or nothing to compare)
-        print(f"  {ticker} newest bar is another contract: {d_last} {v_last} -> {hl} ({sym}, the contract the history is made of)")
-        return pts[:-1] + [[pts[-1][0], hl]]
-    # 2026-12-09 (health sweep): no contract matched the history's previous
-    # bar exactly. In a delivery month the expiring contract's own "close" is
-    # its last thin trade, not the settlement the continuous history carries
-    # (ZWZ26 Dec 7: 553.25 against 552.75 stored), so the exact match above
-    # fails and the March bar went through: wheat read 580.75 (+5.1%) on the
-    # evening tape of Dec 4 and Dec 8 against a 553.25 settlement. If the
-    # newest bar IS another listed contract's (its own bar matches it) while
-    # that contract's previous bar is nowhere near the history, the newest
-    # point is a splice we cannot correct: leave it out. The session's real
-    # settlement lands on the next pass (the overnight history carries it).
-    for sym, bars in seen.items():
-        hl, hp = bars.get(d_last), bars.get(d_prev)
-        if hl is None or hp is None:
-            continue
-        if abs(hl / v_last - 1) <= SPLICE_MATCH * 2 and abs(hp / v_prev - 1) > SPLICE_DIFF:
-            print(f"  {ticker} newest bar is {sym} ({d_last} {v_last}) over a different contract's history; no contract confirms {d_last} - left out until it settles")
-            return pts[:-1]
+    own = next((s for s, b in seen.items()
+                if b.get(d_prev) is not None and abs(b[d_prev] / v_prev - 1) <= SPLICE_MATCH), None)
+    if own:
+        hl = seen[own].get(d_last)
+        if hl is not None and abs(hl / v_last - 1) <= SPLICE_DIFF:
+            if _in_delivery(own, d_last):
+                return pts                     # its own thin bars never rewrite settlements
+            return _rebase(ticker, pts, own, seen[own], "roll inside the window")
+        if hl is not None and not _in_delivery(own, d_last):
+            print(f"  {ticker} newest bar is another contract: {d_last} {v_last} -> {hl} ({own}, the contract the history is made of)")
+            return pts[:-1] + [[pts[-1][0], hl]]
+    later = [(abs(b[d_last] / v_last - 1), s) for s, b in seen.items()
+             if s != own and not _in_delivery(s, d_last)
+             and b.get(d_last) is not None and b.get(d_prev) is not None
+             and abs(b[d_last] / v_last - 1) <= SPLICE_MATCH * 2
+             and abs(b[d_prev] / v_prev - 1) > SPLICE_DIFF]
+    if later:
+        sym = min(later)[1]
+        return _rebase(ticker, pts, sym, seen[sym],
+                       f"newest bar {d_last} {v_last} is the next contract's")
     return pts
 
 
@@ -1085,8 +1117,8 @@ def selftest():
     ok &= good
     print(f"  {'OK' if good else 'FAIL'} brent front month: {syms}; fixed {_fix[-2:]}")
     # CME splice (2026-12-04): Dec 3 evening, ZC=F's newest bar was March
-    # (464.75) over a December history (Dec 2 449.00). ZCZ26 does not match
-    # Dec 2? it does (449.00) -> its Dec 3 bar (450.00) wins. A same-contract
+    # (464.75) over a December history (Dec 2 449.00). December is in its
+    # delivery month, so the window is read from March. A same-contract
     # newest bar, a missing contract and a non-futures symbol change nothing.
     _zc = [["2026-12-01", 446.0], ["2026-12-02", 449.0], ["2026-12-03", 464.75]]
     _bk = {"ZCZ26.CBT": [["2026-12-02", 449.0], ["2026-12-03", 450.0]],
@@ -1095,7 +1127,12 @@ def selftest():
         if s not in _bk:
             raise RuntimeError("404")
         return _bk[s]
-    good = futures_splice_fix("ZC=F", _zc, fetcher=_cbt) == [["2026-12-01", 446.0], ["2026-12-02", 449.0], ["2026-12-03", 450.0]]
+    good = futures_splice_fix("ZC=F", _zc, fetcher=_cbt) == [["2026-12-01", 446.0], ["2026-12-02", 464.75], ["2026-12-03", 464.75]]
+    # Nov 30, before delivery: December's own bar is the right one.
+    _bn = {"ZCZ26.CBT": [["2026-11-27", 449.0], ["2026-11-30", 450.0]],
+           "ZCH27.CBT": [["2026-11-27", 464.0], ["2026-11-30", 465.0]]}
+    good &= futures_splice_fix("ZC=F", [["2026-11-27", 449.0], ["2026-11-30", 465.0]],
+                               fetcher=lambda s: _bn[s]) == _bn["ZCZ26.CBT"]
     _same = [["2026-12-02", 449.0], ["2026-12-03", 450.0]]
     good &= futures_splice_fix("ZC=F", _same, fetcher=_cbt) == _same
     good &= futures_splice_fix("ZC=F", _zc, fetcher=_boom) == _zc
@@ -1103,7 +1140,8 @@ def selftest():
     # Delivery month (2026-12-09): Dec 8 evening, ZW=F's newest bar was March
     # (580.75) over a December history (Dec 7 552.75); ZWZ26's own Dec 7 bar
     # was a thin trade at 553.25, so nothing matches exactly. The March bar is
-    # recognised and the point is left out rather than stored as a +5% day.
+    # recognised and the window is read from March (2026-12-15: it used to be
+    # left out), so the day reads +0.7%, March against March.
     _zw = [["2026-12-04", 557.5], ["2026-12-07", 552.75], ["2026-12-08", 580.75]]
     _bw = {"ZWZ26.CBT": [["2026-12-07", 553.25], ["2026-12-08", 561.75]],
            "ZWH27.CBT": [["2026-12-07", 576.5], ["2026-12-08", 580.75]]}
@@ -1111,14 +1149,33 @@ def selftest():
         if s not in _bw:
             raise RuntimeError("404")
         return _bw[s]
-    good &= futures_splice_fix("ZW=F", _zw, fetcher=_wcbt) == _zw[:-1]
+    good &= futures_splice_fix("ZW=F", _zw, fetcher=_wcbt) == [["2026-12-04", 557.5], ["2026-12-07", 576.5], ["2026-12-08", 580.75]]
     _zw_ok = [["2026-12-07", 552.75], ["2026-12-08", 553.25]]
     good &= futures_splice_fix("ZW=F", _zw_ok, fetcher=_wcbt) == _zw_ok
+    # Corn's December contract is in delivery on Dec 3, so the March window is
+    # used there too (see the first corn case above).
+    # Last trading day (Dec 14): ZWZ26 has no bar, the newest bar is March.
+    _zx = [["2026-12-10", 541.0], ["2026-12-11", 534.75], ["2026-12-14", 557.0]]
+    _bx = {"ZWZ26.CBT": [["2026-12-10", 541.0], ["2026-12-11", 534.75]],
+           "ZWH27.CBT": [["2026-12-10", 568.0], ["2026-12-11", 563.0], ["2026-12-14", 557.0]]}
+    good &= futures_splice_fix("ZW=F", _zx, fetcher=lambda s: _bx[s]) == _bx["ZWH27.CBT"]
+    # The day after: Dec 14 December settlement, Dec 15 March -> March window;
+    # two days after the roll both newest bars are March and it still holds.
+    _bx["ZWH27.CBT"] = _bx["ZWH27.CBT"] + [["2026-12-15", 560.0], ["2026-12-16", 561.0]]
+    _zy = [["2026-12-11", 534.75], ["2026-12-14", 528.75], ["2026-12-15", 560.0]]
+    good &= futures_splice_fix("ZW=F", _zy, fetcher=lambda s: _bx[s]) == _bx["ZWH27.CBT"][1:4]
+    good &= futures_splice_fix("ZW=F", _zy + [["2026-12-16", 561.0]], fetcher=lambda s: _bx[s]) == _bx["ZWH27.CBT"][1:]
+    # Silver Dec 14: the continuous bar is the settlement (41.73), SIZ26's own
+    # bar a thin trade (42.785), no later contract matches -> unchanged.
+    _si = [["2026-12-11", 43.292], ["2026-12-14", 41.73]]
+    _bs = {"SIZ26.CMX": [["2026-12-11", 43.292], ["2026-12-14", 42.785]],
+           "SIH27.CMX": [["2026-12-11", 43.71], ["2026-12-14", 42.13]]}
+    good &= futures_splice_fix("SI=F", _si, fetcher=lambda s: _bs[s]) == _si
     good &= cme_candidate_symbols("ZC", "2026-12-03")[:2] == ["ZCZ26.CBT", "ZCH27.CBT"]
     good &= cme_candidate_symbols("NG", "2026-11-25")[:2] == ["NGZ26.NYM", "NGF27.NYM"] and cme_candidate_symbols("CL", "2026-12-31")[0] == "CLF27.NYM"
     good &= cme_candidate_symbols("GC", "2026-12-03")[:2] == ["GCZ26.CMX", "GCG27.CMX"]
     ok &= good
-    print(f"  {'OK' if good else 'FAIL'} CME splice: Dec 3 corn 464.75 (March) -> 450.0 (December); same contract / no contract unchanged")
+    print(f"  {'OK' if good else 'FAIL'} CME splice: Dec 3 corn over a December history -> March window; same contract / no contract unchanged")
     # merge guard
     import tempfile
     global HISTORY_PATH
