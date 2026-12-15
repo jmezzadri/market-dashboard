@@ -1,76 +1,75 @@
 {
+  "date": "2026-12-15",
+  "recap_session": "Mon Dec 14",
   "eyebrow": "Morning Brief",
-  "headline": "Futures up after S&P -3.2% week, Nikkei +1.9% Monday close, oil up on Houthi attacks on Saudi",
-  "stance": "Futures higher after two losing weeks. Oil rising overnight after a tanker strike off Oman and Houthi attacks on Saudi targets.",
+  "headline": "S&P closes under 7,000, KOSPI down over 4% overnight, futures higher, PPI due 8:30",
+  "stance": "Futures are higher after Monday's equity losses. PPI at 8:30 is the first inflation report since Thursday's CPI and last week's Fed hike.",
   "news": [
     {
-      "head": "OpenAI missed enterprise sales target by 42% in November",
-      "body": "Adds to doubts on AI spending plans built on its growth (~8:16pm ET Sunday)."
+      "head": "Oracle beats, cloud revenue +80%",
+      "body": "Revenue $22.1bn, +38%. Free cash flow was -$24.4bn. Shares closed after-hours trading up 1.3% (reported 12:00am ET)."
     },
     {
-      "head": "CoreWeave leaves the Nasdaq 100, Anthropic added",
-      "body": "Debt-funded AI infrastructure out, AI model owner in (~9:38pm ET Sunday)."
+      "head": "Nvidia closes at lowest since May 2025",
+      "body": "Down 3.1% Monday. The stock has lost all its gains since Jensen Huang returned as CEO (~4:10am ET)."
     },
     {
-      "head": "BP sells North Sea business for up to $3.6bn",
-      "body": "Buyer is Serica Energy. Ends more than 60 years of BP production there, ahead of its Strategy Day (~4:17am ET)."
-    },
-    {
-      "head": "Boeing 777X hit by failed GE engine fix",
-      "body": "An engine seal fix failed validation testing, a new setback for the delayed jet (~5:00am ET)."
+      "head": "UnitedHealth wins dismissal of $2.1bn DOJ case",
+      "body": "The Justice Department had alleged Medicare fraud (~4:09am ET)."
     }
   ],
   "implications": [
-    "Friday's oil drop priced Iran de-escalation. Weekend attacks on a tanker and on Saudi targets cut against that.",
-    "Rate futures put ~70% odds on a January hike (Saturday). PPI Tuesday is the next risk for 2y and 5y longs."
+    "The 10y yield is down 15bp in four sessions, through a Fed hike. Core PPI above +0.2% would work against that rally.",
+    "Credit spreads through Friday do not yet include Monday's equity drop. Another HY widening would make four sessions in a row."
   ],
   "watch": [
     {
-      "head": "PPI and Empire State, Dec 15, 8:30",
-      "body": "Producer prices follow Thursday's CPI and last week's Fed hike."
+      "head": "PPI and Empire State, today, 8:30",
+      "body": "PPI forecast is -0.2% on the month, core +0.2%. October was +0.3% for both."
     },
     {
       "head": "Retail sales, Dec 16, 8:30",
-      "body": "Industrial production follows at 9:15."
+      "body": "Forecast is 0.0% on the month, after +0.2%. Industrial production follows at 9:15."
     },
     {
-      "head": "ECB and Bank of England, Dec 17",
-      "body": "Bank of England at 7:00, ECB at 8:15, ECB press conference 8:45."
+      "head": "Bank of England and ECB, Dec 17",
+      "body": "Bank of England at 7:00, ECB at 8:15. Bank of Japan follows overnight into Dec 18."
     },
     {
-      "head": "Bank of Japan decision, Dec 18",
-      "body": "Overnight for New York. Big manufacturers' mood at a 35-year high in the Tankan."
+      "head": "Micron earnings, Dec 17",
+      "body": "Reports after Thursday's close. Chip stocks led Korea lower overnight."
     }
   ],
   "sections": [
     {
       "title": "Macro & Rates",
       "bullets": [
-        "Oil rebounding overnight on reports of Houthi attacks on Saudi targets (~12:50am ET).",
-        "Tanker hit by a projectile off Oman after leaving Hormuz, per UK maritime security (~9:13pm ET Sunday).",
-        "Trump says the US could go on the offensive against Iran (~11:25pm ET Sunday). Treasuries higher overnight (~4:27am ET)."
+        "China's November data missed forecasts. Property investment fell 22% (~9:09pm ET Monday). Copper has fallen three sessions in a row.",
+        "Rate vol rose Monday ahead of PPI, while yields fell. Treasury yields steady overnight (~2:26am ET).",
+        "Dutch gas fell 5.7% Monday to €70.39. Qatar told buyers LNG deliveries could start to recover next year (~2:30am ET)."
       ],
-      "positioning": "Specs extended long 2y and 5y Treasury futures, 85th and 87th percentile of 3 years. New this week (Dec 8).",
+      "positioning": null,
       "single_name": null
     },
     {
       "title": "Equity Markets",
       "bullets": [
-        "S&P -3.2% and Dow -3.5% last week, second straight weekly loss for both. Futures higher (~4:57am ET).",
-        "Chinese officials stepped up warnings on AI investment risks (~3:41am ET). European stocks mixed (~4:22am ET).",
-        "Only 36% of S&P stocks above their 50-day average Friday, 32% for the Nasdaq 100."
+        "KOSPI fell more than 4%, below 5,000, led by chip stocks (~11:26pm ET Monday). Nikkei -0.8% at Tuesday's close.",
+        "Dow, S&P and Nasdaq 100 futures higher (~5:01am ET). DAX and CAC 40 both opened down 0.3% (~3:24am ET).",
+        "VIX rose Monday but stayed below 3-month VIX. On Thursday it closed above."
       ],
-      "positioning": null,
+      "positioning": "Russell 2000 specs remain extended long, 96th percentile of 3 years (Dec 8). Standing position, 11 weeks.",
       "single_name": {
-        "ticker": "OIG",
-        "note": "New to our insider screen Friday. Insider buy filed Dec 11, stock above its 200-day line."
+        "ticker": "XRN",
+        "note": "New to our insider screen Friday. Two insider-buying rules met, latest filing Dec 7. Stock above its 200-day line."
       }
     },
     {
       "title": "Credit & Liquidity",
       "bullets": [
-        "All five principal classes of a $430m Syracuse mall CMBS deal wiped out, top-rated slice included (~4:49am ET).",
-        "BDC shares at 0.85x NAV Friday, same as Thursday."
+        "HY OAS widened 20bp from Dec 8 to Friday. It widened Friday even as the S&P rose.",
+        "SOFR 4.13% Friday, up from 3.91% on Wednesday, after last week's Fed hike.",
+        "3-month SOFR futures rate rose 1bp Monday to 4.32%, while the 2y yield fell."
       ],
       "positioning": null,
       "single_name": null
@@ -103,53 +102,51 @@
       "link": true
     }
   ],
-  "date": "2026-12-14",
-  "recap_session": "Fri Dec 11",
-  "written_at": "2026-12-14T05:07:50-05:00",
+  "written_at": "2026-12-15T05:04:04-05:00",
   "metrics": [
     {
       "group": "Rates",
       "rows": [
         {
           "label": "2y",
-          "level": "4.74%",
-          "chg": "-4bp",
+          "level": "4.72%",
+          "chg": "-2bp",
           "dir": "down"
         },
         {
           "label": "10y",
-          "level": "4.88%",
-          "chg": "-5bp",
+          "level": "4.86%",
+          "chg": "-2bp",
           "dir": "down"
         },
         {
           "label": "20y",
-          "level": "5.30%",
-          "chg": "-5bp",
+          "level": "5.28%",
+          "chg": "-2bp",
           "dir": "down"
         },
         {
           "label": "30y",
-          "level": "5.26%",
-          "chg": "-4bp",
+          "level": "5.24%",
+          "chg": "-2bp",
           "dir": "down"
         },
         {
           "label": "2s10s",
           "level": "14bp",
-          "chg": "-1bp",
-          "dir": "down"
+          "chg": "unch",
+          "dir": "flat"
         },
         {
           "label": "10y real",
-          "level": "2.79%",
+          "level": "2.78%",
           "chg": "-1bp",
           "dir": "down"
         },
         {
           "label": "10y B/E",
-          "level": "2.09%",
-          "chg": "-4bp",
+          "level": "2.08%",
+          "chg": "-1bp",
           "dir": "down"
         },
         {
@@ -161,8 +158,8 @@
         },
         {
           "label": "MOVE",
-          "level": "87.60",
-          "chg": "+1.50",
+          "level": "92.40",
+          "chg": "+4.80",
           "dir": "up"
         }
       ]
@@ -172,38 +169,38 @@
       "rows": [
         {
           "label": "S&P 500",
-          "level": "7,066.17",
-          "chg": "+0.28%",
-          "dir": "up"
+          "level": "6,984.58",
+          "chg": "-1.15%",
+          "dir": "down"
         },
         {
           "label": "Nasdaq",
-          "level": "23,587.96",
-          "chg": "+1.09%",
-          "dir": "up"
+          "level": "23,308.75",
+          "chg": "-1.18%",
+          "dir": "down"
         },
         {
           "label": "Dow",
-          "level": "48,993.88",
-          "chg": "-0.31%",
+          "level": "48,499.55",
+          "chg": "-1.01%",
           "dir": "down"
         },
         {
           "label": "VIX",
-          "level": "23.25",
-          "chg": "-2.98",
-          "dir": "down"
+          "level": "24.61",
+          "chg": "+1.36",
+          "dir": "up"
         },
         {
           "label": "VIX 1m/3m",
-          "level": "0.960",
-          "chg": "-0.056",
-          "dir": "down"
+          "level": "0.982",
+          "chg": "+0.022",
+          "dir": "up"
         },
         {
           "label": "SKEW",
-          "level": "140.90",
-          "chg": "+0.80",
+          "level": "143.60",
+          "chg": "+2.70",
           "dir": "up"
         },
         {
@@ -220,42 +217,43 @@
       "rows": [
         {
           "label": "IG OAS",
-          "level": "97bp",
+          "level": "99bp",
           "chg": "+2bp",
           "dir": "up",
-          "as_of": "Dec 10"
+          "as_of": "Dec 11"
         },
         {
           "label": "HY OAS",
-          "level": "376bp",
-          "chg": "+11bp",
+          "level": "380bp",
+          "chg": "+4bp",
           "dir": "up",
-          "as_of": "Dec 10"
+          "as_of": "Dec 11"
         },
         {
           "label": "HYG/LQD",
-          "level": "1.363",
-          "chg": "-0.003",
-          "dir": "down"
+          "level": "1.367",
+          "chg": "+0.003",
+          "dir": "up"
         },
         {
           "label": "SOFR-OIS",
-          "level": "1bp",
-          "chg": "-1bp",
+          "level": "-1bp",
+          "chg": "-2bp",
           "dir": "down",
-          "as_of": "Dec 10"
+          "as_of": "Dec 11"
         },
         {
           "label": "CP spread",
-          "level": "22bp",
-          "chg": "-11bp",
-          "dir": "down"
+          "level": "24bp",
+          "chg": "-9bp",
+          "dir": "down",
+          "as_of": "Dec 11"
         },
         {
           "label": "RRP",
-          "level": "$0.4bn",
-          "chg": "-2bn",
-          "dir": "down"
+          "level": "$0.3bn",
+          "chg": "unch",
+          "dir": "flat"
         },
         {
           "label": "TGA",
@@ -271,59 +269,59 @@
       "rows": [
         {
           "label": "WTI",
-          "level": "$77.20",
-          "chg": "-5.75%",
-          "dir": "down"
+          "level": "$77.52",
+          "chg": "+0.41%",
+          "dir": "up"
         },
         {
           "label": "Brent",
-          "level": "$84.77",
-          "chg": "-6.00%",
-          "dir": "down"
+          "level": "$84.78",
+          "chg": "+0.01%",
+          "dir": "up"
         },
         {
           "label": "Gold",
-          "level": "$3,743.70",
-          "chg": "-0.06%",
+          "level": "$3,689.60",
+          "chg": "-1.45%",
           "dir": "down"
         },
         {
           "label": "Copper",
-          "level": "$5.39",
-          "chg": "-1.57%",
+          "level": "$5.24",
+          "chg": "-2.86%",
           "dir": "down"
         },
         {
           "label": "DXY",
-          "level": "105.51",
-          "chg": "-0.15%",
-          "dir": "down"
+          "level": "105.92",
+          "chg": "+0.39%",
+          "dir": "up"
         },
         {
           "label": "USD/JPY",
-          "level": "161.32",
-          "chg": "-0.12%",
-          "dir": "down"
+          "level": "161.73",
+          "chg": "+0.20%",
+          "dir": "up"
         },
         {
           "label": "EUR/USD",
-          "level": "1.0791",
-          "chg": "+0.22%",
-          "dir": "up"
+          "level": "1.0746",
+          "chg": "-0.37%",
+          "dir": "down"
         }
       ]
     }
   ],
   "qt_book": {
-    "equity": 1059341.09,
-    "day": "-0.81%",
-    "since": "+5.93%",
+    "equity": 1049972.5,
+    "day": "-0.88%",
+    "since": "+5.00%",
     "since_date": "2026-09-01",
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-14",
     "bench": "S&P 500",
-    "bench_since": "-7.81%",
-    "excess": "+13.74pp",
+    "bench_since": "-8.88%",
+    "excess": "+13.88pp",
     "names": 20,
-    "line": "+5.93% since Sep 1 vs S&P 500 -7.81% · 20 names"
+    "line": "+5.00% since Sep 1 vs S&P 500 -8.88% · 20 names"
   }
 }
