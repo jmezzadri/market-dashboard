@@ -13,6 +13,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { marketMatches, openMarket } from '../lib/tapeSearch';
+import shortName from '../lib/shortName';
 
 const termOf = (s) => String(s || '').trim().replace(/[%,()]/g, '');
 
@@ -209,7 +210,7 @@ export default function TickerSearch({ className = '', autoFocus = false }) {
                   className={`rd-search-item${i === hi ? ' is-hi' : ''}`}
                 >
                   <span className="rd-search-tk">{r.market ? r.label : r.ticker}</span>
-                  <span className="rd-search-nm">{r.market ? 'Market · opens its chart' : r.name}</span>
+                  <span className="rd-search-nm">{r.market ? 'Market · opens its chart' : shortName(r.name) || r.name}</span>
                   <span className="rd-search-cap">{r.market ? '' : fmtCap(r.market_cap)}</span>
                 </div>
               ))}
