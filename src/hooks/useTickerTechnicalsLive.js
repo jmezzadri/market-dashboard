@@ -39,8 +39,12 @@ import { useEffect, useState } from "react";
 let _spyCache = null;            // { closes: number[], dates: string[], fetchedAt: number }
 let _spyFetchInFlight = null;    // Promise<...> while a fetch is pending
 
+// Our symbols are the exchange's (BRK.B, BF.B); Yahoo writes the class after a
+// dash (BRK-B). Sent as ours, the Technicals panel was five dashes (2026-12-15).
+const yahooSymbol = (t) => String(t).replace(/\.([A-Z])$/, "-$1");
+
 async function fetchPriceHistory(ticker, period = "1y") {
-  const r = await fetch(`/api/price-history?ticker=${encodeURIComponent(ticker)}&period=${period}`);
+  const r = await fetch(`/api/price-history?ticker=${encodeURIComponent(yahooSymbol(ticker))}&period=${period}`);
   if (!r.ok) throw new Error(`price-history ${r.status}`);
   const data = await r.json();
   // Returns prices array ordered ASCENDING by date. Reverse for desc.
