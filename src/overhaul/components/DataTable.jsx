@@ -146,8 +146,10 @@ export default function DataTable({
   useEffect(() => {
     if (!menuOpen) return undefined;
     const away = (e) => { if (menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false); };
+    const esc = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
     document.addEventListener('mousedown', away);
-    return () => document.removeEventListener('mousedown', away);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('mousedown', away); document.removeEventListener('keydown', esc); };
   }, [menuOpen]);
 
   const hiddenSet = useMemo(() => new Set(layout.hidden || []), [layout.hidden]);
