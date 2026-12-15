@@ -35,6 +35,7 @@ import useTickerEodHistory from '../../hooks/useTickerEodHistory';
 import useTickerEodPrice from '../../hooks/useTickerEodPrice';
 import shortName from '../lib/shortName';
 import { isAboutTicker, companyKeys } from '../lib/newsRelevance';
+import { shiftIso } from '../lib/calendarWindow';
 
 function sma(rows, period) {
   const out = [];
@@ -1000,15 +1001,6 @@ function closeAt(rows, date) {
    sweep 2026-11-30). Counting sessions put "1 week" back to Thu Nov 19 in
    Thanksgiving week, so on Mon Nov 30 the S&P read +1.7% for the week while
    it had risen 5.6% Friday to Friday. Same rule as stock_facts (Watchlist). */
-function shiftIso(iso, { days = 0, months = 0, years = 0 }) {
-  const [y, m, d] = String(iso).slice(0, 10).split('-').map(Number);
-  const t = new Date(Date.UTC(y + years, m - 1 + months, 1));
-  const dim = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate();
-  t.setUTCDate(Math.min(d, dim));          // Mar 31 less a month is Feb 28/29, not Mar 3
-  t.setUTCDate(t.getUTCDate() - days);
-  return t.toISOString().slice(0, 10);
-}
-
 function perfTable(rows, benchRows) {
   const out = [];
   if (!rows.length) return out;

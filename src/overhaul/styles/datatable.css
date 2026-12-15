@@ -74,6 +74,8 @@
 /* summary rows */
 .dt-table tfoot td { padding: var(--sp-10); color: var(--mut, var(--c-6b6558)); }
 .dt-table tfoot td.dt-foot-label { overflow: visible; text-overflow: clip; }
+.dt-foot-inline { display: none; }
+@media (max-width: 860px) { .dt-foot-inline { display: inline; margin-left: var(--sp-8); } }
 .dt-table tfoot tr.dt-foot.first td { border-top: 1px solid var(--dt-hair); }
 .dt-table tfoot tr.dt-foot td.r { color: var(--ink, var(--c-111927)); font-weight: var(--fw-600); }
 .dt-table tfoot tr.dt-foot.strong td { border-top: 2px solid var(--dt-hair); color: var(--ink, var(--c-111927)); font-weight: var(--fw-700); }

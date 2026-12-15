@@ -1604,6 +1604,8 @@ They are not the same series and they are nowhere near each other:
 
 **Fix:** when multpl cannot be read, `_cape_from_price()` extends the last published readings by the S&P 500 close (tested: Oct 16 to Nov 23 scaled 1.5% high), before anything is derived from CAPE; after 120 days it stops. The indicator's description says so.
 
+**Also fixed:** the file kept every daily scrape beside a monthly history, so the "3-year range" was 81 readings from one autumn and 28 monthly ones, and CAPE at 36.9 read CHEAP, 13th percentile. `_cape_monthly()` keeps one reading a month plus the newest (42nd percentile).
+
 **Rule:** (1) When a source falls back, list what is computed from it in the same run; a guard applied at the end does not protect a figure derived in the middle. (2) The sweep reads the DATE of every monthly series against its release calendar, whatever the row's colour.
 
 **Applies to:** Lead Developer, Senior Quant.
@@ -1627,6 +1629,16 @@ They are not the same series and they are nowhere near each other:
 **Rule:** A backup dispatch is timed for when the data exists, and guarded on the data, not placed next to the primary's first slot.
 
 **Applies to:** Lead Developer, every vendor feed that publishes the next morning.
+
+### 4.71 (2026-12-15, health sweep) — A row carried forward to a newer close carries every column that depends on price, and a return is re-measured, not compounded
+
+**What happened:** Between the bell and the morning rebuild the Watchlist prices a stock at the new close but carried only some columns. At 06:13 ET LUNR read $1.7B and −25.5% for a month beside $1.61B and −30.2% on its own page; SPCX $1.97T against $2.00T. The cap was left at the old price, and each return kept the prior session's starting close, which a footnote in the Methodology page excused.
+
+**Fix:** `carryForward()` re-prices market cap and dividend yield, and 1 week to 1 year are measured from the same starting close the stock page uses (`shiftIso` is now one shared function). On the first session of a year, YTD starts again from the stored year-end close.
+
+**Rule:** (1) When a row is moved to a new price, list its columns and mark each one re-priced, re-measured or unchanged. (2) A sentence explaining why two pages disagree is a bug report (4.5). (3) The sweep compares the Watchlist with the stock pages BEFORE the morning rebuild, not after.
+
+**Applies to:** Lead Developer, UX Designer.
 
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 

@@ -479,6 +479,9 @@ export default function DataTable({
                     {showDragCol && <td className="dt-drag off" aria-hidden="true" />}
                     <td className="dt-foot-label" colSpan={ai}>
                       {s.labelTip ? <span className="dt-tip" data-tip={s.labelTip}>{s.label}</span> : s.label}
+                      {/* On a phone a value this far right is off screen: the row read
+                          "Average move since added" and nothing (2026-12-15). */}
+                      {ai > 3 && <b className={`dt-foot-inline ${s.valueClass || ''}`}>{s.value}</b>}
                     </td>
                     <td className={`r ${s.valueClass || ''}`}>{s.value}</td>
                     {trailing > 0 && <td colSpan={trailing} />}

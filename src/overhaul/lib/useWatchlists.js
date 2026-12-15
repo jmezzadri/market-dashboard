@@ -13,6 +13,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { latestTradingSessionDate } from '../../lib/freshnessClock';
+import { shiftIso } from './calendarWindow';
 
 const DEFAULT_LIST = 'My watchlist';
 export const MAX_PER_LIST = 200;
@@ -240,11 +241,14 @@ export default function useWatchlists(userId) {
    close when a stock on the list has none yet, and carries a stored row
    forward to that close:
      Last close, Day, Volume      the newest session's own figures
-     every return (1 week … 1 yr) the stored return compounded with the
-                                  sessions since: (1 + r) x (new / stored) - 1.
-                                  Its start date is unchanged, so until the
-                                  morning rebuild the window is one session
-                                  longer than its label.
+     1 week, 1 / 3 months, 1 yr   the newest close against the last close on
+                                  or before the same date that far back — the
+                                  stock page's own rule (2026-12-15: they used
+                                  to compound the stored return, so LUNR read
+                                  -25.5% for a month here and -30.2% there)
+     YTD                          the stored return compounded with the move
+                                  since; its start (last year's close) is fixed
+     Market cap, dividend yield   re-priced at the new close
      52-week high / low           widened if the new session set one
      vs 50- / 200-day average     the new close against the stored average
                                   (the average itself moves by under 1/50th
@@ -282,7 +286,39 @@ async function fetchSameDayCloses(tickers) {
   } catch (_) { /* the stored close stays on screen */ }
 }
 
-export function carryForward(fact, rows) {
+const WINDOWS = { ret_1w: { days: 7 }, ret_1m: { months: -1 }, ret_3m: { months: -3 }, ret_1y: { years: -1 } };
+
+/* For stocks whose newest close is later than their stored row: the closes
+   each return is measured from, { ticker: { ret_1w: close, ... } }. A stock
+   with no row on a window's start date is left out of that window. */
+async function windowBases(facts, closes) {
+  const moved = (facts || []).filter((f) => {
+    const d = closes[f.ticker]?.[0]?.trade_date;
+    return d && f.price_date && String(d) > String(f.price_date);
+  });
+  if (!moved.length) return {};
+  const day = moved.map((f) => String(closes[f.ticker][0].trade_date)).sort().pop();
+  const { data: cal } = await supabase.from('prices_eod').select('trade_date')
+    .eq('ticker', 'SPY').gte('trade_date', shiftIso(shiftIso(day, { years: -1 }), { days: 10 }))
+    .order('trade_date', { ascending: true }).limit(400);
+  const days = (cal || []).map((r) => String(r.trade_date));
+  const start = {};
+  Object.entries(WINDOWS).forEach(([k, span]) => {
+    const target = shiftIso(day, span);
+    const on = days.filter((d) => d <= target).pop();
+    if (on) start[k] = on;
+  });
+  const names = moved.filter((f) => String(closes[f.ticker][0].trade_date) === day).map((f) => f.ticker);
+  const { data } = await supabase.from('prices_eod').select('ticker,trade_date,close')
+    .in('ticker', names).in('trade_date', [...new Set(Object.values(start))]).limit(1000);
+  const at = {};
+  (data || []).forEach((r) => { at[`${r.ticker}|${r.trade_date}`] = num(r.close); });
+  return Object.fromEntries(names.map((t) => [t, Object.fromEntries(
+    Object.entries(start).map(([k, d]) => [k, at[`${t}|${d}`]]).filter(([, c]) => c > 0),
+  )]));
+}
+
+export function carryForward(fact, rows, bases = {}) {
   const cur = rows && rows[0];
   if (!fact || !cur) return fact;
   const c1 = num(cur.close);
@@ -292,6 +328,8 @@ export function carryForward(fact, rows) {
   const prev = rows[1] ? num(rows[1].close) : null;
   const r = c1 / c0;
   const grow = (v) => (num(v) == null ? v : (1 + num(v)) * r - 1);
+  const span = (k) => (num(fact[k]) != null && bases[k] > 0 ? c1 / bases[k] - 1 : grow(fact[k]));
+  const newYear = String(cur.trade_date).slice(0, 4) !== String(fact.price_date).slice(0, 4);
   const hi = num(fact.high_52w) == null ? null : Math.max(num(fact.high_52w), num(cur.high) ?? c1, c1);
   const lo = num(fact.low_52w) == null ? null : Math.min(num(fact.low_52w), num(cur.low) || c1, c1);
   const v1 = num(cur.volume);
@@ -301,8 +339,11 @@ export function carryForward(fact, rows) {
     price_date: String(cur.trade_date),
     close: c1,
     chg_1d: prev != null && prev > 0 ? c1 / prev - 1 : grow(0),
-    ret_1w: grow(fact.ret_1w), ret_1m: grow(fact.ret_1m), ret_3m: grow(fact.ret_3m),
-    ret_ytd: grow(fact.ret_ytd), ret_1y: grow(fact.ret_1y),
+    ret_1w: span('ret_1w'), ret_1m: span('ret_1m'), ret_3m: span('ret_3m'), ret_1y: span('ret_1y'),
+    // First session of a year: the stored close IS last year's final close.
+    ret_ytd: newYear ? r - 1 : grow(fact.ret_ytd),
+    market_cap: num(fact.market_cap) == null ? fact.market_cap : num(fact.market_cap) * r,
+    div_yield: num(fact.div_yield) == null ? fact.div_yield : num(fact.div_yield) / r,
     high_52w: hi == null ? fact.high_52w : hi,
     low_52w: lo == null ? fact.low_52w : lo,
     pct_from_high: hi == null ? fact.pct_from_high : c1 / hi - 1,
@@ -343,7 +384,9 @@ export function useStockFacts(tickers) {
         closes = await latestTwoCloses(list);
         if (cancelled) return;
       }
-      const facts = Object.fromEntries((f.data || []).map((r) => [r.ticker, carryForward(r, closes[r.ticker])]));
+      const bases = await windowBases(f.data, closes);
+      if (cancelled) return;
+      const facts = Object.fromEntries((f.data || []).map((r) => [r.ticker, carryForward(r, closes[r.ticker], bases[r.ticker])]));
       const row = (nav.data || [])[0];
       const paper = {};
       const equity = row ? Number(row.equity) : null;
