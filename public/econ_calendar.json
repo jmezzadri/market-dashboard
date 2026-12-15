@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-14T09:02:10Z",
+  "generated_at": "2026-12-15T06:53:31Z",
   "window": {
-    "from": "2026-12-07",
-    "to": "2027-02-22"
+    "from": "2026-12-08",
+    "to": "2027-02-23"
   },
   "counts": {
-    "total": 51,
+    "total": 50,
     "tier1": 20
   },
   "sources": [
@@ -33,23 +33,13 @@
     "release 50 (Jobs report): FRED returned no dates in the window",
     "release 192 (Job openings (JOLTS)): FRED returned no dates in the window",
     "release 229 (Construction spending): FRED returned no dates in the window",
-    "NAR existing home sales: schedule ends 2026-12-09, window runs to 2027-02-22",
+    "release 14 (Consumer credit): FRED returned no dates in the window",
+    "NAR existing home sales: schedule ends 2026-12-09, window runs to 2027-02-23",
     "UMich prelim derivation produced zero events in window",
     "NASS calendar parsed to zero rows across the window",
     "sovereign review calendar 2027 not on file \u2014 the agencies publish it in early December; add SOVEREIGN_REVIEWS[2027] from the S&P / Moody's / Fitch EU sovereign calendars"
   ],
   "events": [
-    {
-      "date": "2026-12-07",
-      "time_et": "3:00 PM",
-      "name": "Consumer credit",
-      "short": "Credit",
-      "tier": 3,
-      "category": "Consumer",
-      "blurb": "Revolving and non-revolving household borrowing.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
     {
       "date": "2026-12-08",
       "time_et": "6:00 AM",
