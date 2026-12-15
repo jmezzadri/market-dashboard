@@ -1814,6 +1814,12 @@ def fetch_all():
 
     # CAPE fallback if multpl scrape failed
     if "cape" not in result:
+        # 2026-12-15 (health sweep, LESSONS 4.68): multpl.com has refused this
+        # runner since Nov 24. Extend the series we hold with the S&P close.
+        _ext = _cape_from_price((result.get("spx_index") or {}).get("points") or [])
+        if _ext:
+            result["cape"] = _ext
+    if "cape" not in result:
         print("  CAPE: using hand-curated monthly anchor fallback")
         cape_anchor = _cape_fallback_monthly()
         result["cape"] = {"freq": "M", "unit": "ratio",
@@ -2029,6 +2035,46 @@ def _fetch_cape_multpl():
         print(f"  multpl CAPE scrape failed: {e}")
         return None
 
+
+
+CAPE_EST_MAX_DAYS = 120   # past this the earnings leg is too old to scale
+
+
+def _cape_from_price(spx_pts, prior=None):
+    """Carry the held CAPE series forward when multpl cannot be read.
+
+    CAPE is price over ten years of inflation-adjusted earnings; the earnings
+    leg moves slowly, so last published CAPE x (S&P now / S&P then) tracks the
+    published figure (tested: scaled from Oct 16 to Nov 23, 2026 it read 38.79
+    against a published 38.21, 1.5% high). Dates multpl published are
+    never touched; the first scaled date is kept in "est_from", and every run
+    re-scales from the last PUBLISHED point, so nothing compounds. Returns the
+    whole series, or None."""
+    from datetime import date as _date
+    if prior is None:
+        try:
+            with open(OUT_PATH) as f:
+                prior = json.load(f).get("cape") or {}
+        except Exception:  # noqa: BLE001
+            return None
+    est_from = prior.get("est_from")
+    held = [p for p in (prior.get("points") or []) if p[1] and not (est_from and p[0] >= est_from)]
+    spx = {str(d): float(v) for d, v in spx_pts if v}
+    ref = [p for p in held if p[0] in spx][-5:]
+    if not held or not ref:
+        return None
+    ratios = sorted(spx[d] / v for d, v in ref)
+    ratio = ratios[len(ratios) // 2]
+    last = held[-1][0]
+    new = [[d, round(spx[d] / ratio, 2)] for d in sorted(spx) if d > last]
+    if not new:
+        return None
+    age = (_date.fromisoformat(new[-1][0]) - _date.fromisoformat(last)).days
+    if age > CAPE_EST_MAX_DAYS:
+        print(f"  CAPE: last published reading {last} is {age} days old - not scaled further")
+        return None
+    print(f"  CAPE: {len(new)} session(s) after {last} scaled by the S&P 500 close (latest {new[-1]})")
+    return {"freq": "M", "unit": "ratio", "points": held + new, "est_from": new[0][0]}
 
 
 def _cape_fallback_monthly():

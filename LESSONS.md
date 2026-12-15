@@ -1588,6 +1588,46 @@ They are not the same series and they are nowhere near each other:
 
 **Applies to:** Lead Developer, Data Steward — every producer that widens a universe, and every figure measured from a first close.
 
+### 4.67 (2026-12-15, health sweep) — A contract in its delivery month corrects nothing; when the contract rolls, the whole recent window rolls with it
+
+**What happened:** The evening-tape value check (4.63 rule 2) found two wrong tiles on Dec 14. Silver read 42.785 (−1.2%) all evening and again at 02:49Z; the settlement was 41.73 (−3.6%, and SLV fell 4.0%). Yahoo's own bar was right; `futures_splice_fix()` replaced it with the December contract's last thin trade. Wheat read 557.00 (+4.2%) against a 528.75 settlement (−1.1%): Dec 14 was the December contract's last trading day, so it had no bar, and "nothing to compare" let the March bar through. The same gap would have printed wheat about +5% and corn about +3% the next evening.
+
+**Fix:** in its delivery month the history's contract no longer overwrites anything. When the newest bar is positively a later contract's, the last ten days are read from that contract, the rule Brent has had since 4.61. Selftests use both Dec 14 cases and the two sessions after a roll.
+
+**Rule:** (1) A named contract is a correction only before its delivery month. (2) "No bar on the newest date" on the history's contract is the roll itself, not a missing check. (3) A change across a roll is measured inside one contract, for every future on the tape.
+
+**Applies to:** Lead Developer, every continuous-futures feed.
+
+### 4.68 (2026-12-15, health sweep) — A fallback that only holds the old value still feeds everything computed from it
+
+**What happened:** multpl.com has refused our runner since Nov 24. CAPE Shiller sat at its Nov 23 reading (38.2) for three weeks under a green row, because the "never go backwards" guard restored the held series after the run and the row is stamped by the run. Worse, the equity risk premium is computed DURING the run, from the hand-typed fallback that ends in March (34.2), so Macro showed −2.04% for November where the held CAPE gives about −2.4%, and April to October had been rewritten too (October −2.67 became −2.21).
+
+**Fix:** when multpl cannot be read, `_cape_from_price()` extends the last published readings by the S&P 500 close (tested: Oct 16 to Nov 23 scaled 1.5% high), before anything is derived from CAPE; after 120 days it stops. The indicator's description says so.
+
+**Rule:** (1) When a source falls back, list what is computed from it in the same run; a guard applied at the end does not protect a figure derived in the middle. (2) The sweep reads the DATE of every monthly series against its release calendar, whatever the row's colour.
+
+**Applies to:** Lead Developer, Senior Quant.
+
+### 4.69 (2026-12-15, health sweep) — A price history is re-based from the vendor's adjusted series, never by guessing a split from a gap; and a symbol is not a company
+
+**What happened:** (1) SPCX (SpaceX, listed Jun 12) read YTD +574.5% on the Watchlist: the Dec 14 backfill (4.66) had inserted the bars of the fund that used the symbol until April. Thirteen symbols had the same fault (LAZR, SMCC, RNA, NINE, HYAC ...), and SATS, now a Strive preferred, carried EchoStar's history while ECHO "began" in June. (2) Checking the seam of that backfill showed about 170 stocks whose stored history was on the wrong split basis since spring. `adjust_splits_retroactive.py` looked for a price gap resembling the split factor: a 5% stock dividend (LARK, VABK, GPUS) resembled every ordinary day and was applied about 60 times, a split listed under two dates (NFE, MULL, COSM) was applied twice, and a gap outside the tolerance (CHSN, NAKA) was left. LARK, a $29 bank stock, held $1.19 for Apr 27.
+
+**Fix:** the script now compares stored closes with the vendor's adjusted closes and overwrites what differs from two years of adjusted bars; older rows are scaled by the one ratio where the two meet. SPLIT-BASIS-REPAIR runs it once over the whole panel. `relabel_reused_ticker_rows()` runs with it and keeps an earlier company's rows under "<SYMBOL>_old". EchoStar's rows moved to ECHO.
+
+**Rule:** (1) Where a vendor publishes the adjusted series, compare and copy; never infer a corporate action from a price move. (2) A repeatable job that multiplies stored data needs a test of its second run, not its first. (3) Any backfill by symbol checks the symbol's listing date first. (4) After a backfill, scan the seam: every ticker whose close changes by more than half between the last old row and the first new one is explained or fixed the same day.
+
+**Applies to:** Lead Developer, Data Steward — every writer of `prices_eod`.
+
+### 4.70 (2026-12-15, health sweep) — The run that completes the data is the one that needs the database's own clock
+
+**What happened:** At 06:05 ET none of MASSIVE-DAILY's seven scheduled runs since Monday's close had been started by GitHub, so the full Dec 14 panel (and everything built on it: breadth, paper-book risk, stock facts) was missing. The database's backup dispatch runs at 22:30Z, hours before the vendor publishes.
+
+**Fix:** `massive_panel_morning_dispatch()` at 07:10, 08:40 and 10:10Z, Tuesday to Saturday: it starts the job only when the previous session holds fewer than 5,000 rows.
+
+**Rule:** A backup dispatch is timed for when the data exists, and guarded on the data, not placed next to the primary's first slot.
+
+**Applies to:** Lead Developer, every vendor feed that publishes the next morning.
+
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 
 **What happened:** Joe received 7–8 paper-trading emails in one day instead of 2: the morning workflow deliberately fires every 30 minutes as insurance against late scheduling, and order submission was rerun-safe — but every fire re-sent its email.

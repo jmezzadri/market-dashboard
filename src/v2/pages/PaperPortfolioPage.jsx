@@ -1337,7 +1337,7 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
                 </div>
               ))}
             </div>
-            <div className="pp-subhead">MONTHLY RETURNS</div>
+            <div className="pp-subhead">MONTHLY RETURNS{monthly.keys.includes(todayMonth) ? ' · * MONTH TO DATE' : ''}</div>
             <div className="pp-months rd-num">
               {monthly.keys.map((k) => {
                 const v = monthly.months[k];
