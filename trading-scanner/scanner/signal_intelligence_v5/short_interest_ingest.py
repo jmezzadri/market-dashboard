@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
@@ -144,6 +145,21 @@ def fetch_finra_bulk(since_iso: str, universe: set[str]
                             "settlement_dates": [], "error": None}
     seen: dict[tuple[str, str], dict[str, Any]] = {}
     offset = 0
+    # Class shares (2026-12-16, LESSONS 4.72): our symbols put the class after a
+    # dot (BRK.B). FINRA's file never matched one, so every class share showed
+    # no short interest. Each spelling in use is mapped back to ours; the
+    # run-together one (BRKB) can belong to another stock, so it also needs the
+    # issue name to say "Class".
+    alias: dict[str, str] = {}
+    compact: dict[str, str] = {}
+    for t in universe:
+        if "." in t:
+            root, _, cls = t.partition(".")
+            for sep in (" ", "/", "-"):
+                alias[f"{root}{sep}{cls}"] = t
+            if root + cls not in universe:
+                compact[root + cls] = t
+    matched: set[str] = set()
     try:
         while True:
             body = {
@@ -172,6 +188,14 @@ def fetch_finra_bulk(since_iso: str, universe: set[str]
                     continue
                 sym = str(row.get("symbolCode") or "").strip().upper()
                 settlement = str(row.get("settlementDate") or "")[:10]
+                if sym not in universe:
+                    ours = alias.get(sym)
+                    if not ours and sym in compact and re.search(
+                            r"\b(class|cl)\b", str(row.get("issueName") or ""), re.I):
+                        ours = compact[sym]
+                    if ours:
+                        matched.add(f"{sym}->{ours}")
+                        sym = ours
                 if not sym or not settlement or sym not in universe:
                     continue
                 # One row per (ticker, settlement): revised rows overwrite, and
@@ -196,6 +220,9 @@ def fetch_finra_bulk(since_iso: str, universe: set[str]
         out.setdefault(sym, []).append(srow)
         dates.add(settlement)
     meta["settlement_dates"] = sorted(dates)
+    meta["class_shares"] = sorted(matched)
+    print(f"  FINRA class shares matched: {len(matched)} of "
+          f"{sum('.' in t for t in universe)} {sorted(matched)[:8]}")
     return out, meta
 
 

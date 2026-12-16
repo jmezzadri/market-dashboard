@@ -780,7 +780,8 @@ export default function MethodologyPage() {
               symbol, then keeps only headlines about that company: ones that print the symbol itself (not
               as part of another listing such as &ldquo;VRV.DE&rdquo;) or name the company. Quote pages
               for single option contracts, and stories about another company that shares the letters, are
-              left out &mdash; so a short symbol such as DE or KO can show fewer than ten.
+              left out &mdash; so a short symbol such as DE or KO can show fewer than ten. When no headline
+              prints the symbol, the company&rsquo;s name is searched as well.
             </p>
             <p className="me-body-p">
               <b>The price chart on a stock page.</b> The line is green when the stock closed higher at the
@@ -792,7 +793,8 @@ export default function MethodologyPage() {
               <b>Company names.</b> Every page names a company the same way: the registered name without
               its share class or legal suffix. A registered name filed in capitals is set in ordinary
               capitals, keeping the company&rsquo;s own spelling where it has one (RingCentral, HubSpot,
-              AbbVie, CBRE). A fund&rsquo;s &ldquo;Exchange-Traded Fund&rdquo; is written ETF.
+              AbbVie, CBRE). A fund&rsquo;s &ldquo;Exchange-Traded Fund&rdquo; is written ETF. A foreign
+              company&rsquo;s US shares drop &ldquo;American Depositary Shares&rdquo; (Infosys, Sanofi).
             </p>
             <p className="me-body-p">
               <b>The line under a stock&rsquo;s price.</b> While the market is closed it shows the latest

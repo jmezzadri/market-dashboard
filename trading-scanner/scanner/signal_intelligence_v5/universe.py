@@ -25,6 +25,7 @@ Two entry points:
 from __future__ import annotations
 
 import os
+import time
 from datetime import date, timedelta
 from typing import Any, Iterable
 
@@ -106,12 +107,22 @@ def _management_query(sql: str) -> list[dict[str, Any]]:
         raise RuntimeError("SUPABASE_ACCESS_TOKEN and SUPABASE_URL must be set")
     project_ref = url.replace("https://", "").split(".")[0]
     api = f"https://api.supabase.com/v1/projects/{project_ref}/database/query"
-    r = requests.post(
-        api,
-        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
-        json={"query": sql},
-        timeout=60,
-    )
+    # Read-only, so retried: on 2026-12-16 the scan died on a single 60-second
+    # read timeout while the morning price load held the database.
+    for attempt in range(3):
+        try:
+            r = requests.post(
+                api,
+                headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+                json={"query": sql},
+                timeout=120,
+            )
+            if r.status_code < 500:
+                break
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError):
+            if attempt == 2:
+                raise
+        time.sleep(20 * (attempt + 1))
     r.raise_for_status()
     return r.json() if r.text else []
 

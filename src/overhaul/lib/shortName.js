@@ -34,8 +34,17 @@ function unShout(s) {
    ("PIMCO Enhanced Short Maturity Active Exchange-Traded Fund"), so the
    Watchlist cut MINT to "…Maturity Active…". It is printed as "ETF", the way
    every other fund name on the site already reads. */
+/* Health sweep 2026-12-16: a foreign company's US line is registered as
+   "Infosys Limited American Depositary Shares (Each representing one Ordinary
+   Share)". Names ending in Inc., plc or Ltd already lost that tail with the
+   suffix; about a third (Infosys, Sanofi, Ericsson, Equinor, Sea) kept all of
+   it. The depositary wording goes first, then a closing "Limited". Preferred
+   stock ("Depositary Shares" without "American") keeps its name. */
 export default function shortName(name) {
   const s = String(name || '')
+    .replace(/[\s,]*American Depositary (Shares?|Receipts?)\b.*$/i, '')
+    .replace(/\s+(ADS|ADR)('?S)?(\s*\(.*)?$/i, '')
+    .replace(/\s+Limited$/i, '')
     .replace(/\bExchange[- ]Traded Fund\b/gi, 'ETF')
     .replace(/,?\s+(Common Stock|Ordinary Shares?|Class [A-C]\b.*|Inc\.?|Corp\.?|Corporation|Incorporated|Holdings?|plc|Ltd\.?|N\.V\.|S\.A\.B\.?(\s+de\s+C\.V\.?)?|S\.A\.)(\s.*)?$/i, '')
     .replace(/[\s,.]+$/, '');

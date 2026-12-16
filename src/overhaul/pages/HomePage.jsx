@@ -29,7 +29,6 @@ import ReleaseDetailModal from '../components/ReleaseDetailModal';
 import useScrollLock from '../lib/useScrollLock';
 import useModalEscape from '../lib/useModalEscape';
 import ReleaseCalendarModal from '../components/ReleaseCalendarModal';
-import ImpactMark from '../components/ImpactMark';
 import useEconReleaseHistory from '../lib/useEconReleaseHistory';
 import { nowET, isReleased, releaseResult } from '../lib/releaseStatus';
 import useDailyBrief, { pickEdition, sameDayEditions, editionLabel } from '../lib/useDailyBrief';
@@ -355,7 +354,6 @@ export default function HomePage() {
                             ? <>{res.kind === 'print' && <span className="ed-ev-out">actual </span>}<b className="ed-ev-act">{res.short}</b></>
                             : <span className="ed-ev-out">Released</span>)
                           : e.time_et}
-                        <ImpactMark impact={impactOf(e.name)} />
                       </span>
                     </button>
                   );

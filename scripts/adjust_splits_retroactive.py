@@ -229,6 +229,16 @@ def main():
             for r in rows:
                 if off_basis(r["close"], truth.get(r["ticker"]), TOL):
                     found[r["ticker"]] = 1
+        # A stock halted on the older reference date has nothing to compare
+        # there, so its whole history can sit on the pre-split basis unseen
+        # (OPTT, halted Dec 3-11 around a 6.6:1 reverse split). Read it.
+        older = {r["ticker"] for r in db.get(
+            f"prices_eod?select=ticker&trade_date=eq.{refs[0]}&ticker=in.({quote(quoted)})&order=ticker.asc")}
+        for t in {r["ticker"] for r in rows} - older:
+            hist = db.get(f"prices_eod?select=trade_date&ticker=eq.{quote(t)}"
+                          f"&trade_date=lt.{refs[0]}&order=trade_date.desc")
+            if hist:
+                found.setdefault(t, 1)
         # A seam inside the window (a day or two on the wrong basis between
         # two right ones) is invisible on the two reference dates.
         prev = {}

@@ -603,6 +603,22 @@ function perfTable(nav, heldIdx) {
   return { rows: out, curve: { dates, series } };
 }
 
+/* Shares printed to one decimal that add to the total printed beside them
+   (LESSONS 9.12): each is rounded down and the leftover tenths go to the largest
+   remainders. 2026-12-16: the risk sources read 29.6 + 63.9 + 6.6 = 100.1% and
+   the sectors 99.2% under "Invested 99.3%". More than one tenth a row apart is a
+   real difference, not rounding, and is left to show. */
+function tieOut(values, total) {
+  const t = values.map((v) => Number(v) * 1000);
+  if (total == null || t.some((v) => !Number.isFinite(v))) return values;
+  const floor = t.map(Math.floor);
+  const left = Math.round(Number(total) * 1000) - floor.reduce((a, b) => a + b, 0);
+  if (left < 0 || left > t.length) return values;
+  const order = t.map((v, i) => [v - floor[i], i]).sort((a, b) => b[0] - a[0]);
+  for (let k = 0; k < left; k += 1) floor[order[k][1]] += 1;
+  return floor.map((v) => v / 1000);
+}
+
 export default function PaperPortfolioPage({ onOpenTicker }) {
   const [book, setBook] = useState(null);
   const [orders, setOrders] = useState({});
@@ -1173,7 +1189,8 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
   // The day the Day figures belong to: "Today" only when it is today's session.
   const dayWord = markIsToday ? 'Today' : (asOfDay || 'Last session');
 
-  const vsSpx = ls?.since != null && ls?.spxSince != null ? ls.since - ls.spxSince : null;
+  const vsSpx = ls?.since != null && ls?.spxSince != null
+    ? (Math.round(ls.since * 1e4) - Math.round(ls.spxSince * 1e4)) / 1e4 : null; // from the figures as printed (LESSONS 9.12)
   const kpis = [
     { l: 'Book value', v: latestNav ? fmtUsd(equity) : '—', s: `Started at $1,000,000${inceptionShort ? ` on ${inceptionShort}` : ''}` },
     { l: `Day P&L · ${dayWord}`, v: bookRow.day?.usd != null ? fmtSignedUsd(bookRow.day.usd) : '—', v2: bookRow.day?.pct != null ? signPct(bookRow.day.pct) : null, cls: signCls(bookRow.day?.usd) },
@@ -1225,8 +1242,10 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
     const w = a == null ? 0 : Math.min(Math.abs(a) / 2.5, 1) * 50;
     return { f, name: FACTOR_NAMES[f], a, w, left: a == null ? 50 : a >= 0 ? 50 : 50 - w };
   });
+  const srcShown = dc ? tieOut([dc.market, dc.specific, dc.style], dc.market + dc.specific + dc.style) : [];
+  const secShown = bookMeta ? tieOut(bookMeta.secList.map((x) => x.weight), latestNav ? invested : null) : [];
   const srcRows = dc ? [
-    ['The whole market', dc.market, 'market'], ['Company news', dc.specific, 'specific'], ['Style tilts', dc.style, 'style'],
+    ['The whole market', srcShown[0], 'market'], ['Company news', srcShown[1], 'specific'], ['Style tilts', srcShown[2], 'style'],
   ] : null;
   const shockRows = cockpit.shocks ? [
     ...cockpit.shocks.map((e) => ({ k: e.id, n: e.label, a: e.index, b: e.book, c: e.book_brake })),
@@ -1426,11 +1445,11 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
             <div className="pp-invested rd-num">Invested {latestNav ? fmtPctPlain(invested, 1) : '—'} · Cash {latestNav ? fmtUsd(cash) : '—'}</div>
             {expTab === 'sector' && (
               <div className="tm-sectors">
-                {bookMeta ? bookMeta.secList.map((sec) => (
+                {bookMeta ? bookMeta.secList.map((sec, i) => (
                   <div key={sec.name} className="tm-sector rd-num">
                     <span className="tm-sector-n">{sec.name}</span>
                     <span className="tm-sector-bar"><span className="tm-sector-fill tm-grow" style={{ width: `${(sec.weight / (bookMeta.secList[0]?.weight || 1)) * 100}%` }} /></span>
-                    <span className="tm-sector-v">{fmtPctPlain(sec.weight, 1)} · {sec.n}</span>
+                    <span className="tm-sector-v">{fmtPctPlain(secShown[i], 1)} · {sec.n}</span>
                   </div>
                 )) : <div className="tm-empty">Loading…</div>}
               </div>

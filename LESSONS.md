@@ -1660,6 +1660,28 @@ They are not the same series and they are nowhere near each other:
 
 **Applies to:** Lead Developer — every daily price feed.
 
+### 4.74 (2026-12-16, health sweep) — A pass that cannot see the newest session must not re-decide the days around it; and a job that reads everything to find a few fails the first cold morning
+
+**What happened:** (1) From 21:40 to 23:30 ET on Dec 15 the tape read corn +4.5%, wheat +6.4% and copper +1.5%; the true moves were −0.2%, +1.1% and +0.1%. After the 18:00 ET reopen the vendor's list ends one session early. The stored Dec 15 close (March contract) was kept, but `futures_splice_fix()` ran on the shorter list and put Dec 14 back on the December contract. (2) MASSIVE-DAILY went red on Dec 15 and 16: `relabel_reused_ticker_rows()` read every price row of 2,000 recent listings and passed the 120-second limit, which also starved the V5 scan running beside it and skipped the Watchlist rebuild. (3) OPTT sat on two share bases at once: it was halted on the split check's older reference date, so there was nothing to compare.
+
+**Fix:** `hold_recent_window()` leaves the last ten days as stored while the newest session is missing from the vendor's list. The relabel function reads two dates per symbol from the index (2.5 seconds). The steps after the split pass run even if it fails. A split stock with no bar on the reference date is compared in full.
+
+**Rule:** (1) A step that chooses using the newest observation is skipped when that observation is absent. (2) The sweep reads every evening version of the tape file from git, not only the first and the last. (3) A check that compares on fixed dates names what it does with a stock that did not trade that day.
+
+**Applies to:** Lead Developer, Data Steward.
+
+### 4.75 (2026-12-16, health sweep) — A calendar that says "through February" must have January's jobs report; and a problem list nobody reads is not a check
+
+**What happened:** The release calendar listed 37 releases "through February 10" with no January jobs report, CPI, retail sales, GDP or jobless claims. FRED had not loaded 2027, and the builder had written nine lines saying so into `econ_calendar.json` that no run read. Existing home sales was missing for another reason: NAR's page carries 2026 and 2027 in December, and every row was dated by the first heading.
+
+**Fix:** until FRED carries a date of the new year for a release, the agency's own published schedule is used (BLS, BEA, Census); weekly Thursday releases are computed; each NAR row takes the year of the heading above it.
+
+**Rule:** (1) The sweep reads `problems` in `econ_calendar.json` every run and fixes what it can. (2) Each December the following year's agency rows are added (`AGENCY_DATES`). The 2027 sovereign review table is still to add once S&P, Moody's and Fitch publish it. (3) A page with two years on it is parsed heading by heading.
+
+**Also fixed the same run:** class shares (BRK.B, GEF.B) showed no short interest because FINRA spells them another way (4.72 again; every new vendor file is matched against BRK.B first). The stock page's +/− column is taken from the two figures as printed (9.12). Foreign companies lose "American Depositary Shares" from the name. Nikkei and DAX pop-ups show the day's move. On a phone every pop-up chart was drawn 24px wider than its box, so the newest weeks were cut off; the 320px floor is gone. On the Paper page, sector weights and risk sources are printed so that they add to the total beside them (9.12). The sweep also compares SVG text with the right edge of its box, because the DOM scan does not look inside a chart.
+
+**Applies to:** Lead Developer.
+
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 
 **What happened:** Joe received 7–8 paper-trading emails in one day instead of 2: the morning workflow deliberately fires every 30 minutes as insurance against late scheduling, and order submission was rerun-safe — but every fire re-sent its email.

@@ -685,7 +685,7 @@ html[data-skin='terminal'], html[data-skin='terminal'] body, html[data-skin='ter
   .mt-overhaul .tm-titlebar { gap: var(--sp-4); padding: var(--sp-10) var(--sp-12); }
   .mt-overhaul .tm-titledesc { flex-basis: 100%; }
   .mt-overhaul .tm-titledesc .tm-plink { display: inline-flex; align-items: center; min-height: var(--ed-tap); }
-  .mt-overhaul .tm-marks { white-space: normal; }
+  .mt-overhaul .tm-marks { white-space: normal; flex-basis: 100%; }
   .mt-overhaul .tm-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mt-overhaul .tm-kpi-v { font-size: var(--v13-t5); }
   .mt-overhaul .tm-k { white-space: normal; }

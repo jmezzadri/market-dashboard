@@ -368,6 +368,23 @@ def _contract_bars(sym):
 SPLICE_REBASE_DAYS = 10  # one contract across every one-day and one-week change
 
 
+def hold_recent_window(pts, stored):
+    """2026-12-16 (health sweep, LESSONS 4.74). After the 18:00 ET reopen the
+    vendor's list ends one session early (the settled session is folded into the
+    live bar), so the stored newest point is kept. The contract choice for the
+    recent window was made WITH that session; re-making it without it put Dec 14
+    back on the expiring December contract under a March Dec 15, and from 21:40
+    to 23:30 ET the tape read corn +4.5% and wheat +6.4% on a flat day. While
+    the newest session is missing from the vendor's list, the dates already on
+    file inside the window stay as they were stored."""
+    import datetime as _dtm
+    if not pts or not stored or str(stored[-1][0]) <= str(pts[-1][0]):
+        return pts
+    since = (_dtm.date.fromisoformat(str(pts[-1][0])) - _dtm.timedelta(days=SPLICE_REBASE_DAYS)).isoformat()
+    on_file = {str(d): v for d, v in stored}
+    return [[d, on_file.get(str(d), v) if str(d) >= since else v] for d, v in pts]
+
+
 def _in_delivery(sym, d):
     """True when the contract's own month is date d's month: from then its
     daily "close" on Yahoo is a last thin trade, not the settlement."""
@@ -842,6 +859,8 @@ def run():
                 if len(kept) + len(have - {str(p[0]) for p in kept}) < 0.97 * len(stored):
                     raise RuntimeError(f"purge would shrink {key} by more than 3% — refusing")
                 stored = kept
+                if ticker.endswith("=F"):
+                    pts = hold_recent_window(pts, stored)
             # MKT_RESEED replaces with the clean daily pull (one-time, wipes any prior
             # coarse/monthly data); normal runs merge-preserve so depth never regresses.
             allpts = pts if os.environ.get("MKT_RESEED") else _merge_points(stored, pts)
@@ -1217,6 +1236,12 @@ def selftest():
     good &= cme_candidate_symbols("ZC", "2026-12-03")[:2] == ["ZCZ26.CBT", "ZCH27.CBT"]
     good &= cme_candidate_symbols("NG", "2026-11-25")[:2] == ["NGZ26.NYM", "NGF27.NYM"] and cme_candidate_symbols("CL", "2026-12-31")[0] == "CLF27.NYM"
     good &= cme_candidate_symbols("GC", "2026-12-03")[:2] == ["GCZ26.CMX", "GCG27.CMX"]
+    # Dec 15, 21:40 ET: the vendor's list stops at Dec 14 (December contract)
+    # while the stored window is March's; once Dec 15 is listed, fresh wins.
+    _st = [["2026-12-04", 440.0], ["2026-12-14", 445.0], ["2026-12-15", 444.25]]
+    good &= hold_recent_window([["2026-11-20", 430.0], ["2026-12-14", 425.25]], _st) == [["2026-11-20", 430.0], ["2026-12-14", 445.0]]
+    _fr = [["2026-12-14", 445.0], ["2026-12-15", 443.75]]
+    good &= hold_recent_window(_fr, _st) == _fr and hold_recent_window(_fr, []) == _fr
     ok &= good
     print(f"  {'OK' if good else 'FAIL'} CME splice: Dec 3 corn over a December history -> March window; same contract / no contract unchanged")
     # merge guard
