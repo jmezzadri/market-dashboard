@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T11:31:26Z",
+  "generated_at": "2026-12-16T19:32:58Z",
   "window": {
     "from": "2026-12-09",
     "to": "2027-02-24"
@@ -364,17 +364,6 @@
       "time_source": "published release policy"
     },
     {
-      "date": "2026-12-24",
-      "time_et": "4:30 PM",
-      "name": "Fed balance sheet (H.4.1)",
-      "short": "H.4.1",
-      "tier": 3,
-      "category": "Liquidity",
-      "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
       "date": "2026-12-28",
       "time_et": "8:30 AM",
       "name": "Advance goods trade & inventories",
@@ -382,6 +371,17 @@
       "tier": 3,
       "category": "Trade",
       "blurb": "Early estimate of the goods trade gap and retail/wholesale inventories.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2026-12-28",
+      "time_et": "4:30 PM",
+      "name": "Fed balance sheet (H.4.1)",
+      "short": "H.4.1",
+      "tier": 3,
+      "category": "Liquidity",
+      "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
       "source": "FRED release calendar",
       "time_source": "published release policy"
     },
