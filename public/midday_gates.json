@@ -1,79 +1,9 @@
-{
-  "date": "2026-12-15",
-  "checked_at": "2026-12-15T11:33:52-05:00",
-  "fired": false,
-  "fired_gates": [],
-  "gates": [
-    {
-      "name": "Scheduled day",
-      "measure": "CPI, jobs report, FOMC, or the day after a US election",
-      "value": "none",
-      "threshold": "any",
-      "fired": false,
-      "source": "macrotilt.com/econ_calendar.json"
-    },
-    {
-      "name": "Data surprise",
-      "measure": "Producer prices (PPI)",
-      "value": "-0.1 vs -0.2 consensus = +0.21 sigma",
-      "threshold": "±1.0 sigma",
-      "fired": false,
-      "source": "November producer prices -0.1% on the month vs -0.2% expected, published 8:30 AM ET Dec 15 (investingLive); confirmed by CNBC, 10:45 AM ET"
-    },
-    {
-      "name": "Equities",
-      "measure": "S&P 500 vs prior close; VIX",
-      "value": "S&P 6,967, -0.25% vs 2026-12-14 close; VIX 24.8, +0.6%",
-      "threshold": "S&P ±1.0% or VIX +15% or VIX ≥30",
-      "fired": false,
-      "as_of": "11:33 AM ET",
-      "source": "Yahoo chart endpoint vs brief-latest prior close"
-    },
-    {
-      "name": "Rates",
-      "measure": "10y yield; MOVE",
-      "value": "10y 4.85%, -0.9bp vs 2026-12-14 close; MOVE 92.1, -0.28",
-      "threshold": "10y ±10bp or MOVE +8pts",
-      "fired": false,
-      "as_of": "11:18 AM ET",
-      "source": "Yahoo chart endpoint vs brief-latest prior close"
-    },
-    {
-      "name": "Oil and dollar",
-      "measure": "Brent; DXY",
-      "value": "Brent $82.82, -2.31% vs 2026-12-14 close; DXY 105.88, -0.04%",
-      "threshold": "Brent ±4% or DXY ±0.75%",
-      "fired": false,
-      "as_of": "11:23 AM ET",
-      "source": "Yahoo chart endpoint vs brief-latest prior close"
-    },
-    {
-      "name": "Earnings",
-      "measure": "top-50 market-cap pre-market report",
-      "value": "none asserted",
-      "threshold": "±5%",
-      "fired": false,
-      "source": ""
-    },
-    {
-      "name": "Central bank",
-      "measure": "ECB / BoE / BoJ decision vs consensus",
-      "value": "no off-consensus decision",
-      "threshold": "differs from consensus",
-      "fired": false,
-      "source": ""
-    }
-  ],
-  "problems": [],
-  "thresholds": {
-    "spx_pct": 1.0,
-    "vix_pct": 15.0,
-    "vix_abs": 30.0,
-    "ust10_bp": 10.0,
-    "move_pts": 8.0,
-    "brent_pct": 4.0,
-    "dxy_pct": 0.75,
-    "release_sigma": 1.0,
-    "earnings_pct": 5.0
-  }
-}
+{"date":"2026-12-16","checked_at":"2026-12-16T11:33:58-05:00","fired":true,"fired_gates":["Oil and dollar"],"gates":[
+{"name":"Scheduled day","measure":"CPI, jobs report, FOMC, or the day after a US election","value":"none","threshold":"any","fired":false,"source":"macrotilt.com/econ_calendar.json"},
+{"name":"Data surprise","measure":"tier-1 release vs consensus","value":"no tier-1 release asserted","threshold":"±1.0 sigma","fired":false,"source":""},
+{"name":"Equities","measure":"S&P 500 vs prior close; VIX","value":"S&P 6,904, +0.15% vs 2026-12-15 close; VIX 25.1, -1.1%","threshold":"S&P ±1.0% or VIX +15% or VIX ≥30","fired":false,"as_of":"11:33 AM ET","source":"Yahoo chart endpoint vs brief-latest prior close"},
+{"name":"Rates","measure":"10y yield; MOVE","value":"10y 4.86%, +2.3bp vs 2026-12-15 close; MOVE 88.0, -4.65","threshold":"10y ±10bp or MOVE +8pts","fired":false,"as_of":"11:18 AM ET","source":"Yahoo chart endpoint vs brief-latest prior close"},
+{"name":"Oil and dollar","measure":"Brent; DXY","value":"Brent $85.42, +2.71% vs 2026-12-15 close; DXY 106.56, +0.79%","threshold":"Brent ±4% or DXY ±0.75%","fired":true,"as_of":"11:23 AM ET","source":"Yahoo chart endpoint vs brief-latest prior close"},
+{"name":"Earnings","measure":"top-50 market-cap pre-market report","value":"none asserted","threshold":"±5%","fired":false,"source":""},
+{"name":"Central bank","measure":"ECB / BoE / BoJ decision vs consensus","value":"no off-consensus decision","threshold":"differs from consensus","fired":false,"source":""}],
+"problems":[],"thresholds":{"spx_pct":1.0,"vix_pct":15.0,"vix_abs":30.0,"ust10_bp":10.0,"move_pts":8.0,"brent_pct":4.0,"dxy_pct":0.75,"release_sigma":1.0,"earnings_pct":5.0}}

@@ -1,53 +1,21 @@
-{
-  "date": "2026-12-11",
-  "edition": "midday",
-  "label": "Midday Update",
-  "written_at": "2026-12-11T11:34:19-05:00",
-  "headline": "Brent -6.2% to $84.62 at 11:23, S&P +1.1% at 11:33 as Israel's new PM lifts Iran peace hopes",
-  "stance": "The oil drop the morning flagged has deepened, and stocks are recovering part of Thursday's loss. Lower yields help, but a Fed official warned inflation is getting worse.",
-  "trigger": {
-    "gate": "Oil and dollar",
-    "detail": "Brent $84.62 at 11:23, -6.2% vs Thursday's close; S&P 7,124 at 11:33, +1.1%, also fired"
-  },
-  "scorecard": [
-    {
-      "call": "Stock futures little changed after Thursday's AI-led selloff",
-      "actual": "S&P 500 at 7,124 at 11:33, +1.1%; VIX 23.7, -9.8%"
-    },
-    {
-      "call": "Oil -4% overnight on Iran de-escalation hopes",
-      "actual": "The drop deepened: Brent $84.62 at 11:23, -6.2% vs Thursday's close"
-    },
-    {
-      "call": "Cheaper oil weakens the case for 2027 hikes",
-      "actual": "10y 4.87% at 11:18, -5.9bp. Goolsbee says inflation is getting worse (11:23)."
-    }
-  ],
-  "bullets": [
-    "Gadi Eisenkot replaced Netanyahu as Israel's prime minister (~9:28am ET). Traders are betting on an end to the Iran war (~9:11am ET).",
-    "The House advanced a resolution to halt the Iran war (~8:20am ET). The US tightened sanctions on Iranian crude exports (~11:00am ET).",
-    "Airline shares up 10% to 14%, energy producers down sharply (~11:28am ET). Oil is driving this afternoon's sector split.",
-    "Nasdaq +1% (~11:24am ET), but the S&P is still on course for a losing week after Thursday's -2.9%.",
-    "Markets price 53bp of Fed hikes by end-2027, 72% odds at the next meeting (~7:46am ET). Goolsbee's warning (11:23) cuts against cheaper oil."
-  ],
-  "items": [
-    {
-      "head": "Planet Labs -13% pre-market",
-      "body": "Third-quarter results beat expectations, but the shares fell to a 52-week low (~7:19am ET)."
-    },
-    {
-      "head": "Johnson Outdoors at a 52-week low",
-      "body": "Fourth-quarter results were weaker than expected as costs rose and sales shrank (~10:03am ET)."
-    }
-  ],
-  "watch": [
-    {
-      "head": "Government funding deadline tonight",
-      "body": "The Senate takes up the funding bill hours before the deadline (~9:32am ET). Congress looks set to avert a shutdown (~10:47am ET)."
-    },
-    {
-      "head": "Brent below $85 into the weekend",
-      "body": "Any setback in Israeli or US moves toward ending the Iran war would test today's 6% drop."
-    }
-  ]
-}
+{"date":"2026-12-16","edition":"midday","label":"Midday Update","written_at":"2026-12-16T11:35:10-05:00",
+"headline":"Dollar index +0.8% at 11:23, retail control group +0.7%, US flash PMIs miss, S&P +0.2%",
+"stance":"The dollar is up against the euro, sterling and the yen. Core retail sales beat forecasts at 8:30, then business surveys came in well below forecast at 9:45.",
+"trigger":{"gate":"Oil and dollar","detail":"DXY 106.56, +0.79% vs Tuesday's close (11:23am ET). The trigger level is 0.75%."},
+"scorecard":[
+{"call":"S&P 500 futures +0.8%, Nasdaq 100 futures +1.2% (~5:00am ET).","actual":"S&P 500 +0.2%, Nasdaq Composite flat (11:34). Russell 2000 -1.6% (11:19)."},
+{"call":"Retail sales forecast 0.0%, control group forecast +0.4%.","actual":"Retail sales 0.0%, control group +0.7% (8:30). October control revised to +0.4% from +0.6%."},
+{"call":"Flash PMI forecasts: manufacturing 54.0, services 54.4.","actual":"Manufacturing 52.2, services 51.7 (9:45). Both were 53.8 in November."}],
+"bullets":[
+"Euro -0.8% to $1.068 and sterling -0.9% to $1.273 (11:33). The dollar is up 0.3% against the yen, at 162.18.",
+"The dollar index was already up 0.5% at 8:00, before any US data. It rose further after the 9:45 surveys.",
+"The 10y yield is up 2bp and the 30y is up 4bp (11:19). Gold is down 2.7% (11:24).",
+"Brent +2.7% to $85.46 (11:24). US crude inventories fell 2.1 million barrels in the week to Dec 11.",
+"Chip stocks are up 2.8% (11:34), but the wider market is not following. The Nasdaq was up 1.2% around 10:24."],
+"items":[
+{"head":"Micron +4.7% on $8.5bn Apple memory deal","body":"Micron will make memory for Apple's modems in Virginia. Price as of 11:34. Micron reports Thursday after the close."},
+{"head":"Jabil +13% after raising its fiscal 2027 outlook","body":"Jabil now guides to revenue of $50.4bn and core EPS of $22.25. Price as of 11:34."}],
+"watch":[
+{"head":"Bank of England and ECB, Thursday","body":"Both are expected to raise rates, as is the Bank of Japan on Friday. A hold would be the surprise for the euro or sterling."},
+{"head":"Lennar, after today's close","body":"The stock is down 3.6% (11:34). The homebuilder sentiment index fell to 24 in December, forecast 25 (10:00)."},
+{"head":"No major US data this afternoon","body":"Next releases are jobless claims, housing starts and the Philadelphia Fed survey, Thursday at 8:30."}]}
