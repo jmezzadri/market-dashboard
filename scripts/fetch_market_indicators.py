@@ -447,6 +447,32 @@ def futures_splice_fix(ticker, pts, fetcher=None):
     return pts
 
 
+def _fill_prior_index_gap(q, by_date, tz):
+    """INDEX only: when the session just before the newest bar is listed with a
+    null close, recover it from the vendor's own one-day change
+    (regularMarketPrice - fulldayChange). Only when the newest bar IS
+    regularMarketPrice's session, and never when the result equals the bar
+    before it (a holiday row, not a missing close)."""
+    import datetime as _dtm
+    meta, closes = q["meta"], q["indicators"]["quote"][0]["close"]
+    rmp, chg, rmt = meta.get("regularMarketPrice"), meta.get("fulldayChange"), meta.get("regularMarketTime")
+    if rmp is None or chg is None or rmt is None or not by_date:
+        return
+    iso = lambda t: _dtm.datetime.fromtimestamp(t, tz).strftime("%Y-%m-%d")
+    newest = iso(rmt)
+    if max(by_date) != newest or abs(by_date[newest] - float(rmp)) > 0.02:
+        return
+    earlier = [(iso(t), c) for t, c in zip(q["timestamp"], closes) if iso(t) < newest]
+    if not earlier or earlier[-1][1] is not None or earlier[-1][0] in by_date:
+        return
+    gap, val = earlier[-1][0], round(float(rmp) - float(chg), 4)
+    before = [by_date[d] for d in sorted(by_date) if d < gap]
+    if before and abs(val - before[-1]) <= 0.02:
+        return
+    by_date[gap] = val
+    print(f"  index gap filled from the vendor's one-day change: {meta.get('symbol', '?')} {gap} = {val}")
+
+
 def daily_bars(q, now_ts=None):
     """Completed daily bars from one Yahoo chart result, dated the way the
     EXCHANGE dates them.
@@ -522,6 +548,11 @@ def daily_bars(q, now_ts=None):
         if closed_index and d not in by_date and rmp is not None:
             by_date[d] = round(float(rmp), 4)
             print(f"  closed-index session filled from regularMarketPrice: {sym} {d} = {by_date[d]}")
+        # 2026-12-16 (morning brief): the vendor served Tuesday Dec 15's Nikkei
+        # bar with a null close after Wednesday's session, so the purge in run()
+        # dropped the stored Tuesday close and the tile read -1.11% (two days)
+        # as "Wed close" against a true -0.28%. See _fill_prior_index_gap.
+        _fill_prior_index_gap(q, by_date, tz)
         # One diagnostic line per index per run, so the next reader of the log
         # sees the vendor's shape instead of guessing it (LESSONS: never
         # theorise before reading what failed).
@@ -953,6 +984,18 @@ def selftest():
     print(f"  {'OK' if len(w2) <= 40 and w2[-1] == 30.0 else 'FAIL'} sparse window month-end sampled, n={len(w2)}, last={w2[-1]}")
     ok &= all(v != 10.0 for v in w2)
     print(f"  {'OK' if all(v != 10.0 for v in w2) else 'FAIL'} 2015 points excluded by the 3y cut")
+    # null close on the session before the newest index bar (Nikkei, 2026-12-15)
+    from zoneinfo import ZoneInfo as _zg
+    _gq = {"meta": {"regularMarketPrice": 58033.11, "fulldayChange": -165.102, "regularMarketTime": 1797403503},
+           "timestamp": [1797206400, 1797292800, 1797379200],
+           "indicators": {"quote": [{"close": [58683.5586, None, 58033.1094]}]}}
+    _gd = {"2026-12-14": 58683.5586, "2026-12-16": 58033.1094}
+    _fill_prior_index_gap(_gq, _gd, _zg("Asia/Tokyo"))
+    _gh = {"2026-12-14": 58198.212, "2026-12-16": 58033.1094}
+    _fill_prior_index_gap(_gq, _gh, _zg("Asia/Tokyo"))
+    good = _gd.get("2026-12-15") == 58198.212 and "2026-12-15" not in _gh
+    ok &= good
+    print(f"  {'OK' if good else 'FAIL'} null prior index close recovered; holiday row left alone")
     ok &= state_for(95) == "extreme" and state_for(50) == "calm" and state_for(8) == "extreme"
     print(f"  states: 95->{state_for(95)} 50->{state_for(50)} 8->{state_for(8)}")
     # crack: product $/gal x 42 - Brent, only on dates both legs have
