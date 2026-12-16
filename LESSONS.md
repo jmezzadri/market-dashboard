@@ -1650,6 +1650,16 @@ They are not the same series and they are nowhere near each other:
 
 **Applies to:** Lead Developer — every call that puts a stock symbol in a vendor's URL.
 
+### 4.73 (2026-12-16, morning brief) — A bar the vendor lists with no close is a hole to fill, not a day to delete
+
+**What happened:** The Nikkei tile read -1.11% "Wed close" while the index had fallen 0.28%. Yahoo served Tuesday's bar with a null close after Wednesday's session, so the purge dropped the Tuesday close already on file and the tile compared Wednesday with Monday. DAX had the same hole the same morning.
+
+**Fix:** `_fill_prior_index_gap()` recovers the missing close from the vendor's own one-day change, only when the newest bar is that same session. The self-test covers it.
+
+**Rule:** A one-session change compares two consecutive sessions. A session listed without a close is recovered or the change is not shown.
+
+**Applies to:** Lead Developer — every daily price feed.
+
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 
 **What happened:** Joe received 7–8 paper-trading emails in one day instead of 2: the morning workflow deliberately fires every 30 minutes as insurance against late scheduling, and order submission was rerun-safe — but every fire re-sent its email.
