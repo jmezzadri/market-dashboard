@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-16T09:16:05Z",
+  "generated_at": "2026-12-16T11:31:26Z",
   "window": {
     "from": "2026-12-09",
     "to": "2027-02-24"
   },
   "counts": {
-    "total": 47,
-    "tier1": 20
+    "total": 94,
+    "tier1": 33
   },
   "sources": [
-    "FRED release calendar (api.stlouisfed.org) \u2014 BLS, BEA, Census and Federal Reserve releases",
+    "FRED release calendar (api.stlouisfed.org) \u2014 BLS, BEA, Census and Federal Reserve releases; the agencies' own published schedules for a new year FRED has not loaded yet",
     "Federal Reserve FOMC calendar (federalreserve.gov) \u2014 meeting dates",
     "ISM published schedule \u2014 1st and 3rd business day of the month, computed",
     "NAR statistical news release schedule (nar.realtor) \u2014 existing home sales dates",
@@ -30,28 +30,20 @@
     "Consensus expectations are not shown \u2014 there is no free source for them (June 2026 decision: no paid vendor)."
   ],
   "problems": [
-    "release 50 (Jobs report): FRED returned no dates in the window",
-    "release 192 (Job openings (JOLTS)): FRED returned no dates in the window",
-    "release 51 (Trade balance): FRED returned no dates in the window",
-    "release 229 (Construction spending): FRED returned no dates in the window",
+    "release 13 (Industrial production): no 2027 dates from FRED or the agency table",
+    "release 14 (Consumer credit): no 2027 dates from FRED or the agency table",
     "release 14 (Consumer credit): FRED returned no dates in the window",
-    "NAR existing home sales: schedule ends 2026-12-09, window runs to 2027-02-24",
+    "release 219 (Chicago Fed activity index): no 2027 dates from FRED or the agency table",
+    "release 321 (Empire State survey): no 2027 dates from FRED or the agency table",
+    "release 351 (Philadelphia Fed survey): no 2027 dates from FRED or the agency table",
+    "release 352 (Philadelphia Fed services survey): no 2027 dates from FRED or the agency table",
+    "release 91 (Consumer sentiment (Michigan, final)): no 2027 dates from FRED or the agency table",
+    "release 3 (Foreign Treasury flows (TIC)): no 2027 dates from FRED or the agency table",
     "UMich prelim derivation produced zero events in window",
     "NASS calendar parsed to zero rows across the window",
     "sovereign review calendar 2027 not on file \u2014 the agencies publish it in early December; add SOVEREIGN_REVIEWS[2027] from the S&P / Moody's / Fitch EU sovereign calendars"
   ],
   "events": [
-    {
-      "date": "2026-12-09",
-      "time_et": "10:00 AM",
-      "name": "Existing home sales",
-      "short": "Existing",
-      "tier": 2,
-      "category": "Housing",
-      "blurb": "Closed sales of previously owned homes \u2014 the bulk of the housing market.",
-      "source": "NAR statistical news release schedule",
-      "time_source": "published release policy"
-    },
     {
       "date": "2026-12-09",
       "time_et": "10:00 AM",
@@ -427,6 +419,28 @@
       "time_source": "published release policy"
     },
     {
+      "date": "2027-01-04",
+      "time_et": "10:00 AM",
+      "name": "Construction spending",
+      "short": "Constr",
+      "tier": 3,
+      "category": "Housing",
+      "blurb": "Value of construction put in place, residential and non-residential.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-05",
+      "time_et": "10:00 AM",
+      "name": "Job openings (JOLTS)",
+      "short": "JOLTS",
+      "tier": 1,
+      "category": "Labor",
+      "blurb": "Job openings, hires, quits and layoffs \u2014 labor demand rather than headcount.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
       "date": "2027-01-06",
       "time_et": "10:00 AM",
       "name": "ISM Services",
@@ -435,6 +449,72 @@
       "category": "Surveys",
       "blurb": "Services-sector survey \u2014 the larger share of the economy.",
       "source": "ISM published schedule (computed)",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-07",
+      "time_et": "8:30 AM",
+      "name": "Jobless claims",
+      "short": "Claims",
+      "tier": 2,
+      "category": "Labor",
+      "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-07",
+      "time_et": "8:30 AM",
+      "name": "Trade balance",
+      "short": "Trade",
+      "tier": 2,
+      "category": "Trade",
+      "blurb": "Goods and services imports versus exports.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-07",
+      "time_et": "10:00 AM",
+      "name": "Factory orders",
+      "short": "Factory",
+      "tier": 3,
+      "category": "Growth",
+      "blurb": "Full manufacturers' shipments, inventories and orders.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-07",
+      "time_et": "4:30 PM",
+      "name": "Fed balance sheet (H.4.1)",
+      "short": "H.4.1",
+      "tier": 3,
+      "category": "Liquidity",
+      "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-08",
+      "time_et": "8:30 AM",
+      "name": "Jobs report",
+      "short": "Jobs",
+      "tier": 1,
+      "category": "Labor",
+      "blurb": "Nonfarm payrolls, the unemployment rate and average hourly earnings.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-08",
+      "time_et": "10:00 AM",
+      "name": "Wholesale inventories",
+      "short": "Wholesale",
+      "tier": 3,
+      "category": "Growth",
+      "blurb": "Wholesale-level sales and inventories \u2014 an input to the GDP inventory line.",
+      "source": "FRED release calendar",
       "time_source": "published release policy"
     },
     {
@@ -450,6 +530,17 @@
     },
     {
       "date": "2027-01-12",
+      "time_et": "10:00 AM",
+      "name": "Existing home sales",
+      "short": "Existing",
+      "tier": 2,
+      "category": "Housing",
+      "blurb": "Closed sales of previously owned homes \u2014 the bulk of the housing market.",
+      "source": "NAR statistical news release schedule",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-12",
       "time_et": "12:00 PM",
       "name": "WASDE (USDA)",
       "short": "WASDE",
@@ -457,6 +548,116 @@
       "category": "Agriculture",
       "blurb": "USDA's World Agricultural Supply and Demand Estimates \u2014 the monthly balance-sheet update for the grain and oilseed markets, released at noon ET.",
       "source": "USDA OCE WASDE schedule (usda.gov)",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-13",
+      "time_et": "8:30 AM",
+      "name": "Consumer prices (CPI)",
+      "short": "CPI",
+      "tier": 1,
+      "category": "Inflation",
+      "blurb": "Headline and core consumer inflation.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-14",
+      "time_et": "8:30 AM",
+      "name": "Producer prices (PPI)",
+      "short": "PPI",
+      "tier": 1,
+      "category": "Inflation",
+      "blurb": "Prices received by producers \u2014 the pipeline into consumer inflation.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-14",
+      "time_et": "8:30 AM",
+      "name": "Jobless claims",
+      "short": "Claims",
+      "tier": 2,
+      "category": "Labor",
+      "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-14",
+      "time_et": "4:30 PM",
+      "name": "Fed balance sheet (H.4.1)",
+      "short": "H.4.1",
+      "tier": 3,
+      "category": "Liquidity",
+      "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-15",
+      "time_et": "8:30 AM",
+      "name": "Retail sales",
+      "short": "Retail",
+      "tier": 1,
+      "category": "Consumer",
+      "blurb": "Advance monthly retail and food-service sales \u2014 the timeliest read on the consumer.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-15",
+      "time_et": "8:30 AM",
+      "name": "Import & export prices",
+      "short": "Imp/Exp",
+      "tier": 2,
+      "category": "Inflation",
+      "blurb": "Traded-goods prices \u2014 where a weaker dollar or a tariff shows up first.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-15",
+      "time_et": "10:00 AM",
+      "name": "Business inventories",
+      "short": "Invent.",
+      "tier": 3,
+      "category": "Growth",
+      "blurb": "Manufacturing and trade inventories and sales.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-20",
+      "time_et": "8:30 AM",
+      "name": "Housing starts & permits",
+      "short": "Starts",
+      "tier": 2,
+      "category": "Housing",
+      "blurb": "New residential construction \u2014 starts, permits and completions.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-21",
+      "time_et": "8:30 AM",
+      "name": "Jobless claims",
+      "short": "Claims",
+      "tier": 2,
+      "category": "Labor",
+      "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-21",
+      "time_et": "4:30 PM",
+      "name": "Fed balance sheet (H.4.1)",
+      "short": "H.4.1",
+      "tier": 3,
+      "category": "Liquidity",
+      "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
+      "source": "FRED release calendar",
       "time_source": "published release policy"
     },
     {
@@ -472,6 +673,39 @@
     },
     {
       "date": "2027-01-27",
+      "time_et": "8:30 AM",
+      "name": "Durable goods orders",
+      "short": "Durables",
+      "tier": 2,
+      "category": "Growth",
+      "blurb": "Advance report on orders for long-lived manufactured goods \u2014 a proxy for capex intent.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-27",
+      "time_et": "8:30 AM",
+      "name": "Advance goods trade & inventories",
+      "short": "Adv Econ",
+      "tier": 3,
+      "category": "Trade",
+      "blurb": "Early estimate of the goods trade gap and retail/wholesale inventories.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-27",
+      "time_et": "10:00 AM",
+      "name": "New home sales",
+      "short": "New homes",
+      "tier": 2,
+      "category": "Housing",
+      "blurb": "Contracts signed on newly built homes \u2014 the rate-sensitive edge of housing.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-27",
       "time_et": "2:00 PM",
       "name": "Fed decision (FOMC)",
       "short": "FOMC",
@@ -479,6 +713,61 @@
       "category": "Policy",
       "blurb": "Federal Reserve rate decision and statement, followed by a 2:30 PM press conference.",
       "source": "Federal Reserve FOMC calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-28",
+      "time_et": "8:30 AM",
+      "name": "Personal income & PCE prices",
+      "short": "PCE",
+      "tier": 1,
+      "category": "Inflation",
+      "blurb": "Household income and spending with the PCE price index, the Fed's preferred inflation gauge.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-28",
+      "time_et": "8:30 AM",
+      "name": "GDP",
+      "short": "GDP",
+      "tier": 1,
+      "category": "Growth",
+      "blurb": "Quarterly economic growth, in three successive estimates.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-28",
+      "time_et": "8:30 AM",
+      "name": "Jobless claims",
+      "short": "Claims",
+      "tier": 2,
+      "category": "Labor",
+      "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-28",
+      "time_et": "4:30 PM",
+      "name": "Fed balance sheet (H.4.1)",
+      "short": "H.4.1",
+      "tier": 3,
+      "category": "Liquidity",
+      "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-29",
+      "time_et": "8:30 AM",
+      "name": "Employment cost index",
+      "short": "ECI",
+      "tier": 1,
+      "category": "Labor",
+      "blurb": "Wages and benefits per hour worked \u2014 the cleanest read on labor-cost inflation.",
+      "source": "FRED release calendar",
       "time_source": "published release policy"
     },
     {
@@ -490,6 +779,28 @@
       "category": "Surveys",
       "blurb": "Factory-sector survey; above 50 means the sector is expanding.",
       "source": "ISM published schedule (computed)",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-01",
+      "time_et": "10:00 AM",
+      "name": "Construction spending",
+      "short": "Constr",
+      "tier": 3,
+      "category": "Housing",
+      "blurb": "Value of construction put in place, residential and non-residential.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-02",
+      "time_et": "10:00 AM",
+      "name": "Job openings (JOLTS)",
+      "short": "JOLTS",
+      "tier": 1,
+      "category": "Labor",
+      "blurb": "Job openings, hires, quits and layoffs \u2014 labor demand rather than headcount.",
+      "source": "FRED release calendar",
       "time_source": "published release policy"
     },
     {
@@ -515,6 +826,17 @@
       "time_source": "published release policy"
     },
     {
+      "date": "2027-02-03",
+      "time_et": "10:00 AM",
+      "name": "Factory orders",
+      "short": "Factory",
+      "tier": 3,
+      "category": "Growth",
+      "blurb": "Full manufacturers' shipments, inventories and orders.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
       "date": "2027-02-04",
       "time_et": "7:00 AM",
       "name": "Bank of England decision (MPC)",
@@ -537,6 +859,61 @@
       "time_source": "published release policy"
     },
     {
+      "date": "2027-02-04",
+      "time_et": "8:30 AM",
+      "name": "Jobless claims",
+      "short": "Claims",
+      "tier": 2,
+      "category": "Labor",
+      "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-04",
+      "time_et": "8:30 AM",
+      "name": "Trade balance",
+      "short": "Trade",
+      "tier": 2,
+      "category": "Trade",
+      "blurb": "Goods and services imports versus exports.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-04",
+      "time_et": "8:30 AM",
+      "name": "Productivity & unit labor costs",
+      "short": "Prod",
+      "tier": 2,
+      "category": "Labor",
+      "blurb": "Output per hour and what each unit of output costs in labor.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-04",
+      "time_et": "4:30 PM",
+      "name": "Fed balance sheet (H.4.1)",
+      "short": "H.4.1",
+      "tier": 3,
+      "category": "Liquidity",
+      "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-05",
+      "time_et": "8:30 AM",
+      "name": "Jobs report",
+      "short": "Jobs",
+      "tier": 1,
+      "category": "Labor",
+      "blurb": "Nonfarm payrolls, the unemployment rate and average hourly earnings.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
       "date": "2027-02-09",
       "time_et": "6:00 AM",
       "name": "Small business optimism (NFIB)",
@@ -548,6 +925,28 @@
       "time_source": "published release policy"
     },
     {
+      "date": "2027-02-09",
+      "time_et": "10:00 AM",
+      "name": "Wholesale inventories",
+      "short": "Wholesale",
+      "tier": 3,
+      "category": "Growth",
+      "blurb": "Wholesale-level sales and inventories \u2014 an input to the GDP inventory line.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-10",
+      "time_et": "10:00 AM",
+      "name": "Existing home sales",
+      "short": "Existing",
+      "tier": 2,
+      "category": "Housing",
+      "blurb": "Closed sales of previously owned homes \u2014 the bulk of the housing market.",
+      "source": "NAR statistical news release schedule",
+      "time_source": "published release policy"
+    },
+    {
       "date": "2027-02-10",
       "time_et": "12:00 PM",
       "name": "WASDE (USDA)",
@@ -556,6 +955,127 @@
       "category": "Agriculture",
       "blurb": "USDA's World Agricultural Supply and Demand Estimates \u2014 the monthly balance-sheet update for the grain and oilseed markets, released at noon ET.",
       "source": "USDA OCE WASDE schedule (usda.gov)",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-11",
+      "time_et": "8:30 AM",
+      "name": "Consumer prices (CPI)",
+      "short": "CPI",
+      "tier": 1,
+      "category": "Inflation",
+      "blurb": "Headline and core consumer inflation.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-11",
+      "time_et": "8:30 AM",
+      "name": "Jobless claims",
+      "short": "Claims",
+      "tier": 2,
+      "category": "Labor",
+      "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-11",
+      "time_et": "4:30 PM",
+      "name": "Fed balance sheet (H.4.1)",
+      "short": "H.4.1",
+      "tier": 3,
+      "category": "Liquidity",
+      "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-12",
+      "time_et": "8:30 AM",
+      "name": "Producer prices (PPI)",
+      "short": "PPI",
+      "tier": 1,
+      "category": "Inflation",
+      "blurb": "Prices received by producers \u2014 the pipeline into consumer inflation.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-17",
+      "time_et": "8:30 AM",
+      "name": "Retail sales",
+      "short": "Retail",
+      "tier": 1,
+      "category": "Consumer",
+      "blurb": "Advance monthly retail and food-service sales \u2014 the timeliest read on the consumer.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-17",
+      "time_et": "8:30 AM",
+      "name": "Import & export prices",
+      "short": "Imp/Exp",
+      "tier": 2,
+      "category": "Inflation",
+      "blurb": "Traded-goods prices \u2014 where a weaker dollar or a tariff shows up first.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-17",
+      "time_et": "10:00 AM",
+      "name": "Business inventories",
+      "short": "Invent.",
+      "tier": 3,
+      "category": "Growth",
+      "blurb": "Manufacturing and trade inventories and sales.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-18",
+      "time_et": "8:30 AM",
+      "name": "Jobless claims",
+      "short": "Claims",
+      "tier": 2,
+      "category": "Labor",
+      "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-18",
+      "time_et": "8:30 AM",
+      "name": "Housing starts & permits",
+      "short": "Starts",
+      "tier": 2,
+      "category": "Housing",
+      "blurb": "New residential construction \u2014 starts, permits and completions.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-18",
+      "time_et": "4:30 PM",
+      "name": "Fed balance sheet (H.4.1)",
+      "short": "H.4.1",
+      "tier": 3,
+      "category": "Liquidity",
+      "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-24",
+      "time_et": "10:00 AM",
+      "name": "New home sales",
+      "short": "New homes",
+      "tier": 2,
+      "category": "Housing",
+      "blurb": "Contracts signed on newly built homes \u2014 the rate-sensitive edge of housing.",
+      "source": "FRED release calendar",
       "time_source": "published release policy"
     }
   ]
