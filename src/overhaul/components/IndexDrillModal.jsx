@@ -156,7 +156,14 @@ export default function IndexDrillModal({ indexKey, hist, onClose }) {
   const prevClose = q?.prevClose != null && q.prevClose > 0
     ? q.prevClose
     : (points.length ? Number(points[points.length - 1][1]) : null);
-  const dayPct = livePrice != null && prevClose > 0 ? ((livePrice / prevClose) - 1) * 100 : null;
+  // With no live quote (Nikkei, DAX) the header is the last stored close, and
+  // its move is that close over the one before it: the figure on the tile
+  // (2026-12-16: the pop-up showed the level and a bare "close 2026-12-16").
+  const lastClose = points.length ? Number(points[points.length - 1][1]) : null;
+  const closeBefore = points.length > 1 ? Number(points[points.length - 2][1]) : null;
+  const dayPct = livePrice != null
+    ? (prevClose > 0 ? ((livePrice / prevClose) - 1) * 100 : null)
+    : (closeBefore > 0 ? ((lastClose / closeBefore) - 1) * 100 : null);
 
   const rets = useMemo(() => ([
     { label: '1 week', v: trailingReturn(points, 7) },
@@ -191,7 +198,9 @@ export default function IndexDrillModal({ indexKey, hist, onClose }) {
   const sess = q ? quoteSession(q.barTs) : null;
   const quoteIsOld = !!sess && !sess.today;
   const showLive = !quoteIsOld && (live.marketOpen === true || !!def.allHours);
-  const moveWords = def.allHours
+  const asOfDay = asOf ? new Date(`${asOf}T12:00:00Z`) : null;
+  const dayWord = (opts) => asOfDay.toLocaleDateString('en-US', { ...opts, timeZone: 'UTC' });
+  const moveWords = livePrice == null ? (asOfDay ? `on ${dayWord({ weekday: 'long' })}` : '') : def.allHours
     ? 'since the last daily close'
     : quoteIsOld ? `on ${sess.weekdayLong}`
       : live.marketOpen === true ? 'today' : 'on the day';
@@ -218,7 +227,7 @@ export default function IndexDrillModal({ indexKey, hist, onClose }) {
                   read "live" at 10 PM). After the bell the same quote is the close. */}
               {livePrice != null
                 ? (showLive || quoteIsOld ? <>{stampLive(q.barTs, q.fetchedAt)} · vs prev close {fmtLevel(prevClose)}</> : <>close · vs prev close {fmtLevel(prevClose)}</>)
-                : (asOf ? <>close {asOf}</> : null)}
+                : (asOfDay ? <>{dayWord({ weekday: 'short' })} close, {dayWord({ month: 'short', day: 'numeric' })}{closeBefore > 0 ? ` · vs prev close ${fmtLevel(closeBefore)}` : ''}</> : null)}
             </div>
           </div>
         </div>

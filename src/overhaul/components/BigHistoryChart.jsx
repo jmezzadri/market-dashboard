@@ -46,7 +46,9 @@ export default function BigHistoryChart({
     if (!wrapRef.current) return;
     const ro = new ResizeObserver((entries) => {
       for (const e of entries) {
-        setW(Math.max(320, Math.round(e.contentRect.width)));
+        // Never wider than its box: a 320px floor cut the newest three weeks of
+        // every pop-up chart off the right edge on a phone (296px; 2026-12-16).
+        setW(Math.max(200, Math.round(e.contentRect.width)));
       }
     });
     ro.observe(wrapRef.current);

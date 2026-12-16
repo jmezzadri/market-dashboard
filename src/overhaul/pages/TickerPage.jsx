@@ -553,10 +553,18 @@ export default function TickerPage() {
   // came back with one IPO-calendar page and replaced the ticker-only request,
   // which had real coverage. Search by ticker alone.
   const liveNews = useLiveTickerNews(sym, '', true);
-  const mergedNews = useMemo(
+  const symbolNews = useMemo(
     () => mergeTickerNews(newsEvents, liveNews.items, sym, companyKeys(companyName)),
     [newsEvents, liveNews.items, sym, companyName],
   );
+  // 2026-12-16: headlines about some companies never print the symbol (Infosys,
+  // Greif's class B), so a symbol search alone said "No recent headlines". Only
+  // when it leaves nothing is the plain company name searched as well.
+  const symbolNewsLoading = liveNews.loading || events.loading || info.loading;
+  const nameNews = useLiveTickerNews(sym, shortName(companyName),
+    !symbolNewsLoading && !!companyName && symbolNews.length === 0);
+  const mergedNews = symbolNews.length ? symbolNews
+    : mergeTickerNews([], nameNews.items, sym, companyKeys(companyName));
 
   /* ---- Does this symbol exist at all? (Joe 2026-07-30) ----------------
      /ticker/APPL (a typo for AAPL) used to render the entire page shell —
@@ -661,7 +669,7 @@ export default function TickerPage() {
                             at 9:40 PM). */}
                         <span className="tk-livelabel">{closedQuoteLabel(liveQ?.barTs, lseLive.marketOpen, (spyHist.rows || []).length ? spyHist.rows[spyHist.rows.length - 1].date : null)}</span> ${fmt(livePrice, 2)}
                         {livePct != null && (
-                          <span className={moveDir(livePct, livePrice - liveBase)}>{' '}{moveSign(livePct, livePrice - liveBase)}{Math.abs(livePct).toFixed(2)}%</span>
+                          <span className={moveDir(livePct, 0)}>{' '}{moveSign(livePct, 0)}{Math.abs(livePct).toFixed(2)}%</span>
                         )}
                       </>
                     ) : (
@@ -915,7 +923,7 @@ export default function TickerPage() {
       <div className="tk-secondrow">
         {/* "No headlines" only once every news source has answered — while any
             is still loading the panel says it is loading (2026-10-29). */}
-        <NewsPanel items={mergedNews} loading={liveNews.loading || events.loading || info.loading} />
+        <NewsPanel items={mergedNews} loading={symbolNewsLoading || nameNews.loading} />
         <CompanyPanel deep={deep} sector={sector} exchange={exchange} sharesOut={sharesOut} />
       </div>
       </div>
@@ -971,7 +979,7 @@ function useLiveTickerNews(sym, company, enabled) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(false);
   useEffect(() => {
-    if (!enabled || !sym) return undefined;
+    if (!enabled || !sym) { setItems([]); setLoading(false); return undefined; }
     let cancelled = false;
     setItems([]);
     setLoading(true);
@@ -1036,7 +1044,9 @@ function perfTable(rows, benchRows) {
       const b1 = closeAt(benchRows, last.date);
       if (b0 && b1) bench = (b1 / b0) - 1;
     }
-    out.push({ label: rowLabel || label, ret, bench, rel: ret != null && bench != null ? ret - bench : null });
+    out.push({ label: rowLabel || label, ret, bench, rel: ret != null && bench != null
+      // Taken from the two figures as printed, so the row adds up (LESSONS 9.12).
+      ? (Math.round(ret * 1000) - Math.round(bench * 1000)) / 1000 : null });
   }
   return out;
 }
@@ -1155,6 +1165,9 @@ function CompanyPanel({ deep, sector, exchange, sharesOut }) {
   const site = ref?.homepage_url || null;
   const dividends = (deep?.dividends || []).slice(0, 4);
   const splits = (deep?.splits || []).slice(0, 3);
+  // The reference feed carries no industry or address for most foreign filers
+  // (INFY, ECO). Once it has answered, the row says that, not a bare dash.
+  const none = deep?.loading ? '—' : 'not on file';
   return (
     <article className="mt-card tk-panel tk-company">
       <div className="tk-panelhead">
@@ -1182,11 +1195,11 @@ function CompanyPanel({ deep, sector, exchange, sharesOut }) {
         <div className="tk-empty">No company description on file for this ticker.</div>
       )}
       <dl className="tk-kv tk-kv--2col">
-        <KvRow label="Industry"  value={sector || '—'} />
+        <KvRow label="Industry"  value={sector || none} />
         {exchange && <KvRow label="Exchange" value={exchange} />}
-        <KvRow label="HQ"        value={hq || '—'} />
-        <KvRow label="Employees" value={employees != null ? Number(employees).toLocaleString() : '—'} />
-        <KvRow label="Listed"    value={listed ? `${fmtDateShort(listed)}, ${String(listed).slice(0, 4)}` : '—'} />
+        <KvRow label="HQ"        value={hq || none} />
+        <KvRow label="Employees" value={employees != null ? Number(employees).toLocaleString() : none} />
+        <KvRow label="Listed"    value={listed ? `${fmtDateShort(listed)}, ${String(listed).slice(0, 4)}` : none} />
         <KvRow label="Shares out" value={fmtVol(sharesOut)} />
         <KvRow label="Website"   value={site ? <a className="tk-newslink" href={site} target="_blank" rel="noopener noreferrer">{site.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a> : '—'} />
       </dl>

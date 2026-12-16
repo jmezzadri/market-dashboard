@@ -167,6 +167,59 @@ PAIRED_RELEASES = {
 }
 
 
+# 2026-12-16 (health sweep, LESSONS 4.75). FRED loads a new year's release dates
+# late: on Dec 16 its calendar ended on Dec 31, so "Release calendar through
+# February 10" had no January jobs report, CPI, retail sales, GDP or jobless
+# claims. The agencies had already published their 2027 schedules. Until FRED
+# carries any date of that year for a release, the agency's own dates are used;
+# after that FRED is the source again, so a rescheduled release is never held
+# on an old date. Read 2026-12-16 from bls.gov/schedule/2027/home.htm,
+# bea.gov/news/schedule/next-year and the Census economic-indicator calendar
+# (January to March). Next December add the following year's rows.
+AGENCY_DATES = {
+    2027: {
+        # BLS
+        50:  "01-08 02-05 03-05 04-02 05-07 06-04 07-02 08-06 09-03 10-08 11-05 12-03",
+        10:  "01-13 02-11 03-10 04-13 05-12 06-10 07-14 08-11 09-14 10-14 11-10 12-10",
+        46:  "01-14 02-12 03-12 04-14 05-13 06-11 07-15 08-10 09-10 10-15 11-12 12-15",
+        192: "01-05 02-02 03-09 03-30 05-04 06-02 06-29 08-03 08-31 10-05 11-02 12-01",
+        188: "01-15 02-17 03-17 04-16 05-14 06-16 07-16 08-13 09-17 10-19 11-16 12-16",
+        11:  "01-29 04-30 07-30 10-29",
+        47:  "02-04 03-04 05-06 06-03 08-05 09-02 11-04 12-07",
+        # BEA
+        53:  "01-28 02-25 03-31 04-29 05-27 06-25 07-29 08-25 09-30 10-28 11-24 12-22",
+        54:  "01-28 02-25 03-31 04-29 05-27 06-25 07-29 08-25 09-30 10-28 11-24 12-22",
+        51:  "01-07 02-04 03-09 04-06 05-05 06-09 07-07 08-05 09-08 10-06 11-04 12-07",
+        # Census
+        9:   "01-15 02-17 03-16",
+        97:  "01-27 02-24 03-23",
+        229: "01-04 02-01 03-01",
+        290: "01-08 02-09 03-10",
+        25:  "01-15 02-17 03-16",
+        435: "01-27 02-26 03-26",
+        (95, "first"):  "01-27 02-25 03-25",
+        (95, "second"): "01-07 02-03 03-04",
+        (27, "first"):  "01-20 02-18 03-17",
+    },
+}
+WEEKLY_THURSDAY = {180: -1, 20: 1}   # on a holiday: claims a day early, H.4.1 a day late
+
+
+def agency_dates(rid, year: int, start: dt.date, end: dt.date):
+    """Dates for one release in `year` from the agency's own schedule, inside
+    the window. Weekly Thursday releases are computed."""
+    if rid in WEEKLY_THURSDAY:
+        out, d = [], dt.date(year, 1, 1)
+        while d.year == year:
+            if d.weekday() == 3:
+                out.append(d if is_business_day(d) else d + dt.timedelta(days=WEEKLY_THURSDAY[rid]))
+            d += dt.timedelta(days=1)
+    else:
+        row = AGENCY_DATES.get(year, {}).get(rid, "")
+        out = [dt.date(year, int(x[:2]), int(x[3:])) for x in row.split()]
+    return [d for d in out if start <= d <= end]
+
+
 # ── helpers ────────────────────────────────────────────────────────────────
 def _get_json(url: str, timeout: int = 30, attempts: int = 3):
     """GET + parse JSON, retrying transient failures.
@@ -289,6 +342,10 @@ def build_fred_events(start: dt.date, end: dt.date, key: str, prior: dict | None
         # existing home sales vanished with no trace. Every release here is at
         # least monthly except the quarterly ECI (11) and productivity (47), so
         # an empty list across a ten-week window is a problem, not a quiet month.
+        if end.year > start.year and not any(d.year == end.year for d in dates):
+            dates = list(dates) + agency_dates(rid, end.year, start, end)
+            if (end.month, end.day) >= (1, 31) and rid not in (11, 47) and not any(d.year == end.year for d in dates):
+                problems.append(f"release {rid} ({meta['name']}): no {end.year} dates from FRED or the agency table")
         if not dates and rid not in (11, 47):
             problems.append(f"release {rid} ({meta['name']}): FRED returned no dates in the window")
         for d in dates:
@@ -329,6 +386,9 @@ def build_fred_events(start: dt.date, end: dt.date, key: str, prior: dict | None
             else:
                 labelled.append((dates[i], spec["fallback"]))
                 i += 1
+        if end.year > start.year and not any(d.year == end.year for d in dates):
+            for sub in ("first", "second"):
+                labelled += [(d, spec[sub]) for d in agency_dates((rid, sub), end.year, start, end)]
         for d, meta in labelled:
             if not (start <= d <= end):
                 continue
@@ -442,15 +502,17 @@ def build_ism_events(start: dt.date, end: dt.date):
 # the month than the old ~20th-25th slot), so per LESSONS 5.14 it is FETCHED
 # from NAR's rolling schedule page every run, not typed in. Rows read
 # "Tue., Oct. 13 | September Existing-Home Sales"; all releases 10:00 AM ET.
-# NAR_FALLBACK is the 2026 table as published ("NAR Releases 2026 Statistical
+# NAR_FALLBACK is the 2026 and 2027 tables as published ("NAR Releases 2026 Statistical
 # News Release Schedule", nar.realtor/newsroom) — used ONLY when the fetch
 # fails, and that use is always filed as a problem so it cannot go quietly stale.
 NAR_SCHEDULE_URL = "https://www.nar.realtor/press-releases/nar-statistical-news-release-schedule"
 NAR_FALLBACK = ["2026-01-14", "2026-02-12", "2026-03-10", "2026-04-13", "2026-05-11", "2026-06-09",
-                "2026-07-09", "2026-08-11", "2026-09-10", "2026-10-13", "2026-11-12", "2026-12-09"]
+                "2026-07-09", "2026-08-11", "2026-09-10", "2026-10-13", "2026-11-12", "2026-12-09",
+                "2027-01-12", "2027-02-10", "2027-03-09", "2027-04-12", "2027-05-11", "2027-06-08",
+                "2027-07-12", "2027-08-10", "2027-09-09", "2027-10-12", "2027-11-09", "2027-12-09"]
 _NAR_ROW_RE = re.compile(
     r"(?:Mon|Tue|Tues|Wed|Thu|Thur|Thurs|Fri)\.?,?\s+([A-Z][a-z]{2,8})\.?\s+(\d{1,2})\b"
-    r"[\s|]*(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+    r"[\s|:]*(?:January|February|March|April|May|June|July|August|September|October|November|December)"
     r"\s+Existing-Home\s+Sales")
 
 
@@ -458,14 +520,24 @@ def parse_nar_schedule(html: str):
     text = re.sub(r"<[^>]+>", " ", html)
     text = re.sub(r"&nbsp;|&#160;", " ", text)
     text = re.sub(r"\s+", " ", text)
-    ym = re.search(r"(20\d\d) Statistical News Release Schedule", text)
-    if not ym:
+    # 2026-12-16: in December the page carries BOTH years, each under its own
+    # heading; taking the first heading for every row dated the 2027 table 2026
+    # and existing home sales left the calendar. A row belongs to the heading
+    # above it.
+    heads = [(h.start(), int(h.group(1)))
+             for h in re.finditer(r"(20\d\d) (?:Statistical News Release Schedule|Existing-Home Sales Release Dates)", text)]
+    if not heads:
         return []
-    year, prev_month, out = int(ym.group(1)), 0, []
-    for mon, day in _NAR_ROW_RE.findall(text):
+    year, prev_month, out, hi = heads[0][1], 0, [], 0
+    for row in _NAR_ROW_RE.finditer(text):
+        mon, day = row.groups()
         m = MONTHS_ABBR.get(mon[:3].lower())
         if not m:
             continue
+        while hi + 1 < len(heads) and heads[hi + 1][0] < row.start():
+            hi += 1
+            if heads[hi][1] != year:
+                year, prev_month = heads[hi][1], 0
         if m < prev_month:          # table ran past December into next year
             year += 1
         prev_month = m
@@ -482,8 +554,8 @@ def build_nar_events(start: dt.date, end: dt.date):
         source = "NAR statistical news release schedule"
     except Exception as exc:  # noqa: BLE001
         dates = [dt.date.fromisoformat(x) for x in NAR_FALLBACK]
-        source = "NAR 2026 release schedule (stored copy)"
-        problems.append(f"NAR existing home sales: live schedule fetch failed ({exc}); used stored 2026 table")
+        source = "NAR release schedule (stored copy)"
+        problems.append(f"NAR existing home sales: live schedule fetch failed ({exc}); used the stored table")
     for d in sorted(set(dates)):
         if start <= d <= end:
             events.append(dict(
@@ -1193,7 +1265,8 @@ def build(today: dt.date | None = None, key: str | None = None):
         "window": {"from": start.isoformat(), "to": end.isoformat()},
         "counts": {"total": len(out), "tier1": tier1},
         "sources": [
-            "FRED release calendar (api.stlouisfed.org) — BLS, BEA, Census and Federal Reserve releases",
+            "FRED release calendar (api.stlouisfed.org) — BLS, BEA, Census and Federal Reserve releases; the agencies' "
+            "own published schedules for a new year FRED has not loaded yet",
             "Federal Reserve FOMC calendar (federalreserve.gov) — meeting dates",
             "ISM published schedule — 1st and 3rd business day of the month, computed",
             "NAR statistical news release schedule (nar.realtor) — existing home sales dates",
