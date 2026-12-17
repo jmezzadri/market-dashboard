@@ -420,7 +420,7 @@ export default function MethodologyPage() {
               monthly, with no leverage, plus an automatic crash brake described below. Every rule
               on this page is the deployed rule — the scoring code and this page describe the same
               system. (A 40-name version of this book ran on paper from August 17–25, 2026 on an
-              account that was then closed; its brief record is preserved on the Paper Portfolio page and is
+              account that was then closed; its brief record is kept on file and is
               not part of this book's track record.)
             </p>
             <p className="me-body-p">
@@ -889,7 +889,7 @@ export default function MethodologyPage() {
             </p>
             <p className="me-body-p">
               <b>The brief has three editions.</b> The <b>Morning Brief</b> is written between about 5:00 and
-              5:45 am ET every trading day, and carries the exact time it was written. The <b>Midday Update</b> (about 12:15 pm) is written only when a gate
+              5:45 am ET every trading day, and carries the exact time it was written. The <b>Midday Update</b> (about 11:40 am) is written only when a gate
               fires at the 11:30 check: a CPI, jobs-report or FOMC day, or the trading day after a US
               election; a tier-1 release more than one standard deviation from consensus; the S&amp;P 500
               &plusmn;1.0%, the VIX +15% or at 30 or above; the 10-year &plusmn;10bp or the MOVE index
@@ -913,9 +913,9 @@ export default function MethodologyPage() {
               written, the edition says so and quotes no outside news.
             </p>
             <p className="me-body-p">
-              The daily rebalance pipeline runs Tuesday through Saturday morning, after Polygon's full
+              The data pipeline runs Tuesday through Saturday morning, after Polygon's full
               overnight price batch lands (the batch finishes between 2 AM and 8 AM ET the next morning,
-              not same-day). Three jobs run in sequence:
+              not same-day). The scheduled jobs:
             </p>
             <table className="me-vendors">
               <thead>
@@ -927,7 +927,7 @@ export default function MethodologyPage() {
               </thead>
               <tbody>
                 <tr>
-                  <td>8:00 AM</td>
+                  <td>By 8:00 AM</td>
                   <td>Price batch</td>
                   <td>Pulls Polygon's full overnight price batch (~12,200 tickers).</td>
                 </tr>

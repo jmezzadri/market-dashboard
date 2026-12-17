@@ -42,6 +42,7 @@ import retryRead from "../lib/retryRead";
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import { latestTradingSessionDate } from "../lib/freshnessClock";
+import { normSymbol } from '../lib/symbol';
 
 const EMPTY = {
   last_close: null,
@@ -77,7 +78,7 @@ export default function useTickerEodPrice(ticker) {
     let cancelled = false;
     setState(s => ({ ...s, loading: true, error: null }));
 
-    const upper = ticker.toUpperCase();
+    const upper = normSymbol(ticker);
 
     async function readPricesEod() {
       const { data, error } = await supabase

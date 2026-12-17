@@ -14,6 +14,7 @@ import { useNavigate } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { marketMatches, openMarket } from '../lib/tapeSearch';
 import shortName from '../lib/shortName';
+import { normSymbol } from '../../lib/symbol';
 
 const termOf = (s) => String(s || '').trim().replace(/[%,()]/g, '');
 
@@ -121,7 +122,7 @@ export default function TickerSearch({ className = '', autoFocus = false }) {
     setQ(''); setRes([]); setOpen(false);
     if (pick.market) { openMarket(pick.market); return; }
     const t = pick.ticker || pick;
-    navigate(`/ticker/${String(t).toUpperCase()}`);
+    navigate(`/ticker/${normSymbol(t)}`);
   };
 
   const onChange = (e) => {

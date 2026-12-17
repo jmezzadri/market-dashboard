@@ -17,6 +17,7 @@
    Nothing here fetches anything; the session and the theme come from the
    same hooks as before. */
 
+import { normSymbol } from '../../lib/symbol';
 import React, { useCallback, useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useSession } from '../../auth/useSession';
@@ -35,7 +36,7 @@ function pageName(pathname) {
   const hit = PRIMARY_NAV.find((p) => (p.end ? pathname === p.to : pathname.startsWith(p.to)))
     || REFERENCE_NAV.find((p) => pathname.startsWith(p.to));
   if (hit) return hit.label;
-  if (pathname.startsWith('/ticker/')) return decodeURIComponent(pathname.slice('/ticker/'.length)).toUpperCase();
+  if (pathname.startsWith('/ticker/')) return normSymbol(decodeURIComponent(pathname.slice('/ticker/'.length)));
   if (pathname.startsWith('/signin')) return 'Sign in';
   return '';
 }

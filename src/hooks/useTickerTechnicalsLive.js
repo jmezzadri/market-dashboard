@@ -32,6 +32,7 @@
 // code in TickerDetailModal multiplies by 100 for render.
 
 import { useEffect, useState } from "react";
+import { yahooSymbol } from '../lib/symbol';
 
 // ─── Module-level SPY cache. One fetch per page load, shared across
 //     every drawer open. Refreshes only when the cache age exceeds
@@ -41,7 +42,6 @@ let _spyFetchInFlight = null;    // Promise<...> while a fetch is pending
 
 // Our symbols are the exchange's (BRK.B, BF.B); Yahoo writes the class after a
 // dash (BRK-B). Sent as ours, the Technicals panel was five dashes (2026-12-15).
-const yahooSymbol = (t) => String(t).replace(/\.([A-Z])$/, "-$1");
 
 async function fetchPriceHistory(ticker, period = "1y") {
   const r = await fetch(`/api/price-history?ticker=${encodeURIComponent(yahooSymbol(ticker))}&period=${period}`);

@@ -304,3 +304,6 @@
   .mt-overhaul .home-v12.ticker-v12 .tk-ptable th:first-child,
   .mt-overhaul .home-v12.ticker-v12 .tk-ptable td:first-child { padding-left: 0; }
 }
+
+/* The symbol heads its own column as it is written: BACpK, not BACPK. */
+.mt-overhaul .home-v12.ticker-v12 .tk-ptable th.tk-asis { text-transform: none; }

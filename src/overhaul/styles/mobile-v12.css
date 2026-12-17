@@ -244,6 +244,12 @@
   .mt-overhaul table.sc-sum tbody { display: table-row-group; width: auto; min-width: 0; }
   .mt-overhaul table.me-vendors thead { display: table-header-group; width: auto; min-width: 0; }
   .mt-overhaul table.me-vendors tbody { display: table-row-group; width: auto; min-width: 0; }
+  /* 2026-12-17: the job schedule and source tables hold sentences. On one line
+     each, "What it does" ran 1,800px wide at 390 and had to be read sideways. */
+  .mt-overhaul table.me-vendors:not(.me-brake) td { white-space: normal; min-width: 72px; }
+  .mt-overhaul table.me-vendors:not(.me-brake) td:nth-child(2):not(:last-child) { min-width: 84px; }
+  .mt-overhaul table.me-vendors:not(.me-brake) td:last-child { min-width: 136px; }
+  .mt-overhaul table.me-vendors:not(.me-brake) th { white-space: normal; }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
