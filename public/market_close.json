@@ -1,1 +1,91 @@
-{"date":"2026-12-16","edition":"close","label":"Market Close","written_at":"2026-12-16T18:43:29-05:00","headline":"S&P +1.2%, chip index +6.0%, 10y 4.90%, Brent $86.46, Lennar -7.3% after hours","stance":"Chip stocks rebounded and the S&P 500 rose after two down days. Treasury yields, oil and the dollar also rose, while small caps fell.","trigger":null,"scorecard":[{"call":"Morning: S&P 500 futures +0.8%, Nasdaq 100 futures +1.2%","actual":"Right. S&P 500 +1.2% and Nasdaq 100 +2.0% at the close. The S&P was briefly negative at 11:10."},{"call":"Morning: weak retail sales would favor a further drop in the 2y yield.","actual":"Sales were flat. The control group rose 0.7%, forecast +0.4%. The 2y rose 4bp, its first rise since Dec 8."},{"call":"Midday: chip stocks up 2.8%, but the wider market is not following","actual":"Partly changed. The equal-weight S&P 500 fund closed +0.7%. The Russell 2000 still fell 0.5%."}],"sections":[{"title":"Macro & Rates","bullets":["Industrial production -0.1% in November, forecast +0.1% (~9:20am ET). The Atlanta Fed's Q4 GDP estimate rose to 1.7% from 1.5% (~12:18pm ET).","Brent had its biggest daily gain since early November (~5:30pm ET). Tanker attacks were reported near Hormuz and Iraq, and US crude inventories fell.","New Zealand Q3 GDP +0.3%, forecast +0.5% (~4:48pm ET). Its dollar had already hit the lowest since March 2009 (~3:43pm ET)."],"positioning":null,"single_name":null},{"title":"Equity Markets","bullets":["By sector fund, 8 of 11 rose. Technology +3.0%, communication services +0.7%. Consumer discretionary -0.3%, staples -0.2%, materials -0.1%.","The regional bank fund closed +0.5%, its first gain after 12 straight declines.","VIX 23.77 at the close, down 1.63 points. It stayed below 3-month VIX."],"positioning":null,"single_name":null},{"title":"Credit & Liquidity","bullets":["HY OAS widened 6bp Tuesday to 391bp, a fifth straight session and 31bp in total. IG widened 2bp to 103bp, a fourth.","High-yield bond fund unchanged Wednesday, investment-grade bond fund -0.4% at the close. Wednesday's spreads are not published yet.","SOFR rose 6bp Tuesday to 4.20%. It was 4.14% on Monday."],"positioning":null,"single_name":null}],"items":[{"head":"Lennar misses on earnings, shares -7.3% after hours","body":"Adjusted EPS $0.79, forecast $1.44. Revenue $7.65bn, forecast $8.74bn. It guides Q1 home-sale gross margin to about 11%. Price as of 6:42pm."},{"head":"MillerKnoll -17.9% after quarterly results","body":"The furniture maker reported fiscal second-quarter results at 4:05pm. Price as of 6:39pm."},{"head":"Jabil closes +21.0% after raising its outlook","body":"The stock was up 13% at midday."},{"head":"Nvidia closes +3.4%, $17bn chip sale reported","body":"It is reported to be close to a sale to Anthropic as part of a financing deal (~2:27pm ET). Shares rose another 1.2% by 6:42pm."}],"watch":[{"head":"Bank of England and ECB, Dec 17","body":"Bank of England at 7:00, ECB at 8:15. Both are expected to raise rates. Bank of Japan follows overnight into Dec 18."},{"head":"Jobless claims, Dec 17, 8:30","body":"Housing starts, the Philadelphia Fed survey and import prices are due at the same time."},{"head":"Micron earnings, Dec 17, after the close","body":"The stock closed +7.9% Wednesday, after its Apple memory deal."},{"head":"Earnings before the open, Dec 17","body":"Accenture, General Mills, Cintas, CarMax and FactSet report."}]}
+{
+  "date": "2026-12-17",
+  "edition": "close",
+  "label": "Market Close",
+  "written_at": "2026-12-17T18:43:13-05:00",
+  "headline": "S&P +3.2%, chip index +8.7%, 10y 4.99%, Brent about +4%, Micron -8.8% after hours",
+  "stance": "Stocks had their second-best day of 2026, led by chips. Micron then beat forecasts and fell after hours, and Nasdaq 100 futures were 0.8% lower at 6:32pm.",
+  "trigger": null,
+  "scorecard": [
+    {
+      "call": "Morning: S&P 500 futures +0.9%, Nasdaq 100 futures +1.4%",
+      "actual": "Right on direction, too small on size. The S&P 500 closed +3.2% and the Nasdaq 100 +4.4%."
+    },
+    {
+      "call": "Morning: credit did not join Wednesday's stock rally, and HYG lagged LQD.",
+      "actual": "Partly wrong. HYG was flat and LQD fell 0.4%, so HYG did better. HY OAS narrowed 2bp to 389bp."
+    },
+    {
+      "call": "Midday: corporate bond funds are not following stocks.",
+      "actual": "Still true at the close. HYG +0.2% and LQD -0.2%, on a day the S&P 500 rose 3.2%."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Macro & Rates",
+      "bullets": [
+        "The 10y yield closed at its highest since Dec 8. The 2y rose 10bp and the 10y 9bp. Claims were 181K, forecast 195K (8:30am ET).",
+        "Brent settled just under $90, up about 4% (5:21pm ET). At least eight tankers were attacked across the Middle East in 24 hours.",
+        "Chicago Fed President Goolsbee called AI a \"dangerous\" inflation threat. He sees price pressure from energy and tariffs starting to fade (2:40pm ET)."
+      ],
+      "positioning": null,
+      "single_name": null
+    },
+    {
+      "title": "Equity Markets",
+      "bullets": [
+        "All 11 sector funds rose. Technology +5.7%, energy +2.6%, industrials +2.2%. Consumer staples +0.3% was the smallest gain.",
+        "The equal-weight S&P 500 fund closed +1.7%, about half the index's gain. The Russell 2000 rose 2.3%.",
+        "VIX closed at 20.38, down 3.39 points. The S&P 500 is still 0.8% below its Dec 9 close."
+      ],
+      "positioning": null,
+      "single_name": null
+    },
+    {
+      "title": "Credit & Liquidity",
+      "bullets": [
+        "HY OAS narrowed Wednesday for the first time in six sessions. IG OAS was unchanged at 103bp. Thursday's spreads are not published yet.",
+        "SOFR fell 2bp Wednesday to 4.18%. Use of the Fed's overnight reverse repo rose to $19.5bn Thursday, from $0.3bn Tuesday.",
+        "The median listed BDC traded at 0.81 times NAV on Wednesday, down from 0.89 on Dec 4."
+      ],
+      "positioning": null,
+      "single_name": null
+    }
+  ],
+  "items": [
+    {
+      "head": "Micron beats and raises, shares -8.8% after hours",
+      "body": "EPS $39.93, forecast $38.38. Revenue $63.6bn, forecast $62.2bn. It guides next-quarter revenue to $66.5bn-$69.5bn. Price as of 6:42pm."
+    },
+    {
+      "head": "Nike misses, shares -2.2% after hours",
+      "body": "EPS $0.37, forecast $0.39. Revenue fell 11% to $11.02bn, forecast $11.10bn. Greater China fell 29%. Price as of 6:41pm."
+    },
+    {
+      "head": "Nvidia closes +11.8%, then -3.0% after hours",
+      "body": "It was the biggest gain since Nov 23. Trump said he would welcome sales of less advanced AI chips to China. Price as of 6:42pm."
+    },
+    {
+      "head": "Novo Nordisk wins FDA approval for new obesity shot",
+      "body": "Glemway combines GLP-1 with a drug that targets amylin (6:15pm). US shares were up 1.9% after hours at 6:41pm."
+    }
+  ],
+  "watch": [
+    {
+      "head": "Bank of Japan, overnight into Dec 18",
+      "body": "A 25bp hike to 1.50% is widely expected, usually announced 9:30-10:30pm ET. Governor Ueda speaks at 1:30am. USD/JPY 161.5 (6:42pm)."
+    },
+    {
+      "head": "Quarterly options expiry, Dec 18",
+      "body": "About $9 trillion of stock and index options and futures expire, reported as a record (3:43pm ET)."
+    },
+    {
+      "head": "Consumer sentiment, final, Dec 18, 10:00",
+      "body": "The University of Michigan's final December reading."
+    },
+    {
+      "head": "Earnings before the open, Dec 18",
+      "body": "Carnival, Darden Restaurants and Winnebago report."
+    }
+  ]
+}
