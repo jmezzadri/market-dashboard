@@ -1,7 +1,7 @@
 {
   "name": "MacroTilt",
   "short_name": "MacroTilt",
-  "description": "Macro regime dashboard and trading scanner \u2014 old money, not old chart.",
+  "description": "Market dashboard \u2014 macro landscape and a paper portfolio.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#4a1520",
