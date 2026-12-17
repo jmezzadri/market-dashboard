@@ -4955,8 +4955,8 @@
   },
   {
    "artifact": "public/manifest.json + public/manifest-v2.json",
-   "consumer": "None in live App.jsx",
-   "verdict": "Likely vestigial PWA manifests \u2014 verify and prune"
+   "consumer": "manifest-v2.json is linked from index.html and is what makes the iPhone home screen app open full screen with its own icon (verified 2026-12-17); manifest.json is not linked",
+   "verdict": "manifest-v2.json is live \u2014 keep; manifest.json unused"
   },
   {
    "artifact": "public/sector_lab_research/backtest_v4_raw.json + public/methodology/v4_*.json",
