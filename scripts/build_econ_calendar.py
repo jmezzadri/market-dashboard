@@ -888,7 +888,10 @@ def build_wasde_events(start: dt.date, end: dt.date):
     """Monthly WASDE from the OCE WASDE page's published date list."""
     events, problems = [], []
     try:
-        html = _get_text(WASDE_URL)
+        try:
+            html = _get_text(WASDE_URL)
+        except Exception:  # noqa: BLE001 — usda.gov refuses a plain script now and then
+            html = _get_browser_text(WASDE_URL)
     except Exception as exc:  # noqa: BLE001
         return [], [f"WASDE page fetch failed: {exc}"]
     txt = re.sub(r"<[^>]+>", " ", html)
@@ -1297,9 +1300,41 @@ def build(today: dt.date | None = None, key: str | None = None):
     return payload
 
 
+def keep_dates_of_silent_sources(payload, previous):
+    """Carry forward the dates of any source that returned nothing this run.
+
+    2026-12-17: usda.gov answered one request with 403 and the January and
+    February WASDE dates, published that morning, vanished from the calendar. A
+    schedule already read from the agency is still the schedule when its page
+    cannot be read; the problem line stays, so the failure is visible."""
+    events = payload["events"]
+    today, end = dt.date.today().isoformat(), payload["window"]["to"]
+    answered = {e.get("source") for e in events}
+    have = {(e["date"], e["name"]) for e in events}
+    kept = [e for e in (previous or {}).get("events", [])
+            if e.get("source") not in answered and today <= e["date"] <= end
+            and (e["date"], e["name"]) not in have]
+    if kept:
+        events.extend(kept)
+        events.sort(key=lambda e: e["date"])   # stable: keeps each day's own order
+        payload["counts"]["total"] = len(events)
+        payload["counts"]["tier1"] = sum(1 for e in events if e.get("tier") == 1)
+        payload["problems"].append(
+            "kept from the last build because the source returned nothing: "
+            + ", ".join(f"{e['name']} {e['date']}" for e in kept))
+    return payload
+
+
 def main(argv):
     out_path = argv[1] if len(argv) > 1 else OUT_PATH
-    payload = build()
+    previous = None
+    if os.path.exists(OUT_PATH):
+        try:
+            with open(OUT_PATH, encoding="utf-8") as f:
+                previous = json.load(f)
+        except (OSError, json.JSONDecodeError):
+            previous = None
+    payload = keep_dates_of_silent_sources(build(), previous)
     if payload["counts"]["tier1"] < 3:
         # A calendar with almost no majors in ten weeks is a broken fetch, not a
         # quiet season. Fail loudly rather than publish an empty tile.
