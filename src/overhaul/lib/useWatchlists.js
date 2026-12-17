@@ -14,14 +14,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { latestTradingSessionDate } from '../../lib/freshnessClock';
 import { shiftIso } from './calendarWindow';
+import { normSymbol } from '../../lib/symbol';
 
 const DEFAULT_LIST = 'My watchlist';
 export const MAX_PER_LIST = 200;
 const SAVE_DELAY_MS = 700;
 
 export const parseTickers = (text) => [...new Set(
-  String(text || '').toUpperCase().split(/[\s,;]+/).map((t) => t.replace(/^\$/, '').trim())
-    .filter((t) => /^[A-Z][A-Z0-9.\-]{0,11}$/.test(t)),
+  String(text || '').split(/[\s,;]+/).map((t) => normSymbol(t.replace(/^\$/, '')))
+    .filter((t) => /^[A-Z][A-Zp0-9.\-]{0,11}$/.test(t)),
 )];
 
 export default function useWatchlists(userId) {

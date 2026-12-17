@@ -21,6 +21,7 @@
 import retryRead from "../lib/retryRead";
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
+import { normSymbol } from '../lib/symbol';
 
 const num = (v) => (v == null || !Number.isFinite(Number(v)) ? null : Number(v));
 
@@ -34,7 +35,7 @@ export default function useTickerEodHistory(ticker, maxRows = 8000) {
     }
     let cancelled = false;
     setState((s) => ({ ...s, loading: true, error: null }));
-    const upper = ticker.toUpperCase();
+    const upper = normSymbol(ticker);
 
     (async () => {
       try {

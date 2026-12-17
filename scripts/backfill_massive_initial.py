@@ -24,6 +24,7 @@ parent).
 """
 import json
 import os
+import re
 import sys
 import time
 from datetime import date, timedelta, datetime, timezone
@@ -263,6 +264,75 @@ def fetch_paginated(base_url, params, key, throttle=True, label=""):
         if url and throttle:
             time.sleep(THROTTLE_SECONDS)
     return out
+
+def vendor_spelling(ticker):
+    """How the vendor's dividend and split files spell one of our symbols, or
+    None when both sides spell it the same way.
+
+    Prices, names and our own pages write a share class after a dot (BF.B) and
+    a preferred with a small p (BACpK). The dividend file writes BFB and BACPRK
+    (LESSONS 4.77)."""
+    m = re.fullmatch(r"([A-Z]+)\.([A-Z])", ticker)
+    if m:
+        return m.group(1) + m.group(2)
+    m = re.fullmatch(r"([A-Z]+)p([A-Z]*)", ticker)
+    if m:
+        return f"{m.group(1)}PR{m.group(2)}"
+    return None
+
+
+def listed_symbol_map(sb_url, sb_key):
+    """{vendor spelling: our symbol} for every listed class share and preferred.
+    A spelling that is itself a listed symbol is left out: it belongs to that
+    other company."""
+    headers = {"apikey": sb_key, "Authorization": f"Bearer {sb_key}"}
+    listed, step, off = set(), 1000, 0
+    while True:
+        status, body = http_json(
+            f"{sb_url}/rest/v1/ticker_reference?select=ticker&order=ticker&limit={step}&offset={off}",
+            headers=headers)
+        if status >= 300 or not isinstance(body, list):
+            raise RuntimeError(f"ticker_reference read: HTTP {status} {body}")
+        listed.update(r["ticker"] for r in body)
+        if len(body) < step:
+            break
+        off += step
+    pairs = ((vendor_spelling(t), t) for t in listed)
+    return {v: t for v, t in pairs if v and v not in listed}
+
+
+def use_listed_symbols(rows, symbol_map):
+    """Rewrite each row's ticker to ours. Rows the vendor already spells our way
+    go last, so dedupe_by_keys keeps them when it sends both spellings."""
+    renamed = [{**r, "ticker": symbol_map[r["ticker"]]} for r in rows if r["ticker"] in symbol_map]
+    return renamed + [r for r in rows if r["ticker"] not in symbol_map]
+
+
+def copy_vendor_spelled_dividends(sb_url, sb_key, symbol_map):
+    """Copy dividends already stored under the vendor's spelling to our symbol.
+    Insert only: a row our symbol already has is left as it is, nothing is
+    deleted, and a second run adds nothing."""
+    headers = {"apikey": sb_key, "Authorization": f"Bearer {sb_key}"}
+    cols = "ticker,ex_dividend_date,pay_date,record_date,declaration_date,cash_amount,currency,frequency,dividend_type"
+    names, copied = sorted(symbol_map), 0
+    for i in range(0, len(names), 60):   # 60 names x ~12 rows a year stays under the 1,000-row page
+        status, rows = http_json(
+            f"{sb_url}/rest/v1/dividends?select={cols}&ticker=in.({','.join(names[i:i + 60])})&limit=1000",
+            headers=headers)
+        if status >= 300 or not isinstance(rows, list):
+            raise RuntimeError(f"dividends read: HTTP {status} {rows}")
+        rows = use_listed_symbols(rows, symbol_map)
+        if not rows:
+            continue
+        status, body = http_json(
+            f"{sb_url}/rest/v1/dividends?on_conflict=ticker,ex_dividend_date,dividend_type",
+            method="POST", body=rows,
+            headers={**headers, "Prefer": "resolution=ignore-duplicates,return=minimal"})
+        if status >= 300:
+            raise RuntimeError(f"dividends copy: HTTP {status} {body}")
+        copied += len(rows)
+    print(f"  class shares and preferreds: {copied} stored dividend rows checked under our symbols")
+
 
 # ─────────────────────────────────────────────────────────────────────
 # main
@@ -530,10 +600,13 @@ def main():
             "frequency":        d.get("frequency"),
             "dividend_type":    d.get("dividend_type"),
         } for d in rows if d.get("ticker") and d.get("ex_dividend_date")]
+        symbol_map = listed_symbol_map(URL, SK)
+        div_rows = use_listed_symbols(div_rows, symbol_map)
         div_rows = dedupe_by_keys(div_rows, ["ticker","ex_dividend_date","dividend_type"])
         n = supabase_upsert(URL, SK, "dividends", div_rows,
                             "ticker,ex_dividend_date,dividend_type")
         print(f"  upserted {n} into dividends")
+        copy_vendor_spelled_dividends(URL, SK, symbol_map)
         update_health(URL, SK, "massive-corporate-actions", "green",
                       data_as_of=date.today())
         write_pipeline_run(URL, SK, "massive-corporate-actions", "success", rows_processed=len(div_rows))
@@ -559,6 +632,7 @@ def main():
             "split_from":     s.get("split_from"),
             "split_to":       s.get("split_to"),
         } for s in rows if s.get("ticker") and s.get("execution_date")]
+        sp_rows = use_listed_symbols(sp_rows, symbol_map)
         sp_rows = dedupe_by_keys(sp_rows, ["ticker","execution_date"])
         n = supabase_upsert(URL, SK, "splits", sp_rows,
                             "ticker,execution_date")

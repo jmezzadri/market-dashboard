@@ -56,7 +56,13 @@ function json(body: unknown, status = 200): Response {
 
 // Our symbols are the exchange's (BRK.B, BF.B); Yahoo writes the class after a
 // dash (BRK-B). Sent as ours, every such stock answered 404 (2026-12-15).
-const yahooSymbol = (t: string) => t.replace(/\.([A-Z])$/, "-$1");
+// A preferred is BACpK here and BAC-PK there (2026-12-17); the small p is part
+// of the symbol, so it must survive the upper-casing (LESSONS 4.77).
+const yahooSymbol = (t: string) => t.replace(/^([A-Z]+)p([A-Z]?)$/, "$1-P$2").replace(/\.([A-Z])$/, "-$1");
+const normSymbol = (s: unknown) => {
+  const t = String(s || "").trim();
+  return /^([A-Z]+p[A-Z]|[A-Z]{2,}p)$/.test(t) ? t : t.toUpperCase();
+};
 
 type Bar = {
   trade_date: string;
@@ -193,8 +199,8 @@ serve(async (req) => {
   const raw = body.tickers ?? (body.ticker ? [body.ticker] : []);
   const tickers = Array.from(new Set(
     raw
-      .map((t) => String(t || "").trim().toUpperCase())
-      .filter((t) => /^[A-Z0-9.\-^]{1,10}$/.test(t))
+      .map((t) => normSymbol(t))
+      .filter((t) => /^[A-Zp0-9.\-^]{1,10}$/.test(t))
   ));
   if (tickers.length === 0) return json({ ok: false, error: "no valid ticker(s)" }, 400);
 

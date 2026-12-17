@@ -242,11 +242,13 @@ export default function IndexDrillModal({ indexKey, hist, onClose }) {
 
         {points.length > 0 ? (
           <>
-            <div className="mt-pillgroup" style={{ marginBottom: 'var(--sp-12)' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--sp-8)', marginBottom: 'var(--sp-12)' }}>
+            <div className="mt-pillgroup">
               {TFS.map((k) => (
                 <button key={k} type="button" className={`mt-pill ${tf === k ? 'on' : ''}`} onClick={() => setTf(k)}>{k}</button>
               ))}
-              <span style={{ marginLeft: 'auto', fontSize: 'var(--v13-t2)', color: 'var(--mt-ink-3)' }}>
+            </div>
+              <span style={{ fontSize: 'var(--v13-t2)', color: 'var(--mt-ink-3)' }}>
                 <b className="num">{sliced.length.toLocaleString('en-US')}</b> observations
               </span>
             </div>

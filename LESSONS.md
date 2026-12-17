@@ -1692,6 +1692,19 @@ They are not the same series and they are nowhere near each other:
 
 **Applies to:** Lead Developer — every live quote.
 
+### 4.77 (2026-12-17, health sweep) — 4.72 again, on dividends: a file nobody matched against our symbols says "no dividend" for every name it spells another way
+
+**What happened:** /ticker/BF.B and the Watchlist said Brown-Forman pays no dividend. The vendor's dividend file writes BFB where its price file writes BF.B, and BACPRK where prices write BACpK, so the dividends of about 400 class shares and preferreds (HEI.A, LEN.B, TAP.A, every bank preferred) sat in the table under names no page asks for. Looking at one preferred found a second fault: the site upper-cased every symbol, so BACpK became BACPK and the 450 preferreds the search box lists all opened "Symbol not found". A third: they were all named as the company itself ("Bank of America", a $20 security).
+
+**Fix:** `listed_symbol_map()` in `backfill_massive_initial.py` rewrites the vendor's spelling before dividends and splits are stored, and `copy_vendor_spelled_dividends()` copies what is already on file across by insert only (nothing is deleted; the old rows are unread). `src/lib/symbol.js` is the one place a symbol is tidied, used by the stock page, the search box, the Watchlist and the tab title; both close-fetching functions follow the same rule and Yahoo's BAC-PK spelling. `shortName()` names a preferred or a listed bond: "Bank of America preferred, Series HH", "W.R. Berkley 5.70% notes due 2058".
+
+**Rule:** (1) "None" is a claim. Before a page says a company pays no dividend, the sweep checks one class share and one preferred that do. (2) A vendor can spell a symbol differently in two of its own files, so the BRK.B / BF.B / BACpK test is run per file, not per vendor. (3) Never call `toUpperCase()` on a symbol; call `normSymbol()`. (4) The sweep's random stock pages include one preferred.
+
+**Still open:** exchange-traded funds and preferreds print "—" for market cap although we hold a share count. The stock page and `refresh_stock_facts` must change together so the two pages agree.
+
+**Applies to:** Lead Developer, Data Steward.
+
+
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 
 **What happened:** Joe received 7–8 paper-trading emails in one day instead of 2: the morning workflow deliberately fires every 30 minutes as insurance against late scheduling, and order submission was rerun-safe — but every fire re-sent its email.
@@ -3261,6 +3274,18 @@ He was right twice over. I fixed the collision he pointed at and never scrolled 
 **Fix:** with the market closed, a quote whose New York day is before the close the page shows is dropped and the line reads "close Dec 11 · prev 18.94"; `fmtVol` rounds to whole shares. Checked on the build at 1440 light and 390 navy (CCRP), and that SPCX and AAPL still show their pre-market quotes.
 
 **Rule:** a secondary figure is shown only if it is newer than the headline it sits under; and a count is printed as a whole number.
+
+### 9.56 (2026-12-17, health sweep) — A phone rule written for figures must not govern sentences; and copy that counts rows is counted again when a row is added
+
+**What happened:** On Methodology at 390px the job schedule and the source table held every cell to one line, so "What it does" ran about 1,800px wide and had to be read sideways. The paragraph above it said "Three jobs run in sequence" over five rows, the Midday Update was given as 12:15 pm (it posts about 11:40), and the August book's record was said to be on the Paper Portfolio page, which no longer shows it. On stock pages a small stock dividend printed as "66.0647-for-65.0647", and a company paying on no fixed schedule had several "one-time" dividends. In the index pop-ups the observation count sat inside the range buttons.
+
+**Fix:** those two tables wrap on a phone; the copy matches the site; "1.5% stock dividend" and "irregular"; the count sits beside the buttons, as in the indicator pop-up. Checked at 1560 and 390, light and dark.
+
+**Also fixed:** the release calendar now has the Federal Reserve's 2027 dates for industrial production and the Chicago Fed's for its activity index, read from their own schedules. The Empire State, Philadelphia Fed, Michigan and consumer credit dates for 2027 were not published on pages we could read on this date.
+
+**Rule:** (1) `white-space: nowrap` on table cells is for figures; a column of prose wraps. (2) Text never states a count of the rows under it. (3) A vendor's raw ratio or code is translated into what the holder received.
+
+**Applies to:** Lead Developer, UX Designer.
 
 # 10 · THE PUBLISHED BOOK — trade ideas & notes
 

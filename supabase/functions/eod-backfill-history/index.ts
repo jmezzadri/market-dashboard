@@ -48,7 +48,13 @@ const json = (body: unknown, status = 200) => new Response(JSON.stringify(body),
 
 // Our symbols are the exchange's (BRK.B, BF.B); Yahoo writes the class after a
 // dash (BRK-B). Sent as ours, every such stock answered 404 (2026-12-15).
-const yahooSymbol = (t: string) => t.replace(/\.([A-Z])$/, "-$1");
+// A preferred is BACpK here and BAC-PK there (2026-12-17); the small p is part
+// of the symbol, so it must survive the upper-casing (LESSONS 4.77).
+const yahooSymbol = (t: string) => t.replace(/^([A-Z]+)p([A-Z]?)$/, "$1-P$2").replace(/\.([A-Z])$/, "-$1");
+const normSymbol = (s: unknown) => {
+  const t = String(s || "").trim();
+  return /^([A-Z]+p[A-Z]|[A-Z]{2,}p)$/.test(t) ? t : t.toUpperCase();
+};
 
 function sb(pathAndQuery: string, init: RequestInit = {}) {
   return fetch(`${SUPABASE_URL}/rest/v1/${pathAndQuery}`, {
@@ -73,8 +79,8 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   let body: { ticker?: string } = {};
   try { body = await req.json(); } catch { /* fall through */ }
-  const ticker = String(body.ticker || "").trim().toUpperCase();
-  if (!ticker || !/^[A-Z0-9.\-]{1,10}$/.test(ticker)) return json({ ok: false, error: "ticker required" }, 400);
+  const ticker = normSymbol(body.ticker);
+  if (!ticker || !/^[A-Zp0-9.\-]{1,10}$/.test(ticker)) return json({ ok: false, error: "ticker required" }, 400);
 
   try {
     // Current depth + a seam-comparison window (newest 10 rows).

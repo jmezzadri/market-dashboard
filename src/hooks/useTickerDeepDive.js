@@ -20,6 +20,7 @@
 // derives from live Supabase reads — no hardcoded narrative.
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
+import { normSymbol } from '../lib/symbol';
 
 const EMPTY = { ref: null, dividends: [], splits: [], loading: false, error: null };
 
@@ -34,7 +35,7 @@ export default function useTickerDeepDive(ticker) {
     let cancelled = false;
     setState(s => ({ ...s, loading: true, error: null }));
 
-    const upper = String(ticker).toUpperCase();
+    const upper = normSymbol(ticker);
 
     (async () => {
       try {

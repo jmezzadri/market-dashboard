@@ -14,6 +14,7 @@
 // universe_master, null}.
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
+import { normSymbol } from '../lib/symbol';
 
 export default function useMassiveTickerInfo(ticker) {
   const [state, setState] = useState({ name: null, source: null, loading: false });
@@ -26,7 +27,7 @@ export default function useMassiveTickerInfo(ticker) {
     let cancelled = false;
     setState(s => ({ ...s, loading: true }));
 
-    const upper = ticker.toUpperCase();
+    const upper = normSymbol(ticker);
     (async () => {
       try {
         // ticker_reference is richer (description, logo, employees, etc.)

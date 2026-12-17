@@ -36,6 +36,7 @@ import useTickerEodPrice from '../../hooks/useTickerEodPrice';
 import shortName from '../lib/shortName';
 import { isAboutTicker, companyKeys } from '../lib/newsRelevance';
 import { shiftIso } from '../lib/calendarWindow';
+import { normSymbol } from '../../lib/symbol';
 
 function sma(rows, period) {
   const out = [];
@@ -288,7 +289,7 @@ const moveSign = (pct, abs) => (isFlatMove(pct, abs) ? '' : pct > 0 ? '+' : pct 
 
 export default function TickerPage() {
   const { symbol } = useParams();
-  const sym = (symbol || '').toUpperCase();
+  const sym = normSymbol(symbol);
   const navigate = useNavigate();
 
   const info = useMassiveTickerInfo(sym);
@@ -810,7 +811,7 @@ export default function TickerPage() {
               className="mt-btn tk-compareinput"
               placeholder="+ Compare (type any ticker)"
               value={compareSym}
-              onChange={(e) => setCompareSym(e.target.value.toUpperCase().trim())}
+              onChange={(e) => setCompareSym(normSymbol(e.target.value))}
             />
             <datalist id="tk-overlay-list">
               {OVERLAY_UNIVERSE.flatMap(([group, items]) =>
@@ -853,7 +854,7 @@ export default function TickerPage() {
               <span className="tk-panelnote">{sym === 'SPY' ? 'price return' : <>price return · vs S&amp;P 500</>}</span>
             </div>
             <table className="tk-ptable num">
-              <thead><tr><th /><th>{sym}</th>{sym !== 'SPY' && <><th>S&amp;P</th><th>+/−</th></>}</tr></thead>
+              <thead><tr><th /><th className="tk-asis">{sym}</th>{sym !== 'SPY' && <><th>S&amp;P</th><th>+/−</th></>}</tr></thead>
               <tbody>
                 {perf.map((r) => (
                   <tr key={r.label}>
@@ -1082,9 +1083,22 @@ function riskStats(rows) {
   return { vol30, vol1y, mdd1y: rows.length >= minN ? mdd : null, avgAbs1y: lr.length >= minN ? avgAbs1y : null, short, sessions: n, since: rows[0]?.date };
 }
 
-function freqLabel(f) {
+/* The vendor marks a payment with no set schedule as frequency 0. One of those
+   is a one-time payment; several on the same stock are an irregular payer
+   (Ferrovial, Petrobras), not a run of one-offs. */
+function freqLabel(f, dividends) {
+  if (f != null && Number(f) === 0 && (dividends || []).filter((d) => Number(d.frequency) === 0 && d.frequency != null).length > 1) return 'irregular';
   const m = { 12: 'monthly', 4: 'quarterly', 2: 'semi-annual', 1: 'annual', 0: 'one-time' };
   return f == null ? '' : (m[Number(f)] || String(f));
+}
+
+/* A small stock dividend arrives from the vendor as a split with odd decimals
+   ("66.0647-for-65.0647"). Say what the holder received instead. */
+function splitLabel(sp) {
+  const to = Number(sp.split_to), from = Number(sp.split_from);
+  const extra = to / from - 1;
+  if (extra > 0 && extra < 0.25) return `${(extra * 100).toFixed(1)}% stock dividend`;
+  return `${sp.split_to}-for-${sp.split_from}`;
 }
 
 // Every caller passes a fraction shown at one decimal of a percent: a value that
@@ -1209,7 +1223,7 @@ function CompanyPanel({ deep, sector, exchange, sharesOut }) {
           {deep?.loading ? <span className="rd-skel rd-skel--line is-short" /> : deep?.error ? <div className="tk-tape-s">—</div> : dividends.length === 0 ? <div className="tk-tape-s">None on file.</div> : (
             <ul className="tk-corplist num">
               {dividends.map((d) => (
-                <li key={d.ex_dividend_date}><span>{fmtDateShort(d.ex_dividend_date)}</span><b>{d.cash_amount != null ? `$${Number(d.cash_amount).toFixed(2)}` : '—'}</b><span>{freqLabel(d.frequency)}</span></li>
+                <li key={d.ex_dividend_date}><span>{fmtDateShort(d.ex_dividend_date)}</span><b>{d.cash_amount != null ? `$${Number(d.cash_amount).toFixed(2)}` : '—'}</b><span>{freqLabel(d.frequency, dividends)}</span></li>
               ))}
             </ul>
           )}
@@ -1219,7 +1233,7 @@ function CompanyPanel({ deep, sector, exchange, sharesOut }) {
           {deep?.loading ? <span className="rd-skel rd-skel--line is-short" /> : deep?.error ? <div className="tk-tape-s">—</div> : splits.length === 0 ? <div className="tk-tape-s">None on file.</div> : (
             <ul className="tk-corplist num">
               {splits.map((sp) => (
-                <li key={sp.execution_date}><span>{fmtDateShort(sp.execution_date)}</span><b>{sp.split_to}-for-{sp.split_from}</b><span /></li>
+                <li key={sp.execution_date}><span>{fmtDateShort(sp.execution_date)}</span><b>{splitLabel(sp)}</b><span /></li>
               ))}
             </ul>
           )}

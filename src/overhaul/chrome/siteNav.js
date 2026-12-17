@@ -12,6 +12,8 @@
    footer, the Methodology contents rail), so a rename is one edit and the
    names can never drift apart again (LESSONS 9.11). */
 
+import { normSymbol } from '../../lib/symbol';
+
 export const PRIMARY_NAV = [
   { to: '/', label: 'Home', end: true },
   { to: '/macro', label: 'Macro Landscape' },
@@ -67,6 +69,6 @@ export function pageTitle(pathname) {
   const p = (pathname || '/').replace(/\/+$/, '') || '/';
   if (p === '/') return `${SITE_NAME} — Macro research and market dashboard`;
   const tk = p.match(/^\/ticker\/([^/]+)$/);
-  if (tk) return `${decodeURIComponent(tk[1]).toUpperCase()} — ${SITE_NAME}`;
+  if (tk) return `${normSymbol(decodeURIComponent(tk[1]))} — ${SITE_NAME}`;
   return TITLE_BY_PATH[p] ? `${TITLE_BY_PATH[p]} — ${SITE_NAME}` : `Page not found — ${SITE_NAME}`;
 }
