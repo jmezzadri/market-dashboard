@@ -47,6 +47,7 @@ import IndicatorDetail from '../components/IndicatorDetail';
 import PositioningDetail from '../components/PositioningDetail';
 import useIndicators, { MOVE_FLAG_PCTILE } from '../lib/useIndicators';
 import { rollArtifacts } from '../lib/futuresRoll';
+import { isDealer, netSize, sideOf } from '../lib/positionSide';
 import useEngineRegime from '../lib/useEngineRegime';
 import { stressMessage } from '../lib/engineGauges';
 import '../styles/cream-system.css';
@@ -250,7 +251,7 @@ export default function MacroPage() {
   const fmtV = (v, dec, unit) => { if (v==null||!Number.isFinite(v)) return '—'; const n=v.toLocaleString('en-US',{minimumFractionDigits:dec??2,maximumFractionDigits:dec??2}); return unit==='%'?n+'%':(!unit||['index','ratio','z-score'].includes(unit))?n:n+' '+unit; };
   const ext = (p) => p != null && (p >= 90 || p <= 10);
   const indTip = (ind) => { const v=fmtV(ind.value, ind.decimals, ind.unit); const L=[ind.name+' — '+v]; if(ind.pct!=null) L.push(ord(ind.pct)+' pct · '+(ind.pctWindow || '3-year')+' range'+(ind.tailWord?' · '+ind.tailWord:'')); const d=(ind.narrative||ind.description||'').trim(); if(d) L.push(d.length>120?d.slice(0,117)+'…':d); L.push('Click for chart.'); return L.join('\n'); };
-  const posTip = (m) => { const L=[m.market+' · positioning']; if(Number.isFinite(m.spec)) L.push('Specs '+ord(m.spec)+' pct · 3y range'+(m.spec>=90?' · crowded':m.spec<=10?' · washed out':'')); L.push('Click for chart.'); return L.join('\n'); };
+  const posTip = (m) => { const L=[m.market+' · positioning']; const sd=sideOf(m); if(sd) L.push((isDealer(m)?'Dealers ':'Speculators ')+(sd==='flat'?'flat':'net '+sd+' '+netSize(m)+(isDealer(m)?'':' of open interest'))); if(Number.isFinite(m.spec)) L.push(ord(m.spec)+' percentile of 3 years'); L.push('Click for chart.'); return L.join('\n'); };
 
   const sZone = regime.stressZone, yReg = regime.yieldRegime;
   const STRESS_THRESH = regime.stressThresholds, YIELD_THRESH = regime.yieldThresholds;  // the Engine's own lines (2026-11-17)
@@ -326,17 +327,16 @@ export default function MacroPage() {
     );
   };
   const posRow = (m, dom) => {
-    const ps = posState(m.spec);
     let ch = null; const h = m.history;
     if (Array.isArray(h) && h.length >= 2) { const c = h[h.length-1][1], p = h[h.length-2][1]; if (Number.isFinite(c) && Number.isFinite(p)) { const r = Number((c-p).toFixed(1)); ch = r === 0 ? { txt: '0', cls: 'fl' } : r > 0 ? { txt: `+${Math.abs(r).toFixed(1)}`, cls: 'up' } : { txt: `−${Math.abs(r).toFixed(1)}`, cls: 'down' }; } }
     const pct = Number.isFinite(m.spec) ? Math.round(m.spec) : null;
-    const side = ps !== 'calm' && pct != null ? (pct <= 50 ? 'SHORT' : 'LONG') : '';
+    const side = sideOf(m);
     const flag = pct != null && pct >= 90 ? 'AT HIGH' : pct != null && pct <= 10 ? 'AT LOW' : '';
     return (
       <a key={'pos-'+m.market} className="tm-row rd-num" onClick={() => { hideTip(); setSelectedPos({ ...m, domain: dom }); }} onMouseEnter={(e)=>showTip(e, posTip(m))} onMouseLeave={hideTip}>
         <span className="tm-c-name">{m.market}{flag && <span className="tm-flag tm-flag--phone">{flag}</span>}</span>
-        {/* Middle of its own range is NEUTRAL, said in words (LESSONS 9.33; was a bare "—"). */}
-        <span className="tm-c-last tm-c-side">{side || (pct != null ? 'NEUTRAL' : '—')}</span>
+        {/* The side is the sign of the net position, never its percentile (LESSONS 9.57). */}
+        <span className="tm-c-last tm-c-side">{side ? `${side.toUpperCase()}${side === 'flat' ? '' : ` ${netSize(m)}`}` : '—'}</span>
         <span className={`tm-c-chg ${ch ? ch.cls : 'fl'}`}>{ch ? ch.txt : '—'}</span>
         <span className={`tm-c-pct${ext(pct) ? ' is-ext' : ''}`}><span className="tm-pctbar" aria-hidden="true"><span className="tm-pctfill" style={{ '--w': `${Math.max(pct ?? 0, 2)}%` }} /></span><span className="tm-pctnum">{pct != null ? pct : '—'}</span></span>
         <span className="tm-c-flag">{flag}</span>
@@ -374,7 +374,7 @@ export default function MacroPage() {
             {d.inds.length === 0 && <div className="tm-empty">No live indicators.</div>}
             {d.markets.length > 0 && (
               <>
-                <div className="tm-ghead">SPECULATOR POSITIONING · CFTC</div>
+                <div className="tm-ghead">{d.markets?.some(isDealer) ? 'PRIMARY DEALER INVENTORY · NY FED' : 'SPECULATOR POSITIONING · CFTC'}</div>
                 {d.markets.map((m) => posRow(m, dom))}
               </>
             )}

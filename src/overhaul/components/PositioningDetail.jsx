@@ -22,6 +22,7 @@ import React, { useMemo, useState } from 'react';
 import BigHistoryChart from './BigHistoryChart';
 import PercentileBar from './PercentileBar';
 import FreshnessChip from './FreshnessChip';
+import { isDealer, positionRead } from '../lib/positionSide';
 
 // The one health row every CFTC market shares; the credit rows share theirs.
 const COT_HEALTH_ID = 'cftc-cot';
@@ -51,25 +52,14 @@ function sliceYears(points, years) {
   return points.filter((p) => new Date(`${p[0]}T00:00:00Z`) >= cutoff);
 }
 
-// Plain-English read. Percentile thresholds match build_cot_positioning.py
-// (TAIL_LOW 10 / TAIL_HIGH 90) so the drill can never disagree with the row.
-function specRead(market, spec, specNet) {
-  const side = specNet > 0 ? 'net long' : specNet < 0 ? 'net short' : 'flat';
-  if (spec == null) return `No ranked speculator history for ${market}.`;
-  if (spec >= 90) {
-    return `Speculators are crowded — ${side} ${Math.abs(specNet).toFixed(1)}% of open interest, the ${ord(spec)} percentile of the last three years. Crowded positioning is a contrarian signal: when everyone is already on one side, there is nobody left to buy, and unwinds tend to be sharp.`;
-  }
-  if (spec <= 10) {
-    return `Speculators are washed out — ${side} ${Math.abs(specNet).toFixed(1)}% of open interest, the ${ord(spec)} percentile of the last three years. The crowd has already left, which historically leaves room for the position to be rebuilt.`;
-  }
-  return `Speculators are ${side} ${Math.abs(specNet).toFixed(1)}% of open interest — the ${ord(spec)} percentile of the last three years. Mid-range: no crowded extreme to fade this week.`;
-}
-
 export default function PositioningDetail({ item, domain, blurb, onClose }) {
   const [tf, setTf] = useState('3Y');
   if (!item) return null;
 
   const { market, spec, comm, specNet, commNet, div, oi, asof, history } = item;
+  const dealer = isDealer(item);
+  const who = dealer ? 'Dealer' : 'Speculator';
+  const unit = dealer ? '$bn' : '% of OI';
 
   const specPts = useMemo(
     () => sliceYears((history || []).map((h) => [h[0], h[1]]), tf === '1Y' ? 1 : tf === '3Y' ? 3 : null),
@@ -98,7 +88,7 @@ export default function PositioningDetail({ item, domain, blurb, onClose }) {
           <div className="num" style={{ fontSize: 'var(--v13-t6)', fontWeight: 'var(--fw-400)', color: accent, lineHeight: 1 }}>
             {ord(spec)}
           </div>
-          <div style={{ ...label, marginTop: 'var(--sp-4)' }}>Speculator percentile</div>
+          <div style={{ ...label, marginTop: 'var(--sp-4)' }}>{who} percentile</div>
           <div style={{ marginTop: 'var(--sp-6)' }}>
             <FreshnessChip
               elementId={domain === 'Credit' ? CREDIT_HEALTH_ID : COT_HEALTH_ID}
@@ -117,14 +107,14 @@ export default function PositioningDetail({ item, domain, blurb, onClose }) {
       )}
 
       <p style={{ fontSize: 'var(--v13-t4)', lineHeight: 1.6, color: 'var(--mt-ink-1)', margin: '0 0 var(--sp-18)' }}>
-        {specRead(market, spec, specNet)}
+        {positionRead(item, ord(spec))}
       </p>
 
       {div && (
         <div style={{ border: '1px solid var(--mt-warn)', borderRadius: 'var(--mt-r-md)', padding: 'var(--sp-10) var(--sp-14)', marginBottom: 'var(--sp-18)', fontSize: 'var(--v13-t3)', lineHeight: 1.55, color: 'var(--mt-ink-1)' }}>
           <b>Divergence.</b> Speculators and commercial hedgers sit at opposite three-year extremes.
-          The people who use the physical commodity are taking the other side of the crowd — historically
-          the more informed side of that trade.
+          {domain === 'Commodities' ? 'The producers and users of the physical commodity' : 'The firms that hedge with these contracts'} are on
+          the other side of the crowd.
         </div>
       )}
 
@@ -132,7 +122,7 @@ export default function PositioningDetail({ item, domain, blurb, onClose }) {
       <div style={{ display: 'grid', gap: 'var(--sp-22)', marginBottom: 'var(--sp-26)' }}>
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 'var(--sp-7)' }}>
-            <span style={label}>Speculators — the crowd</span>
+            <span style={label}>{dealer ? 'Primary dealers — their inventory' : 'Speculators — the crowd'}</span>
             <span className="num" style={{ fontSize: 'var(--v13-t3)', color: 'var(--mt-ink-1)' }}>{ord(spec)} percentile</span>
           </div>
           <PercentileBar pct={spec} direction="bw" />
@@ -151,8 +141,8 @@ export default function PositioningDetail({ item, domain, blurb, onClose }) {
       {/* ── the numbers ── */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 'var(--sp-16)', padding: 'var(--sp-16) 0', borderTop: '1px solid var(--mt-line-1)', borderBottom: '1px solid var(--mt-line-1)', marginBottom: 'var(--sp-20)' }}>
         <div>
-          <div style={label}>Speculator net</div>
-          <div className="num" style={statV}>{signed(specNet)}<span style={{ fontSize: 'var(--v13-t2)', color: 'var(--mt-ink-2)', marginLeft: 'var(--sp-4)' }}>% of OI</span></div>
+          <div style={label}>{who} net</div>
+          <div className="num" style={statV}>{signed(specNet)}<span style={{ fontSize: 'var(--v13-t2)', color: 'var(--mt-ink-2)', marginLeft: 'var(--sp-4)' }}>{unit}</span></div>
         </div>
         {commNet != null && (
           <div>
@@ -176,7 +166,7 @@ export default function PositioningDetail({ item, domain, blurb, onClose }) {
       {specPts.length > 1 && (
         <>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--sp-12)', flexWrap: 'wrap', marginBottom: 'var(--sp-10)' }}>
-            <div style={label}>Net position as a share of open interest</div>
+            <div style={label}>{dealer ? 'Net inventory, $bn' : 'Net position as a share of open interest'}</div>
             <div className="mt-pillgroup">
               {['1Y', '3Y', 'Max'].map((t) => (
                 <button
@@ -193,24 +183,26 @@ export default function PositioningDetail({ item, domain, blurb, onClose }) {
           </div>
           <BigHistoryChart
             points={specPts}
-            primaryLabel="Speculators"
+            primaryLabel={dealer ? 'Primary dealers' : 'Speculators'}
             accent="var(--mt-accent)"
             height={260}
             freq="W"
-            yFormat={(v) => `${v.toFixed(0)}%`}
+            yFormat={(v) => (dealer ? `${v < 0 ? '−' : ''}$${Math.abs(v).toFixed(1)}bn` : `${v.toFixed(0)}%`)}
             overlays={hasComm ? [{ points: commPts, color: 'var(--mt-ink-3)', label: 'Hedgers', dash: '4 3' }] : []}
           />
           <p style={{ fontSize: 'var(--v13-t2)', color: 'var(--mt-ink-3)', margin: 'var(--sp-8) 0 0', lineHeight: 1.55 }}>
-            Weekly, from the CFTC Commitments of Traders report. Above zero is net long, below zero net short.
-            The percentiles above rank today's reading inside its own trailing 156-week range — so a high
-            percentile means crowded relative to this market's own history, not relative to any other market.
+            Weekly, from {dealer ? 'the New York Fed primary-dealer statistics' : 'the CFTC Commitments of Traders report'}. Above zero is net long, below zero net short.
+            The percentile ranks the latest reading inside its own trailing 156-week range: 90 means higher than
+            in 90% of those weeks, which can still be a net short.
           </p>
         </>
       )}
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--sp-12)', flexWrap: 'wrap', marginTop: 'var(--sp-20)', paddingTop: 'var(--sp-14)', borderTop: '1px solid var(--mt-line-1)' }}>
         <div style={{ fontSize: 'var(--v13-t2)', color: 'var(--mt-ink-3)' }}>
-          Source: <b style={{ color: 'var(--mt-ink-2)' }}>CFTC</b> · Commitments of Traders, published Fridays for the prior Tuesday
+          {dealer
+            ? <>Source: <b style={{ color: 'var(--mt-ink-2)' }}>New York Fed</b> · primary-dealer statistics, published weekly on Thursdays</>
+            : <>Source: <b style={{ color: 'var(--mt-ink-2)' }}>CFTC</b> · Commitments of Traders, published Fridays for the prior Tuesday</>}
         </div>
       </div>
     </div>

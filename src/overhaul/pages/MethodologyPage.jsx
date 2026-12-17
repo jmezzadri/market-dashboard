@@ -274,9 +274,10 @@ export default function MethodologyPage() {
               The flag word names the end of the 3-year range the reading sits in, read against the
               indicator's own definition — so a wide HY OAS reads CHEAP, and a low HY vs IG Ratio (the
               investment-grade fund price over the high-yield fund price, low when junk has outperformed quality)
-              reads RISK-ON. A word that states a fact with a line in it is printed only on the right side of that line: the 2s10s curve reads INVERTED only below zero, and the VIX term structure INVERTED only when the VIX is above the 3-month VIX (CONTANGO only below it); an unusual reading on the wrong side reads FLAT. The same holds for CONTRACTING (ISM below 50; money, credit and the Fed balance sheet falling year on year — otherwise SLOWING or SOFT) and BELOW/ABOVE TREND (the Chicago Fed index below or above zero — otherwise SOFT or FIRM). Then come its speculator positioning rows from the CFTC: each names where speculators&rsquo;
-              net position sits in its own history &mdash; SHORT in the lower quarter, LONG in the upper quarter, NEUTRAL in
-              between. On a phone the panels fold, one open at a time.
+              reads RISK-ON. A word that states a fact with a line in it is printed only on the right side of that line: the 2s10s curve reads INVERTED only below zero, and the VIX term structure INVERTED only when the VIX is above the 3-month VIX (CONTANGO only below it); an unusual reading on the wrong side reads FLAT. The same holds for CONTRACTING (ISM below 50; money, credit and the Fed balance sheet falling year on year — otherwise SLOWING or SOFT) and BELOW/ABOVE TREND (the Chicago Fed index below or above zero — otherwise SOFT or FIRM). Then come its positioning rows: speculators&rsquo; net
+              position from the CFTC, LONG or SHORT with its size as a share of open interest (for Credit, primary dealers&rsquo; net bond
+              inventory in $bn from the New York Fed), and the percentile of that net in its own 3-year history. The two are separate facts: a market
+              can be net short and still at a 3-year high, when speculators are less short than usual. On a phone the panels fold, one open at a time.
               Clicking any row opens the chart.
             </p>
             <div className="me-formula" data-mono="code">

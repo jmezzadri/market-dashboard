@@ -3287,6 +3287,16 @@ He was right twice over. I fixed the collision he pointed at and never scrolled 
 
 **Applies to:** Lead Developer, UX Designer.
 
+### 9.57 (2026-12-17, health sweep) — A side is the sign of a number, never its percentile; and a template sentence is read once for each case it can meet
+
+**What happened:** Macro Landscape printed LONG or SHORT for speculator positioning from the 3-year percentile alone. On the Dec 8 report the 2-, 5- and 10-year Treasury rows read LONG while speculators were net short 24%, 20% and 13% of open interest; crude, silver, copper, platinum, coffee and the peso read SHORT while they were net long. The pop-up then contradicted the row: the Swiss franc said "crowded — net short 14.5% … there is nobody left to buy", and natural gas, a crowded short, said "the crowd has already left". The two credit rows are primary dealers' inventory in $bn from the New York Fed, but the page called them speculators, a share of open interest, and CFTC. Every earlier sweep read the row and the pop-up separately.
+
+**Fix:** `lib/positionSide.js` is the one place the side, the size and the sentence come from. The row shows the side by its sign with the size ("SHORT 24.0%", "LONG $4.6bn"); the percentile keeps its own column. The pop-up has a sentence for each of the four extremes (high or low in its range, net long or net short) and names dealers, dollars and the New York Fed on the credit rows. Methodology says the same.
+
+**Rule:** (1) LONG and SHORT come from the sign of the position. Rank in its own history is a second fact with its own column. (2) A sentence chosen by one variable and filled with another is read aloud for every combination before it ships. (3) The sweep opens a positioning pop-up whose net and percentile point opposite ways.
+
+**Applies to:** Lead Developer, Senior Quant, UX Designer.
+
 # 10 · THE PUBLISHED BOOK — trade ideas & notes
 
 ### 9.43 (2026-11-27, health sweep) — A column label is a claim about every row; a fix for one surface is checked on its siblings
