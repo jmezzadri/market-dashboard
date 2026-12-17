@@ -43,6 +43,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import useMarketLevels from '../lib/useMarketLevels';
 import { rollArtifacts } from '../lib/futuresRoll';
 import { stampLive } from '../lib/quoteStamp';
+import { sessionBase } from '../lib/sessionBase';
 import useLseLive from '../../hooks/useLseLive';
 import IndicatorDrillModal from '../components/IndicatorDrillModal';
 import IndexDrillModal, { INDEX_DRILLS } from '../components/IndexDrillModal';
@@ -144,10 +145,12 @@ function stampClose(iso) {
 }
 /* "live 12:48 pm" / "delayed 12:33 pm" — lib/quoteStamp.js, shared with the
    index detail panel. */
-function tapeTile(r, lv, liveQ, marketOpen) {
+function tapeTile(r, lv, liveQ, marketOpen, points) {
   const live = r.live && liveQ && liveQ.covered && liveQ.price != null ? liveQ : null;
   if (live) {
-    const base = live.prevClose != null && live.prevClose > 0 ? live.prevClose : null;
+    const base = r.allHours
+      ? (live.prevClose > 0 ? live.prevClose : null)
+      : sessionBase(points, live.barTs, live.prevClose);
     return {
       value: live.price,
       pct: base != null ? ((live.price / base) - 1) * 100 : null,
@@ -293,7 +296,7 @@ export default function MarketTape() {
 
   const groups = useMemo(() => {
     const tiles = {};
-    TAPE_ITEMS.forEach((r) => { tiles[r.key] = tapeTile(r, level(r.key), live.bySymbol?.[r.live], live.marketOpen); });
+    TAPE_ITEMS.forEach((r) => { tiles[r.key] = tapeTile(r, level(r.key), live.bySymbol?.[r.live], live.marketOpen, hist?.[r.key]?.points); });
     rollArtifacts((k) => hist?.[k]?.points).forEach((k) => { tiles[k] = null; });
     // While the history is still loading every tile shows its label and two
     // neutral bars, so the banner has its final shape from the first frame.

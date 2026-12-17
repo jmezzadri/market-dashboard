@@ -1682,6 +1682,16 @@ They are not the same series and they are nowhere near each other:
 
 **Applies to:** Lead Developer.
 
+### 4.76 (2026-12-17, morning brief) — A vendor's "previous close" is checked against the closes on file before a day move is printed
+
+**What happened:** The banner read S&P −0.15%, Dow −1.20% and Russell 2000 −0.53% as "Wed close". The true moves were +1.17%, +0.43% and +0.82%. The quote vendor sent Monday's close as the previous close with Wednesday's price; the Nasdaq was right. The Dec 16 close edition repeated the wrong Russell figure.
+
+**Fix:** `src/overhaul/lib/sessionBase.js`, used by the banner and the index pop-up. When the quote's session is on file, the move is measured from the stored close before it. During a newer session the vendor's figure is used unless it equals an older stored close.
+
+**Rule:** A vendor's base is a claim, not a fact. Any surface that prints a day move from it compares it with the stored closes first. `lse-live` still passes the vendor's figure through, so the Watchlist and stock pages rely on it for symbols quoted from the fallback vendor.
+
+**Applies to:** Lead Developer — every live quote.
+
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 
 **What happened:** Joe received 7–8 paper-trading emails in one day instead of 2: the morning workflow deliberately fires every 30 minutes as insurance against late scheduling, and order submission was rerun-safe — but every fire re-sent its email.

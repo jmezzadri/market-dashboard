@@ -25,6 +25,7 @@ import DetailModal from './DetailModal';
 import BigHistoryChart from './BigHistoryChart';
 import useLseLive from '../../hooks/useLseLive';
 import { stampLive, quoteSession } from '../lib/quoteStamp';
+import { sessionBase } from '../lib/sessionBase';
 
 const TFS = ['1Y', '3Y', '5Y', '10Y', 'Max'];
 
@@ -153,8 +154,13 @@ export default function IndexDrillModal({ indexKey, hist, onClose }) {
 
   const q = def ? live.bySymbol?.[def.live] : null;
   const livePrice = q && q.covered && q.price != null ? q.price : null;
-  const prevClose = q?.prevClose != null && q.prevClose > 0
-    ? q.prevClose
+  // Same base as the tile (lib/sessionBase.js). Bitcoin never closes, so it
+  // keeps the vendor's own previous close.
+  const quoteBase = /-USD$/.test(def?.live || '')
+    ? (q?.prevClose > 0 ? q.prevClose : null)
+    : sessionBase(points, q?.barTs, q?.prevClose);
+  const prevClose = quoteBase != null
+    ? quoteBase
     : (points.length ? Number(points[points.length - 1][1]) : null);
   // With no live quote (Nikkei, DAX) the header is the last stored close, and
   // its move is that close over the one before it: the figure on the tile
