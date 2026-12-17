@@ -213,7 +213,7 @@ def main():
                         f"&execution_date=lte.{today.isoformat()}&order=execution_date.desc")
         tickers = list(dict.fromkeys(s["ticker"] for s in splits))
         print(f"splits executed since {since}: {len(splits)} ({len(tickers)} tickers)")
-        if not tickers:
+        if not tickers and not (os.environ.get("SPLIT_EXTRA_TICKERS") or "").strip():
             return
         # One session before every split in the window, and the newest full one.
         days = [r["trade_date"] for r in db.get(
@@ -254,6 +254,11 @@ def main():
         if len(cands) > cap:
             print(f"  repairing {cap} now, {len(cands) - cap} on the next run")
             cands = cands[:cap]
+    # Named by hand: stocks that have stopped trading. Both passes above look
+    # only at names with a recent close, so these kept a pre-split history
+    # behind a re-based one (VSEE $17.00 -> $0.21 overnight; 2026-12-17).
+    extra = [x for x in env("SPLIT_EXTRA_TICKERS", "-").split() if x != "-"]
+    cands += [x for x in extra if x not in cands]
     failed = []
     for t in cands:
         try:
