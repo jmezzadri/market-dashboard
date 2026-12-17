@@ -1705,6 +1705,17 @@ They are not the same series and they are nowhere near each other:
 **Applies to:** Lead Developer, Data Steward.
 
 
+### 4.78 (2026-12-17, health sweep) — A re-run can lose what the last run knew; a source that does not answer keeps its published dates
+
+**What happened:** The sweep re-ran the release calendar to publish two new date rows. usda.gov refused that one request, and the January and February WASDE dates disappeared from the live calendar. Found by comparing the file before and after the run.
+
+**Fix:** `keep_dates_of_silent_sources()` carries forward the future dates of any source absent from the new build and says so in `problems`; the WASDE page is tried a second time with browser headers.
+
+**Rule:** (1) After any re-run, compare the new file with the old one and explain every row that went. (2) A failed read of a schedule is never an empty schedule.
+
+**Applies to:** Lead Developer, Data Steward.
+
+
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 
 **What happened:** Joe received 7–8 paper-trading emails in one day instead of 2: the morning workflow deliberately fires every 30 minutes as insurance against late scheduling, and order submission was rerun-safe — but every fire re-sent its email.
