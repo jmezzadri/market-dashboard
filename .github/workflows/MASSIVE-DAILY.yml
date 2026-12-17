@@ -84,8 +84,6 @@ jobs:
           SUPABASE_URL:              ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           SPLIT_ADJUST_DAYS:         "10"
-          # One-off (bug #1284): 21 stocks that stopped trading. Remove once repaired.
-          SPLIT_EXTRA_TICKERS:       "BURU EZRA INM GCDT LNAI TJGC MIMI HKIT ILLR AMZE YYGH BNZI VSEE VYNE NVVE WGRX CREG UBXG SLAI WTO ADTX"
           PYTHONUNBUFFERED:          "1"
         run: |
           python3 scripts/adjust_splits_retroactive.py

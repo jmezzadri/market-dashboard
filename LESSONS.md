@@ -1620,6 +1620,9 @@ They are not the same series and they are nowhere near each other:
 
 **Applies to:** Lead Developer, Data Steward — every writer of `prices_eod`.
 
+**2026-12-17 addendum (health sweep) — "repaired" was checked on the names it repaired.** The seam query in rule (4), run over every ticker before closing bug #1284, found 21 stocks still stepping by their split ratio on Apr 27 (VSEE $17.00 to $0.21). All had stopped trading, and both passes look only at names with a recent close. Repaired through `SPLIT_EXTRA_TICKERS` (a space-separated list the script takes for one run) and checked: no step left at the seam. **Rule: a repair is verified by running the detecting query over the whole table, not by looking at the examples in the bug report.**
+
+
 ### 4.70 (2026-12-15, health sweep) — The run that completes the data is the one that needs the database's own clock
 
 **What happened:** At 06:05 ET none of MASSIVE-DAILY's seven scheduled runs since Monday's close had been started by GitHub, so the full Dec 14 panel (and everything built on it: breadth, paper-book risk, stock facts) was missing. The database's backup dispatch runs at 22:30Z, hours before the vendor publishes.
