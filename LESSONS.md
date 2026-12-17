@@ -3311,6 +3311,16 @@ He was right twice over. I fixed the collision he pointed at and never scrolled 
 
 **Applies to:** Lead Developer, Senior Quant, UX Designer.
 
+### 9.58 (2026-12-17, health sweep) — A part-day is never divided by a full day
+
+**What happened:** At 10:20 ET every stock page read "Volume vs 30d avg 0.07×, quiet": the newest daily bar is today's, and it held less than an hour of trading. The weekday sweep runs before the open, when the same line is right, so it never showed.
+
+**Fix:** until 16:15 ET the ratio uses the last finished session (`unfinishedSession()` in `useTickerTechnicalsLive.js`); the hint says so.
+
+**Rule:** (1) A total that builds through the day (volume, trade count) is compared with full days only after the close. (2) A change to a stock page is also looked at while the market is open.
+
+**Applies to:** Lead Developer.
+
 # 10 · THE PUBLISHED BOOK — trade ideas & notes
 
 ### 9.43 (2026-11-27, health sweep) — A column label is a claim about every row; a fix for one surface is checked on its siblings

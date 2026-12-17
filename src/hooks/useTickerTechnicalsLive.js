@@ -21,7 +21,7 @@
 //   - rsi_14       (Wilder smoothing, classic Welles Wilder Jr formula)
 //   - macd_cross   (EMA12 / EMA26 cross direction in last 3 sessions:
 //                   'bullish', 'bearish', or 'neutral')
-//   - vol_surge    (today's volume / 30d avg volume)
+//   - vol_surge    (last finished session's volume / 30d avg volume)
 //   - spy_relative_month / spy_relative_ytd (ticker − SPY)
 //
 // SPY history is fetched once per session and cached at module scope —
@@ -42,6 +42,17 @@ let _spyFetchInFlight = null;    // Promise<...> while a fetch is pending
 
 // Our symbols are the exchange's (BRK.B, BF.B); Yahoo writes the class after a
 // dash (BRK-B). Sent as ours, the Technicals panel was five dashes (2026-12-15).
+
+// True when a bar dated `iso` is today's in New York and the 4 PM close (plus
+// the closing prints) has not passed.
+function unfinishedSession(iso, now = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(now).map((x) => [x.type, x.value]));
+  return String(iso).slice(0, 10) === `${p.year}-${p.month}-${p.day}`
+    && Number(p.hour) * 60 + Number(p.minute) < 16 * 60 + 15;
+}
 
 async function fetchPriceHistory(ticker, period = "1y") {
   const r = await fetch(`/api/price-history?ticker=${encodeURIComponent(yahooSymbol(ticker))}&period=${period}`);
@@ -234,9 +245,13 @@ export default function useTickerTechnicalsLive(ticker) {
         const macd_cross = macdCross(tCloses);
 
         // ─── Volume surge: today vs 30-day avg ───────────────────
-        const v30 = tVolumes.slice(1, 31);
+        // While the session is open the newest bar is a part-day: an hour of
+        // volume over a full-day average read "0.07x quiet" on every stock every
+        // morning (2026-12-17). Measure the last finished session until the close.
+        const v0 = unfinishedSession(tDates[0]) ? 1 : 0;
+        const v30 = tVolumes.slice(v0 + 1, v0 + 31);
         const avg30 = v30.length ? v30.reduce((a, b) => a + b, 0) / v30.length : null;
-        const vol_surge = avg30 && tVolumes[0] ? tVolumes[0] / avg30 : null;
+        const vol_surge = avg30 && tVolumes[v0] ? tVolumes[v0] / avg30 : null;
 
         setState({
           week_change, month_change, ytd_change,
