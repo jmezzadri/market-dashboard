@@ -891,7 +891,7 @@ export default function TickerPage() {
               <KvRow label="vs 200-day avg" tip="Percent the price sits above or below its 200-day average."
                 value={tech?.pct_vs_200ma == null && hist.length < 200 ? 'n/a' : fmtPctFraction(tech?.pct_vs_200ma)} tone={toneOf(tech?.pct_vs_200ma)}
                 note={tech?.pct_vs_200ma == null && hist.length < 200 ? `needs 200 sessions · has ${hist.length}` : null} />
-              <KvRow label="Volume vs 30d avg" tip="Last session's volume divided by the trailing 30-day average."
+              <KvRow label="Volume vs 30d avg" tip="The last finished session's volume divided by the average of the 30 sessions before it."
                 value={tech?.vol_surge != null ? `${tech.vol_surge.toFixed(2)}×` : '—'}
                 note={tech?.vol_surge == null ? null : tech.vol_surge >= 1.5 ? 'heavy' : tech.vol_surge <= 0.7 ? 'quiet' : 'normal'} />
             </dl>
