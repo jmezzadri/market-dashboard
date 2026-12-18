@@ -147,19 +147,19 @@
   grid-template-columns: minmax(0, 1.5fr) 1fr 0.8fr 0.95fr 0.5fr max-content;
   column-gap: var(--sp-8); font-size: var(--v13-t2); font-variant-numeric: tabular-nums; }
 .home-v12.data-v12 .df-row { display: contents; }
-.home-v12.data-v12 .df-row > * { align-self: center; min-width: 0; padding: var(--sp-9) 0; border-bottom: 1px solid var(--hair); }
+.home-v12.data-v12 .df-row > * { align-self: stretch; min-width: 0; padding: var(--sp-9) 0; border-bottom: 1px solid var(--hair); }
 .home-v12.data-v12 .df-table > .df-row:last-child > * { border-bottom: none; }
 .home-v12.data-v12 .df-row--head > * { font-size: var(--v13-t1); letter-spacing: .08em; text-transform: uppercase; color: var(--mut);
   font-weight: var(--fw-700); padding: var(--sp-6) 0; border-bottom: 1px solid var(--hair); }
 .home-v12.data-v12 .df-row--head .df-row-k { display: none; }
 .home-v12.data-v12 .df-row-main { min-width: 0; }
-.home-v12.data-v12 .df-row-name { font-weight: var(--fw-600); color: var(--ink); font-size: var(--v13-t2); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.home-v12.data-v12 .df-row-vendor { color: var(--mut); font-size: var(--v13-t1); margin-top: var(--sp-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-v12.data-v12 .df-row-name { font-weight: var(--fw-600); color: var(--ink); font-size: var(--v13-t2); line-height: 1.3; overflow-wrap: anywhere; }
+.home-v12.data-v12 .df-row-vendor { color: var(--mut); font-size: var(--v13-t1); margin-top: var(--sp-1); }
 .home-v12.data-v12 .df-row-cad { color: var(--ink-soft); }
 .home-v12.data-v12 .df-row-cad-t { color: var(--mut); }
 .home-v12.data-v12 .df-row-asof, .home-v12.data-v12 .df-row-pull, .home-v12.data-v12 .df-row-sla { color: var(--ink-soft); }
 .home-v12.data-v12 .df-row-k { display: none; }
-.home-v12.data-v12 .df-row-chip { justify-self: end; }
+.home-v12.data-v12 .df-row-chip { text-align: right; }
 
 /* COT positioning rows — the middle cell shows the two percentiles. */
 .home-v12.data-v12 .df-row--cot .df-row-cad { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2) var(--sp-10); }

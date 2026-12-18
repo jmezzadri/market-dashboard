@@ -328,7 +328,13 @@ async function handle(req: Request): Promise<Response> {
         }
       } else {
         lastGoodIso = runRow.last_run_at as string;
-        asOf = lastGoodIso;
+        // 2026-12-18 (LESSONS 4.79): closing prices are dated by their session.
+        // The producer and the reconciler both stamp the trade date; writing the
+        // run time over it every 30 minutes made the Data page say "As of Dec 18"
+        // before Friday's open and left the data clock nothing to grade. The
+        // other Massive rows are lists as they stand now, so the run time is right.
+        const stamped = (row as unknown as { data_as_of?: string }).data_as_of;
+        asOf = row.indicator_id === "massive-eod" && stamped ? stamped : lastGoodIso;
         if (runRow.last_run_status === "failure") {
           lastError = runRow.last_error || "last run failed";
         }

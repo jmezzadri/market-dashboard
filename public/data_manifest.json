@@ -1498,7 +1498,7 @@
    "id": "equity-latest_scan_data-daily",
    "category": "equity",
    "name": "latest_scan",
-   "description": "Composite scanner output: buy_opportunities, watch_items, signals (technicals/screener/news/etc), config.",
+   "description": "The daily stock scan: the names that passed, the names to watch, and the measures behind each one.",
    "sourcing_mode": "computed",
    "source_vendor": "Yahoo + ZeroHedge RSS + Wikipedia + iShares",
    "source_endpoint": "trading-scanner/main.py intraday",
