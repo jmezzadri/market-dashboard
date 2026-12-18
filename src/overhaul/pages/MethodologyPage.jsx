@@ -638,8 +638,8 @@ export default function MethodologyPage() {
               close on or before seven days or one calendar month before the latest close, 3M three
               months, YTD the last close of the prior year (or the start, in the book&rsquo;s first
               year), Since start the close before the book&rsquo;s first day &mdash; and every line is
-              re-indexed to 100 at that first close. The line under the chart names the close the
-              prices are as of.
+              re-indexed to 100 at that first close. The line under the chart gives the time of
+              the broker&rsquo;s prices behind the book and says the indexes are at the close.
               {' '}<b>Returns table.</b> Day, 1W, 1M and Since start for the same four series; 1W and 1M
               use the same window starts as the chart. An index&rsquo;s Day is its latest close (or, on
               the evening before the official close is loaded, the latest snapshot price) over the prior
