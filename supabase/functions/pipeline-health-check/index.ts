@@ -333,8 +333,13 @@ async function handle(req: Request): Promise<Response> {
         // run time over it every 30 minutes made the Data page say "As of Dec 18"
         // before Friday's open and left the data clock nothing to grade. The
         // other Massive rows are lists as they stand now, so the run time is right.
-        const stamped = (row as unknown as { data_as_of?: string }).data_as_of;
-        asOf = row.indicator_id === "massive-eod" && stamped ? stamped : lastGoodIso;
+        // data_as_of is not in the row query above, so it is read here.
+        asOf = lastGoodIso;
+        if (row.indicator_id === "massive-eod") {
+          const { data: stamp } = await supabase.from("pipeline_health")
+            .select("data_as_of").eq("indicator_id", "massive-eod").maybeSingle();
+          if (stamp?.data_as_of) asOf = stamp.data_as_of as string;
+        }
         if (runRow.last_run_status === "failure") {
           lastError = runRow.last_error || "last run failed";
         }
