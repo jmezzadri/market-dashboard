@@ -163,7 +163,7 @@ export function PrivacyPage() {
       <h2>How we use information</h2>
       <p>
         To operate the Site, authenticate sign-ins, maintain saved features
-        tied to your account (such as saved portfolios), diagnose problems, and
+        tied to your account (such as your watchlists), diagnose problems, and
         communicate with you about the service.
       </p>
       <h2>Service providers</h2>
