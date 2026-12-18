@@ -1,0 +1,73 @@
+name: QT-DRAWDOWN-SIGN-STUDY
+
+# One-off research run (Joe, 2026-12-18: "YES PLEASE TEST AND FIX IT").
+# The Quality Trend score ranks rank_score(-mdd); mdd is negative, so the term
+# rewards the DEEPEST one-year drawdown instead of the shallowest. This rebuilds
+# the walk-forward backtest (survivorship-free, as the 2026-09-10 brake study)
+# for three variants of that 10% term (current, fixed, dropped) and, with it
+# fixed, four sell rules: keep until outside top 25% (live), 10%, 5%, or top 20 only. Read-only:
+# touches no account, writes no table. Results go to the job summary + artifact.
+
+# Ran 2026-12-18 (run 50297025551); results in the study folder's README.md.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: qt-drawdown-sign-study
+  cancel-in-progress: true
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    defaults:
+      run:
+        working-directory: paper_portfolio/qt/research/drawdown_sign_2026-12-18
+    env:
+      BT_END: '2026-12-15'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Alpaca keys from ops_secrets (GitHub's ALPACA_* secrets are stale — old deleted account)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          resp=$(curl -sf "$SUPABASE_URL/rest/v1/ops_secrets?name=in.(alpaca_paper_key_id,alpaca_paper_secret)&select=name,value" \
+            -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY")
+          kid=$(printf '%s' "$resp" | python3 -c "import sys,json;print({r['name']:r['value'] for r in json.load(sys.stdin)}['alpaca_paper_key_id'])")
+          sec=$(printf '%s' "$resp" | python3 -c "import sys,json;print({r['name']:r['value'] for r in json.load(sys.stdin)}['alpaca_paper_secret'])")
+          echo "::add-mask::$kid"; echo "::add-mask::$sec"
+          echo "ALPACA_PAPER_KEY_ID=$kid"  >> "$GITHUB_ENV"
+          echo "ALPACA_PAPER_SECRET=$sec" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy requests pyarrow
+      - name: Universe, SEC filings, benchmarks, MOVE
+        run: python3 prep.py
+      - name: Company filings -> facts
+        run: python3 extract_facts.py && rm -f companyfacts.zip
+      - name: Daily prices, every listed and delisted US stock
+        run: python3 pull_prices.py
+      - name: Walk-forward backtest, six variants in parallel
+        run: |
+          for v in current:0.25:b25 none:0.25:b25 fixed:0.25:b25 fixed:0.10:b10 fixed:0.05:b05 fixed:0:b00; do
+            IFS=: read mode band tag <<< "$v"
+            python3 qt_backtest.py 20 0.0005 "${mode}_${tag}" "$mode" "$band" > "log_${mode}_${tag}.txt" 2>&1 &
+            sleep 90   # stagger the price-panel load so six peaks do not coincide
+          done
+          wait
+          tail -n 2 log_*.txt
+      - name: Compare
+        run: python3 compare.py && cat summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drawdown-sign-study
+          path: |
+            paper_portfolio/qt/research/drawdown_sign_2026-12-18/*.md
+            paper_portfolio/qt/research/drawdown_sign_2026-12-18/*.csv
+            paper_portfolio/qt/research/drawdown_sign_2026-12-18/*.txt
+            paper_portfolio/qt/research/drawdown_sign_2026-12-18/holdings_*.json
+            paper_portfolio/qt/research/drawdown_sign_2026-12-18/book_*.parquet
+          retention-days: 30

@@ -16,9 +16,16 @@ Own **40 US companies** with strong, steady price trends **and** real profitabil
 | 45% | 12-month price momentum (skipping the last month) | Is this a winner? |
 | 25% | 6-month price momentum (skipping the last month) | Is it still winning? |
 | 20% | Trend consistency — share of the last 6 months spent above its own average | Is the trend steady or jumpy? |
-| 10% | Worst 1-year drawdown | Does it hold up when hit? |
+| 10% | Worst 1-year drawdown, **deeper fall ranks higher** (see note) | Has it come back from a hard fall? |
 | **20%** | **Gross profit ÷ total assets** | **Is the business actually profitable?** |
 | **15%** | **Operating cash flow ÷ total assets** | **Does the profit turn into cash?** |
+
+**Note on the drawdown input (2026-12-18).** The code ranks `-mdd`; `mdd` is negative, so the
+deepest one-year fall ranks highest — the opposite of the "holds up when hit" label this table
+used to carry. A survivorship-free rebuild (`qt/research/drawdown_sign_2026-12-18`) compared it
+with the shallow-fall version and with the input dropped: with the MOVE brake, Sharpe 0.94 (as
+coded) vs 0.85 (shallow) vs 0.89 (dropped), ahead in both halves. The behaviour stays; the label
+was wrong.
 
 **Eligibility:** ≥ $100M traded per day · price ≥ $5 · annual volatility ≤ 70% · traded on ≥95% of days.
 
