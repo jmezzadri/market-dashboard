@@ -28,11 +28,14 @@ TAG = sys.argv[3] if len(sys.argv) > 3 else f"n{N_POS}"
 #   none    = drawdown term dropped (weight 0), the other weights unchanged.
 MDD_MODE = sys.argv[4] if len(sys.argv) > 4 else "current"
 assert MDD_MODE in ("current", "fixed", "none"), MDD_MODE
+# Sell rule: a holding is kept while it ranks inside the top EXIT_BAND of the scored
+# list (never tighter than the book size). Production = 0.25 (~200 of ~795).
+# 0 = no band: keep only names still in the top 20.
 
 W = {"mom12": 0.45, "mom6": 0.30, "trend": 0.15, "mdd": 0.10}
 WF = {"gp_a": 0.15, "ocf_a": 0.10, "iss": 0.20}
 W_INS = 0.20
-EXIT_BAND = 0.25
+EXIT_BAND = float(sys.argv[5]) if len(sys.argv) > 5 else 0.25
 MIN_ADDV, MIN_PRICE, MAX_VOL, MIN_LIQ, MIN_NZ = 100e6, 5.0, 0.70, 0.95, 0.90
 LOWER = {"vol", "mdd"} if MDD_MODE == "current" else {"vol"}
 if MDD_MODE == "none":

@@ -32,8 +32,16 @@ def states(comp, on=0.95, off=0.80, confirm=2):
     return pd.Series(st, index=comp.index)
 
 mrank = pct_rank(move, 1260)
+VARIANTS = {
+    "current_b25": "Drawdown as today, keep until outside top 25% (live rule)",
+    "none_b25": "Drawdown dropped, keep until outside top 25%",
+    "fixed_b25": "Drawdown fixed, keep until outside top 25%",
+    "fixed_b10": "Drawdown fixed, keep until outside top 10% (~80)",
+    "fixed_b05": "Drawdown fixed, keep until outside top 5% (~40)",
+    "fixed_b00": "Drawdown fixed, top 20 only, no band",
+}
 rows, books = [], {}
-for v in ("current", "fixed", "none"):
+for v in VARIANTS:
     b = pd.read_parquet(f"book_{v}.parquet").dropna(subset=["r_co", "r_oc"]); books[v] = b
     idx = b.index
     rf = bil.pct_change().reindex(idx).fillna(0.0)
@@ -53,27 +61,26 @@ for v in ("current", "fixed", "none"):
         m, m1, m2 = met(r), met(r[h1]), met(r[~h1])
         rows.append({"variant": v, "overlay": label, **{k: m[k] for k in m}, "sharpe_17_21": m1["sharpe"], "sharpe_22_26": m2["sharpe"],
                      "worst_year": yr.min(), **{f"y{y}": yr[y] for y in yr.index}})
-r_spy = spy.pct_change().reindex(books["current"].index).fillna(0)
+r_spy = spy.pct_change().reindex(books["current_b25"].index).fillna(0)
 nav = (1 + r_spy).cumprod()
 rows.append({"variant": "S&P 500", "overlay": "", "cagr": nav.iloc[-1] ** (252 / len(r_spy)) - 1, "vol": r_spy.std() * np.sqrt(252),
              "maxdd": (nav / nav.cummax() - 1).min()})
 df = pd.DataFrame(rows); df.to_csv("results.csv", index=False)
 
 h = {v: json.load(open(f"holdings_{v}.json")) for v in books}
-ov = [len(set(a["names"]) & set(b["names"])) / max(len(a["names"]), 1) for a, b in zip(h["current"]["holdings"], h["fixed"]["holdings"])]
+ov = [len(set(a["names"]) & set(b["names"])) / max(len(a["names"]), 1) for a, b in zip(h["current_b25"]["holdings"], h["fixed_b25"]["holdings"])]
 pct = lambda x: f"{x * 100:.1f}%" if pd.notna(x) else ""
 lines = ["# Drawdown-term study", "", "| Variant | Overlay | Return/yr | Volatility | Sharpe | Sortino | Worst fall | Sharpe 2017-21 | Sharpe 2022-26 | Worst year | Turnover/mo |",
          "|---|---|---|---|---|---|---|---|---|---|---|"]
 for _, r in df.iterrows():
     to = np.mean(h[r.variant]["turnover"]) if r.variant in h else np.nan
     f2 = lambda x: f"{x:.2f}" if pd.notna(x) else ""
-    lines.append(f"| {r.variant} | {r.overlay} | {pct(r.cagr)} | {pct(r.vol)} | {f2(r.get('sharpe'))} | {f2(r.get('sortino'))} | {pct(r.maxdd)} | {f2(r.get('sharpe_17_21'))} | {f2(r.get('sharpe_22_26'))} | {pct(r.get('worst_year'))} | {pct(to)} |")
+    lines.append(f"| {VARIANTS.get(r.variant, r.variant)} | {r.overlay} | {pct(r.cagr)} | {pct(r.vol)} | {f2(r.get('sharpe'))} | {f2(r.get('sortino'))} | {pct(r.maxdd)} | {f2(r.get('sharpe_17_21'))} | {f2(r.get('sharpe_22_26'))} | {pct(r.get('worst_year'))} | {pct(to)} |")
 yrs = sorted(c for c in df.columns if c.startswith("y2"))
-lines += ["", "Year by year, with the MOVE brake:", "", "| Year | " + " | ".join(("current", "fixed", "none")) + " |", "|---|---|---|---|"]
+lines += ["", "Year by year, with the MOVE brake:", "", "| Year | " + " | ".join(VARIANTS) + " |", "|---|" + "---|" * len(VARIANTS)]
 for y in yrs:
-    vals = [df[(df.variant == v) & (df.overlay == "MOVE brake")][y].iloc[0] for v in ("current", "fixed", "none")]
+    vals = [df[(df.variant == v) & (df.overlay == "MOVE brake")][y].iloc[0] for v in VARIANTS]
     lines.append(f"| {y[1:]} | " + " | ".join(pct(x) for x in vals) + " |")
 lines += ["", f"Average overlap of the current and fixed books at each rebalance: {np.mean(ov) * 100:.0f}% of names.",
-          f"Current book (last rebalance): {', '.join(h['current']['holdings'][-1]['names'])}",
-          f"Fixed book (last rebalance): {', '.join(h['fixed']['holdings'][-1]['names'])}"]
+          ] + [f"{VARIANTS[v]} — last book: {', '.join(h[v]['holdings'][-1]['names'])}" for v in VARIANTS]
 open("summary.md", "w").write("\n".join(lines) + "\n"); print("\n".join(lines))

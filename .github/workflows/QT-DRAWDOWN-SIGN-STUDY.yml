@@ -4,7 +4,8 @@ name: QT-DRAWDOWN-SIGN-STUDY
 # The Quality Trend score ranks rank_score(-mdd); mdd is negative, so the term
 # rewards the DEEPEST one-year drawdown instead of the shallowest. This rebuilds
 # the walk-forward backtest (survivorship-free, as the 2026-09-10 brake study)
-# for three variants of that 10% term: current, fixed, dropped. Read-only:
+# for three variants of that 10% term (current, fixed, dropped) and, with it
+# fixed, four sell rules: keep until outside top 25% (live), 10%, 5%, or top 20 only. Read-only:
 # touches no account, writes no table. Results go to the job summary + artifact.
 
 on:
@@ -52,13 +53,15 @@ jobs:
         run: python3 extract_facts.py && rm -f companyfacts.zip
       - name: Daily prices, every listed and delisted US stock
         run: python3 pull_prices.py
-      - name: Walk-forward backtest, three variants in parallel
+      - name: Walk-forward backtest, six variants in parallel
         run: |
-          python3 qt_backtest.py 20 0.0005 current current > log_current.txt 2>&1 &
-          python3 qt_backtest.py 20 0.0005 fixed fixed     > log_fixed.txt 2>&1 &
-          python3 qt_backtest.py 20 0.0005 none none       > log_none.txt 2>&1 &
+          for v in current:0.25:b25 none:0.25:b25 fixed:0.25:b25 fixed:0.10:b10 fixed:0.05:b05 fixed:0:b00; do
+            IFS=: read mode band tag <<< "$v"
+            python3 qt_backtest.py 20 0.0005 "${mode}_${tag}" "$mode" "$band" > "log_${mode}_${tag}.txt" 2>&1 &
+            sleep 90   # stagger the price-panel load so six peaks do not coincide
+          done
           wait
-          tail -3 log_current.txt log_fixed.txt log_none.txt
+          tail -n 2 log_*.txt
       - name: Compare
         run: python3 compare.py && cat summary.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
