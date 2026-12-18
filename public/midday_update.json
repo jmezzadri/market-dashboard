@@ -1,1 +1,65 @@
-{"date":"2026-12-17","edition":"midday","label":"Midday Update","written_at":"2026-12-17T11:35:16-05:00","headline":"S&P 500 +2.7%, Nasdaq Composite +3.5%, chips +6.7% at 11:34, Bank of England holds at 4.00%","stance":"Stocks are up sharply for a second day, led by chips. Oil and Treasury yields are up too, and the Bank of England surprised markets by not hiking.","trigger":{"gate":"Equities","detail":"S&P 500 7,160, +2.7% vs Wednesday's close (11:34am ET). The trigger level is 1.0%."},"scorecard":[{"call":"Bank of England forecast to raise rates to 4.25%. Market odds of a hike were 77%.","actual":"Wrong. It held at 4.00% on a 5-4 vote (7:00). It said a hike could come as soon as February."},{"call":"ECB forecast to raise rates to 2.75% from 2.50%.","actual":"Raised to 2.75% (8:15). The ECB now sees inflation at 3.1% in 2027, and back at 2% in 2029."},{"call":"Forecasts: jobless claims 195K, Philly Fed 12, housing starts 1.254M.","actual":"Claims 181K, Philly Fed 2.3, housing starts 1.191M (all 8:30)."}],"bullets":["The equal-weight S&P 500 is up 1.5% and the KBW Bank Index 2.6% (11:34). VIX is 20.9, down from 23.8 (11:19).","The 10y yield is up 7bp to 4.97% (11:19). November import prices rose 0.8%, against a forecast 0.4% fall (8:30).","Brent +3.2% to $88.96 (11:24). At least five tankers have been attacked in the Gulf and Hormuz over the past day.","Corporate bond funds are not following stocks. HYG is up 0.1% and LQD is down 0.2% (11:34).","Sterling fell to $1.274 from $1.279 on the 7:00 decision. It is back at $1.277 (11:34)."],"items":[{"head":"Nvidia +9.7% at 11:34","body":"Reports cite a new Anthropic chip deal. Commerce Secretary Lutnick also testified to the Senate on chip exports this morning."},{"head":"Moderna +26% on bladder cancer vaccine data","body":"The vaccine, developed with Merck, showed promising early signs. The trial continues. Price as of 11:34."},{"head":"Lennar -3.2%, after -7.9% pre-market","body":"Pending home sales fell 0.6% in November, forecast -0.1%. The index hit another record low (10:01). Price as of 11:34."}],"watch":[{"head":"Micron, after today's close","body":"Shares are up 4.3% ahead of the report (11:34)."},{"head":"Bank of Japan, overnight into Dec 18","body":"USD/JPY is 161.6, down 0.3% (11:34). A 25bp hike is widely expected."},{"head":"Quarterly options expiry, Friday","body":"Stock and index options and futures expire together on Dec 18, the morning after Micron reports."}]}
+{
+  "date": "2026-12-18",
+  "edition": "midday",
+  "label": "Midday Update",
+  "written_at": "2026-12-18T11:35:01-05:00",
+  "headline": "S&P 500 +1.4% at 11:33, VIX 18.2, chip stocks -1.3%, Michigan sentiment 56.4 vs 55.7 forecast",
+  "stance": "The rally has moved beyond chip stocks, and the average S&P 500 stock is ahead of the index. Yields are little changed, even after hawkish Fed comments.",
+  "trigger": {
+    "gate": "Equities",
+    "detail": "S&P 500 7,297, +1.39% vs Thursday's close, at 11:33am ET. VIX 18.2, -10.5%, at 11:19am ET."
+  },
+  "scorecard": [
+    {
+      "call": "S&P 500 futures -0.4%, Nasdaq 100 futures -0.6% (~4:15am ET).",
+      "actual": "Reversed. S&P 500 +1.4%, Nasdaq 100 +1.0% at 11:34am. The Nasdaq 100 opened 0.3% lower."
+    },
+    {
+      "call": "Micron about -5% pre-market despite an earnings beat.",
+      "actual": "A bigger fall than pre-market. Micron -8.7% at 11:34am."
+    },
+    {
+      "call": "Dealers short gamma before today's expiry, which makes moves bigger in both directions.",
+      "actual": "S&P 500 opened flat at 7,199 and was 7,297 at 11:33am. How much is dealer hedging is not known."
+    }
+  ],
+  "bullets": [
+    "The equal-weight S&P 500 is +1.7% at 11:33am. The Philadelphia semiconductor index is -1.3% at 11:34am, after leading Thursday's gains.",
+    "Sector funds at 11:34am: consumer discretionary +2.4%, energy +2.2%, staples +1.9%, financials +1.8%. Technology is +0.9%.",
+    "Michigan one-year inflation expectations were 3.5% at 10:00am, as forecast. The 10y yield was 4.98% at 11:18am, down 1bp from Thursday.",
+    "New York Fed President Williams said policy needs to be more restrictive (8:48am ET). Markets priced an 85% chance of a January hike at 6:55am.",
+    "Gold futures were $3,667, -1.8%, at 11:24am. The dollar index was +0.2% at 11:23am."
+  ],
+  "items": [
+    {
+      "head": "Darden +7.1% at 11:33am after earnings",
+      "body": "Quarterly sales rose 6.0%. Same-store sales rose 3%."
+    },
+    {
+      "head": "Carnival +6.9% at 11:34am, dividend raised 33%",
+      "body": "Adjusted EPS was $0.24, forecast $0.25. That was 20% above the company's own guidance."
+    },
+    {
+      "head": "Nike -3.6% at 11:34am, a bigger fall than pre-market",
+      "body": "It was down about 2% before the open, after weak China sales."
+    },
+    {
+      "head": "Apple +2.7% at 11:34am",
+      "body": "Reports cite an expanded partnership to secure long-term memory chip supply."
+    }
+  ],
+  "watch": [
+    {
+      "head": "Quarterly options expiry, 4:00 close",
+      "body": "Expect heavy closing volume. Dealer hedging tied to the expiring options ends with them."
+    },
+    {
+      "head": "Nasdaq 100 index changes, at the close",
+      "body": "Funds that track the index trade the changes today. They take effect Monday."
+    },
+    {
+      "head": "PCE prices and GDP, Dec 23, 8:30am",
+      "body": "These are the next major releases for rates. The Chicago Fed activity index comes first, Monday at 8:30am."
+    }
+  ]
+}
