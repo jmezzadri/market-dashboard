@@ -8,12 +8,8 @@ name: QT-DRAWDOWN-SIGN-STUDY
 # fixed, four sell rules: keep until outside top 25% (live), 10%, 5%, or top 20 only. Read-only:
 # touches no account, writes no table. Results go to the job summary + artifact.
 
+# Ran 2026-12-18 (run 50297025551); results in the study folder's README.md.
 on:
-  push:
-    branches: [claude/busy-franklin-0zt0rp]
-    paths:
-      - .github/workflows/QT-DRAWDOWN-SIGN-STUDY.yml
-      - paper_portfolio/qt/research/drawdown_sign_2026-12-18/**
   workflow_dispatch:
 
 concurrency:

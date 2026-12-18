@@ -21,7 +21,12 @@ class Config:
     W_MOM12: float = 0.45      # 12-month return, skipping the most recent month
     W_MOM6:  float = 0.30      # 6-month return, skipping the most recent month
     W_TREND: float = 0.15      # fraction of last 126 days spent above own 126d mean
-    W_MDD:   float = 0.10      # worst 1-year drawdown (less bad = better)
+    W_MDD:   float = 0.10      # worst 1-year drawdown, DEEPER fall ranks higher (see below)
+    # mdd is negative and sits in LOWER_IS_BETTER, so rank_score(-mdd) puts the deepest
+    # fall on top. Until 2026-12-18 this line said "less bad = better", which the code
+    # never did. Tested 2026-12-18 (qt/research/drawdown_sign_2026-12-18), MOVE brake on:
+    # Sharpe 0.94 as coded vs 0.85 shallow-fall vs 0.89 term dropped, ahead in both
+    # halves. Kept as coded. With momentum at 75%, it favours names that recovered.
 
     # ---- fundamentals, POINT-IN-TIME by SEC filing date --------------------
     W_GROSS_PROFIT: float = 0.15   # gross profit / total assets

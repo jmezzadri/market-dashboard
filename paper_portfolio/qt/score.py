@@ -20,6 +20,8 @@ import pandas as pd
 
 from ..strategy_config import CONFIG, FUNDAMENTAL_WEIGHTS, INSIDER_WEIGHTS, PRICE_WEIGHTS
 
+# mdd (worst 1-year drawdown) is NEGATIVE, so "lower is better" negates it and the
+# DEEPEST fall ranks highest. Deliberate since the 2026-12-18 test (see strategy_config).
 LOWER_IS_BETTER = {"vol", "mdd"}
 
 

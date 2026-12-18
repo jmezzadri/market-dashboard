@@ -5,7 +5,7 @@
    insider buying) with no test of who was buying or how meaningful the
    purchase was to them, and its own last day showed why that fails. §03
    Paper is rewritten around the replacement, Quality Trend v3 (20 names + MOVE brake since 2026-09-01; brake v2 2026-09-10)
-   scored on momentum + trend consistency + drawdown resilience (price),
+   scored on momentum + trend consistency + depth of the past year's fall (price),
    gross profitability + cash generation + buybacks (point-in-time SEC
    fundamentals), and a meaningful-insider-buy bonus; equal weight, monthly
    rebalance, hold-until-top-25% trade band, no leverage. Backtest figures
@@ -441,8 +441,12 @@ export default function MethodologyPage() {
               recent month) and <b>6-month momentum</b> (30 points, same skip) — is it winning, and
               is it still winning; <b>trend consistency</b> (15 points) — the share of the last six
               months spent above its own average, separating steady advances from jumpy ones; and{' '}
-              <b>drawdown resilience</b> (10 points) — its worst peak-to-trough loss over the past
-              year. Fundamentals (45 points): <b>gross profit ÷ total assets</b> (15) — is the
+              <b>depth of the past year&rsquo;s fall</b> (10 points) — its worst peak-to-trough loss
+              over the past year, where the <i>deeper</i> fall ranks higher. Alongside the momentum
+              inputs this favours stocks that fell hard and have since come back strongly. In December
+              2026 this was tested against the opposite (the shallowest fall ranks highest) and against
+              dropping the input: the deeper-fall version earned more, with a higher Sharpe ratio in
+              both 2017&ndash;21 and 2022&ndash;26, so it stays. Fundamentals (45 points): <b>gross profit ÷ total assets</b> (15) — is the
               business actually profitable; <b>operating cash flow ÷ total assets</b> (10) — does
               the profit turn into cash; and <b>share-count reduction</b> (20) — buybacks score
               positive, dilution scores negative. Weights sum to more than 100 because each input
