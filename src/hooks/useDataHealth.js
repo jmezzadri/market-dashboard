@@ -72,37 +72,37 @@ export function canonicalVendor(source) {
 // Data Steward owns this copy (matches data_vendors.md "Removal blast radius").
 export const VENDOR_BLAST_RADIUS = {
   "Polygon Massive":
-    "End-of-day prices for all 12,600 US-listed tickers, ticker names + sectors, dividends, splits, and CME 3-month SOFR futures settlements (the 3M SOFR futures row in Rates). Powers Trading Opps screener, Portfolio Insights position marks, sector performance.",
+    "End-of-day prices for every US-listed stock and fund, company names, dividends, splits, and CME 3-month SOFR futures settlements. Used by the stock pages, the Watchlist, index breadth and the 3M SOFR futures row in Rates.",
   "Alpha Vantage":
     "Next earnings report dates for US-listed companies, read once a day. Powers the Watchlist page's Next earnings and Days to earnings columns.",
   "SEC EDGAR":
-    "Form 4/4A/5/5A insider filings, parsed nightly straight from the SEC. Powers the scanner's insider score and the Ticker page insider evidence.",
+    "Insider filings (Forms 4 and 5), read nightly from the SEC. Used by the insider figures on the stock pages and the Watchlist.",
   "FRED":
-    "25+ macro series (HY/IG spreads, claims, M2, balance sheet, term premium, RRP, SLOOS). Powers Macro Overview indicators and indicator drilldowns. Treasury yields + TIPS were migrated to Treasury.gov 2026-05-27 for same-day publication.",
+    "About 30 macro series: credit spreads, jobless claims, M2, the Fed balance sheet, term premium, reverse repo and the bank lending surveys. Used by Macro Landscape and its indicator pop-ups. Treasury yields come from the Treasury directly.",
   "U.S. Treasury":
     "Daily Treasury par yield curve (1Mo–30Y nominal) and daily TIPS real yield curve (5Y–30Y). Powers the 10Y-2Y slope, 10Y TIPS real rate, and 10Y inflation breakeven indicators. Free CSV feed at home.treasury.gov, same-day publication ~16:00 ET.",
   "Yahoo Finance":
-    "VIX, MOVE, SKEW, KBE/SPY ratio, LQD/HYG ratio, DX-Y dollar index. Powers macro indicators + portfolio price marks where Polygon coverage is incomplete.",
+    "Volatility indexes (VIX, MOVE, SKEW), stock indexes, commodity futures, currencies and the dollar index. Used by the price strip and Macro Landscape.",
   "ISM":
-    "Manufacturing + Services PMI. Monthly. Powers the ISM Manufacturing and Services activity indicators.",
+    "Manufacturing and Services PMI, monthly. Used by the Manufacturing activity row on Macro Landscape.",
   "New York Fed":
     "Secured Overnight Financing Rate (SOFR), daily, and the Corporate Bond Market Distress Index, weekly. Powers the SOFR row in Rates and the corporate bond distress row in Credit on Macro Landscape.",
   "Federal Reserve Board":
     "Kansas City Financial Stress Index. Powers the Kansas City Financial Stress indicator.",
   "Shiller dataset":
-    "Long-history CAPE, real yields, real prices. Powers the CAPE valuation indicator and the long-term history panels.",
+    "The S&P 500's price over its ten-year average earnings (CAPE), monthly. Used by CAPE Shiller and the equity risk premium.",
   "CME":
     "Copper/gold ratio (HG1/GC1). Powers the copper/gold growth indicator.",
   "FDIC":
     "Quarterly Bank Performance reports. Powers bank-sector stress indicators.",
   "ZeroHedge":
-    "Premium commentary feed. Powers the weekly commentary section.",
+    "Market commentary, collected daily. Not shown on a page.",
   "State Street SPDR":
     "SPY and sector ETF prices (XLE/XLF/XLK/etc). Powers the S&P 500 benchmark and sector index overlays.",
   "GitHub public roster":
     "Members of Congress roster JSON (unitedstates/congress-legislators). Powers the congress trades drill names.",
   "Nasdaq / FINRA":
-    "Short interest reports. Powers the v5 scanner short interest score.",
+    "Short interest, published twice a month. Used by the stock pages and the Watchlist.",
   "MacroTilt in-house":
     "In-house computed outputs derived daily from the external vendor feeds above. Powers the two-axis engine read and the indicator-history compiler.",
 };
