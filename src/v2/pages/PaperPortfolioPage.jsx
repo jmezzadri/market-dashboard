@@ -425,38 +425,25 @@ function PerfChart({ curve, range, on, height }) {
   );
 }
 
-/* ── the 1-yr trend sparkline in the holdings table ───────────────────────
-   One line, neutral ink (green and red are kept for the P&L columns), the
-   stock's daily closes over the past year from prices_eod. */
-function Sparkline({ values }) {
-  if (!values || values.length < 2) return <span className="fl">—</span>;
-  const W = 84, H = 22, p = 2;
-  const lo = Math.min(...values), hi = Math.max(...values);
-  const d = values.map((v, i) => `${i ? 'L' : 'M'}${(p + (i / (values.length - 1)) * (W - 2 * p)).toFixed(1)},${(p + (1 - (v - lo) / Math.max(hi - lo, 1e-9)) * (H - 2 * p)).toFixed(1)}`).join('');
-  return (
-    <svg className="pp-spark" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true">
-      <path d={d} fill="none" className="pp-spark-line" />
-    </svg>
-  );
-}
-
-/* One year of daily closes per holding, read once per set of names — not on
-   the 60-second poll. One small query per stock: a single query across all
-   twenty names sorted by date runs past the database's statement timeout. */
-function useSparklines(symbols) {
+/* ── 1-yr return in the holdings table ─────────────────────────────────
+   Each holding's close on the first session on or after the same date a year
+   ago, read from prices_eod once per set of names (not on the 60-second poll).
+   One small query per stock: a single query across all twenty names sorted by
+   date runs past the database's statement timeout. */
+function useYearAgoCloses(symbols) {
   const key = [...symbols].sort().join(',');
-  const [spark, setSpark] = useState({});
+  const [closes, setCloses] = useState({});
   useEffect(() => {
     if (!key) return undefined;
     let dead = false;
-    const since = new Date(Date.now() - 366 * 86_400_000).toISOString().slice(0, 10);
+    const since = new Date(Date.now() - 365 * 86_400_000).toISOString().slice(0, 10);
     Promise.all(key.split(',').map((s) => supabase.from('prices_eod').select('trade_date,close')
-      .eq('ticker', s).gte('trade_date', since).order('trade_date').limit(400)
-      .then((q) => [s, (q.data || []).map((r) => Number(r.close)).filter((v) => Number.isFinite(v) && v > 0)], () => [s, []])))
-      .then((pairs) => { if (!dead) setSpark(Object.fromEntries(pairs)); });
+      .eq('ticker', s).gte('trade_date', since).order('trade_date').limit(1)
+      .then((q) => { const v = Number(q.data && q.data[0] && q.data[0].close); return [s, Number.isFinite(v) && v > 0 ? v : null]; }, () => [s, null])))
+      .then((pairs) => { if (!dead) setCloses(Object.fromEntries(pairs)); });
     return () => { dead = true; };
   }, [key]);
-  return spark;
+  return closes;
 }
 
 /* ── live stats from qt_nav_daily ─────────────────────────────────────────
@@ -1038,7 +1025,7 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
     const extra = Object.keys(marks).filter((s) => !inBook.has(s)).map((s) => ({ symbol: s, company: null }));
     return [...book, ...extra];
   }, [book, marks]);
-  const spark = useSparklines(ledgerRows ? ledgerRows.map((r) => r.symbol) : []);
+  const yearAgo = useYearAgoCloses(ledgerRows ? ledgerRows.map((r) => r.symbol) : []);
   const filteredBook = useMemo(() => {
     if (!ledgerRows) return [];
     const q = query.trim().toUpperCase();
@@ -1046,7 +1033,7 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
   }, [ledgerRows, query]);
 
   // The holdings table (2026-12-11 redesign, Joe): Name, Weight, Price, Day %,
-  // Day P&L $, Total P&L $, Total P&L %, Value, Days held, 1-yr trend. Sorted
+  // Day P&L $, Total P&L $, Total P&L %, Value, Days held, 1-yr return. Sorted
   // by Day P&L to start; a totals row closes it. Green and red are used on the
   // four P&L columns only. Every other measure the old ledger carried stays
   // one click away under "Columns". The table id moved to -v3 so a layout
@@ -1059,7 +1046,7 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
     const mNum = (r, k) => (m(r) && Number.isFinite(Number(m(r)[k])) ? Number(m(r)[k]) : null);
     const pl = (v) => (v == null ? 'muted' : v > 0 ? 'up' : v < 0 ? 'dn' : '');
     const dash = <span className="fl">—</span>;
-    const trendRet = (r) => { const v = spark[r.symbol]; return v && v.length > 1 ? v[v.length - 1] / v[0] - 1 : null; };
+    const yearRet = (r) => { const a = yearAgo[r.symbol], p = mNum(r, 'price'); return a && p != null ? p / a - 1 : null; };
     return [
       { key: 'company', label: 'Name', align: 'l', width: 200, noHide: true, sortValue: (r) => r.symbol,
         render: (r) => (
@@ -1084,8 +1071,8 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
         render: (r) => (mNum(r, 'mv') != null ? fmtUsd(mNum(r, 'mv')) : dash) },
       { key: 'days', label: 'Days held', tip: TIPS.days, align: 'r', width: 72, sortValue: (r) => daysHeld(r.symbol),
         render: (r) => { const d = daysHeld(r.symbol); return d == null ? dash : String(d); } },
-      { key: 'trend', label: '1-yr trend', tip: 'The stock’s daily closes over the past year.', align: 'r', width: 104, sortValue: trendRet,
-        render: (r) => <Sparkline values={spark[r.symbol]} /> },
+      { key: 'yr1', label: '1-yr return', tip: 'The stock’s price change over the past 12 months: today’s price against its close a year ago. Dividends are not included.', align: 'r', width: 90, sortValue: yearRet,
+        render: (r) => { const v = yearRet(r); return v == null ? dash : fmtPct(v, 1); } },
       { key: 'risk', label: 'Risk share', tip: RISK_TIPS.mctr, align: 'r', width: 76, hidden: true, sortValue: (r) => (rs[r.symbol] != null ? rs[r.symbol] : null),
         render: (r) => (rs[r.symbol] != null ? fmtPctPlain(rs[r.symbol], 1) : dash) },
       { key: 'factor', label: 'Style', tip: RISK_TIPS.factor, align: 'l', width: 90, hidden: true, sortValue: (r) => (primaryFactor(fz[r.symbol])?.label ?? null),
@@ -1104,7 +1091,7 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
       { key: 'exit', label: 'Days to sell', tip: TIPS.dtl, align: 'r', width: 84, hidden: true, sortValue: (r) => (dtlBySym[r.symbol] ?? null),
         render: (r) => (dtlBySym[r.symbol] == null ? '—' : dtlBySym[r.symbol] < 0.1 ? '< 0.1' : dtlBySym[r.symbol].toFixed(1)) },
     ];
-  }, [cockpit.risk, cockpit.factorZ, marks, orders, equity, onOpenTicker, fillCell, dtlBySym, heldSince, daysHeld, spark]);
+  }, [cockpit.risk, cockpit.factorZ, marks, orders, equity, onOpenTicker, fillCell, dtlBySym, heldSince, daysHeld, yearAgo]);
 
 
   // Phone width: the chart is drawn shorter.

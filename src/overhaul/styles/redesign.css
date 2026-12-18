@@ -750,8 +750,6 @@ html[data-skin='terminal'], html[data-skin='terminal'] body, html[data-skin='ter
 .mt-overhaul .pp-name { display: flex; align-items: baseline; gap: var(--sp-6); max-width: 100%; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; text-align: left; white-space: nowrap; overflow: hidden; }
 .mt-overhaul .pp-name-t { font-weight: var(--fw-700); }
 .mt-overhaul .pp-name-co { overflow: hidden; text-overflow: ellipsis; }
-.mt-overhaul .pp-spark { display: inline-block; vertical-align: middle; }
-.mt-overhaul .pp-spark-line { stroke: var(--tm-text-3); stroke-width: 1.25; stroke-linejoin: round; }
 .mt-overhaul .tm-paper .pp-hold .dt-table tfoot td { padding: var(--sp-6); color: var(--tm-num); }
 .mt-overhaul .tm-paper .pp-hold .dt-table tfoot td.up { color: var(--tm-green); }
 .mt-overhaul .tm-paper .pp-hold .dt-table tfoot td.dn { color: var(--tm-red); }
