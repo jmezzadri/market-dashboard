@@ -55,10 +55,13 @@ function fmtDate(iso) {
 // Turn FRED series codes inside a source string into clickable links to the
 // FRED series page, so you can verify a value at the source in one click
 // (e.g. confirm whether a stale reading is FRED's lag or our feed). Joe 2026-06-03.
+// Capitals that are not FRED series: "resampled W-FRI" linked FRI to a page that
+// does not exist (2026-12-18).
+const NOT_A_SERIES = new Set(['FRED', 'FRI', 'VIX', 'VIX3M', 'FRA', 'OIS']);
 function linkifyFred(text) {
   if (!text) return text;
   return String(text).split(/(\b[A-Z][A-Z0-9]{2,}\b)/g).map((p, i) =>
-    (/^[A-Z][A-Z0-9]{2,}$/.test(p) && p !== 'FRED')
+    (/^[A-Z][A-Z0-9]{2,}$/.test(p) && !NOT_A_SERIES.has(p))
       ? <a key={i} href={`https://fred.stlouisfed.org/series/${p}`} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--mt-accent)', textDecoration: 'underline' }}>{p}</a>
       : p,
   );

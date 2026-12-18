@@ -1185,7 +1185,11 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
     .toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '') : null;
   const asOfLine = !latestNav ? null
     : markIsLivePrice ? `Prices as of ${fmtTimeET(latestNav.created_at)}, ${asOfDay}`
-      : `Prices as of ${asOfDay} close`;
+      // 2026-12-18: the header called the same marks "after-hours prices" while
+      // this line called them the close. The book is the broker's marks; only the
+      // index lines are closes.
+      : markAtClose ? `Prices as of ${asOfDay} close`
+        : `Book at the broker\u2019s ${fmtTimeET(latestNav.created_at)} prices, ${asOfDay} \u00b7 indexes at the close`;
   // The day the Day figures belong to: "Today" only when it is today's session.
   const dayWord = markIsToday ? 'Today' : (asOfDay || 'Last session');
 

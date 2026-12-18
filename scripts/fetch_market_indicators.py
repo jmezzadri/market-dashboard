@@ -256,7 +256,7 @@ INDEX_CLOSE_GRACE_MIN = 20
 # just under the 3-point roll guard on the page, so nothing hid it. The fix
 # reads the front contract by name for the recent dates and lets it win.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from futures_contracts import _FUT_MONTH_CODES, brent_front_symbol, cme_candidate_symbols  # noqa: E402  (stdlib-only helper)
+from futures_contracts import _FUT_MONTH_CODES, brent_front_symbol, cme_candidate_symbols, copper_gold_from_tape  # noqa: E402  (stdlib-only helper)
 
 
 BRENT_FRONT_DAYS = 10
@@ -646,6 +646,28 @@ def fx_bars(q, now_ts=None):
     return out
 
 
+def hold_fx_prior_close(pts, stored, now=None):
+    """2026-12-18 (health sweep, LESSONS 4.79). Between the 17:00 ET close and
+    midnight in London the vendor folds the finished day into the live bar, and
+    once the next session is trading that bar's OPEN is the finished day's close.
+    fx_bars() reads it as the close of the day before, so on Dec 7, 10 and 17 the
+    ~23:00 to 24:00Z pass overwrote the prior close with the newest one and EUR/USD
+    read 0.0% until the overnight pass (+0.6% on Dec 17, -1.2% on Dec 10). Inside
+    that window the prior day's close stays as it is on file."""
+    import datetime as _dtm
+    from zoneinfo import ZoneInfo as _zi
+    now = now or _dtm.datetime.now(_dtm.timezone.utc)
+    if len(pts) < 2 or now.astimezone(_zi("America/New_York")).hour < 17:
+        return pts
+    if now.astimezone(_zi("Europe/London")).strftime("%Y-%m-%d") != str(pts[-1][0]):
+        return pts
+    on_file = {str(d): v for d, v in (stored or [])}.get(str(pts[-2][0]))
+    if on_file is None or on_file == pts[-2][1]:
+        return pts
+    print(f"  fx prior close held: {pts[-2][0]} {on_file} on file, {pts[-2][1]} from the vendor's live bar")
+    return pts[:-2] + [[pts[-2][0], on_file], pts[-1]]
+
+
 def fetch_uranium_spot():
     """Live spot U3O8 ($/lb) from Numerco via Yellow Cake plc's public endpoint.
     Not a Yahoo ticker — returns the single live spot value (updated daily); we
@@ -861,6 +883,8 @@ def run():
                 stored = kept
                 if ticker.endswith("=F"):
                     pts = hold_recent_window(pts, stored)
+                elif ticker.endswith("=X"):
+                    pts = hold_fx_prior_close(pts, stored)
             # MKT_RESEED replaces with the clean daily pull (one-time, wipes any prior
             # coarse/monthly data); normal runs merge-preserve so depth never regresses.
             allpts = pts if os.environ.get("MKT_RESEED") else _merge_points(stored, pts)
@@ -900,6 +924,18 @@ def run():
             print(f"  Commodities {name:30s} pts={len(cpts):>5} last={cpts[-1][1]:>8}  {cpct:5.1f}%ile")
         except Exception as e:
             print(f"  WARNING {name}: {e}")
+
+    # Copper/gold ratio on the two closes just stored (fetch_history.py builds the
+    # series; this keeps its recent points on the same contracts as the tape).
+    try:
+        src = lambda k: (updates.get(k) or hist0.get(k) or {}).get("points") or []
+        cg = hist0.get("copper_gold") or {}
+        cgpts = copper_gold_from_tape(cg.get("points") or [], src("cmdty_copper"), src("cmdty_gold"))
+        if cgpts:
+            updates["copper_gold"] = {**cg, "points": cgpts, "as_of": cgpts[-1][0]}
+            print(f"  Commodities Copper / gold ratio pts={len(cgpts):>5} last={cgpts[-1]}")
+    except Exception as e:
+        print(f"  WARNING Copper / gold ratio: {e}")
 
     # Spot uranium (U3O8) — Numerco via Yellow Cake plc. Daily live value appended
     # onto accumulating history. Fail-loud: on any error we DON'T write, so the
@@ -965,7 +1001,7 @@ def run():
     total = merge(updates)
     _ = total
     print(f"\nMerged {len(updates)} market indicators ({total} keys total).")
-    _sync_pipeline_health(updates)
+    _sync_pipeline_health({k: v for k, v in updates.items() if k != "copper_gold"})  # fetch_history.py stamps that row
     if failed:
         # Loud, at the very end where a log reader lands, and in the Actions
         # job summary so a stale series is visible without opening the log.
@@ -1082,6 +1118,25 @@ def selftest():
             and mon == [["2026-11-05", 1.1227], ["2026-11-06", 1.1141]])
     ok &= good
     print(f"  {'OK' if good else 'FAIL'} fx_bars: next open closes day D, newest bar only after NY close: {eve} / {mid} / {mon}")
+    # Dec 17, 18:54 ET: the live bar opened the NEXT session, so its open
+    # (Dec 17's close) was read as Dec 16's. At 01:40 ET the vendor wins again.
+    _st = [["2026-12-15", 1.076], ["2026-12-16", 1.0672], ["2026-12-17", 1.073]]
+    _pv = [["2026-12-15", 1.076], ["2026-12-16", 1.0732], ["2026-12-17", 1.0733]]
+    _at = lambda h, m, d=17: _td.datetime(2026, 12, d, h, m, tzinfo=_nyz)
+    good = (hold_fx_prior_close(_pv, _st, _at(18, 54)) == [["2026-12-15", 1.076], ["2026-12-16", 1.0672], ["2026-12-17", 1.0733]]
+            and hold_fx_prior_close(_pv, _st, _at(1, 40, 18)) == _pv
+            and hold_fx_prior_close(_pv, _st, _at(20, 0)) == _pv
+            and hold_fx_prior_close(_pv, [], _at(18, 54)) == _pv)
+    ok &= good
+    print(f"  {'OK' if good else 'FAIL'} fx prior close held between the NY close and London midnight")
+    # Copper/gold follows the tape: spliced 1.476 becomes 1.449; a raw point the
+    # tape does not have yet is left out; older history is untouched.
+    _cg = copper_gold_from_tape([["2005-01-03", 9.0], ["2026-12-16", 1.435], ["2026-12-17", 1.476], ["2026-12-18", 1.5]],
+                                [["2004-01-02", 1.0], ["2026-12-16", 5.2225], ["2026-12-17", 5.4115]],
+                                [["2004-01-02", 400.0], ["2026-12-16", 3638.8], ["2026-12-17", 3734.6001]])
+    good = _cg == [["2005-01-03", 9.0], ["2026-12-16", 1.435], ["2026-12-17", 1.449]]
+    ok &= good
+    print(f"  {'OK' if good else 'FAIL'} copper/gold ratio from the tape: {_cg}")
     # A half-session close is stamped 09:30, not 00:00, and is still a close.
     _ny = _zi2("America/New_York")
     got = daily_bars({"meta": {"exchangeTimezoneName": "America/New_York", "regularMarketTime": _b(2026, 1, 2, 9, 47, _ny)},

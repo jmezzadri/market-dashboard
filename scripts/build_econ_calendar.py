@@ -203,7 +203,18 @@ AGENCY_DATES = {
         # Federal Reserve Board G.17 and the Chicago Fed, read 2026-12-17
         13:  "01-15 02-17 03-15 04-15 05-17 06-16 07-16 08-17 09-16 10-18 11-17 12-16",
         219: "01-25 02-22 03-22 04-26 05-24 06-24 07-26 08-23 09-27 10-25 11-22 12-20",
+        # University of Michigan finals (release-date list for 2027), the New York
+        # Fed and the Philadelphia Fed survey pages, read 2026-12-18. Each Fed page
+        # printed only the dates below.
+        91:  "01-22 02-26 03-25 04-23 05-21 06-25 07-30 08-27 09-24 10-22 11-19 12-17",
+        321: "01-15 02-16",
+        351: "01-21",
     },
+}
+# Michigan preliminary dates from the same list. The "final minus 14 days" rule
+# fails in March 2027 (final on Thursday the 25th), so a listed year is read from here.
+UMICH_PRELIM = {
+    2027: "01-08 02-12 03-12 04-09 05-07 06-11 07-16 08-13 09-10 10-08 11-05 12-03",
 }
 WEEKLY_THURSDAY = {180: -1, 20: 1}   # on a holiday: claims a day early, H.4.1 a day late
 
@@ -619,8 +630,9 @@ def build_umich_prelim_events(start: dt.date, end: dt.date, key: str):
         finals = fred_release_dates(91, start, end + dt.timedelta(days=21), key)
     except Exception as exc:  # noqa: BLE001
         return [], [f"release 91 (UMich prelim derivation): {exc}"]
-    for f in finals:
-        p = f - dt.timedelta(days=14)
+    prelims = [(dt.date(y, int(x[:2]), int(x[3:])), None) for y, row in UMICH_PRELIM.items() for x in row.split()]
+    prelims += [(f - dt.timedelta(days=14), f) for f in finals if (f - dt.timedelta(days=14)).year not in UMICH_PRELIM]
+    for p, f in sorted(prelims, key=lambda x: x[0]):
         if not (start <= p <= end):
             continue
         if p.weekday() != 4:
@@ -631,7 +643,8 @@ def build_umich_prelim_events(start: dt.date, end: dt.date, key: str):
             name="Consumer sentiment (Michigan, preliminary)", short="UMich prelim",
             tier=2, category="Surveys",
             blurb="University of Michigan consumer sentiment, preliminary reading — the first look at household inflation expectations for the month.",
-            source="UMich release schedule (computed: two Fridays before the final)",
+            source=("UMich release schedule (computed: two Fridays before the final)" if f
+                    else "UMich release schedule"),
             time_source="published release policy",
         ))
     if not events:
@@ -1111,9 +1124,9 @@ SOVEREIGN_REVIEWS = {
 # as_of; a rating or outlook change does — update the row from the agency's
 # press release the day it lands.
 SOVEREIGN_RATINGS = {
-    ("France", "S&P"):     dict(rating="A+",   outlook="stable",   as_of="2025-10-17"),
+    ("France", "S&P"):     dict(rating="A+",   outlook="negative", as_of="2026-11-27"),
     ("France", "Moody's"): dict(rating="Aa3",  outlook="negative", as_of="2025-10-24"),
-    ("France", "Fitch"):   dict(rating="A+",   outlook="stable",   as_of="2025-09-12"),
+    ("France", "Fitch"):   dict(rating="A+",   outlook="negative", as_of="2026-11-06"),
     ("Germany", "S&P"):    dict(rating="AAA",  outlook="stable",   as_of="2024-10-25"),
     ("Germany", "Moody's"): dict(rating="Aaa", outlook="stable",   as_of="2024-09-20"),
     ("Germany", "Fitch"):  dict(rating="AAA",  outlook="stable",   as_of="2024-11-15"),

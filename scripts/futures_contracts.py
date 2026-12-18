@@ -77,3 +77,23 @@ def cme_candidate_symbols(root, d, n=4):
         if m > 12:
             y, m = y + 1, 1
     return out
+
+
+def copper_gold_from_tape(base, copper, gold):
+    """Copper/gold ratio ($/lb over $/oz, x1000) on the tape's own closes.
+
+    2026-12-18 (health sweep, LESSONS 4.79): the ratio was computed from the
+    vendor's raw continuous futures, which splice the next contract onto the
+    newest bar in a delivery month. The tape's copper and gold are corrected for
+    that; the ratio was not, so from Dec 15 to 17 it was 1 to 3% too high every
+    evening and overnight. Dates the tape holds are read from it; older dates
+    keep `base`; a base point newer than the tape is left out until the tape has
+    that session."""
+    g = {str(d): v for d, v in (gold or []) if v}
+    tape = {str(d): round(v / g[str(d)] * 1000.0, 3) for d, v in (copper or []) if v and str(d) in g}
+    if not tape or not base:
+        return base
+    first, last = str(base[0][0]), max(tape)
+    out = {str(d): v for d, v in base if str(d) <= last}
+    out.update({d: v for d, v in tape.items() if d >= first})
+    return [[d, out[d]] for d in sorted(out)]
