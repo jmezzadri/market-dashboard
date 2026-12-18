@@ -652,8 +652,9 @@ export default function MethodologyPage() {
               prior close; Total P&amp;L is since purchase at the broker&rsquo;s average cost. Days held
               counts calendar days from the first day of the name&rsquo;s current run in the book (read
               from the daily position records; a sell-out and later buy-back starts a new run) to the
-              latest mark. The 1-yr trend line is the stock&rsquo;s daily closes over the past year from
-              the site&rsquo;s price feed. The totals row adds the positions; its Total P&amp;L % is total
+              latest mark. The 1-yr return is the stock&rsquo;s price change over the past 12 months: the
+              latest price against its close on the first trading day on or after the same date a year ago,
+              from the site&rsquo;s price feed. Dividends are not included. The totals row adds the positions; its Total P&amp;L % is total
               P&amp;L over total cost. Sorted by Day P&amp;L to start; risk share, style, held since,
               average cost and the scoring inputs are under &ldquo;Columns&rdquo;. A name the broker has
               not filled yet reads <i>not yet bought</i>.
