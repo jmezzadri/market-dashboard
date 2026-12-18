@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-17T23:44:17Z",
+  "generated_at": "2026-12-18T11:24:01Z",
   "window": {
-    "from": "2026-12-10",
-    "to": "2027-02-25"
+    "from": "2026-12-11",
+    "to": "2027-02-26"
   },
   "counts": {
-    "total": 101,
-    "tier1": 34
+    "total": 103,
+    "tier1": 30
   },
   "sources": [
     "FRED release calendar (api.stlouisfed.org) \u2014 BLS, BEA, Census and Federal Reserve releases; the agencies' own published schedules for a new year FRED has not loaded yet",
@@ -32,60 +32,14 @@
   "problems": [
     "release 14 (Consumer credit): no 2027 dates from FRED or the agency table",
     "release 14 (Consumer credit): FRED returned no dates in the window",
-    "release 321 (Empire State survey): no 2027 dates from FRED or the agency table",
-    "release 351 (Philadelphia Fed survey): no 2027 dates from FRED or the agency table",
     "release 352 (Philadelphia Fed services survey): no 2027 dates from FRED or the agency table",
-    "release 91 (Consumer sentiment (Michigan, final)): no 2027 dates from FRED or the agency table",
     "release 3 (Foreign Treasury flows (TIC)): no 2027 dates from FRED or the agency table",
-    "UMich prelim derivation produced zero events in window",
     "NASS calendar parsed to zero rows across the window",
-    "sovereign review calendar 2027 not on file \u2014 the agencies publish it in early December; add SOVEREIGN_REVIEWS[2027] from the S&P / Moody's / Fitch EU sovereign calendars"
+    "WASDE page fetch failed: HTTP Error 403: Forbidden",
+    "sovereign review calendar 2027 not on file \u2014 the agencies publish it in early December; add SOVEREIGN_REVIEWS[2027] from the S&P / Moody's / Fitch EU sovereign calendars",
+    "kept from the last build because the source returned nothing: WASDE (USDA) 2027-01-12, WASDE (USDA) 2027-02-10"
   ],
   "events": [
-    {
-      "date": "2026-12-10",
-      "time_et": "8:30 AM",
-      "name": "Consumer prices (CPI)",
-      "short": "CPI",
-      "tier": 1,
-      "category": "Inflation",
-      "blurb": "Headline and core consumer inflation.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-10",
-      "time_et": "8:30 AM",
-      "name": "Jobless claims",
-      "short": "Claims",
-      "tier": 2,
-      "category": "Labor",
-      "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-10",
-      "time_et": "12:00 PM",
-      "name": "WASDE (USDA)",
-      "short": "WASDE",
-      "tier": 1,
-      "category": "Agriculture",
-      "blurb": "USDA's World Agricultural Supply and Demand Estimates \u2014 the monthly balance-sheet update for the grain and oilseed markets, released at noon ET.",
-      "source": "USDA OCE WASDE schedule (usda.gov)",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-10",
-      "time_et": "4:30 PM",
-      "name": "Fed balance sheet (H.4.1)",
-      "short": "H.4.1",
-      "tier": 3,
-      "category": "Liquidity",
-      "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
     {
       "date": "2026-12-15",
       "time_et": "8:30 AM",
@@ -150,28 +104,6 @@
       "category": "Growth",
       "blurb": "Manufacturing and trade inventories and sales.",
       "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-17",
-      "time_et": "7:00 AM",
-      "name": "Bank of England decision (MPC)",
-      "short": "BoE",
-      "tier": 1,
-      "category": "Policy",
-      "blurb": "Bank of England rate decision with the MPC vote split, published at noon London time.",
-      "source": "Bank of England MPC dates (bankofengland.co.uk)",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-17",
-      "time_et": "8:15 AM",
-      "name": "ECB decision (Governing Council)",
-      "short": "ECB",
-      "tier": 1,
-      "category": "Policy",
-      "blurb": "European Central Bank rate decision and statement, with a 8:45 AM ET press conference.",
-      "source": "ECB Governing Council calendar (ecb.europa.eu)",
       "time_source": "published release policy"
     },
     {
@@ -485,6 +417,17 @@
     {
       "date": "2027-01-08",
       "time_et": "10:00 AM",
+      "name": "Consumer sentiment (Michigan, preliminary)",
+      "short": "UMich prelim",
+      "tier": 2,
+      "category": "Surveys",
+      "blurb": "University of Michigan consumer sentiment, preliminary reading \u2014 the first look at household inflation expectations for the month.",
+      "source": "UMich release schedule",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-08",
+      "time_et": "10:00 AM",
       "name": "Wholesale inventories",
       "short": "Wholesale",
       "tier": 3,
@@ -594,6 +537,17 @@
     },
     {
       "date": "2027-01-15",
+      "time_et": "8:30 AM",
+      "name": "Empire State survey",
+      "short": "Empire",
+      "tier": 2,
+      "category": "Surveys",
+      "blurb": "New York Fed manufacturing survey \u2014 the first regional read each month.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-15",
       "time_et": "9:15 AM",
       "name": "Industrial production",
       "short": "Ind Prod",
@@ -638,6 +592,17 @@
     },
     {
       "date": "2027-01-21",
+      "time_et": "8:30 AM",
+      "name": "Philadelphia Fed survey",
+      "short": "Philly",
+      "tier": 2,
+      "category": "Surveys",
+      "blurb": "Philadelphia Fed manufacturing outlook survey.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-21",
       "time_et": "4:30 PM",
       "name": "Fed balance sheet (H.4.1)",
       "short": "H.4.1",
@@ -656,6 +621,17 @@
       "category": "Policy",
       "blurb": "Bank of Japan rate decision, released around midday Tokyo on the meeting's final day \u2014 overnight for US markets.",
       "source": "Bank of Japan MPM schedule (boj.or.jp)",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-22",
+      "time_et": "10:00 AM",
+      "name": "Consumer sentiment (Michigan, final)",
+      "short": "UMich final",
+      "tier": 2,
+      "category": "Surveys",
+      "blurb": "University of Michigan consumer sentiment and household inflation expectations, final reading.",
+      "source": "FRED release calendar",
       "time_source": "published release policy"
     },
     {
@@ -1000,6 +976,28 @@
       "time_source": "published release policy"
     },
     {
+      "date": "2027-02-12",
+      "time_et": "10:00 AM",
+      "name": "Consumer sentiment (Michigan, preliminary)",
+      "short": "UMich prelim",
+      "tier": 2,
+      "category": "Surveys",
+      "blurb": "University of Michigan consumer sentiment, preliminary reading \u2014 the first look at household inflation expectations for the month.",
+      "source": "UMich release schedule",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-16",
+      "time_et": "8:30 AM",
+      "name": "Empire State survey",
+      "short": "Empire",
+      "tier": 2,
+      "category": "Surveys",
+      "blurb": "New York Fed manufacturing survey \u2014 the first regional read each month.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
       "date": "2027-02-17",
       "time_et": "8:30 AM",
       "name": "Retail sales",
@@ -1150,6 +1148,28 @@
       "tier": 3,
       "category": "Liquidity",
       "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-26",
+      "time_et": "8:30 AM",
+      "name": "Advance goods trade & inventories",
+      "short": "Adv Econ",
+      "tier": 3,
+      "category": "Trade",
+      "blurb": "Early estimate of the goods trade gap and retail/wholesale inventories.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-26",
+      "time_et": "10:00 AM",
+      "name": "Consumer sentiment (Michigan, final)",
+      "short": "UMich final",
+      "tier": 2,
+      "category": "Surveys",
+      "blurb": "University of Michigan consumer sentiment and household inflation expectations, final reading.",
       "source": "FRED release calendar",
       "time_source": "published release policy"
     }
