@@ -1719,6 +1719,20 @@ They are not the same series and they are nowhere near each other:
 **Applies to:** Lead Developer, Data Steward.
 
 
+### 4.79 (2026-12-18, health sweep) — The last clock hour before a date changes is its own case; and a percentile is not a direction
+
+**What happened:** (1) From 18:54 ET on Dec 17 until 01:40 ET the tape read EUR/USD +0.01%, GBP/USD +0.02% and USD/JPY +0.01%; the moves were +0.56%, +0.24% and −0.40%. The same on Dec 7 and Dec 10 (−1.2% shown as 0.0%). GitHub's late cron lands between 23:00 and 24:00Z, when the vendor's live bar has already opened the next session but is still dated today in London; `fx_bars()` read its open as the close of the day before. (2) The copper/gold ratio was built from the vendor's raw futures, not the tape's corrected closes, so it was 1 to 3% high every evening and overnight from Dec 15 (1.476 against 1.449). (3) The CP spread published a part-week value dated Friday Dec 18 at 20:04 ET on Thursday: "today" was the runner's UTC date. (4) The morning brief called 2-year Treasury speculators "extended long" and said the rise in yields had gone against them. They were net short 24% of open interest. The feed turned an 85th-percentile rank into the word "long".
+
+**Fix:** `hold_fx_prior_close()` keeps the prior close on file between 17:00 ET and London midnight. `copper_gold_from_tape()` is used by both producers of the file. `_ny_today()` replaces the UTC date in the future-point guard, and a weekly point is published once its Friday is over. `brief-positioning` sends the net position in words, takes long or short from its sign, and uses the Macro page's 10/90 line. The Dec 18 brief is corrected on the site.
+
+**Also fixed the same run:** the Paper page called the same marks "after-hours prices" at the top and "close" under the chart; the engine's drawdown gap is taken from the two figures as printed (9.12); "W-FRI" in a source line no longer links FRI as a FRED series; the 2027 Michigan, Empire State and Philadelphia Fed dates; S&P (Nov 27) and Fitch (Nov 6) both moved France to a negative outlook.
+
+**Still open:** 2027 dates for TIC, G.19 and the Philadelphia Fed services survey, and the S&P, Moody's and Fitch review calendars (Fitch publishes its own in late December). None was readable on Dec 18.
+
+**Rule:** (1) A feed that changes date at another city's midnight is tested at three times: just after our close, in the last hour before that midnight, and after it. (2) The sweep reads the PRIOR session's value in every evening commit, not only the newest. (3) A ratio of two corrected series is computed from the corrected series. (4) Long or short comes from the sign of the net position, never from its percentile.
+
+**Applies to:** Lead Developer, Data Steward, the brief writer.
+
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 
 **What happened:** Joe received 7–8 paper-trading emails in one day instead of 2: the morning workflow deliberately fires every 30 minutes as insurance against late scheduling, and order submission was rerun-safe — but every fire re-sent its email.

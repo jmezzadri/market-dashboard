@@ -587,6 +587,13 @@ def series_to_points(s, *, round_dp=4):
     return out
 
 
+def _ny_today():
+    """Today in New York. The runner's clock is UTC, already tomorrow from 19:00 ET."""
+    from datetime import datetime as _dtm
+    from zoneinfo import ZoneInfo as _zi
+    return _dtm.now(_zi("America/New_York")).strftime("%Y-%m-%d")
+
+
 def _drop_future_points(result):
     """Drop any point dated after today from every indicator.
 
@@ -599,7 +606,7 @@ def _drop_future_points(result):
     """
     from datetime import date as _date, datetime as _dtm
     from zoneinfo import ZoneInfo as _zi
-    today = _date.today().isoformat()
+    today = _ny_today()
     # In-progress-session guard (2026-06-11): a DAILY series must never
     # publish a point for a session that has not closed in New York. The
     # 7 AM refresh was catching a live intraday quote and stamping it with
@@ -1447,7 +1454,9 @@ def fetch_all():
         # whose label is past today (the in-progress week is a partial value,
         # not a completed weekly observation).
         spread_w = spread_bps.resample("W-FRI").last().dropna()
-        spread_w = spread_w.loc[spread_w.index <= pd.Timestamp.today().normalize()]
+        # 2026-12-18: "today" was the runner's UTC date and the test was <=, so
+        # at 20:04 ET on Thursday the part-week value was published as Friday's.
+        spread_w = spread_w.loc[spread_w.index < pd.Timestamp(_ny_today())]
         result["cpff"] = {"freq": "W", "unit": "bps",
                           "points": series_to_points(spread_w, round_dp=1)}
 
@@ -2377,6 +2386,22 @@ def main():
         # After the union, which would restore every daily reading ever held.
         if isinstance(data.get("cape"), dict):
             data["cape"] = _cape_monthly(data["cape"])
+        # Copper/gold: the tape's corrected closes, not the vendor's spliced
+        # continuous futures (2026-12-18, LESSONS 4.79).
+        if isinstance(data.get("copper_gold"), dict):
+            try:
+                import os as _os, sys as _sys
+                _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "scripts"))
+                from futures_contracts import copper_gold_from_tape
+                _tp = lambda k: (data.get(k) or {}).get("points") or []
+                data["copper_gold"]["points"] = copper_gold_from_tape(
+                    _tp("copper_gold"), _tp("cmdty_copper"), _tp("cmdty_gold"))
+            except Exception as _cg:  # noqa: BLE001
+                print(f"  copper_gold: tape closes not applied ({_cg})")
+        # CP spread: a week is an observation once its Friday is over in New York.
+        # After the union, which would restore a held part-week point.
+        if isinstance(data.get("cpff"), dict) and data["cpff"].get("points"):
+            data["cpff"]["points"] = [p for p in data["cpff"]["points"] if str(p[0]) < _ny_today()]
         # ── A US cash-session index has no close on an NYSE holiday ──────────
         # Yahoo's ^VIX history carries a bar dated each US holiday since May
         # 2026 (05-25, 09-07, 11-26): Cboe's overnight session for the next

@@ -143,7 +143,10 @@ export default function EngineTrackRecord({ weeks = [], spx = [] }) {
           <table className="eng-tbl">
             <thead><tr><th>Episode</th><th>S&amp;P 500</th><th>The engine</th><th>Difference</th></tr></thead>
             <tbody>
-              {eps.map((e) => (
+              {eps.map((e) => {
+                // From the two depths as printed, so the row always subtracts (LESSONS 9.12).
+                const gap = Number((e.engine_depth * 100).toFixed(1)) - Number((e.spy_depth * 100).toFixed(1));
+                return (
                 <tr key={e.name}>
                   <td>{e.name}</td>
                   <td className="num">{fmtPct(e.spy_depth)}</td>
@@ -152,12 +155,13 @@ export default function EngineTrackRecord({ weeks = [], spx = [] }) {
                       episode where the engine fell further says so (2026-12-07:
                       read "1.5% shallower", and a deeper drawdown would have read
                       "no material difference"). */}
-                  <td className={`num ${e.diff_pp > 0.05 ? 'good' : e.diff_pp < -0.05 ? 'bad' : ''}`}>
-                    {e.diff_pp > 0.05 ? `${e.diff_pp.toFixed(1)} points shallower`
-                      : e.diff_pp < -0.05 ? `${Math.abs(e.diff_pp).toFixed(1)} points deeper` : 'no material difference'}
+                  <td className={`num ${gap > 0.05 ? 'good' : gap < -0.05 ? 'bad' : ''}`}>
+                    {gap > 0.05 ? `${gap.toFixed(1)} points shallower`
+                      : gap < -0.05 ? `${Math.abs(gap).toFixed(1)} points deeper` : 'no material difference'}
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
           {v && (

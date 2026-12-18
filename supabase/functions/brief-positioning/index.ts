@@ -15,15 +15,53 @@ async function db(path: string) {
   } catch (e) { return { err: String(e) }; }
 }
 // Copy rule (Joe 2026-06-26): never "washed out" / "crowded".
-function lean(spec: number | null): string | null {
+// 2026-12-18 (LESSONS 4.79): a percentile is where the net position sits in its
+// own 3-year range, not its direction. 2Y specs were NET SHORT 24% of open
+// interest at the 85th percentile, this said "extended long", and the Dec 18 brief
+// told the reader a rise in yields had gone against them. The sign of the net
+// decides long or short; the outer 10% is the same line the Macro page uses.
+const LOW = 10, HIGH = 90;
+function lean(spec: number | null, net: number | null): string | null {
   if (spec == null) return null;
-  if (spec <= 15) return "extended short (contrarian-bullish)";
-  if (spec >= 85) return "extended long (contrarian-bearish)";
+  if (spec <= LOW) {
+    return net != null && net > 0
+      ? "still net long, but close to the smallest long of the past 3 years (contrarian-bullish)"
+      : "extended short (contrarian-bullish)";
+  }
+  if (spec >= HIGH) {
+    return net != null && net < 0
+      ? "still net short, but close to the smallest short of the past 3 years (contrarian-bearish)"
+      : "extended long (contrarian-bearish)";
+  }
   return null;
+}
+function netPosition(net: number | null): string | null {
+  if (net == null || !Number.isFinite(Number(net))) return null;
+  const n = Number(net);
+  return n === 0 ? "flat" : `net ${n > 0 ? "long" : "short"} ${Math.abs(n)}% of open interest`;
+}
+
+// The copy rule above was enforced only on strings this function AUTHORS.
+// Strings it PASSES THROUGH were never checked -- and cot_positioning.json's
+// domain takeaways say "Speculators are washed out of 3M SOFR" verbatim, so the
+// brief generator was being handed a banned phrase pre-written every morning
+// (found 2026-07-30). Scrub every free-text field on the way out.
+function scrubCopy<T>(s: T): T {
+  if (typeof s !== "string") return s;
+  return (s as string)
+    .replace(/\bare washed[- ]out of\b/gi, "hold almost no bullish bets in")
+    .replace(/\bis washed[- ]out of\b/gi, "holds almost no bullish bets in")
+    .replace(/\bwashed[- ]out of\b/gi, "at a 3-year low in")
+    .replace(/\bwashed[- ]out\b/gi, "extended short")
+    .replace(/\bcrowded into\b/gi, "heavily positioned in")
+    .replace(/\bcrowding into\b/gi, "piling into")
+    .replace(/\bovercrowded\b/gi, "heavily positioned")
+    .replace(/\bcrowdedness\b/gi, "positioning extension")
+    .replace(/\bcrowded\b/gi, "heavily positioned") as unknown as T;
 }
 
 // --- novelty helpers -------------------------------------------------------
-// percentile rank of the last value of `arr` within a trailing window
+// percentile rank of a value within a trailing window
 function pctileRank(win: number[], v: number): number {
   if (!win.length) return 50;
   let below = 0;
@@ -43,7 +81,7 @@ function extremeAge(history: any[], side: "low" | "high") {
   }
   let weeks = 0;
   for (let i = pct.length - 1; i >= 0; i--) {
-    const hit = side === "low" ? pct[i] <= 15 : pct[i] >= 85;
+    const hit = side === "low" ? pct[i] <= LOW : pct[i] >= HIGH;
     if (!hit) break;
     weeks++;
   }
@@ -64,15 +102,16 @@ Deno.serve(async () => {
   for (const d of Object.keys(cot?.domains ?? {})) {
     const dom = cot.domains[d];
     const extremes = (dom?.markets ?? [])
-      .filter((m: any) => (m.spec != null && (m.spec <= 15 || m.spec >= 85)) || m.div === true)
+      .filter((m: any) => (m.spec != null && (m.spec <= LOW || m.spec >= HIGH)) || m.div === true)
       .map((m: any) => {
-        const side = (m.spec != null && m.spec <= 15) ? "low" : "high";
-        const age = (m.spec != null && (m.spec <= 15 || m.spec >= 85))
+        const side = (m.spec != null && m.spec <= LOW) ? "low" : "high";
+        const age = (m.spec != null && (m.spec <= LOW || m.spec >= HIGH))
           ? extremeAge(m.history, side as "low" | "high")
           : { weeks: null, wow: null };
         return {
           market: m.market, spec_pctile: m.spec, net_pct_oi: m.specNet,
-          divergence: m.div === true, lean: lean(m.spec),
+          position: netPosition(m.specNet),
+          divergence: m.div === true, lean: lean(m.spec, m.specNet),
           weeks_at_extreme: age.weeks,
           pctile_change_wow: age.wow,
           is_new_this_week: age.weeks === 1,
@@ -81,7 +120,7 @@ Deno.serve(async () => {
             : `unchanged for ${age.weeks} weeks - background, not news`,
         };
       });
-    cotOut.domains[d] = { takeaway: dom?.takeaway ?? null, extremes };
+    cotOut.domains[d] = { takeaway: scrubCopy(dom?.takeaway ?? null), extremes };
   }
 
   // 2) Price crowding from the indicator file.
@@ -132,7 +171,7 @@ Deno.serve(async () => {
   crowding.sort((a, b) => (a.trading_days_at_extreme ?? 999) - (b.trading_days_at_extreme ?? 999));
 
   // 3) Single-name setups, now with AGE ON THE LIST.
-  //    The screener list is very sticky (one name sat on it 30 sessions running),
+  //    The screener list is very sticky (one name sat on it 34 sessions running),
   //    so score alone re-nominates the same ticker every morning. days_on_list is
   //    the novelty dimension: a setup that has been visible for two weeks is not
   //    new information to a reader who gets this brief daily.
@@ -168,11 +207,19 @@ Deno.serve(async () => {
 
   // Latest insider BUY filing per candidate = the freshness of the underlying catalyst.
   const tickers = Array.isArray(setupsRaw) ? [...new Set(setupsRaw.map((s: any) => s.ticker))] : [];
-  const filings: any = tickers.length
-    ? await db(`insider_history_edgar?select=ticker,filing_date&transaction_code=eq.P&ticker=in.(${tickers.join(",")})&order=filing_date.desc&limit=800`)
+  // Both insider tables - see the note on fresh_insider_buys below; a stalled
+  // source must not make a live setup look like it has no recent catalyst.
+  const filingPairs: any[] = tickers.length
+    ? (await Promise.all([
+        db(`insider_history_edgar?select=ticker,filing_date&transaction_code=eq.P&ticker=in.(${tickers.join(",")})&order=filing_date.desc&limit=800`),
+        db(`insider_history?select=ticker,filing_date&transaction_code=eq.P&ticker=in.(${tickers.join(",")})&order=filing_date.desc&limit=800`),
+      ])).flatMap((r: any) => (Array.isArray(r) ? r : []))
     : [];
   const lastBuy = new Map<string, string>();
-  if (Array.isArray(filings)) for (const f of filings) if (!lastBuy.has(f.ticker)) lastBuy.set(f.ticker, f.filing_date);
+  for (const f of filingPairs) {
+    const cur = lastBuy.get(f.ticker);
+    if (!cur || f.filing_date > cur) lastBuy.set(f.ticker, f.filing_date);
+  }
 
   const today = new Date().toISOString().slice(0, 10);
   function ageDays(d?: string | null) {
@@ -190,6 +237,7 @@ Deno.serve(async () => {
     const eligible = dol <= 3 || (lbAge != null && lbAge <= 3);
     return {
       ...s,
+      so_what: scrubCopy(s.so_what),
       days_on_list: dol,
       first_seen: (byTicker.get(s.ticker) ?? []).slice(-1)[0] ?? null,
       latest_insider_buy_filing: lb,
@@ -209,13 +257,35 @@ Deno.serve(async () => {
   // 4) Genuinely-daily material: insider BUY filings that landed in the last 3
   //    filing days across the whole universe (14-24 fresh tickers a day), not
   //    just the handful the sticky screener happens to score.
-  const recent: any = await db("insider_history_edgar?select=ticker,filing_date,transaction_date,amount,owner_name,officer_title,sector,is_officer,is_director&transaction_code=eq.P&order=filing_date.desc&limit=400");
+  //    Read BOTH insider tables. On 2026-07-29 the EDGAR ingest silently missed
+  //    a day (GitHub dropped its only scheduled fire) while the UW feed stayed
+  //    current, and this block would have gone stale with it. Merging the two
+  //    means one source stalling cannot blank the brief's freshest material.
+  //    UW lapses 2026-08-12; after that this degrades to EDGAR alone, which is
+  //    why that job now has a pg_cron backup dispatch.
+  const COLS = "ticker,filing_date,transaction_date,amount,owner_name,officer_title,sector";
+  const [edgarRecent, uwRecent]: any[] = await Promise.all([
+    db(`insider_history_edgar?select=${COLS}&transaction_code=eq.P&order=filing_date.desc&limit=400`),
+    db(`insider_history?select=${COLS}&transaction_code=eq.P&order=filing_date.desc&limit=400`),
+  ]);
+  const recentAll: any[] = [
+    ...(Array.isArray(edgarRecent) ? edgarRecent : []),
+    ...(Array.isArray(uwRecent) ? uwRecent : []),
+  ];
+  // De-dupe the overlap: the same filing can exist in both tables.
+  const seenFiling = new Set<string>();
+  const merged = recentAll.filter((r: any) => {
+    const k = `${r.ticker}|${r.filing_date}|${r.owner_name}|${r.amount}`;
+    if (seenFiling.has(k)) return false;
+    seenFiling.add(k);
+    return true;
+  });
   const freshMap = new Map<string, any>();
   let newestFiling: string | null = null;
-  if (Array.isArray(recent)) {
-    const fdates = [...new Set(recent.map((r: any) => r.filing_date))].sort().reverse().slice(0, 3);
+  {
+    const fdates = [...new Set(merged.map((r: any) => r.filing_date))].sort().reverse().slice(0, 3);
     newestFiling = fdates[0] ?? null;
-    for (const r of recent) {
+    for (const r of merged) {
       if (!fdates.includes(r.filing_date)) continue;
       const cur = freshMap.get(r.ticker) ?? { ticker: r.ticker, sector: r.sector, filing_date: r.filing_date, buys: 0, total_usd: 0, buyers: new Set<string>() };
       cur.buys += 1;
@@ -235,8 +305,11 @@ Deno.serve(async () => {
     novelty_rules: {
       purpose: "Fields below exist so the daily brief does not repeat itself. A reader gets this every morning; anything unchanged since yesterday is not news to them.",
       single_name: "Name a ticker ONLY from featurable[]. Never name anything in already_covered[]. If featurable[] is empty, run NO single name that day - that is correct, not a gap.",
+      positioning_direction: "Long or short is the `position` field, never the percentile. A high percentile on a net short is a SMALLER SHORT than usual: say 'net short X% of open interest'. Who gains or loses from a price move follows the net position (a net short in Treasury futures gains when yields rise).",
       positioning: "Only lead on a COT extreme where is_new_this_week is true or pctile_change_wow is large. An extreme with weeks_at_extreme > 2 may be referenced as standing background but must NOT be presented as a new development or a 'what to watch' item.",
       freshness: "fresh_insider_buys[] and the newest filing date change every day - prefer this material over restating the screener.",
+      banned_copy: "The words 'crowded' and 'washed out' are banned from the email. Text in this payload is already scrubbed - do not reintroduce them.",
+      no_unreported_results: "Never state an earnings RESULT, price reaction, or data print that has not been released yet. A scheduled-but-unreleased event belongs in 'What to Watch Today' as scheduled, never in a past tense.",
     },
     latest_scan_date: latestDate,
     newest_insider_filing_date: newestFiling,
