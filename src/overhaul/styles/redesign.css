@@ -737,8 +737,13 @@ html[data-skin='terminal'], html[data-skin='terminal'] body, html[data-skin='ter
 .mt-overhaul .pp-months { flex: 1; display: flex; gap: var(--sp-6); padding: var(--sp-4) var(--sp-10) var(--sp-10); }
 .mt-overhaul .pp-month { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); }
 .mt-overhaul .pp-month-v { font-size: var(--v13-t1); white-space: nowrap; }
-.mt-overhaul .pp-month-track { position: relative; width: 100%; flex: 1; min-height: var(--tm-month-h); background: var(--tm-rowline); display: flex; align-items: flex-end; }
-.mt-overhaul .pp-month-bar { width: 100%; }
+/* Bars grow from a zero line across the middle: gains up, losses down, height
+   proportional to the size of the return (Joe, 2026-12-19). */
+.mt-overhaul .pp-month-track { position: relative; width: 100%; flex: 1; min-height: var(--tm-month-h); background: var(--tm-rowline); }
+.mt-overhaul .pp-month-track::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--tm-text-2); }
+.mt-overhaul .pp-month-bar { position: absolute; left: 0; width: 100%; }
+.mt-overhaul .pp-month-bar.is-up { bottom: 50%; }
+.mt-overhaul .pp-month-bar.is-down { top: 50%; }
 .mt-overhaul .pp-month-bar.is-up { background: var(--tm-green); }
 .mt-overhaul .pp-month-bar.is-down { background: var(--tm-red); }
 .mt-overhaul .pp-month-l { font-size: var(--v13-t1); color: var(--tm-text-2); }

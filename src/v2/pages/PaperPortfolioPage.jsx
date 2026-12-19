@@ -1404,7 +1404,7 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
                 return (
                   <div key={k} className="pp-month" title={`${MN[Number(k.slice(5, 7)) - 1]} ${k.slice(0, 4)}: ${signPct(v, 1)}`}>
                     <div className={`pp-month-v ${signCls(v)}`}>{signPct(v, 1)}</div>
-                    <div className="pp-month-track"><div className={`pp-month-bar tm-grow-h ${v >= 0 ? 'is-up' : 'is-down'}`} style={{ height: `${(Math.abs(v) / monthMax) * 100}%` }} /></div>
+                    <div className="pp-month-track"><div className={`pp-month-bar tm-grow-h ${v >= 0 ? 'is-up' : 'is-down'}`} style={{ height: `${(Math.abs(v) / monthMax) * 50}%` }} /></div>
                     <div className="pp-month-l">{MN[Number(k.slice(5, 7)) - 1].toUpperCase()}{k === todayMonth ? '*' : ''}</div>
                   </div>
                 );

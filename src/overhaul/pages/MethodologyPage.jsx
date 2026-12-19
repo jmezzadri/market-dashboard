@@ -410,7 +410,8 @@ export default function MethodologyPage() {
               window starts. An index&rsquo;s Day is its latest close (or latest snapshot price before the
               official close loads) over the prior official close. QQQ tracks the Nasdaq-100, not the Nasdaq
               Composite. Below it: one bar per month since the first day holding stock (current month marked *,
-              month to date), best day, worst day and share of up days.
+              month to date), drawn from a zero line across the middle: gains up, losses down, height in proportion
+              to the return, scaled to the largest month; best day, worst day and share of up days.
             </p>
             <p className="me-body-p">
               <b>Holdings table.</b> This month&rsquo;s list plus anything still held that is not on it. Day %
