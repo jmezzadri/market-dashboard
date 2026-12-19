@@ -1,8 +1,8 @@
 /* Methodology — the site's reference page: the rules each page runs on and
    where its numbers come from. Facts only (Joe 2026-12-19: "Facts only about
-   the site"): no history, no narrative. Sections follow the nav: 01 Macro +
-   the Engine, 02 Idea feeds (#scanner, #power-trend), 03 Paper (#portfolio),
-   04 Watchlist, 05 Data (#freshness, #sources). Old anchors are kept. Every
+   the site"): no history, no narrative. Sections follow the nav: 01 Home,
+   02 Macro + the Engine, 03 Paper (#portfolio), 04 Watchlist, 05 Data
+   (#freshness, #sources). Only what a page shows is described. Old anchors are kept. Every
    figure here is written from the production code; backtest figures are
    quoted verbatim from paper_portfolio/QUALITY_TREND_V3.md and the brake study. */
 
@@ -24,8 +24,8 @@ import '../styles/pages-v13.css';
    Macro (that's the page it lives on); freshness + sources fold into Data.
    #engine / #freshness / #sources stay as in-page anchors for deep links. */
 const SECTIONS = [
+  ['home',      PAGE_NAME.home],
   ['macro',     PAGE_NAME.macro],
-  ['scanner',   'Idea feeds'],
   ['portfolio', PAGE_NAME.paper],
   ['watchlist', PAGE_NAME.watchlist],
   ['data',      PAGE_NAME.data],
@@ -208,8 +208,53 @@ export default function MethodologyPage() {
 
         <div className="me-content">
         {/* 01 — Macro + the Engine */}
-        <article id="macro" className="me-section">
+        {/* 01 — Home */}
+        <article id="home" className="me-section">
           <div className="me-num">01</div>
+          <div>
+            <div className="mt-eyebrow">{PAGE_NAME.home}</div>
+            <h2 className="me-h2">Three tiles · the brief, the Engine, the week&rsquo;s data</h2>
+            <p className="me-body-p">
+              <b>Brief tile.</b> The newest edition of the brief: headline, summary and top stories. &ldquo;Read the
+              full brief&rdquo; opens the whole edition.
+            </p>
+            <p className="me-body-p">
+              <b>The brief.</b> <b>Morning Brief</b>: written about 5:00–5:45 AM ET each trading day, stamped
+              with its time; levels inside it are as of that time. <b>Midday Update</b> (about 11:40 AM): only
+              when the 11:30 check fires — a CPI, jobs or FOMC day, or the day after a US election; a tier-1
+              release more than one standard deviation from consensus; the S&amp;P 500 &plusmn;1.0%; the VIX
+              +15% or at 30+; the 10-year &plusmn;10bp; the MOVE +8 points; Brent &plusmn;4%; the dollar index
+              &plusmn;0.75%; a top-50 company&rsquo;s pre-market report moving it 5%+; or an ECB, Bank of England
+              or Bank of Japan decision off consensus. <b>Market Close</b> (about 6:45 PM): includes a line on
+              what the morning said and what happened.
+            </p>
+            <p className="me-body-p">
+              <b>Brief news sources.</b> Publishers&rsquo; public headline feeds (CNBC, MarketWatch,
+              investingLive, Seeking Alpha, Benzinga, OilPrice, PR Newswire earnings releases) and the Fed, ECB,
+              Bank of England and Bureau of Labor Statistics. A headline without a stated publish time is not
+              used; every quoted level carries its time.
+            </p>
+            <p className="me-body-p">
+              <b>Engine tile.</b> Today&rsquo;s regime, the MOVE reading against its lines and the 3-month change
+              in the 10-year yield. Rules under The Engine in the Macro Landscape section.
+            </p>
+            <p className="me-body-p">
+              <b>Week&rsquo;s data tile.</b> The next scheduled US releases, up to five days; market-moving
+              releases are dotted. &ldquo;All releases&rdquo; opens the full calendar; any release opens its
+              history.
+            </p>
+            <p className="me-body-p">
+              <b>Release calendar.</b> A release reads <b>released</b> once its scheduled New York time passes.
+              The actual figure shows only when FRED&rsquo;s vintage history shows it was first published that
+              day; a central-bank decision only as read from the bank&rsquo;s own statement (Fed FOMC statement,
+              ECB monetary policy decisions, Bank of England Monetary Policy Summary, Bank of Japan statement).
+              No consensus figures (no free source).
+            </p>
+          </div>
+        </article>
+
+        <article id="macro" className="me-section">
+          <div className="me-num">02</div>
           <div>
             <div className="mt-eyebrow">{PAGE_NAME.macro}</div>
             <h2 className="me-h2">Six categories · {liveIndicatorCount} indicators</h2>
@@ -242,7 +287,8 @@ export default function MethodologyPage() {
             <p className="me-body-p">
               <b>Positioning rows.</b> Speculators&rsquo; net position from the CFTC, LONG or SHORT with its
               size as a share of open interest (Credit: primary dealers&rsquo; net bond inventory in $bn from
-              the New York Fed), and that net&rsquo;s percentile in its own 3 years. Clicking a row opens its
+              the New York Fed), and that net&rsquo;s percentile in its own 3 years (stretched in the outer 10%, elevated in the
+              outer 25%). Clicking a row opens its
               chart. On a phone, one panel is open at a time.
             </p>
             <div className="me-formula" data-mono="code">
@@ -278,50 +324,6 @@ export default function MethodologyPage() {
           </div>
         </article>
 
-        {/* 02 — Idea feeds (id stays "scanner" for old deep links) */}
-        <article id="scanner" className="me-section">
-          <div className="me-num">02</div>
-          <div>
-            <div className="mt-eyebrow">Idea feeds</div>
-            <h2 className="me-h2">One idea screen</h2>
-            <h3 className="me-h3" id="power-trend" style={{ scrollMarginTop: 120 }}>
-              Power Trend — the monthly momentum list
-            </h3>
-            <p className="me-body-p">
-              <b>Schedule.</b> The 1st of each month at 6:00 AM ET, on the prior month&rsquo;s closing prices.
-              Publishes up to 15 names. An idea list: the Paper book does not trade it.
-            </p>
-            <p className="me-body-p">
-              <b>Universe.</b> Active US common stock, last close at least $2, 45-day average daily dollar
-              volume between $50 million and $40 billion. All tests use daily closes.
-            </p>
-            <p className="me-body-p">
-              <b>Tests.</b> (1) Price above its 10-, 21-, 50- and 200-day exponential moving averages, and
-              3-month return (63 trading days) in the top 20% of the universe. (2) 3-month return at least 5
-              percentage points above the S&amp;P 500&rsquo;s. (3) A new 10-day closing high on volume above
-              1.3&times; its 20-day average on any day in the last 21 trading days, with tests 1 and 2 still
-              passing on the list date.
-            </p>
-            <p className="me-body-p">
-              <b>List.</b> Ranked by 3-month return, top 15, at most 3 per industry group (SEC two-digit
-              classification); skipped slots go to the next-ranked names. When fewer than 8 qualify, the
-              unfilled slots are cash; when none qualify, the list is all cash. A listed name that closes
-              below all four moving averages leaves the list that day.
-            </p>
-            <div className="me-formula" data-mono="code">
-              universe = US common stock · close ≥ $2 · 45-day average dollar volume $50M–$40B<br />
-              trend    = price above the 10/21/50/200-day EMAs · 3-mo return in the top 20% of the universe<br />
-              strength = 3-mo return at least 5 points above the S&amp;P 500&rsquo;s<br />
-              trigger  = a new 10-day closing high on volume above 1.3&times; the 20-day average, any day in the trailing month<br />
-              list     = top 15 by 3-mo return · max 3 per industry group · nothing qualifies → all cash<br />
-              drop     = a listed name closing below all four averages leaves the list that day
-            </div>
-            <p className="me-body-p">
-              <b>Backtest, January 2020 – July 2026</b> (monthly, no trading costs, mostly companies that
-              exist today): 27.0% a year vs 13.6% for the S&amp;P 500, Sharpe 1.08, worst fall 24.1% vs 34%.
-            </p>
-          </div>
-        </article>
 
         {/* 03 — Paper · Quality Trend */}
         <article id="portfolio" className="me-section">
@@ -363,8 +365,8 @@ export default function MethodologyPage() {
               <b>Crash brake.</b> After each close, the MOVE Index is ranked against every day of its last five
               years (0 calmest, 1 most stressed). Above 0.95 on two closes in a row: sell everything at the next
               open and hold cash. Below 0.80: buy the whole book back at the next open. While on, the monthly
-              rebalance scores the book but buys nothing. Missing data: no action. The page shows today&rsquo;s
-              reading and the brake&rsquo;s state.
+              rebalance scores the book but buys nothing. Missing data: no action. When the brake holds the book in
+              cash, the page says so.
             </p>
             <p className="me-body-p">
               <b>Backtest.</b> Feb 2017 – Aug 2026, 14,632 US companies including 2,011 delisted, 40 names, no
@@ -433,6 +435,15 @@ export default function MethodologyPage() {
               99% Value at Risk is stored, not shown.
             </p>
             <p className="me-body-p">
+              <b>Contributors and detractors.</b> The top 5 and bottom 5 holdings by contribution to the book,
+              in dollars and in basis points of equity, for the latest day or since start.
+            </p>
+            <p className="me-body-p">
+              <b>Risk tile.</b> Volatility; beta to the S&amp;P 500 over the past year; tracking error (standard
+              deviation of the book&rsquo;s daily return minus the S&amp;P 500 fund&rsquo;s, &times; &radic;252);
+              live max drawdown; off peak (how far the book is below its own high); largest single risk.
+            </p>
+            <p className="me-body-p">
               <b>Limits.</b> Checked after each close: risk share, weight drift, drawdown, liquidity and
               borrowing (holdings above 105% of account value). The Risk tile reads &ldquo;All positions within
               limits&rdquo;, or counts and lists each breach.
@@ -448,6 +459,11 @@ export default function MethodologyPage() {
               so 2000–02 has no brake figure). VIX to 40 uses the fund&rsquo;s measured sensitivity to the VIX
               since 2006, with no brake figure. Projections at today&rsquo;s beta, not a backtest of today&rsquo;s
               names.
+            </p>
+            <p className="me-body-p">
+              <b>Backtest table.</b> The 40-name model history from the Backtest line above against the S&amp;P
+              500: return per year, volatility, Sharpe ratio, Sortino ratio (return over downside volatility
+              only), max drawdown and worst year.
             </p>
             <div className="me-formula" data-mono="code">
               eligible = $100M+ daily dollar volume · price ≥ $5 · volatility ≤ 70% · operating company with SEC filings<br />
@@ -583,13 +599,6 @@ export default function MethodologyPage() {
               the column adds to the total. In the surfaces column a feed counts once per page it appears on.
             </p>
             <p className="me-body-p">
-              <b>Release calendar.</b> A release reads <b>released</b> once its scheduled New York time passes.
-              The actual figure shows only when FRED&rsquo;s vintage history shows it was first published that
-              day; a central-bank decision only as read from the bank&rsquo;s own statement (Fed FOMC statement,
-              ECB monetary policy decisions, Bank of England Monetary Policy Summary, Bank of Japan statement).
-              No consensus figures (no free source).
-            </p>
-            <p className="me-body-p">
               <b>Search.</b> Finds US-listed stocks and funds by symbol or name, and every price-strip instrument
               by name or common name (Bitcoin or BTC, gold, oil, the 10-year, the euro). An exact symbol leads
               the list.
@@ -602,22 +611,6 @@ export default function MethodologyPage() {
               New York day is labelled with that day. Bitcoin is live around the clock, measured from the last
               daily close at midnight UTC. Overseas closes, currencies and commodities show their last completed
               close.
-            </p>
-            <p className="me-body-p">
-              <b>The brief.</b> <b>Morning Brief</b>: written about 5:00–5:45 AM ET each trading day, stamped
-              with its time; levels inside it are as of that time. <b>Midday Update</b> (about 11:40 AM): only
-              when the 11:30 check fires — a CPI, jobs or FOMC day, or the day after a US election; a tier-1
-              release more than one standard deviation from consensus; the S&amp;P 500 &plusmn;1.0%; the VIX
-              +15% or at 30+; the 10-year &plusmn;10bp; the MOVE +8 points; Brent &plusmn;4%; the dollar index
-              &plusmn;0.75%; a top-50 company&rsquo;s pre-market report moving it 5%+; or an ECB, Bank of England
-              or Bank of Japan decision off consensus. <b>Market Close</b> (about 6:45 PM): includes a line on
-              what the morning said and what happened. The Home tile shows the newest edition.
-            </p>
-            <p className="me-body-p">
-              <b>Brief news sources.</b> Publishers&rsquo; public headline feeds (CNBC, MarketWatch,
-              investingLive, Seeking Alpha, Benzinga, OilPrice, PR Newswire earnings releases) and the Fed, ECB,
-              Bank of England and Bureau of Labor Statistics. A headline without a stated publish time is not
-              used; every quoted level carries its time.
             </p>
             <p className="me-body-p">
               <b>Schedule.</b> The pipeline runs Tuesday to Saturday mornings, after Polygon&rsquo;s overnight
@@ -638,11 +631,6 @@ export default function MethodologyPage() {
                   <td>Pulls Polygon&rsquo;s overnight price batch (~12,200 tickers).</td>
                 </tr>
                 <tr>
-                  <td>8:30 AM</td>
-                  <td>Trading scanner</td>
-                  <td>Scans the universe on the prior close and writes the signal table.</td>
-                </tr>
-                <tr>
                   <td>9:40 AM · 1st trading day</td>
                   <td>Quality Trend scoring</td>
                   <td>Scores the universe, writes the 20-name target book and places the orders. Repeat runs through the 5th if a run is missed.</td>
@@ -651,11 +639,6 @@ export default function MethodologyPage() {
                   <td>5:10 PM · daily</td>
                   <td>Quality Trend snapshot</td>
                   <td>Records the paper account&rsquo;s equity and positions at the broker&rsquo;s marks (after-hours prices), stamps the time and syncs fills. Read-only at the broker.</td>
-                </tr>
-                <tr>
-                  <td>6:00 AM · 1st of month</td>
-                  <td>Power Trend list</td>
-                  <td>Runs the Power Trend tests on the prior month&rsquo;s closes and publishes up to 15 names.</td>
                 </tr>
               </tbody>
             </table>
