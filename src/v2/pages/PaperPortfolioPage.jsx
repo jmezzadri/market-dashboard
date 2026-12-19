@@ -1307,10 +1307,21 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
   const tot = (k) => (held.length && held.every((p) => Number.isFinite(Number(p[k]))) ? held.reduce((t, p) => t + Number(p[k]), 0) : null);
   const totMv = tot('mv'), totUpl = tot('upl'), totDay = tot('upl_day');
   const plCls = (v) => (v == null ? '' : v > 0 ? 'up' : v < 0 ? 'dn' : '');
+  // Cash row above the total, so the table adds up to the book value at the
+  // top of the page: stock value + cash = account equity (Joe, 2026-12-19).
+  const cashOk = Number.isFinite(cash);
+  const bookTot = totMv != null && cashOk ? totMv + cash : null;
   const holdSummary = held.length ? [{
+    label: 'Cash',
+    strong: false,
+    cells: {
+      weight: { value: cashOk && equity ? fmtPctPlain(cash / equity, 1) : '—' },
+      value: { value: cashOk ? fmtUsd(cash) : '—' },
+    },
+  }, {
     label: 'Total',
     cells: {
-      weight: { value: totMv != null ? fmtPctPlain(totMv / equity, 1) : '—' },
+      weight: { value: bookTot != null && equity ? fmtPctPlain(bookTot / equity, 1) : '—' },
       // The book's Day % (the key number and the returns table's Book row):
       // the same dollars over the book's value at the prior close, cash
       // included — so the page prints one Day % for one Day P&L.
@@ -1318,7 +1329,7 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
       dayusd: { value: totDay != null ? fmtSignedUsd(totDay) : '—', cls: plCls(totDay) },
       pnl: { value: totUpl != null ? fmtSignedUsd(totUpl) : '—', cls: plCls(totUpl) },
       pnlpc: { value: totUpl != null && totMv != null ? fmtPct(totUpl / (totMv - totUpl), 1) : '—', cls: plCls(totUpl) },
-      value: { value: totMv != null ? fmtUsd(totMv) : '—' },
+      value: { value: bookTot != null ? fmtUsd(bookTot) : '—' },
     },
   }] : [];
 

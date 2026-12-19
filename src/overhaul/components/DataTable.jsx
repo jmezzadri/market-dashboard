@@ -457,7 +457,7 @@ export default function DataTable({
                 // total stays under its column however the reader arranges them.
                 if (s.cells) {
                   return (
-                    <tr key={s.label} className={`dt-foot dt-foot--cells strong${si === 0 ? ' first' : ''}`}>
+                    <tr key={s.label} className={`dt-foot dt-foot--cells${s.strong === false ? '' : ' strong'}${si === 0 ? ' first' : ''}`}>
                       {showDragCol && <td className="dt-drag off" aria-hidden="true" />}
                       {visible.map((c, ci) => (ci === 0
                         ? <td key={c.key} className="dt-foot-label">{s.label}</td>
