@@ -57,6 +57,7 @@ import retryRead from '../../lib/retryRead';
 import DataTable from '../../overhaul/components/DataTable';
 import { ALERT_RULES, primaryFactor } from '../lib/paperRisk';
 import shortName from '../../overhaul/lib/shortName';
+import { useSession } from '../../auth/useSession';
 
 /* The VALIDATED backtest run's statistics (Feb 2017 – Aug 2026), verbatim
    (LESSONS 8.3). The monthly equity curve that drew the old backtest chart was
@@ -430,6 +431,39 @@ function PerfChart({ curve, range, on, height }) {
    ago, read from prices_eod once per set of names (not on the 60-second poll).
    One small query per stock: a single query across all twenty names sorted by
    date runs past the database's statement timeout. */
+
+/* useHoldingMarks — the signed-in user's own one-letter mark per stock
+   (P, R or TBD) from holding_marks (owner-only RLS). Signed out, or with no
+   marks saved, it returns null and the column is not drawn. A stock with no
+   mark reads TBD. Clicking a mark cycles P → R → TBD and saves it. */
+const MARK_CYCLE = { P: 'R', R: 'TBD', TBD: 'P' };
+function useHoldingMarks() {
+  const { user } = useSession();
+  const userId = user?.id || null;
+  const [marks, setMarks] = useState(null);
+  useEffect(() => {
+    if (!userId) { setMarks(null); return undefined; }
+    let live = true;
+    supabase.from('holding_marks').select('symbol,mark').then(({ data, error }) => {
+      if (!live) return;
+      if (error || !data || !data.length) { setMarks(null); return; }
+      setMarks(Object.fromEntries(data.map((r) => [r.symbol, r.mark])));
+    });
+    return () => { live = false; };
+  }, [userId]);
+  const cycle = useCallback((symbol) => {
+    if (!userId) return;
+    setMarks((prev) => {
+      const next = MARK_CYCLE[(prev && prev[symbol]) || 'TBD'];
+      supabase.from('holding_marks')
+        .upsert({ user_id: userId, symbol, mark: next, updated_at: new Date().toISOString() })
+        .then(() => {});
+      return { ...(prev || {}), [symbol]: next };
+    });
+  }, [userId]);
+  return { holdMarks: marks, cycleMark: cycle };
+}
+
 function useYearAgoCloses(symbols) {
   const key = [...symbols].sort().join(',');
   const [closes, setCloses] = useState({});
@@ -1026,6 +1060,7 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
     return [...book, ...extra];
   }, [book, marks]);
   const yearAgo = useYearAgoCloses(ledgerRows ? ledgerRows.map((r) => r.symbol) : []);
+  const { holdMarks, cycleMark } = useHoldingMarks();
   const filteredBook = useMemo(() => {
     if (!ledgerRows) return [];
     const q = query.trim().toUpperCase();
@@ -1055,6 +1090,10 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
             <span className="pp-name-co">{r.company ? shortName(r.company) : ''}</span>
           </button>
         ) },
+      ...(holdMarks ? [{ key: 'pr', label: 'P/R', align: 'l', width: 56, sortValue: (r) => holdMarks[r.symbol] || 'TBD',
+        render: (r) => { const k = holdMarks[r.symbol] || 'TBD'; return (
+          <button type="button" className={`pp-mark ${k === 'P' ? 'up' : k === 'R' ? 'dn' : 'fl'}`} onClick={(e) => { e.stopPropagation(); cycleMark(r.symbol); }}>{k}</button>
+        ); } }] : []),
       { key: 'weight', label: 'Weight', tip: TIPS.weight, align: 'r', width: 72, sortValue: (r) => (mNum(r, 'mv') != null ? mNum(r, 'mv') / equity : null),
         render: (r) => (mNum(r, 'mv') != null ? fmtPctPlain(mNum(r, 'mv') / equity, 1) : dash) },
       { key: 'last', label: 'Price', tip: TIPS.last, align: 'r', width: 84, sortValue: (r) => mNum(r, 'price'),
@@ -1091,7 +1130,7 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
       { key: 'exit', label: 'Days to sell', tip: TIPS.dtl, align: 'r', width: 84, hidden: true, sortValue: (r) => (dtlBySym[r.symbol] ?? null),
         render: (r) => (dtlBySym[r.symbol] == null ? '—' : dtlBySym[r.symbol] < 0.1 ? '< 0.1' : dtlBySym[r.symbol].toFixed(1)) },
     ];
-  }, [cockpit.risk, cockpit.factorZ, marks, orders, equity, onOpenTicker, fillCell, dtlBySym, heldSince, daysHeld, yearAgo]);
+  }, [cockpit.risk, cockpit.factorZ, marks, orders, equity, onOpenTicker, fillCell, dtlBySym, heldSince, daysHeld, yearAgo, holdMarks, cycleMark]);
 
 
   // Phone width: the chart is drawn shorter.
