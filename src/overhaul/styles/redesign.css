@@ -749,6 +749,10 @@ html[data-skin='terminal'], html[data-skin='terminal'] body, html[data-skin='ter
 .mt-overhaul .tm-paper .pp-hold { padding-bottom: var(--sp-8); }
 .mt-overhaul .pp-name { display: flex; align-items: baseline; gap: var(--sp-6); max-width: 100%; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; text-align: left; white-space: nowrap; overflow: hidden; }
 .mt-overhaul .pp-name-t { font-weight: var(--fw-700); }
+.mt-overhaul .pp-mark { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-weight: var(--fw-700); text-align: left; }
+.mt-overhaul .pp-mark.up { color: var(--tm-green); }
+.mt-overhaul .pp-mark.dn { color: var(--tm-red); }
+.mt-overhaul .pp-mark.fl { color: var(--tm-text-2); }
 .mt-overhaul .pp-name-co { overflow: hidden; text-overflow: ellipsis; }
 .mt-overhaul .tm-paper .pp-hold .dt-table tfoot td { padding: var(--sp-6); color: var(--tm-num); }
 .mt-overhaul .tm-paper .pp-hold .dt-table tfoot td.up { color: var(--tm-green); }
@@ -811,6 +815,7 @@ html[data-skin='terminal'], html[data-skin='terminal'] body, html[data-skin='ter
   .mt-overhaul .tm-paper .pp-ret-row { grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)); gap: var(--sp-4); padding-left: var(--sp-8); padding-right: var(--sp-8); }
   .mt-overhaul .tm-paper .pp-ret-name .pp-chip-sw { display: none; }
   .mt-overhaul .tm-paper .pp-ret-name { white-space: normal; line-height: 1.2; }
+  .mt-overhaul .tm-paper .pp-mark { min-width: var(--mt-tap); min-height: var(--mt-tap); }
   .mt-overhaul .tm-paper .pp-name { flex-direction: column; align-items: flex-start; gap: 0; min-height: var(--mt-tap); justify-content: center; }
 }
 

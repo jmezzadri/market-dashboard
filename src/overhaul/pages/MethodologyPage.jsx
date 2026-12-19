@@ -423,6 +423,11 @@ export default function MethodologyPage() {
               <i>not yet bought</i>.
             </p>
             <p className="me-body-p">
+              <b>P/R column.</b> Shown only when signed in, and only to you: your own mark for each holding,
+              P, R or TBD, saved to your sign-in. Click a mark to change it. A holding you have not marked reads
+              TBD. Not shown when signed out.
+            </p>
+            <p className="me-body-p">
               <b>Risk measures.</b> Computed after each close at that close&rsquo;s weights from one year of
               daily closes, and again the next morning once the close loads; shown with the date of the close
               they include. A name needs a full year of prices. Risk share: each holding&rsquo;s contribution to
