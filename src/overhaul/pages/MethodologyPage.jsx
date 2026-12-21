@@ -446,7 +446,7 @@ export default function MethodologyPage() {
               the broker&rsquo;s average cost. Days held: calendar days since the start of the name&rsquo;s
               current run in the book (a sale and later re-buy starts a new run). 1-yr return: latest price
               against the close on the first trading day on or after the same date a year ago, dividends not
-              included. A Cash row (cash at the latest mark and its share of the book) sits above the Total row, so the Total value equals the book value at the top of the page. Day P&amp;L totals add the positions. A <i>Gains on stocks sold</i> row carries the profit already
+              included. A Cash row (cash at the latest mark and its share of the book) sits above the Total row, so the Total value equals the book value at the top of the page. Day P&amp;L totals add the positions. A <i>Gains on stocks sold</i> row (<i>Losses</i> when negative) carries the profit or loss already
               banked on stocks sold at earlier rebalances, so the Total P&amp;L total is the book&rsquo;s gain since
               it started and the Total P&amp;L % total equals <i>Since start</i> at the top of the page. Sorted by
               Day P&amp;L to start; more columns under &ldquo;Columns&rdquo;. A name not yet filled reads{' '}

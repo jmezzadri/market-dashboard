@@ -1375,7 +1375,7 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
       value: { value: cashOk ? fmtUsd(cash) : '—' },
     },
   }, ...(soldUsd != null && Math.abs(soldUsd) >= 1 ? [{
-    label: 'Gains on stocks sold',
+    label: soldUsd >= 0 ? 'Gains on stocks sold' : 'Losses on stocks sold',
     strong: false,
     cells: {
       pnl: { value: fmtSignedUsd(soldUsd), cls: plCls(soldUsd) },
