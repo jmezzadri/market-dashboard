@@ -308,7 +308,7 @@ function Term({ children, tip, placement = 'top', alignRight = false, labelOpaci
 
 
 /* ── the performance chart (2026-12-11 redesign, Joe) ─────────────────────
-   "Performance, indexed to 100": the book and three indices — S&P 500,
+   "PERF · Indexed to 100": the book and three indices — S&P 500,
    Nasdaq 100, Dow, each measured on its fund (SPY, QQQ, DIA) — each with an
    on/off chip. The timeframe buttons (1W, 1M, 3M, YTD, Since start) pick a
    window and every visible line is re-indexed to 100 at that window's first
