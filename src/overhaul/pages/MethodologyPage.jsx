@@ -276,19 +276,18 @@ export default function MethodologyPage() {
               is stretched.
             </p>
             <p className="me-body-p">
-              <b>Panel rows.</b> Last reading, one-step change, 3-year percentile (0 lowest, 100 highest; amber
-              in the top or bottom 10%), and a flag word for a stretched or elevated reading. The flag names
-              the end of the range read against the indicator&rsquo;s definition (a wide HY OAS reads CHEAP; a
-              low HY vs IG Ratio reads RISK-ON). Threshold words print only on their side of the line:
-              INVERTED (2s10s below zero; VIX above the 3-month VIX), CONTANGO (VIX below the 3-month VIX),
-              CONTRACTING (ISM below 50; money, credit and the Fed balance sheet falling year on year), BELOW or
-              ABOVE TREND (Chicago Fed index below or above zero); otherwise FLAT, SLOWING, SOFT or FIRM.
+              <b>Panel rows.</b> Last reading, one-step change, and the 3-year percentile (0 lowest, 100
+              highest) as a bar and a number coloured by the row&rsquo;s state: red Extreme, amber Elevated,
+              green Calm. Each panel is headed by its code alone: RTS (Rates), CRD (Credit), EQ (Equities),
+              CMD (Commodities), FX and ECON (Financial Conditions &amp; Economy). Hovering a row names the end
+              of the range read against the indicator&rsquo;s definition (a wide HY OAS reads CHEAP; a low HY
+              vs IG Ratio reads RISK-ON); the detail chart prints the same word.
             </p>
             <p className="me-body-p">
               <b>Positioning rows.</b> Speculators&rsquo; net position from the CFTC, LONG or SHORT with its
               size as a share of open interest (Credit: primary dealers&rsquo; net bond inventory in $bn from
-              the New York Fed), and that net&rsquo;s percentile in its own 3 years (stretched in the outer 10%, elevated in the
-              outer 25%). Clicking a row opens its
+              the New York Fed), and that net&rsquo;s percentile in its own 3 years, coloured the same way (red in the
+              outer 10%, amber in the outer 25%, green otherwise). Clicking a row opens its
               chart. On a phone, one panel is open at a time.
             </p>
             <div className="me-formula" data-mono="code">

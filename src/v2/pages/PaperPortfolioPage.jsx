@@ -1272,8 +1272,10 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
       ))}
     </div>
   );
-  const head = (code, title, right = null) => (
-    <div className="tm-phead pp-head"><span className="tm-code">{code}</span><span className={`tm-ptitle${right ? '' : ' tm-ptitle--grow'}`}>{title}</span>{right ? <><span className="tm-pfill" />{right}</> : null}</div>
+  /* 2026-12-21 (Joe, Macro Landscape: "Just put RTS, EQ…"): a tile header is
+     its code; the title carries only what the code does not already say. */
+  const head = (code, title = null, right = null) => (
+    <div className="tm-phead pp-head"><span className="tm-code">{code}</span>{title ? <span className={`tm-ptitle${right ? '' : ' tm-ptitle--grow'}`}>{title}</span> : null}{right ? <><span className="tm-pfill" />{right}</> : null}</div>
   );
 
   // Contributors and detractors: top 5 and bottom 5, Today or Since start.
@@ -1370,7 +1372,7 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
 
   const holdTitle = nothingHeld
     ? `TARGET LIST · ${book?.length ?? 0} NAMES, NOT YET OWNED`
-    : `HOLDINGS · ${nHeld} ${nHeld === 1 ? 'STOCK' : 'STOCKS'}${query.trim() ? ` · SHOWING ${filteredBook.length}` : ''}`;
+    : `${nHeld} ${nHeld === 1 ? 'STOCK' : 'STOCKS'}${query.trim() ? ` · SHOWING ${filteredBook.length}` : ''}`;
 
   return (
     <div className="mt-terminal tm-paper">
@@ -1404,7 +1406,7 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
 
           {/* ── row 2: chart (8) + returns (4) ───────────────────────── */}
           <section className="tm-panel pp-tile pp-span-8 pp-o-chart rd-rise d3" aria-label="Performance">
-            {head('PERF', 'PERFORMANCE, INDEXED TO 100', tabs(range, setRange, RANGES.map((r) => [r.id, r.label]), 'Timeframe'))}
+            {head('PERF', 'INDEXED TO 100', tabs(range, setRange, RANGES.map((r) => [r.id, r.label]), 'Timeframe'))}
             <div className="pp-chips" aria-label="Lines on the chart">
               {(perf ? perf.curve.series : []).map((s) => (
                 <button key={s.id} type="button" aria-pressed={lineOn[s.id]} className={`pp-chip${lineOn[s.id] ? ' on' : ''}`}
@@ -1422,7 +1424,7 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
           </section>
 
           <section className="tm-panel pp-tile pp-span-4 pp-o-returns rd-rise d3" aria-label="Returns">
-            {head('RET', 'RETURNS')}
+            {head('RET')}
             <div className="pp-ret rd-num">
               <div className="tm-cols pp-ret-row pp-ret-cols"><span /><span className="r">DAY</span><span className="r">1W</span><span className="r">1M</span><span className="r">SINCE START</span></div>
               {perfRows.map((r) => (
@@ -1493,7 +1495,7 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
           </section>
 
           <section className="tm-panel pp-tile pp-span-4 pp-o-risk rd-rise d4" aria-label="Risk">
-            {head('RISK', 'RISK')}
+            {head('RISK')}
             <div className="pp-riskgrid rd-num">
               {riskCells.map(([k, v, s, cls]) => (
                 <div key={k} className="pp-riskcell"><div className="tm-k pp-k-wrap">{k.toUpperCase()}</div><div className={`tm-v ${cls}`}>{v}</div><div className="tm-s">{s}</div></div>
@@ -1516,7 +1518,7 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
           </section>
 
           <section className="tm-panel pp-tile pp-span-4 pp-o-exp rd-rise d4" aria-label="Exposure">
-            {head('EXP', 'EXPOSURE')}
+            {head('EXP')}
             <div className="pp-tabbar">{tabs(expTab, setExpTab, [['sector', 'Sector'], ['style', 'Style tilts'], ['src', 'Where the risk comes from']], 'Exposure view')}</div>
             <div className="pp-invested rd-num">Invested {latestNav ? fmtPctPlain(invested, 1) : '—'} · Cash {latestNav ? fmtUsd(cash) : '—'}</div>
             {expTab === 'sector' && (
@@ -1556,7 +1558,7 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
 
           {/* ── row 5: shock scenarios · backtest ────────────────────── */}
           <section className="tm-panel pp-tile pp-span-6 pp-o-shock rd-rise d5" aria-label="Shock scenarios">
-            {head('SHOCK', 'SHOCK SCENARIOS · IF IT HAPPENED AGAIN')}
+            {head('SHOCK', 'IF IT HAPPENED AGAIN')}
             {shockRows ? (
               <div className="rd-num">
                 <div className="tm-cols pp-tbl4"><span>SCENARIO</span><span className="r">S&amp;P 500</span><span className="r">BOOK, NO BRAKE</span><span className="r">BOOK, WITH BRAKE</span></div>
@@ -1573,7 +1575,7 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
           </section>
 
           <section className="tm-panel pp-tile pp-span-6 pp-o-bt rd-rise d5" aria-label="Backtest">
-            {head('BT', 'BACKTEST: MODEL HISTORY, FEB 2017 TO AUG 2026')}
+            {head('BT', 'MODEL HISTORY, FEB 2017 TO AUG 2026')}
             <div className="rd-num">
               <div className="tm-cols pp-tbl3"><span>PER YEAR</span><span className="r">BOOK</span><span className="r">S&amp;P 500</span></div>
               {btRows.map(([k, label, a, b]) => (
