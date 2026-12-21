@@ -515,7 +515,7 @@ html[data-skin='terminal'], html[data-skin='terminal'] body, html[data-skin='ter
 /* indicator panels */
 .mt-overhaul .tm-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--tm-gutter); align-items: start; }
 .mt-overhaul .tm-col { display: flex; flex-direction: column; gap: var(--tm-gutter); min-width: 0; }
-.mt-overhaul .tm-cols, .mt-overhaul .tm-row { display: grid; grid-template-columns: minmax(0, 1fr) 86px 52px 78px 78px; gap: var(--sp-8); align-items: center; padding: var(--sp-3) var(--sp-10); }
+.mt-overhaul .tm-cols, .mt-overhaul .tm-row { display: grid; grid-template-columns: minmax(0, 1fr) 86px 52px 78px; gap: var(--sp-8); align-items: center; padding: var(--sp-3) var(--sp-10); }
 .mt-overhaul .tm-cols { padding: var(--sp-5) var(--sp-10); font-size: var(--v13-t1); color: var(--tm-text-2); border-bottom: 1px solid var(--tm-border-2); }
 .mt-overhaul .tm-cols .r { text-align: right; }
 .mt-overhaul .tm-row { border-bottom: 1px solid var(--tm-rowline); cursor: pointer; transition: background var(--tm-dur-hover); font-size: var(--v13-t2); }
@@ -528,21 +528,17 @@ html[data-skin='terminal'], html[data-skin='terminal'] body, html[data-skin='ter
 .mt-overhaul .tm-c-chg { text-align: right; white-space: nowrap; }
 .mt-overhaul .tm-c-chg.is-big { text-decoration: underline; text-decoration-color: var(--tm-blue); text-underline-offset: 3px; }
 .mt-overhaul .tm-c-pct { display: flex; align-items: center; gap: var(--sp-6); color: var(--tm-text-3); }
-.mt-overhaul .tm-c-pct.is-ext { color: var(--tm-amber); }
+/* 2026-12-21 (Joe: "just use Red, Amber, Green" in place of the flag words):
+   the percentile bar and number carry the state — red stretched, amber
+   elevated, green calm. The FLAG column is gone. */
+.mt-overhaul .tm-c-pct.is-red { color: var(--tm-red); }
+.mt-overhaul .tm-c-pct.is-amber { color: var(--tm-amber); }
+.mt-overhaul .tm-c-pct.is-green { color: var(--tm-green); }
 .mt-overhaul .tm-pctbar { position: relative; width: var(--tm-pctbar-w); height: var(--tm-pctbar-h); background: var(--tm-bar-track); flex: none; }
 .mt-overhaul .tm-pctfill { position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); background: var(--tm-bar-mid); animation: tm-grow var(--ed-dur-grow) var(--ed-ease-rise) calc(var(--ed-dur-stagger) * 6) both; }
-.mt-overhaul .tm-c-pct.is-ext .tm-pctfill { background: var(--tm-amber); }
-.mt-overhaul .tm-c-flag { font-size: var(--v13-t1); font-weight: var(--fw-600); color: var(--tm-amber); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; }
-.mt-overhaul .tm-flag--phone { display: none; }
-/* 2026-11-23 health sweep: between 861px and 1340px the three Macro panels
-   leave the name column 59px wide ("Manufacturing" and "Unemployment" ran
-   past it at 1280). The FLAG column folds under the name, as on a phone, so
-   the name gets its 86px back. */
-@media (min-width: 861px) and (max-width: 1340px) {
-  .mt-overhaul .tm-cols, .mt-overhaul .tm-row { grid-template-columns: minmax(0, 1fr) 86px 52px 78px; }
-  .mt-overhaul .tm-flag--phone { display: block; font-family: var(--mt-type-mono); font-size: var(--v13-t1); font-weight: var(--fw-600); color: var(--tm-amber); text-transform: uppercase; }
-  .mt-overhaul .tm-c-flag, .mt-overhaul .tm-cols-flag { display: none; }
-}
+.mt-overhaul .tm-c-pct.is-red .tm-pctfill { background: var(--tm-red); }
+.mt-overhaul .tm-c-pct.is-amber .tm-pctfill { background: var(--tm-amber); }
+.mt-overhaul .tm-c-pct.is-green .tm-pctfill { background: var(--tm-green); }
 .mt-overhaul .tm-panel--econ .tm-pbody { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--sp-24); padding: var(--sp-4) 0; }
 .mt-overhaul .tm-panel--econ .tm-cols { display: none; }
 .mt-overhaul .tm-panel--econ .tm-ghead, .mt-overhaul .tm-panel--econ .tm-empty { grid-column: 1 / -1; }
@@ -570,8 +566,6 @@ html[data-skin='terminal'], html[data-skin='terminal'] body, html[data-skin='ter
   .mt-overhaul .tm-cols, .mt-overhaul .tm-row { grid-template-columns: minmax(0, 1fr) 82px 50px 36px; gap: var(--sp-6); }
   .mt-overhaul .tm-row { min-height: var(--ed-tap); padding: var(--sp-2) var(--sp-10); }
   .mt-overhaul .tm-c-name { white-space: normal; overflow: visible; font-size: var(--v13-t3); }
-  .mt-overhaul .tm-flag--phone { display: block; font-family: var(--mt-type-mono); font-size: var(--v13-t1); font-weight: var(--fw-600); color: var(--tm-amber); text-transform: uppercase; }
-  .mt-overhaul .tm-c-flag, .mt-overhaul .tm-cols-flag { display: none; }
   .mt-overhaul .tm-c-pct { justify-content: flex-end; font-weight: var(--fw-600); }
   .mt-overhaul .tm-cols-pct { text-align: right; }
   .mt-overhaul .tm-pctbar { display: none; }

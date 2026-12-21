@@ -11,15 +11,15 @@
 
    VISUAL REBUILD ONLY. Every row is the one the 2026-10-22 summary tiles
    rendered: the same hooks, the same counts (stretched / elevated / big
-   moves per domain and the hot spot), the same flag words, the same
+   moves per domain and the hot spot), the same
    click-through into the indicator and positioning detail modals, the same
    engine history modal. Styling lives in styles/redesign.css.
 
    ── history ──
    Macro Overview — refactored 2026-05-27 per Joe Path-A directive.
 
-   Catalog: 1 violation — DOMAIN_TITLE one-liners (Path-A exception #3:
-   design copy, never gets stale, kept verbatim).
+   Catalog: the DOMAIN_TITLE one-liners were removed 2026-12-21 (Joe:
+   "We dont need the titles on every tile"); a panel header is its code.
 
    Style refactor (zero inline style={{...}} after this commit):
    - "On this page" right card uses .mc-onthispage / .mc-otpval /
@@ -58,15 +58,6 @@ import DetailModal from '../components/DetailModal';
 import EngineTrackRecord from '../components/EngineTrackRecord';
 
 const DOMAINS = ['Rates', 'Credit', 'Equities', 'Commodities', 'FX', 'Financial Conditions & Economy'];
-// Path-A exception #3 (Joe 2026-05-27): design copy, never gets stale, keep.
-const DOMAIN_TITLE = {
-  Rates: 'The cost and shape of money.',
-  Credit: 'Stress in lending markets.',
-  Equities: 'Valuation, volatility, breadth.',
-  Commodities: 'Metals, energy, and grains.',
-  FX: 'The dollar and major currencies.',
-  'Financial Conditions & Economy': 'Growth, jobs, and broad financial conditions.',
-};
 
 
 // 1 -> "1st", 22 -> "22nd", 13 -> "13th" — fixes the "1th percentile" bug.
@@ -249,7 +240,10 @@ export default function MacroPage() {
     return r > 0 ? { txt: `+${a}`, cls: 'up' } : { txt: `−${a}`, cls: 'down' };
   };
   const fmtV = (v, dec, unit) => { if (v==null||!Number.isFinite(v)) return '—'; const n=v.toLocaleString('en-US',{minimumFractionDigits:dec??2,maximumFractionDigits:dec??2}); return unit==='%'?n+'%':(!unit||['index','ratio','z-score'].includes(unit))?n:n+' '+unit; };
-  const ext = (p) => p != null && (p >= 90 || p <= 10);
+  /* Percentile colour (Joe 2026-12-21: "just use Red, Amber, Green" in place
+     of the flag words): red = stretched, amber = elevated, green = calm —
+     the same states the panel counts and the legend use. */
+  const pctCls = (p, st) => (p == null ? '' : st === 'extreme' ? 'is-red' : st === 'elevated' ? 'is-amber' : 'is-green');
   const indTip = (ind) => { const v=fmtV(ind.value, ind.decimals, ind.unit); const L=[ind.name+' — '+v]; if(ind.pct!=null) L.push(ord(ind.pct)+' pct · '+(ind.pctWindow || '3-year')+' range'+(ind.tailWord?' · '+ind.tailWord:'')); const d=(ind.narrative||ind.description||'').trim(); if(d) L.push(d.length>120?d.slice(0,117)+'…':d); L.push('Click for chart.'); return L.join('\n'); };
   const posTip = (m) => { const L=[m.market+' · positioning']; const sd=sideOf(m); if(sd) L.push((isDealer(m)?'Dealers ':'Speculators ')+(sd==='flat'?'flat':'net '+sd+' '+netSize(m)+(isDealer(m)?'':' of open interest'))); if(Number.isFinite(m.spec)) L.push(ord(m.spec)+' percentile of 3 years'); L.push('Click for chart.'); return L.join('\n'); };
 
@@ -318,11 +312,10 @@ export default function MacroPage() {
     const pct = ind.pct != null ? Math.round(ind.pct) : null;
     return (
       <a key={ind.id} className="tm-row rd-num" onClick={() => { hideTip(); setSelected(ind); }} onMouseEnter={(e)=>showTip(e, indTip(ind))} onMouseLeave={hideTip}>
-        <span className="tm-c-name">{ind.name}{ind.tailWord && <span className="tm-flag tm-flag--phone">{ind.tailWord}</span>}</span>
+        <span className="tm-c-name">{ind.name}</span>
         <span className="tm-c-last">{fmtV(ind.value, ind.decimals, ind.unit)}</span>
         <span className={`tm-c-chg ${ch ? ch.cls : 'fl'}${!ch?.roll&&ind.movePct!=null&&ind.movePct>=MOVE_FLAG_PCTILE?' is-big':''}`} title={ch?.roll ? ROLL_TIP : undefined}>{ch ? ch.txt : '—'}</span>
-        <span className={`tm-c-pct${ext(pct) ? ' is-ext' : ''}`}><span className="tm-pctbar" aria-hidden="true"><span className="tm-pctfill" style={{ '--w': `${Math.max(pct ?? 0, 2)}%` }} /></span><span className="tm-pctnum">{pct != null ? pct : '—'}</span></span>
-        <span className="tm-c-flag">{ind.tailWord || ''}</span>
+        <span className={`tm-c-pct ${pctCls(pct, ind.state)}`}><span className="tm-pctbar" aria-hidden="true"><span className="tm-pctfill" style={{ '--w': `${Math.max(pct ?? 0, 2)}%` }} /></span><span className="tm-pctnum">{pct != null ? pct : '—'}</span></span>
       </a>
     );
   };
@@ -331,15 +324,13 @@ export default function MacroPage() {
     if (Array.isArray(h) && h.length >= 2) { const c = h[h.length-1][1], p = h[h.length-2][1]; if (Number.isFinite(c) && Number.isFinite(p)) { const r = Number((c-p).toFixed(1)); ch = r === 0 ? { txt: '0', cls: 'fl' } : r > 0 ? { txt: `+${Math.abs(r).toFixed(1)}`, cls: 'up' } : { txt: `−${Math.abs(r).toFixed(1)}`, cls: 'down' }; } }
     const pct = Number.isFinite(m.spec) ? Math.round(m.spec) : null;
     const side = sideOf(m);
-    const flag = pct != null && pct >= 90 ? 'AT HIGH' : pct != null && pct <= 10 ? 'AT LOW' : '';
     return (
       <a key={'pos-'+m.market} className="tm-row rd-num" onClick={() => { hideTip(); setSelectedPos({ ...m, domain: dom }); }} onMouseEnter={(e)=>showTip(e, posTip(m))} onMouseLeave={hideTip}>
-        <span className="tm-c-name">{m.market}{flag && <span className="tm-flag tm-flag--phone">{flag}</span>}</span>
+        <span className="tm-c-name">{m.market}</span>
         {/* The side is the sign of the net position, never its percentile (LESSONS 9.57). */}
         <span className="tm-c-last tm-c-side">{side ? `${side.toUpperCase()}${side === 'flat' ? '' : ` ${netSize(m)}`}` : '—'}</span>
         <span className={`tm-c-chg ${ch ? ch.cls : 'fl'}`}>{ch ? ch.txt : '—'}</span>
-        <span className={`tm-c-pct${ext(pct) ? ' is-ext' : ''}`}><span className="tm-pctbar" aria-hidden="true"><span className="tm-pctfill" style={{ '--w': `${Math.max(pct ?? 0, 2)}%` }} /></span><span className="tm-pctnum">{pct != null ? pct : '—'}</span></span>
-        <span className="tm-c-flag">{flag}</span>
+        <span className={`tm-c-pct ${pctCls(pct, pct != null ? posState(pct) : null)}`}><span className="tm-pctbar" aria-hidden="true"><span className="tm-pctfill" style={{ '--w': `${Math.max(pct ?? 0, 2)}%` }} /></span><span className="tm-pctnum">{pct != null ? pct : '—'}</span></span>
       </a>
     );
   };
@@ -355,21 +346,19 @@ export default function MacroPage() {
         {phone ? (
           <button type="button" className="tm-phead tm-phead--btn" aria-expanded={isOpen} onClick={() => setOpenDom(isOpen ? null : dom)}>
             <span className="tm-code">{meta.code}</span>
-            <span className="tm-phead-main"><span className="tm-ptitle">{meta.title}</span>{counts}</span>
+            <span className="tm-phead-main">{counts}</span>
             {isHot(dom) && <span className="tm-hot">HOT SPOT</span>}
             <span className="tm-chev" aria-hidden="true">{isOpen ? '▾' : '▸'}</span>
           </button>
         ) : (
           <div className="tm-phead">
             <span className="tm-code">{meta.code}</span>
-            <span className="tm-ptitle">{meta.title}</span>
             <span className="tm-pfill" />
-            <span className="tm-pdesc">{DOMAIN_TITLE[dom].replace(/\.$/, '')}</span>
           </div>
         )}
         {isOpen && (
           <div className="tm-pbody">
-            <div className="tm-cols rd-num"><span>INDICATOR</span><span className="r">LAST</span><span className="r">CHG</span><span className="tm-cols-pct">PCTL</span><span className="tm-cols-flag">FLAG</span></div>
+            <div className="tm-cols rd-num"><span>INDICATOR</span><span className="r">LAST</span><span className="r">CHG</span><span className="tm-cols-pct">PCTL</span></div>
             {d.inds.map(indRow)}
             {d.inds.length === 0 && <div className="tm-empty">No live indicators.</div>}
             {d.markets.length > 0 && (
@@ -484,7 +473,7 @@ export default function MacroPage() {
           )}
 
           <p className="tm-footnote">
-            PCTL = where today's reading sits in its 3-year range (0 lowest, 100 highest); amber marks the top and bottom 10%.
+            PCTL = where today's reading sits in its 3-year range (0 lowest, 100 highest); the colour is its state — red stretched, amber elevated, green calm.
             Corporate bond distress and 3M SOFR futures are ranked against their full history instead.{' '}
             Positioning PCTL = where speculators' net position sits against its own history.
             {phone ? ' Speculator positioning sits inside each panel.' : ''}

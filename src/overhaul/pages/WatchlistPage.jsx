@@ -465,7 +465,6 @@ export default function WatchlistPage() {
       <section className="tm-panel wl-panel">
         <div className="tm-phead">
           <span className="tm-code">WL</span>
-          <span className="tm-ptitle">{PAGE_NAME.watchlist}</span>
           <span className="wl-asof">
             {liveOn && liveCount > 0
               ? `Live prices · day move from the ${priceDate ? weekday(priceDate) : 'last'} close${liveCount < rows.length ? ` · ${rows.length - liveCount} without a live quote show the close` : ''}`
