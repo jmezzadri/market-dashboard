@@ -4,7 +4,7 @@
    body so card overflow can't clip it.
    Ported from site-overhaul prototype shared.jsx. */
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect, useId } from 'react';
 import { createPortal } from 'react-dom';
 
 export default function Tip({
@@ -17,6 +17,25 @@ export default function Tip({
   const [hover, setHover] = useState(false);
   const [xy, setXY] = useState(null);
   const ref = useRef(null);
+  const tipId = useId();
+  /* 2026-12-21 weekly check ("missing tooltips"): the tip opened on a mouse
+     hover only. A tap on a phone showed nothing, the keyboard could not reach
+     it, and a screen reader heard no text. A tap or Enter now toggles it, it
+     takes keyboard focus, and its words are attached to the trigger for
+     assistive technology even while it is closed. A tap anywhere else, a
+     scroll or Escape closes it. */
+  useEffect(() => {
+    if (!hover) return undefined;
+    const close = (e) => { if (e.type === 'keydown' && e.key !== 'Escape') return; if (e.type === 'pointerdown' && ref.current?.contains(e.target)) return; setHover(false); };
+    document.addEventListener('pointerdown', close, true);
+    document.addEventListener('keydown', close);
+    window.addEventListener('scroll', close, true);
+    return () => {
+      document.removeEventListener('pointerdown', close, true);
+      document.removeEventListener('keydown', close);
+      window.removeEventListener('scroll', close, true);
+    };
+  }, [hover]);
 
   const enter = () => {
     setHover(true);
@@ -43,10 +62,14 @@ export default function Tip({
     <>
       <span
         ref={ref}
-        onMouseEnter={enter}
-        onMouseLeave={() => setHover(false)}
+        onPointerEnter={(e) => { if (e.pointerType === 'mouse') enter(); }}
+        onPointerLeave={(e) => { if (e.pointerType === 'mouse') setHover(false); }}
         onFocus={enter}
         onBlur={() => setHover(false)}
+        onClick={(e) => { if (!content) return; e.stopPropagation(); enter(); }}
+        onKeyDown={(e) => { if (content && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (hover) setHover(false); else enter(); } }}
+        tabIndex={content ? 0 : undefined}
+        aria-describedby={content ? tipId : undefined}
         style={{
           display: block ? 'block' : 'inline-flex',
           cursor: 'help',
@@ -56,9 +79,11 @@ export default function Tip({
         }}
       >
         {children}
+        {content && !hover && <span id={tipId} hidden>{content}</span>}
       </span>
       {hover && xy && content && createPortal(
         <div
+          id={tipId}
           role="tooltip"
           style={{
             position: 'fixed',
