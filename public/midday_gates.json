@@ -1,10 +1,8 @@
 {
-  "date": "2026-12-18",
-  "checked_at": "2026-12-18T11:33:49-05:00",
-  "fired": true,
-  "fired_gates": [
-    "Equities"
-  ],
+  "date": "2026-12-21",
+  "checked_at": "2026-12-21T11:33:33-05:00",
+  "fired": false,
+  "fired_gates": [],
   "gates": [
     {
       "name": "Scheduled day",
@@ -25,16 +23,16 @@
     {
       "name": "Equities",
       "measure": "S&P 500 vs prior close; VIX",
-      "value": "S&P 7,297, +1.39% vs 2026-12-17 close; VIX 18.2, -10.5%",
+      "value": "S&P 7,335, +0.45% vs 2026-12-18 close; VIX 17.5, +0.7%",
       "threshold": "S&P ±1.0% or VIX +15% or VIX ≥30",
-      "fired": true,
+      "fired": false,
       "as_of": "11:33 AM ET",
       "source": "Yahoo chart endpoint vs brief-latest prior close"
     },
     {
       "name": "Rates",
       "measure": "10y yield; MOVE",
-      "value": "10y 4.98%, -0.9bp vs 2026-12-17 close; MOVE 88.2, +0.38",
+      "value": "10y 5.01%, +3.3bp vs 2026-12-18 close; MOVE 86.9, -0.08",
       "threshold": "10y ±10bp or MOVE +8pts",
       "fired": false,
       "as_of": "11:18 AM ET",
@@ -43,7 +41,7 @@
     {
       "name": "Oil and dollar",
       "measure": "Brent; DXY",
-      "value": "Brent $89.86, +0.22% vs 2026-12-17 close; DXY 106.31, +0.24%",
+      "value": "Brent $89.87, -0.17% vs 2026-12-18 close; DXY 106.14, -0.14%",
       "threshold": "Brent ±4% or DXY ±0.75%",
       "fired": false,
       "as_of": "11:23 AM ET",
