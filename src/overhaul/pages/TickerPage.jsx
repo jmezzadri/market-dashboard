@@ -565,13 +565,16 @@ export default function TickerPage() {
   const benchRowsLive = useMemo(() => {
     if (!spxRows || !spxRows.length) return spyRowsLive;
     const lastSpx = spxRows[spxRows.length - 1];
-    const lp = spyLiveQ && spyLiveQ.covered ? spyLiveQ.price : null;
-    const spyAtLast = closeAt(spyHist.rows || [], lastSpx.date);
+    // On SPY's own page the benchmark history is not fetched separately: SPY's
+    // own closes and live price move the index point (2026-12-21: the S&P
+    // column there stopped at Friday's close while SPY ran to today).
+    const lp = sym === 'SPY' ? (liveSession ? livePrice : null) : (spyLiveQ && spyLiveQ.covered ? spyLiveQ.price : null);
+    const spyAtLast = closeAt(sym === 'SPY' ? hist : (spyHist.rows || []), lastSpx.date);
     if (liveSession && lp > 0 && spyAtLast > 0 && lastSpx.date < todayEt) {
       return [...spxRows, { date: todayEt, close: lastSpx.close * (lp / spyAtLast) }];
     }
     return spxRows;
-  }, [spxRows, spyRowsLive, spyLiveQ, spyHist.rows, liveSession, todayEt]);
+  }, [spxRows, spyRowsLive, spyLiveQ, spyHist.rows, liveSession, todayEt, sym, hist, livePrice]);
   const perf = useMemo(() => perfTable(histLive, benchRowsLive), [histLive, benchRowsLive]);
   const risk = useMemo(() => riskStats(hist), [hist]);
 
