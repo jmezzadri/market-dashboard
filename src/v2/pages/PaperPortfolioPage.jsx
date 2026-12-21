@@ -703,6 +703,40 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
         spy_snap: r.spy_close, qqq_snap: r.qqq_close, dia_snap: r.dia_close,
         ...(official[String(r.d).slice(0, 10)] || {}),
       }));
+      // 2026-12-21 (health sweep): dividends are added back. On Fri Dec 18
+      // SPY went ex a $2.34 dividend, so its price rose 1.15% while the S&P
+      // 500 rose 1.46% — the market tape said +1.46%, this page said +1.15%
+      // under the same name. The book is paid its own stocks' dividends, so
+      // its benchmarks are too: from the first row, each fund's close is
+      // scaled by the running product of (1 + dividend / ex-date close) over
+      // its ex-dates, so the ex-day ratio is (close + dividend) / prior
+      // close. Every ratio the page takes (Day, 1W, since start,
+      // beta, the chart) is then a total return.
+      const { data: dv } = await supabase.from('dividends')
+        .select('ticker,ex_dividend_date,cash_amount').in('ticker', ['SPY', 'QQQ', 'DIA'])
+        .gt('ex_dividend_date', String(navRows[0].d).slice(0, 10)).order('ex_dividend_date');
+      const divs = { spy_close: [], qqq_close: [], dia_close: [] };
+      (dv || []).forEach((x) => {
+        const amt = Number(x.cash_amount);
+        if (COL[x.ticker] && Number.isFinite(amt) && amt > 0) divs[COL[x.ticker]].push([String(x.ex_dividend_date).slice(0, 10), amt]);
+      });
+      Object.entries(divs).forEach(([col, list]) => {
+        if (!list.length) return;
+        let factor = 1; let prev = null; let k = 0;
+        navRows = navRows.map((r) => {
+          const d = String(r.d).slice(0, 10);
+          const raw = r[col] == null ? null : Number(r[col]);
+          // (P + D) / P0 on the ex-date: the dividend is measured against the
+          // ex-date close itself (the prior close only if that day is missing).
+          const base = raw != null && Number.isFinite(raw) && raw > 0 ? raw : prev;
+          while (k < list.length && list[k][0] <= d) {
+            if (base != null && base > 0) factor *= 1 + list[k][1] / base;
+            k += 1;
+          }
+          if (raw != null && Number.isFinite(raw)) prev = raw;
+          return raw == null || factor === 1 ? r : { ...r, [col]: raw * factor };
+        });
+      });
     }
     // 2026-08-28: pick the newest account that ACTUALLY HELD SOMETHING, not
     // simply the newest account. A funded-but-never-traded account produces
@@ -1251,7 +1285,8 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
         <button key={p.s} type="button" className="tm-row pp-attr-row rd-num" onClick={() => onOpenTicker && onOpenTicker(p.s)}>
           <span className="pp-attr-t">{p.s}</span>
           <span className={signCls(p.usd)}>{fmtSignedUsd(p.usd)}</span>
-          <span className={signCls(p.bp)}>{p.bp > 0 ? '+' : p.bp < 0 ? '−' : ''}{Math.abs(p.bp).toFixed(0)} bp</span>
+          {/* A share that rounds to zero prints "0 bp" in neither colour, never a red "−0 bp" (LESSONS 9.42 rule 4; 9.59). */}
+          {(() => { const b = Math.round(Number(p.bp)); return <span className={signCls(b)}>{b > 0 ? '+' : b < 0 ? '−' : ''}{Number.isFinite(b) ? Math.abs(b) : '—'} bp</span>; })()}
         </button>
       ))}
     </div>

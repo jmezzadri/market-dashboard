@@ -62,7 +62,6 @@ on:
       # unrecorded. Recording (BACKGROUND) tier — its own P0 bug filing covers
       # assertion violations; this covers the checker itself dying.
       - RENDERED-DOM-SMOKE
-      - NEWS-ZH_PREMIUM_COOKIE_HEALTH-WEEKLY
       - MASSIVE-V9-ETF-BACKFILL
       - SCREENER_TRADING_OPPS_DAILY
       - PAPER-PORTFOLIO-EOD-DAILY

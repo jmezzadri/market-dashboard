@@ -3335,6 +3335,16 @@ He was right twice over. I fixed the collision he pointed at and never scrolled 
 
 **Applies to:** Lead Developer.
 
+### 9.59 (2026-12-21, health sweep) — A fund is not its index on an ex-dividend day; and a "−0" is fixed on every surface that prints one
+
+**What happened:** On Fri Dec 18 SPY went ex a $2.34 dividend and DIA ex $1.14. The market tape said S&P +1.46% and Dow +1.23% for the day; /paper's Returns table, under the same names, said +1.15% and +1.04%, because it measured SPY and DIA prices, which fall by the dividend on the ex-date. Every stock page's Performance panel ("price return · vs S&P 500") printed the S&P's week as +3.1% while the index rose 3.3%, for the same reason. /paper's contributors also printed a red "−0 bp" for Halozyme and Crocs, a fault 9.42 rule 4 fixed on the Watchlist and the stock pages in November. Same sweep: the NEWS-ZH_PREMIUM_COOKIE_HEALTH-WEEKLY canary went red (cookie expired, then its own alert email failed at the mail server) while nothing reads the premium feed — no workflow passes the cookie and the feed is on no page.
+
+**Fix:** /paper adds SPY/QQQ/DIA dividends back on their ex-dates (the book is paid its own stocks' dividends, so its benchmarks are total return; ex-day ratio is (close + dividend) / prior close): S&P +1.47%, Dow +1.27% on Dec 18. The stock page's S&P column is the S&P 500 index from the market tape's own file, moved intraday by SPY's live change, with SPY as the fallback while the file loads. Contributors round basis points before choosing sign and colour. The Macro Landscape footnote names the two rows ranked on full history (corporate bond distress, 3M SOFR futures) instead of saying "3-year" for all. The ZeroHedge cookie canary is deleted and dropped from the failure-alert list; the manifest marks the premium feed retired. Methodology updated for /paper and stock pages.
+
+**Rule:** (1) Wherever a page names an index and measures a fund, the two can differ by a dividend: on a quarterly ex-date (third Friday of Mar/Jun/Sep/Dec for SPY) the sweep compares every "S&P"/"Dow" figure on the site with the tape. (2) When a fix lands on one surface (9.42's "0" rule), grep every other surface that formats the same kind of figure — bp, %, $ — in the same run. (3) A canary whose feed has no consumer is retired, not refreshed (4.31).
+
+**Applies to:** Lead Developer, every surface that prints a benchmark.
+
 # 10 · THE PUBLISHED BOOK — trade ideas & notes
 
 ### 9.43 (2026-11-27, health sweep) — A column label is a claim about every row; a fix for one surface is checked on its siblings

@@ -400,7 +400,8 @@ export default function MethodologyPage() {
             </p>
             <p className="me-body-p">
               <b>Performance chart.</b> The book against the S&amp;P 500, Nasdaq 100 and Dow, measured on SPY,
-              QQQ and DIA at the official daily close; each line can be switched off. Windows: 1W and 1M start
+              QQQ and DIA at the official daily close with their dividends added back on each ex-dividend date
+              (the book is paid its own stocks&rsquo; dividends, so its benchmarks are too); each line can be switched off. Windows: 1W and 1M start
               at the last close on or before seven days or one calendar month back; 3M three months; YTD the
               last close of the prior year (or the start, in the first year); Since start the close before the
               book&rsquo;s first day. Every line is set to 100 at the window&rsquo;s first close.
@@ -561,6 +562,12 @@ export default function MethodologyPage() {
             <p className="me-body-p">
               <b>Price chart.</b> Green when the window (1M, 3M, 6M, 1Y, 5Y, Max or custom) ends higher than it
               starts, red when lower. The last session&rsquo;s change is printed beside the price.
+            </p>
+            <p className="me-body-p">
+              <b>Performance.</b> 1 week, 1 month, 3 months, YTD and 1 year, price change only, on the same
+              calendar spans as the Watchlist. The S&amp;P column is the S&amp;P 500 index itself over the same
+              dates (the closes the market tape shows), not the SPY fund, whose price falls by its dividend on
+              each ex-date; during the session today&rsquo;s S&amp;P point moves with SPY&rsquo;s live price.
             </p>
             <p className="me-body-p">
               <b>Line under the price.</b> While the market is closed: the latest trade since the last close,

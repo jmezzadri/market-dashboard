@@ -463,7 +463,7 @@ export default function MacroPage() {
               denominators differ, and the reader had to open Methodology to
               see why). */}
           <p className="tm-sum-legend">
-            <b>Stretched</b> = in the outer 15% of its own 3-year range, on the side that signals risk (positioning rows: outer 10%).{' '}
+            <b>Stretched</b> = in the outer 15% of its own percentile range (3 years; full history for the two rows the footnote names), on the side that signals risk (positioning rows: outer 10%).{' '}
             <b>Elevated</b> = the outer 25%. Both count indicators and positioning rows.{' '}
             <b>Big moves</b> = latest change in the top 10% of its own changes over 3 years — indicators only, because positioning is weekly, so its count is out of fewer.{' '}
             <b>Hot spot</b> = the asset class with the highest share stretched, elevated counting half.
@@ -485,6 +485,7 @@ export default function MacroPage() {
 
           <p className="tm-footnote">
             PCTL = where today's reading sits in its 3-year range (0 lowest, 100 highest); amber marks the top and bottom 10%.
+            Corporate bond distress and 3M SOFR futures are ranked against their full history instead.{' '}
             Positioning PCTL = where speculators' net position sits against its own history.
             {phone ? ' Speculator positioning sits inside each panel.' : ''}
           </p>
