@@ -37,6 +37,7 @@ import shortName from '../lib/shortName';
 import { isAboutTicker, companyKeys } from '../lib/newsRelevance';
 import { shiftIso } from '../lib/calendarWindow';
 import { normSymbol } from '../../lib/symbol';
+import jsonOnce from '../lib/jsonOnce';
 
 function sma(rows, period) {
   const out = [];
@@ -540,7 +541,37 @@ export default function TickerPage() {
 
 
   /* ---- Performance / risk, all from the stored daily history ---- */
-  const perf = useMemo(() => perfTable(histLive, spyRowsLive), [histLive, spyRowsLive]);
+  /* The S&P column is the S&P 500 index itself (2026-12-21, health sweep).
+     It was SPY's price, which falls by the dividend on each ex-date: in the
+     week to Fri Dec 18 (SPY ex $2.34 that day) every stock page printed the
+     S&P's week as +3.1% while the index rose 3.3%. The index closes come from
+     the same file as the market tape; during the session today's point is the
+     last index close moved by SPY's live change. SPY's own closes remain the
+     fallback while the file loads. */
+  const [spxRows, setSpxRows] = useState(null);
+  useEffect(() => {
+    let cancelled = false;
+    jsonOnce('/indicator_history.json')
+      .then((d) => {
+        const pts = d?.spx_index?.points;
+        if (!cancelled && Array.isArray(pts) && pts.length) {
+          setSpxRows(pts.filter((q) => Array.isArray(q) && Number(q[1]) > 0).map(([date, close]) => ({ date: String(date).slice(0, 10), close: Number(close) })));
+        }
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
+  const benchRowsLive = useMemo(() => {
+    if (!spxRows || !spxRows.length) return spyRowsLive;
+    const lastSpx = spxRows[spxRows.length - 1];
+    const lp = spyLiveQ && spyLiveQ.covered ? spyLiveQ.price : null;
+    const spyAtLast = closeAt(spyHist.rows || [], lastSpx.date);
+    if (liveSession && lp > 0 && spyAtLast > 0 && lastSpx.date < todayEt) {
+      return [...spxRows, { date: todayEt, close: lastSpx.close * (lp / spyAtLast) }];
+    }
+    return spxRows;
+  }, [spxRows, spyRowsLive, spyLiveQ, spyHist.rows, liveSession, todayEt]);
+  const perf = useMemo(() => perfTable(histLive, benchRowsLive), [histLive, benchRowsLive]);
   const risk = useMemo(() => riskStats(hist), [hist]);
 
   const newsEvents = useMemo(

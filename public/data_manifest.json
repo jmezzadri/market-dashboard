@@ -1621,7 +1621,7 @@
    "output_destination": "latest_scan_data.json signals.market_news.zerohedge_premium[] AND signals.market_news.items[] (filter source_tier=\"premium\")",
    "producer_script": "scanner/market_news.py::fetch_zerohedge_premium (Path 2 \u2014 cookie session, PR #10 / 2026-04-30)",
    "consumer_surfaces": [],
-   "current_status": "ingested; not surfaced on any live page (held for homepage redesign, 2026-06-17)",
+   "current_status": "retired 2026-12-21 (health sweep): no live consumer, no workflow passes the cookie; the weekly cookie canary was removed. Premium fetch returns [] by design.",
    "failure_mode": "ZEROHEDGE_COOKIE expires (Drupal default ~3 weeks) \u2192 fetch logs warning + returns []. Refresh: open zerohedge.com in Chrome \u2192 DevTools \u2192 Network tab \u2192 copy Cookie: header \u2192 re-paste as ZEROHEDGE_COOKIE secret.",
    "owner": "Lead Developer (Path 2 cookie maintenance is identity-bound to Joe)",
    "release_calendar": "nyse-trading-day",
