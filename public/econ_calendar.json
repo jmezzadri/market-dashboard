@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-20T23:44:55Z",
+  "generated_at": "2026-12-21T19:17:27Z",
   "window": {
-    "from": "2026-12-13",
-    "to": "2027-02-28"
+    "from": "2026-12-14",
+    "to": "2027-03-01"
   },
   "counts": {
-    "total": 103,
-    "tier1": 30
+    "total": 105,
+    "tier1": 31
   },
   "sources": [
     "FRED release calendar (api.stlouisfed.org) \u2014 BLS, BEA, Census and Federal Reserve releases; the agencies' own published schedules for a new year FRED has not loaded yet",
@@ -1168,6 +1168,28 @@
       "tier": 2,
       "category": "Surveys",
       "blurb": "University of Michigan consumer sentiment and household inflation expectations, final reading.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-03-01",
+      "time_et": "10:00 AM",
+      "name": "ISM Manufacturing",
+      "short": "ISM Mfg",
+      "tier": 1,
+      "category": "Surveys",
+      "blurb": "Factory-sector survey; above 50 means the sector is expanding.",
+      "source": "ISM published schedule (computed)",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-03-01",
+      "time_et": "10:00 AM",
+      "name": "Construction spending",
+      "short": "Constr",
+      "tier": 3,
+      "category": "Housing",
+      "blurb": "Value of construction put in place, residential and non-residential.",
       "source": "FRED release calendar",
       "time_source": "published release policy"
     }
