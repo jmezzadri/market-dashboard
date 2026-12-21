@@ -159,7 +159,7 @@ const TIPS = {
   held: 'The day the book first held this name in its current run, from the daily position records. A name sold out and bought back later starts a new run. A gold date = bought on the day of the latest mark.',
   days: 'Calendar days from the Held since date to the date of the latest mark shown on the page.',
   last: 'The price the position is marked at: the live price during market hours (synced every 10 minutes), the official close after the bell. The tile header says which.',
-  pnl: 'Profit or loss since purchase — dollars, and percent of what was paid.',
+  pnl: 'Profit or loss since purchase — dollars, and percent of what was paid. The total row is the whole book since it started: the stocks held now plus the gains already banked on stocks sold at rebalances.',
   trend1y: 'How much the stock rose over the past 12 months, skipping the most recent month (recent-month moves tend to reverse). The strategy buys established winners.',
   profitability: 'Gross profit divided by total assets, from the company’s latest SEC filing — how much profit the business earns on everything it owns. Above ~0.35 is strong; 1.0+ is exceptional.',
   buybacks: 'How much the share count shrank over the past year. Positive = the company bought back its own stock; negative = it diluted holders.',
@@ -471,10 +471,17 @@ function useYearAgoCloses(symbols) {
     if (!key) return undefined;
     let dead = false;
     const since = new Date(Date.now() - 365 * 86_400_000).toISOString().slice(0, 10);
-    Promise.all(key.split(',').map((s) => supabase.from('prices_eod').select('trade_date,close')
-      .eq('ticker', s).gte('trade_date', since).order('trade_date').limit(1)
-      .then((q) => { const v = Number(q.data && q.data[0] && q.data[0].close); return [s, Number.isFinite(v) && v > 0 ? v : null]; }, () => [s, null])))
-      .then((pairs) => { if (!dead) setCloses(Object.fromEntries(pairs)); });
+    // One request for every name (was one per name — twenty round trips):
+    // the first close on or after the date a year ago, within ten days of it.
+    const until = new Date(Date.now() - 355 * 86_400_000).toISOString().slice(0, 10);
+    const syms = key.split(',');
+    supabase.from('prices_eod').select('ticker,trade_date,close')
+      .in('ticker', syms).gte('trade_date', since).lte('trade_date', until).order('trade_date')
+      .then((q) => {
+        const first = {};
+        (q.data || []).forEach((r) => { const v = Number(r.close); if (!(r.ticker in first) && Number.isFinite(v) && v > 0) first[r.ticker] = v; });
+        if (!dead) setCloses(Object.fromEntries(syms.map((s) => [s, first[s] ?? null])));
+      }, () => { if (!dead) setCloses(Object.fromEntries(syms.map((s) => [s, null]))); });
     return () => { dead = true; };
   }, [key]);
   return closes;
@@ -650,6 +657,11 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
   const [brake, setBrake] = useState(null);   // latest qt_brake_state row: {d, composite, stress_on}
 
   const loadOnce = useCallback(async () => {
+    // The account history and the brake do not depend on the rebalance date,
+    // so they are asked for at once rather than after it (2026-12-21 weekly
+    // check: the page took about four seconds to fill in).
+    const navP = supabase.from('qt_nav_daily').select('d,equity,cash,long_mv,n_positions,spy_close,qqq_close,dia_close,positions,created_at,account_number').order('d');
+    const brakeP = supabase.from('qt_brake_state').select('d,composite,stress_on,action').order('d', { ascending: false }).limit(1);
     const { data: latest, error: e1 } = await supabase
       .from('qt_target_book').select('rebalance_date')
       .order('rebalance_date', { ascending: false }).limit(1);
@@ -659,8 +671,8 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
       rd ? supabase.from('qt_target_book').select('*').eq('rebalance_date', rd).order('rank') : { data: [] },
       rd ? supabase.from('qt_orders').select('symbol,side,qty,status,filled_qty,filled_avg_price,time_in_force')
         .eq('rebalance_date', rd).neq('status', 'dry_run') : { data: [] },
-      supabase.from('qt_nav_daily').select('d,equity,cash,long_mv,n_positions,spy_close,qqq_close,dia_close,positions,created_at,account_number').order('d'),
-      supabase.from('qt_brake_state').select('d,composite,stress_on,action').order('d', { ascending: false }).limit(1),
+      navP,
+      brakeP,
     ]);
     if (bk.error) throw bk.error;
     if (nv.error) throw nv.error;
@@ -1348,6 +1360,13 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
   // top of the page: stock value + cash = account equity (Joe, 2026-12-19).
   const cashOk = Number.isFinite(cash);
   const bookTot = totMv != null && cashOk ? totMv + cash : null;
+  /* 2026-12-21 (weekly check): the total row read "+$50,622 · +4.8%" beside a
+     book up 10.88% since start. Both were right — the rows are the stocks held
+     now, and the book has also banked gains on stocks it sold at rebalances —
+     but nothing said so. The difference gets its own row, and the total row
+     carries the book's own since-start figures, so the column adds up. */
+  const sinceUsd = bookRow?.since?.usd, sincePct = bookRow?.since?.pct;
+  const soldUsd = sinceUsd != null && totUpl != null ? sinceUsd - totUpl : null;
   const holdSummary = held.length ? [{
     label: 'Cash',
     strong: false,
@@ -1355,7 +1374,13 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
       weight: { value: cashOk && equity ? fmtPctPlain(cash / equity, 1) : '—' },
       value: { value: cashOk ? fmtUsd(cash) : '—' },
     },
-  }, {
+  }, ...(soldUsd != null && Math.abs(soldUsd) >= 1 ? [{
+    label: soldUsd >= 0 ? 'Gains on stocks sold' : 'Losses on stocks sold',
+    strong: false,
+    cells: {
+      pnl: { value: fmtSignedUsd(soldUsd), cls: plCls(soldUsd) },
+    },
+  }] : []), {
     label: 'Total',
     cells: {
       weight: { value: bookTot != null && equity ? fmtPctPlain(bookTot / equity, 1) : '—' },
@@ -1364,8 +1389,12 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
       // included — so the page prints one Day % for one Day P&L.
       daypc: { value: bookRow.day?.pct != null ? fmtPct(bookRow.day.pct, 2) : '—', cls: plCls(totDay) },
       dayusd: { value: totDay != null ? fmtSignedUsd(totDay) : '—', cls: plCls(totDay) },
-      pnl: { value: totUpl != null ? fmtSignedUsd(totUpl) : '—', cls: plCls(totUpl) },
-      pnlpc: { value: totUpl != null && totMv != null ? fmtPct(totUpl / (totMv - totUpl), 1) : '—', cls: plCls(totUpl) },
+      pnl: sinceUsd != null
+        ? { value: fmtSignedUsd(sinceUsd), cls: plCls(sinceUsd) }
+        : { value: totUpl != null ? fmtSignedUsd(totUpl) : '—', cls: plCls(totUpl) },
+      pnlpc: sincePct != null
+        ? { value: fmtPct(sincePct, 2), cls: plCls(sincePct) }
+        : { value: totUpl != null && totMv != null ? fmtPct(totUpl / (totMv - totUpl), 1) : '—', cls: plCls(totUpl) },
       value: { value: bookTot != null ? fmtUsd(bookTot) : '—' },
     },
   }] : [];

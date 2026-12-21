@@ -123,12 +123,35 @@ export default function MethodologyPage() {
     return () => { cancelled = true; };
   }, []);
 
+  /* A link to a section (/methodology#paper) lands on it. 2026-12-21 weekly
+     check ("auto-scroll cutting off content"): a smooth scroll started while
+     the page was still filling in and ran to the bottom of the page, so
+     /methodology#macro opened on the Data section. The jump is now instant,
+     and for the first few seconds, while tables and figures load above it,
+     the section is held at the top — until the reader scrolls themselves. */
   useEffect(() => {
-    const hash = window.location.hash?.slice(1);
-    if (hash) {
+    const hash = decodeURIComponent(window.location.hash?.slice(1) || '');
+    if (!hash) return undefined;
+    let userMoved = false;
+    const stopOnUser = () => { userMoved = true; };
+    const align = () => {
+      if (userMoved) return;
       const el = document.getElementById(hash);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+      if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+    };
+    window.addEventListener('wheel', stopOnUser, { passive: true });
+    window.addEventListener('touchmove', stopOnUser, { passive: true });
+    window.addEventListener('keydown', stopOnUser);
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => requestAnimationFrame(align)) : null;
+    ro?.observe(document.body);
+    requestAnimationFrame(align);
+    const stop = setTimeout(() => ro?.disconnect(), 4000);
+    return () => {
+      clearTimeout(stop); ro?.disconnect();
+      window.removeEventListener('wheel', stopOnUser);
+      window.removeEventListener('touchmove', stopOnUser);
+      window.removeEventListener('keydown', stopOnUser);
+    };
   }, []);
 
   // Scroll-spy: highlight the left-rail link for whichever section is in view.
@@ -385,8 +408,12 @@ export default function MethodologyPage() {
               <b>Price stamp.</b> One line at the top of the page. During market hours: <i>live prices</i>, the
               broker&rsquo;s marks synced every 10 minutes, with the time of the last sync (more than 15 minutes
               old reads <i>prices at</i> that time and says the update is late). After the bell, before the
-              after-close snapshot: <i>prices at 3:50 PM ET</i>. After the snapshot: <i>after-hours prices</i>{' '}
-              with its time, because the broker&rsquo;s marks then include after-hours trading.
+              after-close snapshot: <i>prices at 3:50 PM ET</i>. After the snapshot: <i>closing prices</i> with the
+              day — the snapshot marks every holding, and the S&amp;P 500, Nasdaq 100 and Dow lines, at the
+              official 4:00 PM close, and the book value is cash plus those holdings. If any holding&rsquo;s close
+              is missing, the snapshot keeps the broker&rsquo;s marks of that moment and reads <i>after-hours
+              prices</i> with its time. During the session the book value is likewise cash plus the holdings
+              at the same sync.
             </p>
             <p className="me-body-p">
               <b>Key numbers.</b> Book value: account equity at the latest mark. Day P&amp;L: the sum of each
@@ -419,7 +446,9 @@ export default function MethodologyPage() {
               the broker&rsquo;s average cost. Days held: calendar days since the start of the name&rsquo;s
               current run in the book (a sale and later re-buy starts a new run). 1-yr return: latest price
               against the close on the first trading day on or after the same date a year ago, dividends not
-              included. A Cash row (cash at the latest mark and its share of the book) sits above the Total row, so the Total value equals the book value at the top of the page. Day P&amp;L and Total P&amp;L totals add the positions; Total P&amp;L % is total P&amp;L over total cost. Sorted by
+              included. A Cash row (cash at the latest mark and its share of the book) sits above the Total row, so the Total value equals the book value at the top of the page. Day P&amp;L totals add the positions. A <i>Gains on stocks sold</i> row (<i>Losses</i> when negative) carries the profit or loss already
+              banked on stocks sold at earlier rebalances, so the Total P&amp;L total is the book&rsquo;s gain since
+              it started and the Total P&amp;L % total equals <i>Since start</i> at the top of the page. Sorted by
               Day P&amp;L to start; more columns under &ldquo;Columns&rdquo;. A name not yet filled reads{' '}
               <i>not yet bought</i>.
             </p>
@@ -564,14 +593,17 @@ export default function MethodologyPage() {
             </p>
             <p className="me-body-p">
               <b>Performance.</b> 1 week, 1 month, 3 months, YTD and 1 year, price change only, on the same
-              calendar spans as the Watchlist. The S&amp;P column is the S&amp;P 500 index itself over the same
+              calendar spans as the Watchlist, with an S&amp;P column and the difference on every stock page, SPY&rsquo;s
+              own included (there the difference is the dividends the fund paid). The S&amp;P column is the S&amp;P 500 index itself over the same
               dates (the closes the market tape shows), not the SPY fund, whose price falls by its dividend on
               each ex-date; during the session today&rsquo;s S&amp;P point moves with SPY&rsquo;s live price.
             </p>
             <p className="me-body-p">
               <b>Line under the price.</b> While the market is closed: the latest trade since the last close,
               labelled pre-market, after hours or last trade of the session, with its change. A quote older
-              than the close shown is left out. Volumes are whole shares.
+              than the close shown is left out. Volumes are whole shares. The volume figure at the top and the
+              Technicals row <i>Volume vs 30d avg</i> use the same two numbers: the last finished session&rsquo;s
+              volume and the average of the 30 sessions before it.
             </p>
             <p className="me-body-p">
               <b>Company names.</b> The registered name without share class or legal suffix, in ordinary
@@ -650,7 +682,7 @@ export default function MethodologyPage() {
                 <tr>
                   <td>5:10 PM · daily</td>
                   <td>Quality Trend snapshot</td>
-                  <td>Records the paper account&rsquo;s equity and positions at the broker&rsquo;s marks (after-hours prices), stamps the time and syncs fills. Read-only at the broker.</td>
+                  <td>Records the paper account&rsquo;s equity and positions at the official 4:00 PM close (the broker&rsquo;s marks if a close is missing), stamps the time and syncs fills. Read-only at the broker.</td>
                 </tr>
               </tbody>
             </table>

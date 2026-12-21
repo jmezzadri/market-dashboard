@@ -108,12 +108,23 @@ Deno.serve(async (req: Request) => {
     } catch (_) { /* fine */ }
 
     const today = new Date(clock.timestamp).toISOString().slice(0, 10);
+    // 2026-12-21 (weekly check): during the session the account's equity and
+    // long market value are priced a moment apart from the per-position
+    // values, so /paper printed a book value $31 off the holdings table's
+    // total (stocks + cash). The book is the positions plus cash, priced by
+    // the same read; the account figures stand in only if a position value
+    // is missing.
+    const posArr = Array.isArray(pos) ? pos : [];
+    const mvs = posArr.map((p: any) => Number(p.market_value));
+    const mvOk = mvs.length > 0 && mvs.every((v) => Number.isFinite(v));
+    const sumMv = mvOk ? Math.round(mvs.reduce((a, b) => a + b, 0) * 100) / 100 : null;
+    const cashNum = Number(acct.cash);
     const row = {
       d: today,
       account_number: accountNumber,
-      equity: Number(acct.equity),
-      cash: Number(acct.cash),
-      long_mv: Number(acct.long_market_value || 0),
+      equity: sumMv != null && Number.isFinite(cashNum) ? Math.round((sumMv + cashNum) * 100) / 100 : Number(acct.equity),
+      cash: cashNum,
+      long_mv: sumMv != null ? sumMv : Number(acct.long_market_value || 0),
       n_positions: Array.isArray(pos) ? pos.length : 0,
       ...bench,
       positions: (Array.isArray(pos) ? pos : []).map((p: any) => ({

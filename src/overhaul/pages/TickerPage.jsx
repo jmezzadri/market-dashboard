@@ -467,7 +467,8 @@ export default function TickerPage() {
   const hi52 =     (histLive.length ? Math.max(...histLive.slice(-252).map((r) => (r.high ?? r.close))) : null);
   const lo52 =     (histLive.length ? Math.min(...histLive.slice(-252).map((r) => (r.low ?? r.close))) : null);
   const avgVol =
-    (hist.length ? hist.slice(-30).reduce((s, r) => s + (r.volume || 0), 0) / Math.min(30, hist.length) : null);
+    // The 30 sessions BEFORE the last bar, the same window as the Technicals row.
+    (hist.length > 1 ? hist.slice(-31, -1).reduce((s, r) => s + (r.volume || 0), 0) / Math.min(30, hist.length - 1) : null);
   /* Beta + dividend yield are computed from data we already store — a year of
      daily closes vs SPY (prices_eod) and the Polygon corporate-actions rows.
      The old IV Rank / IV 30d tiles are gone with the UW feed (retires 8/12). */
@@ -740,7 +741,7 @@ export default function TickerPage() {
           <TapeStat loading={resolveLoading} label={liveSession ? `${fmtDateShort(priceAsOf)} open` : 'Open'} value={lastBar?.open != null ? `$${fmt(lastBar.open, 2)}` : '—'} />
           <TapeStat loading={resolveLoading} label={liveSession ? `${fmtDateShort(priceAsOf)} range` : 'Day range'} value={lastBar?.low != null && lastBar?.high != null ? `${fmt(lastBar.low, 2)} – ${fmt(lastBar.high, 2)}` : '—'} />
           <TapeStat loading={resolveLoading} label="Prev close" value={liveSession ? `$${fmt(liveBase, 2)}` : (prevClose != null ? `$${fmt(prevClose, 2)}` : '—')} />
-          <TapeStat loading={resolveLoading} label={liveSession ? `${fmtDateShort(priceAsOf)} volume` : 'Volume'} value={fmtVol(lastBar?.volume)} sub={avgVol ? `avg ${fmtVol(avgVol)}` : null} />
+          <TapeStat loading={resolveLoading} label={liveSession ? `${fmtDateShort(tech?.vol_date || priceAsOf)} volume` : 'Volume'} value={fmtVol(tech?.vol_last ?? lastBar?.volume)} sub={(tech?.vol_avg30 ?? avgVol) ? `30-day avg ${fmtVol(tech?.vol_avg30 ?? avgVol)}` : null} />
           <TapeStat loading={resolveLoading} label="Mkt cap"   value={fmtMcap(marketcap)} />
           <TapeStat loading={resolveLoading} label="Shares out" value={fmtVol(sharesOut)} />
           <TapeStat loading={resolveLoading} label="Div yield" value={deep?.loading || deep?.error ? '—' : divYield.value != null ? `${(divYield.value * 100).toFixed(2)}%` : (divYield.note === 'none' ? 'None' : '—')} />
@@ -879,24 +880,20 @@ export default function TickerPage() {
               <div className="mt-eyebrow">Performance</div>
               {/* Price return: closes only, dividends not added back (2026-12-07: this read
                   "total return" while Methodology and the code both say price). */}
-              {/* SPY is the S&P 500 yardstick itself: on its own page there is nothing
-                  to compare it with, so the two comparison columns are left out
-                  rather than printed as dashes (weekly check 2026-12-14). */}
-              <span className="tk-panelnote">{sym === 'SPY' ? 'price return' : <>price return · vs S&amp;P 500</>}</span>
+              {/* 2026-12-21 (weekly check): the S&P column is the index itself now,
+                  not SPY's price, so SPY's own page shows it too — the gap is the
+                  dividends SPY pays out, which the index never drops. */}
+              <span className="tk-panelnote">price return · vs S&amp;P 500 index</span>
             </div>
             <table className="tk-ptable num">
-              <thead><tr><th /><th className="tk-asis">{sym}</th>{sym !== 'SPY' && <><th>S&amp;P</th><th>+/−</th></>}</tr></thead>
+              <thead><tr><th /><th className="tk-asis">{sym}</th><th>S&amp;P</th><th>+/−</th></tr></thead>
               <tbody>
                 {perf.map((r) => (
                   <tr key={r.label}>
                     <td className="tk-ptable-l">{r.label}</td>
                     <td className={toneOf(r.ret)}>{fmtPctFraction(r.ret)}</td>
-                    {sym !== 'SPY' && (
-                      <>
-                        <td className={toneOf(r.bench)}>{fmtPctFraction(r.bench)}</td>
-                        <td className={toneOf(r.rel)}>{fmtPctFraction(r.rel)}</td>
-                      </>
-                    )}
+                    <td className={toneOf(r.bench)}>{fmtPctFraction(r.bench)}</td>
+                    <td className={toneOf(r.rel)}>{fmtPctFraction(r.rel)}</td>
                   </tr>
                 ))}
               </tbody>

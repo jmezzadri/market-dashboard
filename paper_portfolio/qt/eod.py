@@ -82,6 +82,72 @@ def _existing_after_close(day: str) -> str | None:
     return None
 
 
+def _official_closes(symbols: list[str], day: str) -> dict[str, float]:
+    """Regular-session closing price for `day`, per symbol, from the broker's
+    market-data snapshots (the daily bar counts regular-hours trades only).
+    A symbol whose daily bar is not for `day` is left out."""
+    out: dict[str, float] = {}
+    if not symbols:
+        return out
+    try:
+        r = requests.get(f"{D.ALPACA_DATA}/v2/stocks/snapshots", headers=D._alpaca_headers(),
+                         params={"symbols": ",".join(sorted(set(symbols))), "feed": "delayed_sip"}, timeout=60)
+        if r.status_code != 200:
+            return out
+        for sym, snap in (r.json() or {}).items():
+            bar = (snap or {}).get("dailyBar") or {}
+            c = float(bar.get("c") or 0)
+            t = str(bar.get("t") or "")
+            if c > 0 and t:
+                bar_day = datetime.fromisoformat(t.replace("Z", "+00:00")).astimezone(ET).date().isoformat()
+                if bar_day == day:
+                    out[sym] = c
+    except Exception as e:  # a failed read keeps the broker's own marks
+        print(f"snapshot {day}: official closes not read ({e}) — keeping the broker's marks", flush=True)
+    return out
+
+
+def _mark_at_close(row: dict, closes: dict[str, float], day: str) -> dict:
+    """Re-mark the snapshot at the official close (2026-12-21 weekly check).
+
+    The snapshot runs at 4:40 PM ET and the broker's marks at that moment are
+    after-hours trades (RingCentral $68.29 on Dec 18 against a 4 PM close
+    near $69.7). The next session's Day P&L is measured from the official
+    close, so the book's day change and its Day P&L disagreed by ~$950 every
+    morning. Every position is moved to its official close — value, P&L since
+    purchase and session P&L by the same price difference — the book becomes
+    cash plus those values, and the row is stamped at the 4:00 PM close.
+    All or nothing: if any held symbol has no close, the broker's marks stand.
+    """
+    pos = row["positions"]
+    if not pos or any(p["symbol"] not in closes for p in pos):
+        missing = [p["symbol"] for p in pos if p["symbol"] not in closes]
+        if missing:
+            print(f"snapshot {day}: no official close for {', '.join(missing)} — "
+                  f"keeping the broker's {datetime.now(ET):%H:%M} ET marks", flush=True)
+        return row
+    for p in pos:
+        c = closes[p["symbol"]]
+        diff = p["qty"] * (c - p["price"])
+        p["price"] = c
+        p["mv"] = round(p["qty"] * c, 4)
+        p["upl"] = round(p["upl"] + diff, 4)
+        cost = p["qty"] * p["avg_entry"]
+        p["uplpc"] = (p["upl"] / cost) if cost else p["uplpc"]
+        if p.get("upl_day") is not None:
+            p["upl_day"] = round(p["upl_day"] + diff, 4)
+            prev_mv = p["mv"] - p["upl_day"]
+            p["upl_day_pc"] = (p["upl_day"] / prev_mv) if prev_mv else p.get("upl_day_pc")
+    row["long_mv"] = round(sum(p["mv"] for p in pos), 2)
+    row["equity"] = round(row["cash"] + row["long_mv"], 2)
+    for sym, col in (("SPY", "spy_close"), ("QQQ", "qqq_close"), ("DIA", "dia_close")):
+        if sym in closes:
+            row[col] = closes[sym]
+    row["created_at"] = datetime.fromisoformat(f"{day}T16:00:00").replace(tzinfo=ET).astimezone(ZoneInfo("UTC")).isoformat()
+    print(f"snapshot {day}: marked at the official 4:00 PM close", flush=True)
+    return row
+
+
 def snapshot() -> dict | None:
     day = _today_et()
     # 2026-12-09 (health sweep): an AFTER-CLOSE snapshot is only taken after
@@ -187,6 +253,8 @@ def snapshot() -> dict | None:
             for p in pos
         ],
     }
+    if session_pl_ok:
+        row = _mark_at_close(row, _official_closes([p["symbol"] for p in row["positions"]] + ["SPY", "QQQ", "DIA"], day), day)
     h = dict(D._sb_headers()) | {"Prefer": "resolution=merge-duplicates,return=minimal"}
     r = requests.post(f"{D.SB_URL}/rest/v1/qt_nav_daily?on_conflict=d",
                       headers=h, json=[row], timeout=60)

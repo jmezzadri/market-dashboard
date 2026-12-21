@@ -174,6 +174,9 @@ const EMPTY = {
   rsi_14: null,
   macd_cross: null,
   vol_surge: null,
+  vol_last: null,
+  vol_avg30: null,
+  vol_date: null,
   spy_relative_month: null,
   spy_relative_ytd: null,
   source: null,
@@ -258,6 +261,10 @@ export default function useTickerTechnicalsLive(ticker) {
           pct_vs_50ma, pct_vs_200ma,
           above_50ma, above_200ma,
           rsi_14, macd_cross, vol_surge,
+          // The tape's volume tile shows these same two numbers, so the
+          // ratio a reader works out there equals the row (2026-12-21: the
+          // tile read 106.8M over a 60.2M average — 1.77x — beside a 1.67x row).
+          vol_last: tVolumes[v0] || null, vol_avg30: avg30, vol_date: tDates[v0] || null,
           spy_relative_month, spy_relative_ytd,
           source: "yahoo-live",
           loading: false,

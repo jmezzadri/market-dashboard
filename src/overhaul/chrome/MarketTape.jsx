@@ -236,12 +236,13 @@ function reducedMotion() {
    screens (on a phone the strip is swiped instead). Icons are drawn, not
    glyphs, so they sit on the same centre line in every font. */
 function TapeControls({ userPaused, heldPaused, onPause, onBack, onForward }) {
-  // A pointer on the banner already stops it, so while it is held still the
-  // pause control says what a click adds: it stays stopped after you leave.
-  const pauseLabel = userPaused ? 'Play the banner' : heldPaused ? 'Keep the banner paused' : 'Pause the banner';
+  // 2026-12-21 weekly check: "Keep the banner paused" (shown while a pointer
+  // held the strip still) and "Play the banner" read as odd. Two plain labels,
+  // whatever is holding the strip: the button stops the scrolling or restarts it.
+  const pauseLabel = userPaused ? 'Resume scrolling' : 'Pause scrolling';
   return (
     <div className="rd-tape-ctl" role="group" aria-label="Banner controls">
-      <button type="button" className="rd-tape-btn rd-tape-btn--step" onClick={onBack} aria-label="Show earlier tiles">
+      <button type="button" className="rd-tape-btn rd-tape-btn--step" onClick={onBack} aria-label="Scroll back" title="Scroll back">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
       </button>
       {/* The label names what a click does next. It used to carry aria-pressed
@@ -255,7 +256,7 @@ function TapeControls({ userPaused, heldPaused, onPause, onBack, onForward }) {
           ? <svg viewBox="0 0 16 16" aria-hidden="true"><path className="fill" d="M5 3.5v9l7-4.5z" /></svg>
           : <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" /></svg>}
       </button>
-      <button type="button" className="rd-tape-btn rd-tape-btn--step" onClick={onForward} aria-label="Show later tiles">
+      <button type="button" className="rd-tape-btn rd-tape-btn--step" onClick={onForward} aria-label="Scroll forward" title="Scroll forward">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
       </button>
     </div>
