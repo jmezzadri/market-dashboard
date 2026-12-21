@@ -1,1 +1,79 @@
-{"date":"2026-12-18","edition":"close","label":"Market Close","written_at":"2026-12-18T18:43:35-05:00","headline":"S&P 500 +1.5%, Nasdaq +1.9%, VIX 17.39, Micron -6.2%, Nike -6.7%, Anthropic +12%","stance":"Stocks rose for three days in a row. Every sector fund gained Friday, and the S&P 500 had its first weekly gain of December, +3.3%.","trigger":null,"scorecard":[{"call":"Morning: S&P 500 futures -0.4%, Nasdaq 100 futures -0.6%, after Micron's results.","actual":"Wrong on direction. The S&P 500 and the Nasdaq 100 both closed +1.5%. Micron did fall."},{"call":"Midday: the average S&P 500 stock is ahead of the index.","actual":"Reversed by the close. The equal-weight index gained 1.1%, less than the S&P 500."},{"call":"Midday: the Philadelphia semiconductor index is -1.3%, after leading Thursday's gains.","actual":"It recovered in the afternoon and closed +0.1%."}],"sections":[{"title":"Macro & Rates","bullets":["New York Fed President Williams said AI demand is pushing up prices. He said that will likely require higher rates (2:54pm ET). The 2y yield ended the day unchanged.","Yemen's Houthis claimed attacks on two Saudi oil refineries Friday. Saudi Arabia had not reported damage there (4:30pm ET). Brent had its highest close since Dec 8.","Gold fell 1.6%, with reports citing the outlook for Fed hikes (5:40pm ET). The dollar index rose 0.4%."],"positioning":null,"single_name":null},{"title":"Equity Markets","bullets":["The S&P 500 rose 5.9% in three sessions, its best three-day gain since April 2025. Friday was its highest close since Dec 3.","Communication services +2.6%, energy +2.3% and consumer discretionary +2.0% led the sector funds. Health care +0.1% was the smallest gain.","VIX had its lowest close since Nov 4. SKEW rose 6.4 points, so protection against a large fall cost more relative to other options."],"positioning":null,"single_name":null},{"title":"Credit & Liquidity","bullets":["HY OAS narrowed 18bp Thursday to 371bp, the lowest since Dec 9. IG OAS narrowed 4bp to 99bp. Friday's spreads are not published yet.","Use of the Fed's overnight reverse repo fell to $0.5bn Friday, from $19.5bn Thursday. SOFR eased 1bp Thursday to 4.17%.","The median listed BDC traded at 0.81 times NAV on Thursday, little changed from Wednesday. It was 0.89 on Dec 4."],"positioning":null,"single_name":null}],"items":[{"head":"Anthropic +12%, first close above $2 trillion","body":"Seven other US companies have ever passed that market value. It listed on Nasdaq in November in a record IPO (5:13pm ET)."},{"head":"Micron closes -6.2%, after -8.7% at midday","body":"It expects revenue to almost triple from a year earlier this quarter (4:27pm ET). The stock is still 8% above Tuesday's close."},{"head":"Nvidia closes +2.5%, then US adds chip export limits","body":"The Commerce Department blacklisted Megaspeed Indonesia and dozens of other entities (4:38pm ET). Shares were +0.2% after hours at 6:42pm."},{"head":"Nike closes -6.7%, a bigger fall than at midday","body":"It was down 3.6% at 11:34am. Shares were up 0.2% after hours at 6:41pm."}],"watch":[{"head":"Nasdaq 100 index changes, Monday, Dec 21","body":"The changes take effect Monday. Funds that track the index were due to trade them at Friday's close."},{"head":"Chicago Fed activity index, Monday, 8:30am","body":"The October reading was -0.06. It is the only US release on Monday's calendar."},{"head":"PCE prices and GDP, Wednesday, Dec 23, 8:30am","body":"These are the biggest releases of the week for rates. Durable goods come at the same time."},{"head":"Short holiday week","body":"US stocks close at 1:00pm on Thursday, Dec 24. Markets are closed Friday, Dec 25."}]}
+{
+  "date": "2026-12-21",
+  "edition": "close",
+  "label": "Market Close",
+  "written_at": "2026-12-21T18:42:37-05:00",
+  "headline": "S&P 500 +0.7% to 7,349, 10y 5.02% +4bp, VIX 17.00, House passes China chip curbs after close",
+  "stance": "Stocks rose a fourth straight session while Treasuries sold off along the curve. PCE and GDP, Dec 23 at 8:30, decide whether 10y above 5% holds.",
+  "trigger": null,
+  "scorecard": [
+    {
+      "call": "S&P 500 futures higher after weekly gains in all three major indexes.",
+      "actual": "S&P 500 closed +0.66% at 7,349. Dow +220 points (4:04pm ET)."
+    },
+    {
+      "call": "Record Treasury options volume, positioned for lower yields.",
+      "actual": "Yields rose instead. 10y closed 5.02%, +4bp. 2y 4.86%, +5bp."
+    },
+    {
+      "call": "VIX at 17.39 Friday while SKEW rose to 147.4.",
+      "actual": "VIX closed 17.00. SKEW rose again, to 150.7."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Macro & Rates",
+      "bullets": [
+        "2y +5bp outpaced 10y +4bp. 2s10s flattened 1bp to 16bp.",
+        "WTI settled $81.67, +$0.98 (3:24pm ET). That is 7.5% above its December low of $75.64.",
+        "Gold closed $3,634.60, from $3,677.90 Friday. EUR/USD rose to 1.0707 from 1.0669."
+      ],
+      "positioning": null,
+      "single_name": null
+    },
+    {
+      "title": "Equity Markets",
+      "bullets": [
+        "Best 4-day run for the S&P 500 since April 2025 (6:36pm ET). Nasdaq 100 lagged at +0.5%.",
+        "Chip-equipment makers led semiconductors lower ahead of the export-curb vote (4:18pm ET).",
+        "S&P 500 futures ticked higher after the close (6:36pm ET)."
+      ],
+      "positioning": null,
+      "single_name": null
+    },
+    {
+      "title": "Credit & Liquidity",
+      "bullets": [
+        "HY OAS 365bp Friday, 6bp tighter than Thursday. IG OAS 97bp.",
+        "AI bond sales are forecast at $450bn in 2027, which could lift IG borrowing costs broadly (5:11pm ET).",
+        "The Fed held its extra capital requirement for the largest banks at 2026 levels through Dec 31, 2027 (4:00pm ET)."
+      ],
+      "positioning": null,
+      "single_name": null
+    }
+  ],
+  "items": [
+    {
+      "head": "Anthropic falls in its Nasdaq 100 debut",
+      "body": "Down almost 7% at midday (12:56pm ET). It pared losses but closed below $2 trillion in market value (4:47pm ET)."
+    },
+    {
+      "head": "Congress sends China chip curbs to Trump, 331-0",
+      "body": "The House voted after the close (4:50pm ET). KLA closed down nearly 4%, Applied Materials just over 3%. Nvidia finished little changed."
+    }
+  ],
+  "watch": [
+    {
+      "head": "Philadelphia Fed services survey, 8:30 Tuesday",
+      "body": "The only US release Tuesday. RBA minutes are due in Asia overnight."
+    },
+    {
+      "head": "PCE prices and GDP, Dec 23, 8:30",
+      "body": "Durable goods also land at 8:30. New home sales follow at 10:00."
+    },
+    {
+      "head": "Jobless claims, Dec 24, 8:30",
+      "body": "US markets are closed Friday, Dec 25, for Christmas."
+    }
+  ]
+}
