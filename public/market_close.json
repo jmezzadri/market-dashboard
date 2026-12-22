@@ -1,32 +1,32 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "edition": "close",
   "label": "Market Close",
-  "written_at": "2026-12-21T18:42:37-05:00",
-  "headline": "S&P 500 +0.7% to 7,349, 10y 5.02% +4bp, VIX 17.00, House passes China chip curbs after close",
-  "stance": "Stocks rose a fourth straight session while Treasuries sold off along the curve. PCE and GDP, Dec 23 at 8:30, decide whether 10y above 5% holds.",
+  "written_at": "2026-12-22T18:42:54-05:00",
+  "headline": "S&P 500 -0.4% to 7,318, Nasdaq 100 -1.1%, Brent $93.97 +3.7%, KB Home Q4 EPS $1.07",
+  "stance": "Chip stocks fell on the export bill and ended a 4-day S&P 500 run. Oil jumped after attacks on Saudi energy sites.",
   "trigger": null,
   "scorecard": [
     {
-      "call": "S&P 500 futures higher after weekly gains in all three major indexes.",
-      "actual": "S&P 500 closed +0.66% at 7,349. Dow +220 points (4:04pm ET)."
+      "call": "Nasdaq 100 futures -1% after the House sent the AI chip export bills to Trump.",
+      "actual": "Right. Nasdaq 100 closed -1.1% at 24,746. Dow finished flat (4:06pm ET)."
     },
     {
-      "call": "Record Treasury options volume, positioned for lower yields.",
-      "actual": "Yields rose instead. 10y closed 5.02%, +4bp. 2y 4.86%, +5bp."
+      "call": "Brent $90.39 overnight, down from Monday's close.",
+      "actual": "Wrong. Brent closed $93.97, +3.7%, after Houthi attacks on Saudi energy sites (8:23am ET)."
     },
     {
-      "call": "VIX at 17.39 Friday while SKEW rose to 147.4.",
-      "actual": "VIX closed 17.00. SKEW rose again, to 150.7."
+      "call": "The 10y sits above 5% into Wednesday's PCE.",
+      "actual": "Right. 10y closed 5.02%, unchanged. 2y 4.85%, -1bp."
     }
   ],
   "sections": [
     {
       "title": "Macro & Rates",
       "bullets": [
-        "2y +5bp outpaced 10y +4bp. 2s10s flattened 1bp to 16bp.",
-        "WTI settled $81.67, +$0.98 (3:24pm ET). That is 7.5% above its December low of $75.64.",
-        "Gold closed $3,634.60, from $3,677.90 Friday. EUR/USD rose to 1.0707 from 1.0669."
+        "Consumer confidence 92.2 vs 102.0 expected (10:00am ET). Expectations index fell to 73.8 from 83.6.",
+        "Houthis claimed attacks on Aramco in Riyadh and Jazan port. Iran said four tankers are on fire (8:23am ET).",
+        "$13bn 20y auction at 5.440%, a 0.1bp tail, 2.80x bid to cover (1:05pm ET). API crude stocks +2.5M barrels (5:16pm ET)."
       ],
       "positioning": null,
       "single_name": null
@@ -34,9 +34,9 @@
     {
       "title": "Equity Markets",
       "bullets": [
-        "Best 4-day run for the S&P 500 since April 2025 (6:36pm ET). Nasdaq 100 lagged at +0.5%.",
-        "Chip-equipment makers led semiconductors lower ahead of the export-curb vote (4:18pm ET).",
-        "S&P 500 futures ticked higher after the close (6:36pm ET)."
+        "Chip stocks led the decline as the S&P 500 snapped a 4-session winning streak. Europe closed higher (12:09pm ET).",
+        "Trump said \"we'll see\" when asked if he will sign the chip export bill (5:38pm ET).",
+        "Stock futures ticked higher after the close ahead of PCE (6:39pm ET)."
       ],
       "positioning": null,
       "single_name": null
@@ -44,9 +44,7 @@
     {
       "title": "Credit & Liquidity",
       "bullets": [
-        "HY OAS 365bp Friday, 6bp tighter than Thursday. IG OAS 97bp.",
-        "AI bond sales are forecast at $450bn in 2027, which could lift IG borrowing costs broadly (5:11pm ET).",
-        "The Fed held its extra capital requirement for the largest banks at 2026 levels through Dec 31, 2027 (4:00pm ET)."
+        "HY OAS tightened 8bp Monday to 357bp, 14bp in two sessions. IG OAS 96bp."
       ],
       "positioning": null,
       "single_name": null
@@ -54,22 +52,22 @@
   ],
   "items": [
     {
-      "head": "Anthropic falls in its Nasdaq 100 debut",
-      "body": "Down almost 7% at midday (12:56pm ET). It pared losses but closed below $2 trillion in market value (4:47pm ET)."
+      "head": "KB Home Q4 revenue $1.54bn, EPS $1.07",
+      "body": "Reported after the close (4:10pm ET). Results disappointed as housing conditions deteriorated (4:37pm ET)."
     },
     {
-      "head": "Congress sends China chip curbs to Trump, 331-0",
-      "body": "The House voted after the close (4:50pm ET). KLA closed down nearly 4%, Applied Materials just over 3%. Nvidia finished little changed."
+      "head": "S&P cuts Nvidia to AA-, outlook negative",
+      "body": "Downgraded from AA (1:01pm ET). The stock closed about 4.5% lower on the chip export bill (4:49pm ET)."
+    },
+    {
+      "head": "Cadence Design falls about 12% midday",
+      "body": "Shares sold off on worries over the export curbs (12:49pm ET)."
     }
   ],
   "watch": [
     {
-      "head": "Philadelphia Fed services survey, 8:30 Tuesday",
-      "body": "The only US release Tuesday. RBA minutes are due in Asia overnight."
-    },
-    {
       "head": "PCE prices and GDP, Dec 23, 8:30",
-      "body": "Durable goods also land at 8:30. New home sales follow at 10:00."
+      "body": "Durable goods also at 8:30. New home sales at 10:00."
     },
     {
       "head": "Jobless claims, Dec 24, 8:30",
