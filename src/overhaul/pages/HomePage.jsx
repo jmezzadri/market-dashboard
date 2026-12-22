@@ -293,7 +293,7 @@ export default function HomePage() {
             <div className="ed-label">The Engine · Today's Regime</div>
             <div className="ed-engine-h">{verdictParts[0]}</div>
             <div className="ed-engine-y">Yield regime: <b>{verdictParts[1] || '—'}</b></div>
-            <p className="ed-engine-so">Bond volatility called S&amp;P 500 drawdowns better than fifteen other stress gauges since 2006.</p>
+            <p className="ed-engine-so">Bond volatility called S&amp;P 500 drawdowns better than fifteen other stress gauges we tested.</p>
 
             <button type="button" className="ed-meter" onClick={() => setDrillInd('move')} style={{ '--mk': `${stressMk ?? 0}%` }}>
               <div className="ed-meter-head"><span>Stress signal · MOVE index</span><b className="rd-num">{fmt(regime.move, 0)}</b></div>

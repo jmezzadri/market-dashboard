@@ -3295,6 +3295,8 @@ He was right twice over. I fixed the collision he pointed at and never scrolled 
 
 **Applies to:** every chart and caption that prints a start year; Lead Developer.
 
+**2026-12-22 addendum (health sweep) — the Home engine tile still said it.** Under "The Engine · Today's Regime" the Home page read "Bond volatility called S&P 500 drawdowns better than fifteen other stress gauges since 2006" — a hard-coded year, typed into the copy, that 0.11 forbids and that 9.54's fix (which only touched the track-record pop-up) never reached. The comparison behind the sentence is not recorded anywhere in the repo, so no true start year can be printed in its place; the sentence now ends "…fifteen other stress gauges we tested." Rule: when a 2006 is removed from one surface, grep every page for the same sentence or claim (`since 2006`, `from 2006`) in the same change. The two remaining mentions (Methodology shock scenarios and the Paper Portfolio VIX-to-40 tip) describe a measurement really taken on the site's 2006-onward S&P series; they go when `fetch_history.py` fetches the full index history (9.54 rule 2).
+
 ### 9.55 (2026-12-14, health sweep) — A quote older than the close on the page is not shown; a fractional volume is rounded
 
 **What happened:** /ticker/CCRP (a bond fund that trades a few shares a day) read "Last trade Nov 6 $18.96 +0.08%" under its Dec 11 close, and "avg 735.737" under Volume. 9.39 named an old quote by its own day but still printed it, with the headline's Dec 11 move beside it; and the vendor's volumes carry fractions, which `fmtVol` printed as they came for anything under 1,000.
