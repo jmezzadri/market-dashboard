@@ -427,8 +427,9 @@ function PerfChart({ curve, range, on, height }) {
 }
 
 /* ── 1-yr return in the holdings table ─────────────────────────────────
-   Each holding's close on the first session on or after the same date a year
-   ago, read from prices_eod once per set of names (not on the 60-second poll).
+   Each holding's last close on or before the same date a year before the date
+   of the prices shown, read from prices_eod once per set of names (not on the
+   60-second poll).
    One small query per stock: a single query across all twenty names sorted by
    date runs past the database's statement timeout. */
 
@@ -464,26 +465,36 @@ function useHoldingMarks() {
   return { holdMarks: marks, cycleMark: cycle };
 }
 
-function useYearAgoCloses(symbols) {
+function useYearAgoCloses(symbols, priceDate) {
+  // 2026-12-23 (health sweep): the base was "the first close on or after today
+  // minus 365 days". Read before the open, the prices are the PRIOR session's
+  // close, so the base sat a session late: Apple read +25.4% here and +26.0%
+  // on its own stock page for the same close. Now the same rule as the stock
+  // page and the Watchlist: the last close on or before the same calendar date
+  // one year before the date of the prices shown.
   const key = [...symbols].sort().join(',');
+  const anchor = priceDate || new Date().toISOString().slice(0, 10);
   const [closes, setCloses] = useState({});
   useEffect(() => {
     if (!key) return undefined;
     let dead = false;
-    const since = new Date(Date.now() - 365 * 86_400_000).toISOString().slice(0, 10);
-    // One request for every name (was one per name — twenty round trips):
-    // the first close on or after the date a year ago, within ten days of it.
-    const until = new Date(Date.now() - 355 * 86_400_000).toISOString().slice(0, 10);
+    const [y, m, d] = anchor.split('-').map(Number);
+    const target = new Date(Date.UTC(y - 1, m - 1, d));
+    if (target.getUTCMonth() !== m - 1) target.setUTCDate(0); // Feb 29 -> Feb 28
+    const until = target.toISOString().slice(0, 10);
+    const since = new Date(target.getTime() - 10 * 86_400_000).toISOString().slice(0, 10);
     const syms = key.split(',');
+    // One request for every name (was one per name — twenty round trips):
+    // the last close on or before the target date, within ten days of it.
     supabase.from('prices_eod').select('ticker,trade_date,close')
       .in('ticker', syms).gte('trade_date', since).lte('trade_date', until).order('trade_date')
       .then((q) => {
-        const first = {};
-        (q.data || []).forEach((r) => { const v = Number(r.close); if (!(r.ticker in first) && Number.isFinite(v) && v > 0) first[r.ticker] = v; });
-        if (!dead) setCloses(Object.fromEntries(syms.map((s) => [s, first[s] ?? null])));
+        const last = {};
+        (q.data || []).forEach((r) => { const v = Number(r.close); if (Number.isFinite(v) && v > 0) last[r.ticker] = v; });
+        if (!dead) setCloses(Object.fromEntries(syms.map((s) => [s, last[s] ?? null])));
       }, () => { if (!dead) setCloses(Object.fromEntries(syms.map((s) => [s, null]))); });
     return () => { dead = true; };
-  }, [key]);
+  }, [key, anchor]);
   return closes;
 }
 
@@ -1105,7 +1116,10 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
     const extra = Object.keys(marks).filter((s) => !inBook.has(s)).map((s) => ({ symbol: s, company: null }));
     return [...book, ...extra];
   }, [book, marks]);
-  const yearAgo = useYearAgoCloses(ledgerRows ? ledgerRows.map((r) => r.symbol) : []);
+  // The date of the prices in the table (New York date of the latest mark).
+  const priceDateET = latestNav?.created_at
+    ? new Date(latestNav.created_at).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }) : null;
+  const yearAgo = useYearAgoCloses(ledgerRows ? ledgerRows.map((r) => r.symbol) : [], priceDateET);
   const { holdMarks, cycleMark } = useHoldingMarks();
   const filteredBook = useMemo(() => {
     if (!ledgerRows) return [];

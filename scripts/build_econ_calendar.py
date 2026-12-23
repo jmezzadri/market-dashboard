@@ -391,18 +391,34 @@ def build_fred_events(start: dt.date, end: dt.date, key: str, prior: dict | None
             else:
                 problems.append(f"release {rid} (paired): {exc}")
             continue
+        # 2026-12-23 (health sweep): in late December FRED has not loaded the new
+        # year, so the December advance durable-goods report (Dec 23) had no
+        # partner and fell back to the tier-3 "Durable goods / factory orders"
+        # label, which hid it from the home page's week ahead while the brief
+        # named it. The agency's own dates for the new year now count as the
+        # partner of the last FRED date.
+        agency_extra = []
+        if end.year > start.year and not any(d.year == end.year for d in dates):
+            for sub in ("first", "second"):
+                agency_extra += [(d, sub) for d in agency_dates((rid, sub), end.year, start, end)]
+        agency_second = sorted(d for d, sub in agency_extra if sub == "second")
         labelled, i = [], 0
         while i < len(dates):
             if i + 1 < len(dates) and (dates[i + 1] - dates[i]).days <= spec["max_gap_days"]:
                 labelled.append((dates[i], spec["first"]))
                 labelled.append((dates[i + 1], spec["second"]))
                 i += 2
+            # Across the year-end holidays the gap runs to about 15 days (Dec 23 ->
+            # Jan 7), so this edge case allows 20 when the FRED date is late in
+            # its month, the documented first-of-the-pair position.
+            elif (i == len(dates) - 1 and dates[i].day >= 18
+                  and any(0 < (d - dates[i]).days <= 20 for d in agency_second)):
+                labelled.append((dates[i], spec["first"]))
+                i += 1
             else:
                 labelled.append((dates[i], spec["fallback"]))
                 i += 1
-        if end.year > start.year and not any(d.year == end.year for d in dates):
-            for sub in ("first", "second"):
-                labelled += [(d, spec[sub]) for d in agency_dates((rid, sub), end.year, start, end)]
+        labelled += [(d, spec[sub]) for d, sub in agency_extra]
         for d, meta in labelled:
             if not (start <= d <= end):
                 continue
