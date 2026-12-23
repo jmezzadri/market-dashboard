@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T00:36:33Z",
+  "generated_at": "2026-12-23T11:29:26Z",
   "window": {
     "from": "2026-12-16",
     "to": "2027-03-03"
@@ -196,11 +196,11 @@
     {
       "date": "2026-12-23",
       "time_et": "8:30 AM",
-      "name": "Durable goods / factory orders",
-      "short": "M3",
-      "tier": 3,
+      "name": "Durable goods orders",
+      "short": "Durables",
+      "tier": 2,
       "category": "Growth",
-      "blurb": "Census M3 survey of manufacturers' shipments, inventories and orders.",
+      "blurb": "Advance report on orders for long-lived manufactured goods \u2014 a proxy for capex intent.",
       "source": "FRED release calendar",
       "time_source": "published release policy"
     },
