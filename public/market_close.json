@@ -1,32 +1,32 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "edition": "close",
   "label": "Market Close",
-  "written_at": "2026-12-22T18:42:54-05:00",
-  "headline": "S&P 500 -0.4% to 7,318, Nasdaq 100 -1.1%, Brent $93.97 +3.7%, KB Home Q4 EPS $1.07",
-  "stance": "Chip stocks fell on the export bill and ended a 4-day S&P 500 run. Oil jumped after attacks on Saudi energy sites.",
+  "written_at": "2026-12-23T18:43:31-05:00",
+  "headline": "S&P 500 +0.8%, Dow back above 50,000, WTI -3.6% to $81.29, core PCE +0.2% as expected",
+  "stance": "Core PCE matched forecasts and the S&P 500 more than recovered Tuesday's loss. WTI gave back all of Tuesday's gain.",
   "trigger": null,
   "scorecard": [
     {
-      "call": "Nasdaq 100 futures -1% after the House sent the AI chip export bills to Trump.",
-      "actual": "Right. Nasdaq 100 closed -1.1% at 24,746. Dow finished flat (4:06pm ET)."
+      "call": "Core PCE at 8:30, with banks split between 0.2% and 0.3%.",
+      "actual": "Low end. Core +0.2% m/m and 3.4% y/y, both as expected (8:32am ET). Headline 3.8% y/y vs 3.7%."
     },
     {
-      "call": "Brent $90.39 overnight, down from Monday's close.",
-      "actual": "Wrong. Brent closed $93.97, +3.7%, after Houthi attacks on Saudi energy sites (8:23am ET)."
+      "call": "Another Hormuz mine strike could reverse Brent's overnight drop.",
+      "actual": "Brent kept falling: $90.98 at 11:23am, $88.38 at 6:31pm ET, -5.9%. WTI settled $81.29, -3.6% (3:00pm ET)."
     },
     {
-      "call": "The 10y sits above 5% into Wednesday's PCE.",
-      "actual": "Right. 10y closed 5.02%, unchanged. 2y 4.85%, -1bp."
+      "call": "A 0.2% core reading would ease pressure on Treasuries and gold.",
+      "actual": "Half right. Gold $3,641 from $3,607 Tuesday, after testing December lows (3:38pm ET). 10y 5.03%, +1bp."
     }
   ],
   "sections": [
     {
       "title": "Macro & Rates",
       "bullets": [
-        "Consumer confidence 92.2 vs 102.0 expected (10:00am ET). Expectations index fell to 73.8 from 83.6.",
-        "Houthis claimed attacks on Aramco in Riyadh and Jazan port. Iran said four tankers are on fire (8:23am ET).",
-        "$13bn 20y auction at 5.440%, a 0.1bp tail, 2.80x bid to cover (1:05pm ET). API crude stocks +2.5M barrels (5:16pm ET)."
+        "Core PCE 3.4% y/y, a 3-year high (10:16am ET). Durable goods -1.6% vs -0.6%. New home sales 562K vs 650K.",
+        "GDPNow Q4 cut to 0.8% from 1.5% after the morning data (2:02pm ET). Jobless claims 181K vs 190K expected (8:30am ET).",
+        "$24bn 5y TIPS sold at 2.712%, 1.3bp through (1:13pm ET). EUR/USD at its lowest since March 2025 (10:57am ET)."
       ],
       "positioning": null,
       "single_name": null
@@ -34,9 +34,9 @@
     {
       "title": "Equity Markets",
       "bullets": [
-        "Chip stocks led the decline as the S&P 500 snapped a 4-session winning streak. Europe closed higher (12:09pm ET).",
-        "Trump said \"we'll see\" when asked if he will sign the chip export bill (5:38pm ET).",
-        "Stock futures ticked higher after the close ahead of PCE (6:39pm ET)."
+        "Nasdaq led as chip stocks rebounded from Tuesday's selloff (4:28pm ET). S&P 500 turned positive for December (4:05pm ET).",
+        "Rare-earth stocks rallied on China's threatened export ban (12:10pm ET), then fell after the bell (5:06pm ET).",
+        "US and China extended their trade truce to July 10 (5:12pm ET). A January 1 chip deadline remains (5:08pm ET)."
       ],
       "positioning": null,
       "single_name": null
@@ -44,7 +44,7 @@
     {
       "title": "Credit & Liquidity",
       "bullets": [
-        "HY OAS tightened 8bp Monday to 357bp, 14bp in two sessions. IG OAS 96bp."
+        "HY OAS 358bp Tuesday, 1bp wider on the day chip stocks fell."
       ],
       "positioning": null,
       "single_name": null
@@ -52,26 +52,26 @@
   ],
   "items": [
     {
-      "head": "KB Home Q4 revenue $1.54bn, EPS $1.07",
-      "body": "Reported after the close (4:10pm ET). Results disappointed as housing conditions deteriorated (4:37pm ET)."
+      "head": "Anthropic +10%, back to a $2tn valuation",
+      "body": "Shares jumped as analysts laid out a path to more gains in 2027 (4:44pm ET)."
     },
     {
-      "head": "S&P cuts Nvidia to AA-, outlook negative",
-      "body": "Downgraded from AA (1:01pm ET). The stock closed about 4.5% lower on the chip export bill (4:49pm ET)."
-    },
-    {
-      "head": "Cadence Design falls about 12% midday",
-      "body": "Shares sold off on worries over the export curbs (12:49pm ET)."
+      "head": "Hub Group about -17%, at a 52-week low",
+      "body": "Downgraded to Market Perform from Outperform (11:38am ET)."
     }
   ],
   "watch": [
     {
-      "head": "PCE prices and GDP, Dec 23, 8:30",
-      "body": "Durable goods also at 8:30. New home sales at 10:00."
+      "head": "Early close Thursday, Dec 24, 1:00pm ET",
+      "body": "US markets closed Friday, Dec 25, for Christmas (4:22pm ET)."
     },
     {
-      "head": "Jobless claims, Dec 24, 8:30",
-      "body": "US markets are closed Friday, Dec 25, for Christmas."
+      "head": "BoJ Governor Ueda speaks, Asia Thursday",
+      "body": "Firmer language on inflation or the yen would push Japanese short-dated yields higher."
+    },
+    {
+      "head": "Trump decision on the AI chip export bill",
+      "body": "He left open whether he will sign it (11:04am ET)."
     }
   ]
 }
