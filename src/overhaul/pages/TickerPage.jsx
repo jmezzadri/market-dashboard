@@ -594,13 +594,21 @@ export default function TickerPage() {
     [newsEvents, liveNews.items, sym, companyName],
   );
   // 2026-12-16: headlines about some companies never print the symbol (Infosys,
-  // Greif's class B), so a symbol search alone said "No recent headlines". Only
-  // when it leaves nothing is the plain company name searched as well.
+  // Greif's class B), so a symbol search alone said "No recent headlines".
+  // 2026-12-23 (health sweep): searching the name only when the symbol search
+  // left NOTHING was too narrow. A symbol that is also an exchange suffix
+  // (DE = Frankfurt ".DE", and the like) brings back ten other companies'
+  // Frankfurt listings, all filtered out, so Deere showed one week-old headline
+  // while that morning's "Deere stock" stories went unread. The company name is
+  // now searched whenever the symbol search leaves fewer than three headlines,
+  // both lists are merged, and the search uses the name without "& Company".
   const symbolNewsLoading = liveNews.loading || events.loading || info.loading;
-  const nameNews = useLiveTickerNews(sym, shortName(companyName),
-    !symbolNewsLoading && !!companyName && symbolNews.length === 0);
-  const mergedNews = symbolNews.length ? symbolNews
-    : mergeTickerNews([], nameNews.items, sym, companyKeys(companyName));
+  // The search wants the name people write: "Deere", not "Deere & Company".
+  const newsName = shortName(companyName).replace(/,?\s*(&\s*)?(Company|Co\.?)$/i, '').trim();
+  const nameNews = useLiveTickerNews(sym, newsName,
+    !symbolNewsLoading && !!newsName && symbolNews.length < 3);
+  const mergedNews = symbolNews.length >= 3 ? symbolNews
+    : mergeTickerNews(newsEvents, [...liveNews.items, ...nameNews.items], sym, companyKeys(companyName));
 
   /* ---- Does this symbol exist at all? (Joe 2026-07-30) ----------------
      /ticker/APPL (a typo for AAPL) used to render the entire page shell —

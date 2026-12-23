@@ -1733,6 +1733,16 @@ They are not the same series and they are nowhere near each other:
 
 **Applies to:** Lead Developer, Data Steward, the brief writer.
 
+### 4.80 (2026-12-23, health sweep) — A figure computed two ways on two pages disagrees the morning after; and a fallback that only fires on "nothing" misses "almost nothing"
+
+**What happened:** Three faults a reader could see before the open on Wed Dec 23, none of them on any check list. (1) The Paper Portfolio's "1-yr return" for Apple read +25.4% while Apple's own stock page read +26.0% for the same Tue Dec 22 close (Fortinet +143.9% against +140.7%). The Paper column took its base as "the first close on or after today minus 365 days"; read before the open, the prices are the prior session's, so the base was a session late. The stock page and the Watchlist measure from the last close on or before the same date one year before the date of the price. (2) Deere's stock page showed one headline, a week old, while that morning's "Deere stock" stories existed. The news search by symbol "DE" returns ten other companies' Frankfurt listings (".DE"), all correctly filtered out, but one stored headline survived, so the company-name search, which ran only when the symbol search left nothing, never ran; and it would have searched "Deere & Company", which finds one story where "Deere" finds today's. (3) The home page's "This week's data" left out today's 8:30 durable-goods report that the brief named. In late December FRED has not loaded the new year, so the Dec 23 advance report had no partner date and fell back to the tier-3 "Durable goods / factory orders" label, which the home page does not show.
+
+**Fix:** (1) The Paper column uses the stock page's rule, anchored on the New York date of the mark shown (Methodology updated). (2) The company name, without "& Company", is searched whenever the symbol search leaves fewer than three headlines, and both lists are merged (Methodology updated). (3) The agency's own new-year dates count as the partner of the last FRED date when that date falls late in its month (gap up to 20 days across the holidays).
+
+**Rule:** (1) Every figure that appears on two pages is computed from the same anchor date, and the anchor is the date of the price shown, never the wall clock: a "1 year", "since", or "YTD" read before the open is measured from the prior session. (2) A fallback that fires only on an empty result misses the thin one; fire it below a sensible floor and merge. (3) Any rule that pairs dates across a year end is tested in the last week of December, when the source has not loaded the new year.
+
+**Applies to:** Lead Developer, every page that shows a return.
+
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 
 **What happened:** Joe received 7–8 paper-trading emails in one day instead of 2: the morning workflow deliberately fires every 30 minutes as insurance against late scheduling, and order submission was rerun-safe — but every fire re-sent its email.
