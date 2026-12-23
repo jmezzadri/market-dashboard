@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-22T20:49:54Z",
+  "generated_at": "2026-12-23T00:36:33Z",
   "window": {
-    "from": "2026-12-15",
-    "to": "2027-03-02"
+    "from": "2026-12-16",
+    "to": "2027-03-03"
   },
   "counts": {
-    "total": 105,
+    "total": 103,
     "tier1": 31
   },
   "sources": [
@@ -34,43 +34,11 @@
     "release 14 (Consumer credit): FRED returned no dates in the window",
     "release 352 (Philadelphia Fed services survey): no 2027 dates from FRED or the agency table",
     "release 3 (Foreign Treasury flows (TIC)): no 2027 dates from FRED or the agency table",
+    "release 3 (Foreign Treasury flows (TIC)): FRED returned no dates in the window",
     "NASS calendar parsed to zero rows across the window",
     "sovereign review calendar 2027 not on file \u2014 the agencies publish it in early December; add SOVEREIGN_REVIEWS[2027] from the S&P / Moody's / Fitch EU sovereign calendars"
   ],
   "events": [
-    {
-      "date": "2026-12-15",
-      "time_et": "8:30 AM",
-      "name": "Producer prices (PPI)",
-      "short": "PPI",
-      "tier": 1,
-      "category": "Inflation",
-      "blurb": "Prices received by producers \u2014 the pipeline into consumer inflation.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-15",
-      "time_et": "8:30 AM",
-      "name": "Empire State survey",
-      "short": "Empire",
-      "tier": 2,
-      "category": "Surveys",
-      "blurb": "New York Fed manufacturing survey \u2014 the first regional read each month.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-15",
-      "time_et": "4:00 PM",
-      "name": "Foreign Treasury flows (TIC)",
-      "short": "TIC",
-      "tier": 3,
-      "category": "Flows",
-      "blurb": "Cross-border purchases of US securities \u2014 who is funding the deficit.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
     {
       "date": "2026-12-16",
       "time_et": "8:30 AM",
@@ -1191,6 +1159,17 @@
       "category": "Housing",
       "blurb": "Value of construction put in place, residential and non-residential.",
       "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-03-03",
+      "time_et": "10:00 AM",
+      "name": "ISM Services",
+      "short": "ISM Svc",
+      "tier": 1,
+      "category": "Surveys",
+      "blurb": "Services-sector survey \u2014 the larger share of the economy.",
+      "source": "ISM published schedule (computed)",
       "time_source": "published release policy"
     }
   ]
