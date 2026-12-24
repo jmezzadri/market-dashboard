@@ -54,9 +54,23 @@ function unfinishedSession(iso, now = new Date()) {
     && Number(p.hour) * 60 + Number(p.minute) < 16 * 60 + 15;
 }
 
+// One failed read (a cold start or a vendor hiccup) used to blank all five
+// Technicals rows with bare dashes for the rest of the visit — seen on
+// /ticker/SPCX and /ticker/LUNR on 2026-12-24 while the chart beside them
+// had loaded. Retry twice with a short pause before giving up.
 async function fetchPriceHistory(ticker, period = "1y") {
-  const r = await fetch(`/api/price-history?ticker=${encodeURIComponent(yahooSymbol(ticker))}&period=${period}`);
-  if (!r.ok) throw new Error(`price-history ${r.status}`);
+  const url = `/api/price-history?ticker=${encodeURIComponent(yahooSymbol(ticker))}&period=${period}`;
+  let r = null, lastErr = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt) await new Promise((res) => setTimeout(res, 800 * attempt));
+    try {
+      r = await fetch(url);
+      if (r.ok) break;
+      lastErr = new Error(`price-history ${r.status}`);
+    } catch (e) { lastErr = e; }
+    r = null;
+  }
+  if (!r) throw lastErr || new Error("price-history failed");
   const data = await r.json();
   // Returns prices array ordered ASCENDING by date. Reverse for desc.
   const prices = Array.isArray(data?.prices) ? data.prices : [];
@@ -194,9 +208,11 @@ export default function useTickerTechnicalsLive(ticker) {
 
     (async () => {
       try {
+        // SPY only feeds the two SPY-relative fields: if its read fails, the
+        // ticker's own technicals still show (they used to blank with it).
         const [tPricesAsc, spy] = await Promise.all([
           fetchPriceHistory(ticker, "1y"),
-          getSpyHistory(),
+          getSpyHistory().catch(() => ({ closes: [], dates: [] })),
         ]);
         if (cancelled) return;
 

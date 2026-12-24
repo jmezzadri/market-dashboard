@@ -295,6 +295,7 @@ export default function IndicatorDetail({ ind, onClose, catalog = [], indexSerie
       <BigHistoryChart
         points={sliced}
         accent="var(--lg-fg)"
+        primaryLabel={ind.name}
         height={260}
         freq={ind.freq}
         yFormat={(v) => fmtNum(v, ind.decimals ?? 2)}

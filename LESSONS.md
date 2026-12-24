@@ -3519,6 +3519,14 @@ He was right twice over. I fixed the collision he pointed at and never scrolled 
 
 **Rule:** (1) A visual fix is verified by looking at the exact case it names on the build, not by reading the CSS: a property can be valid, computed and still not painted (box-shadow on collapsed table cells, z-index on a static element, a sticky element inside an overflow parent). (2) A date labelled "next" is checked against today on the page that prints it; a nightly rebuild leaves it wrong for hours.
 
+### 9.42 (2026-12-24, health sweep) — One failed read is not "no data": retry it, and never let a side input blank the main figures; a chart legend names its own series
+
+**What happened:** On the 1560px sweep pass /ticker/SPCX and /ticker/LUNR showed five bare dashes in Technicals (RSI, MACD, vs 50-day, vs 200-day, volume) while the chart beside them had loaded; a re-render minutes later was fine. The Technicals hook made one attempt at the price-history read and fetched SPY alongside the stock in one `Promise.all`, so a single failed read of either — SPY only feeds the two SPY-relative fields — blanked every row for the rest of the visit, with no label saying why. Separately, every indicator pop-up on Macro Landscape labelled its line "Price" in the legend (HY OAS, Term Premium, unemployment...), because the chart's default label was never overridden there.
+
+**Fix:** the price-history read retries twice (0.8s, 1.6s) before giving up; a failed SPY read now leaves only the SPY-relative fields empty. The indicator pop-up passes the indicator's own name as the legend label. Checked on a local build with SPY forced to fail and with the first two reads forced to 504: Technicals filled both times, at 1440 and 390.
+
+**Rule:** (1) A figure computed from two reads must not depend on the one it does not use. (2) A client read that can fail transiently gets a retry before the page shows "—". (3) A default label is checked at every caller: a legend that says "Price" over a spread is copy that does not match what is drawn.
+
 ### 10.1 (2026-08-24) — If there is no trade, publish nothing. Never rename an empty note to get it past the gate.
 
 **What happened:** the Sunday gold note found a real, well-measured signal whose
