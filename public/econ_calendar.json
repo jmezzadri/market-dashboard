@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-23T20:38:05Z",
+  "generated_at": "2026-12-24T00:35:16Z",
   "window": {
-    "from": "2026-12-16",
-    "to": "2027-03-03"
+    "from": "2026-12-17",
+    "to": "2027-03-04"
   },
   "counts": {
-    "total": 103,
-    "tier1": 31
+    "total": 104,
+    "tier1": 30
   },
   "sources": [
     "FRED release calendar (api.stlouisfed.org) \u2014 BLS, BEA, Census and Federal Reserve releases; the agencies' own published schedules for a new year FRED has not loaded yet",
@@ -39,39 +39,6 @@
     "sovereign review calendar 2027 not on file \u2014 the agencies publish it in early December; add SOVEREIGN_REVIEWS[2027] from the S&P / Moody's / Fitch EU sovereign calendars"
   ],
   "events": [
-    {
-      "date": "2026-12-16",
-      "time_et": "8:30 AM",
-      "name": "Retail sales",
-      "short": "Retail",
-      "tier": 1,
-      "category": "Consumer",
-      "blurb": "Advance monthly retail and food-service sales \u2014 the timeliest read on the consumer.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-16",
-      "time_et": "9:15 AM",
-      "name": "Industrial production",
-      "short": "Ind Prod",
-      "tier": 2,
-      "category": "Growth",
-      "blurb": "Factory, mining and utility output plus capacity utilisation.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-16",
-      "time_et": "10:00 AM",
-      "name": "Business inventories",
-      "short": "Invent.",
-      "tier": 3,
-      "category": "Growth",
-      "blurb": "Manufacturing and trade inventories and sales.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
     {
       "date": "2026-12-17",
       "time_et": "8:30 AM",
@@ -1170,6 +1137,50 @@
       "category": "Surveys",
       "blurb": "Services-sector survey \u2014 the larger share of the economy.",
       "source": "ISM published schedule (computed)",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-03-04",
+      "time_et": "8:30 AM",
+      "name": "Jobless claims",
+      "short": "Claims",
+      "tier": 2,
+      "category": "Labor",
+      "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-03-04",
+      "time_et": "8:30 AM",
+      "name": "Productivity & unit labor costs",
+      "short": "Prod",
+      "tier": 2,
+      "category": "Labor",
+      "blurb": "Output per hour and what each unit of output costs in labor.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-03-04",
+      "time_et": "10:00 AM",
+      "name": "Factory orders",
+      "short": "Factory",
+      "tier": 3,
+      "category": "Growth",
+      "blurb": "Full manufacturers' shipments, inventories and orders.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-03-04",
+      "time_et": "4:30 PM",
+      "name": "Fed balance sheet (H.4.1)",
+      "short": "H.4.1",
+      "tier": 3,
+      "category": "Liquidity",
+      "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
+      "source": "FRED release calendar",
       "time_source": "published release policy"
     }
   ]
