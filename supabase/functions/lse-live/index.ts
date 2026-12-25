@@ -61,19 +61,39 @@ const tsParse = (v: unknown) => {
   return Date.parse(s.endsWith("Z") || s.includes("+") ? s : s + "Z");
 };
 
-// NYSE regular session, approximated in real ET (handles DST via Intl):
-// Mon-Fri 09:30-16:05 ET. Holidays fall through to the closed TTL naturally
-// (bars stop advancing; cache refreshes are cheap and harmless).
+// NYSE regular session in real ET (handles DST via Intl): Mon-Fri 09:30-16:05,
+// closed on NYSE holidays, and 09:30-13:05 on the half days. Until 2026-12-25
+// this ignored the calendar, so on Thanksgiving and Christmas every stock page
+// and the index tiles were told the market was open from 9:30 to 4:05 and
+// labelled the prior close "Live"; and on a half day an after-hours print at
+// 2 PM was "Live" too (health sweep 2026-12-25). Keep these lists in step with
+// src/lib/freshnessClock.js (NYSE_HOLIDAYS / NYSE_EARLY_CLOSES).
+const NYSE_HOLIDAYS = new Set([
+  "2026-01-01","2026-01-19","2026-02-16","2026-04-03","2026-05-25","2026-06-19",
+  "2026-07-03","2026-09-07","2026-11-26","2026-12-25",
+  "2027-01-01","2027-01-18","2027-02-15","2027-03-26","2027-05-31","2027-06-18",
+  "2027-07-05","2027-09-06","2027-11-25","2027-12-24",
+  "2028-01-17","2028-02-21","2028-04-14","2028-05-29","2028-06-19",
+  "2028-07-04","2028-09-04","2028-11-23","2028-12-25",
+]);
+const NYSE_EARLY_CLOSES = new Set([
+  "2026-11-27","2026-12-24",
+  "2027-07-02","2027-11-26","2027-12-23",
+]);
 function marketOpen(): boolean {
   const now = new Date();
   const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/New_York", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false,
+    timeZone: "America/New_York", weekday: "short", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hour12: false,
   }).formatToParts(now);
   const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
   const wd = get("weekday");
   if (wd === "Sat" || wd === "Sun") return false;
-  const mins = Number(get("hour")) * 60 + Number(get("minute"));
-  return mins >= 9 * 60 + 30 && mins <= 16 * 60 + 5;
+  const day = `${get("year")}-${get("month")}-${get("day")}`;
+  if (NYSE_HOLIDAYS.has(day)) return false;
+  const mins = (Number(get("hour")) % 24) * 60 + Number(get("minute"));
+  const closeMins = NYSE_EARLY_CLOSES.has(day) ? 13 * 60 + 5 : 16 * 60 + 5;
+  return mins >= 9 * 60 + 30 && mins <= closeMins;
 }
 
 async function lse(path: string, params: Record<string, string>, key: string) {

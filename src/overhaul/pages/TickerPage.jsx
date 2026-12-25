@@ -18,7 +18,7 @@ import '../styles/ticker-v12.css';
 import '../styles/v13.css';
 import '../styles/pages-v13.css';
 import { useParams, useNavigate } from 'react-router-dom';
-import { latestTradingSessionDate } from '../../lib/freshnessClock';
+import { latestTradingSessionDate, sessionCloseHM } from '../../lib/freshnessClock';
 import BigHistoryChart from '../components/BigHistoryChart';
 import TradingViewChart, { tvSymbolFor } from '../components/TradingViewChart';
 import FreshnessChip from '../components/FreshnessChip';
@@ -214,7 +214,10 @@ function closedQuoteLabel(barTs, marketOpen, marketLastSession) {
   if (marketLastSession && barDay < marketLastSession) return `Last trade ${fmtDateShort(barDay)}`;
   const hm = t.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', hour: '2-digit', minute: '2-digit' });
   if (hm < '09:30') return 'Pre-market';
-  if (hm >= '16:01') return 'After hours';   // the closing auction prints at 16:00:0x
+  // The closing auction prints at the close minute (16:00:0x, or 13:00:0x on
+  // a half day), so after hours starts one minute later.
+  const afterHM = sessionCloseHM(barDay) === '13:00' ? '13:01' : '16:01';
+  if (hm >= afterHM) return 'After hours';
   return 'Last trade';
 }
 
