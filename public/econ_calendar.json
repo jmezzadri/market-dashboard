@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T00:28:32Z",
+  "generated_at": "2026-12-25T16:43:46Z",
   "window": {
     "from": "2026-12-18",
     "to": "2027-03-05"
@@ -36,7 +36,9 @@
     "release 3 (Foreign Treasury flows (TIC)): no 2027 dates from FRED or the agency table",
     "release 3 (Foreign Treasury flows (TIC)): FRED returned no dates in the window",
     "NASS calendar parsed to zero rows across the window",
-    "sovereign review calendar 2027 not on file \u2014 the agencies publish it in early December; add SOVEREIGN_REVIEWS[2027] from the S&P / Moody's / Fitch EU sovereign calendars"
+    "WASDE page fetch failed: HTTP Error 403: Forbidden",
+    "sovereign review calendar 2027 not on file \u2014 the agencies publish it in early December; add SOVEREIGN_REVIEWS[2027] from the S&P / Moody's / Fitch EU sovereign calendars",
+    "kept from the last build because the source returned nothing: WASDE (USDA) 2027-01-12, WASDE (USDA) 2027-02-10"
   ],
   "events": [
     {
