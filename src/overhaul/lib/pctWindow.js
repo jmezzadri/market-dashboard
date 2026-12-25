@@ -30,3 +30,27 @@ export function pctWindowLabel(id) {
 export function pctWindowShort(id) {
   return FULL_HISTORY_PCT_IDS.has(id) ? 'full history' : '3-yr';
 }
+
+/* The population a window percentile ranks against must be spread evenly in
+   time (LESSONS 4.29). Uranium's 3-year window is ~36 Cameco month-ends plus a
+   few months of Numerco daily prints, so counting observations let the last
+   few months outvote the other two and a half years: the Macro row read 53rd
+   (green) while the producer's month-end basis read 81st (amber) — health
+   sweep 2026-12-25. A window that is daily lately (>20 points in its newest
+   60 days) but too thin to be daily throughout (<250 points) is cut to the
+   last observation of each calendar month, the same rule as the producer's
+   _stats_window. Dense daily, weekly and monthly series are returned as is.
+   `pairs` is the in-window [isoDate, value] list, oldest first.            */
+export function evenInTime(pairs) {
+  if (!Array.isArray(pairs) || pairs.length === 0 || pairs.length >= 250) return pairs;
+  const lastT = Date.parse(String(pairs[pairs.length - 1][0]).slice(0, 10) + 'T00:00:00Z');
+  const recentCut = lastT - 60 * 86400000;
+  let recent = 0;
+  for (const p of pairs) {
+    if (Date.parse(String(p[0]).slice(0, 10) + 'T00:00:00Z') >= recentCut) recent += 1;
+  }
+  if (recent <= 20) return pairs;
+  const byMonth = new Map();
+  for (const p of pairs) byMonth.set(String(p[0]).slice(0, 7), p);   // last in month wins
+  return [...byMonth.keys()].sort().map((k) => byMonth.get(k));
+}

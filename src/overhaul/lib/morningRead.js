@@ -22,7 +22,7 @@
    Exported pure functions so the same code runs in the page (useMemo) and in
    the calibration backtest harness. */
 
-import { pctWindowDays, pctWindowLabel, DEFAULT_PCT_WINDOW_DAYS } from './pctWindow';
+import { pctWindowDays, pctWindowLabel, DEFAULT_PCT_WINDOW_DAYS, evenInTime } from './pctWindow';
 
 const DAY = 86400000;
 
@@ -58,9 +58,9 @@ function window3y(points, endIdx, windowDays = DEFAULT_PCT_WINDOW_DAYS) {
   const cut = Number.isFinite(windowDays) ? t(points[endIdx][0]) - windowDays * DAY : -Infinity;
   const out = [];
   for (let i = 0; i <= endIdx; i++) {
-    if (t(points[i][0]) >= cut && Number.isFinite(points[i][1])) out.push(points[i][1]);
+    if (t(points[i][0]) >= cut && Number.isFinite(points[i][1])) out.push(points[i]);
   }
-  return out;
+  return evenInTime(out).map((p) => p[1]);
 }
 export function pctRankAt(points, endIdx, windowDays = DEFAULT_PCT_WINDOW_DAYS) {
   if (endIdx < 0 || !points[endIdx] || !Number.isFinite(points[endIdx][1])) return null;

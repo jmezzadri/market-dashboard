@@ -3527,6 +3527,14 @@ He was right twice over. I fixed the collision he pointed at and never scrolled 
 
 **Rule:** (1) A figure computed from two reads must not depend on the one it does not use. (2) A client read that can fail transiently gets a retry before the page shows "—". (3) A default label is checked at every caller: a legend that says "Price" over a spread is copy that does not match what is drawn.
 
+### 9.43 (2026-12-25, health sweep) — A rule fixed in the producer is not fixed on the page that recomputes it
+
+**What happened:** Uranium's row on Macro Landscape read 53rd percentile (green, calm) while the same file's stored stats read 80.6 (elevated). The producer had been fixed on 2026-08-19 (4.29): a 3-year window that is ~36 Cameco month-ends plus a few months of Numerco daily prints is cut to one point per month before ranking. The page never read that figure; `pctRank` in useIndicators, `pctRankAt` in morningRead, the drawer's bands and its mean/median/percentile each recounted the raw window, where 120 recent daily prints outvoted two and a half years of month-ends.
+
+**Fix:** `evenInTime()` in lib/pctWindow.js (a window with >20 points in its newest 60 days but <250 in all is cut to the last point of each calendar month, the producer's rule), used by every one of those four paths. Only uranium changes today (checked across every series in indicator_history.json); its row, drawer and bands now read 78th, amber, "expensive", at 1440 and 390.
+
+**Rule:** when a figure's method is fixed in the writer, grep the front end for every place that computes the same figure itself, and fix or remove each in the same change.
+
 ### 10.1 (2026-08-24) — If there is no trade, publish nothing. Never rename an empty note to get it past the gate.
 
 **What happened:** the Sunday gold note found a real, well-measured signal whose
