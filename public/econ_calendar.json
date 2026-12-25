@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-24T20:37:03Z",
+  "generated_at": "2026-12-25T00:28:32Z",
   "window": {
-    "from": "2026-12-17",
-    "to": "2027-03-04"
+    "from": "2026-12-18",
+    "to": "2027-03-05"
   },
   "counts": {
-    "total": 104,
-    "tier1": 30
+    "total": 100,
+    "tier1": 31
   },
   "sources": [
     "FRED release calendar (api.stlouisfed.org) \u2014 BLS, BEA, Census and Federal Reserve releases; the agencies' own published schedules for a new year FRED has not loaded yet",
@@ -39,61 +39,6 @@
     "sovereign review calendar 2027 not on file \u2014 the agencies publish it in early December; add SOVEREIGN_REVIEWS[2027] from the S&P / Moody's / Fitch EU sovereign calendars"
   ],
   "events": [
-    {
-      "date": "2026-12-17",
-      "time_et": "8:30 AM",
-      "name": "Jobless claims",
-      "short": "Claims",
-      "tier": 2,
-      "category": "Labor",
-      "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-17",
-      "time_et": "8:30 AM",
-      "name": "Import & export prices",
-      "short": "Imp/Exp",
-      "tier": 2,
-      "category": "Inflation",
-      "blurb": "Traded-goods prices \u2014 where a weaker dollar or a tariff shows up first.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-17",
-      "time_et": "8:30 AM",
-      "name": "Philadelphia Fed survey",
-      "short": "Philly",
-      "tier": 2,
-      "category": "Surveys",
-      "blurb": "Philadelphia Fed manufacturing outlook survey.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-17",
-      "time_et": "8:30 AM",
-      "name": "Housing starts & permits",
-      "short": "Starts",
-      "tier": 2,
-      "category": "Housing",
-      "blurb": "New residential construction \u2014 starts, permits and completions.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-17",
-      "time_et": "4:30 PM",
-      "name": "Fed balance sheet (H.4.1)",
-      "short": "H.4.1",
-      "tier": 3,
-      "category": "Liquidity",
-      "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
     {
       "date": "2026-12-18",
       "time_et": "overnight",
@@ -1180,6 +1125,17 @@
       "tier": 3,
       "category": "Liquidity",
       "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-03-05",
+      "time_et": "8:30 AM",
+      "name": "Jobs report",
+      "short": "Jobs",
+      "tier": 1,
+      "category": "Labor",
+      "blurb": "Nonfarm payrolls, the unemployment rate and average hourly earnings.",
       "source": "FRED release calendar",
       "time_source": "published release policy"
     }
