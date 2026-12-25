@@ -21,7 +21,7 @@ import { useEffect, useMemo, useState } from 'react';
 import useEngineLevels, { engineZone } from './useEngineLevels';
 import { IND, DIRECTION, TAILS, tailWord as tailWordFor } from '../../data/indicatorRegistry';
 import jsonOnce from './jsonOnce';
-import { pctWindowDays, pctWindowLabel, DEFAULT_PCT_WINDOW_DAYS } from './pctWindow';
+import { pctWindowDays, pctWindowLabel, DEFAULT_PCT_WINDOW_DAYS, evenInTime } from './pctWindow';
 const FAMILY_LABEL = {
   equity: 'Equities',
   credit: 'Credit',
@@ -59,11 +59,12 @@ function pctRank(value, points, windowDays = PILL_WINDOW_DAYS) {
   const lastT = Date.parse(lastIso + 'T00:00:00Z');
   if (!Number.isFinite(lastT)) return null;
   const cutT = Number.isFinite(windowDays) ? lastT - windowDays * 86400000 : -Infinity;
-  const vs = [];
+  const inWin = [];
   for (const p of points) {
     const t = Date.parse(String(p[0]).slice(0, 10) + 'T00:00:00Z');
-    if (Number.isFinite(t) && t >= cutT && typeof p[1] === 'number') vs.push(p[1]);
+    if (Number.isFinite(t) && t >= cutT && typeof p[1] === 'number') inWin.push(p);
   }
+  const vs = evenInTime(inWin).map((p) => p[1]);
   // Not enough in-window history to rank — return null so the UI shows '—'
   // instead of a meaningless percentile. Floor of 12 admits quarterly series
   // (12 obs in 3y) while still rejecting near-empty series (e.g. uranium with

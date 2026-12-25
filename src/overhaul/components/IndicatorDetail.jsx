@@ -12,7 +12,7 @@ import FreshnessChip from './FreshnessChip';
 import IndexOverlayToggles from './IndexOverlayToggles';
 import { TAILS, tailWord } from '../../data/indicatorRegistry';
 import useEngineLevels, { engineZone } from '../lib/useEngineLevels';
-import { pctWindowDays, pctWindowLabel } from '../lib/pctWindow';
+import { pctWindowDays, pctWindowLabel, evenInTime } from '../lib/pctWindow';
 
 function sliceByTimeframe(points, tf) {
   if (!points?.length) return [];
@@ -117,11 +117,11 @@ export default function IndicatorDetail({ ind, onClose, catalog = [], indexSerie
     if (!Number.isFinite(lastT)) return [];
     const winD = pctWindowDays(ind.id);
     const cutT = Number.isFinite(winD) ? lastT - winD * 86400000 : -Infinity;
-    const vals = pts
+    const vals = evenInTime(pts
       .filter((p) => {
         const t = Date.parse(String(p[0]).slice(0, 10) + 'T00:00:00Z');
         return Number.isFinite(t) && t >= cutT && typeof p[1] === 'number';
-      })
+      }))
       .map((p) => p[1])
       .sort((a, b) => a - b);
     if (vals.length < 12) return [];
@@ -151,8 +151,10 @@ export default function IndicatorDetail({ ind, onClose, catalog = [], indexSerie
     [indexSeries, idxOn, tf],
   );
 
+  // Mean, spread and percentile are taken over a population spread evenly in
+  // time (evenInTime, LESSONS 4.29) so the drawer agrees with the row's pill.
   const stats = useMemo(() => {
-    const vals = sliced.map((p) => p[1]).filter((v) => Number.isFinite(v));
+    const vals = evenInTime(sliced).map((p) => p[1]).filter((v) => Number.isFinite(v));
     if (!vals.length) return { mean: null, median: null, sd: null, z: null };
     const mean = vals.reduce((s, v) => s + v, 0) / vals.length;
     const sd = Math.sqrt(vals.reduce((s, v) => s + (v - mean) ** 2, 0) / vals.length);
@@ -162,7 +164,7 @@ export default function IndicatorDetail({ ind, onClose, catalog = [], indexSerie
     return { mean, median, sd, z };
   }, [sliced, ind.value]);
   const slicePct = useMemo(() => {
-    const vals = sliced.map((p) => p[1]).filter((v) => Number.isFinite(v));
+    const vals = evenInTime(sliced).map((p) => p[1]).filter((v) => Number.isFinite(v));
     if (!vals.length || ind.value == null) return ind.pct;
     const below = vals.filter((v) => v < ind.value).length;
     return Math.round((below / vals.length) * 100);
