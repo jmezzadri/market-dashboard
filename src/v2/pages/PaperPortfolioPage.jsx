@@ -58,6 +58,7 @@ import DataTable from '../../overhaul/components/DataTable';
 import { ALERT_RULES, primaryFactor } from '../lib/paperRisk';
 import shortName from '../../overhaul/lib/shortName';
 import { useSession } from '../../auth/useSession';
+import { NYSE_HOLIDAYS, sessionCloseHM } from '../../lib/freshnessClock';
 
 /* The VALIDATED backtest run's statistics (Feb 2017 – Aug 2026), verbatim
    (LESSONS 8.3). The monthly equity curve that drew the old backtest chart was
@@ -961,13 +962,18 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
   const nowET = hhmmET(Date.now());
   const marketOpenNow = (() => {
     const dow = new Date().toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'short' });
-    return !['Sat', 'Sun'].includes(dow) && nowET >= '09:30' && nowET < '16:00';
+    const todayET = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+    // Holidays closed; half days close at 1 PM (health sweep 2026-12-25).
+    return !['Sat', 'Sun'].includes(dow) && !NYSE_HOLIDAYS.has(todayET)
+      && nowET >= '09:30' && nowET < sessionCloseHM(todayET);
   })();
   const markHM = latestNav?.created_at ? hhmmET(latestNav.created_at) : null;
-  const markInSessionHours = markHM != null && markHM >= '09:30' && markHM < '16:01';
+  const markDayIso = latestNav?.created_at ? new Date(latestNav.created_at).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }) : null;
+  const markCloseHM = sessionCloseHM(markDayIso);
+  const markInSessionHours = markHM != null && markHM >= '09:30' && markHM < (markCloseHM === '13:00' ? '13:01' : '16:01');
   const markInSession = markInSessionHours && markIsToday;
   const markIsLivePrice = markInSession && marketOpenNow;
-  const markAtClose = markHM === '16:00';
+  const markAtClose = markHM === '16:00' || markHM === markCloseHM;   // the EOD snapshot runs at 16:00 on half days too
   const markAgeMin = latestNav?.created_at ? (Date.now() - new Date(latestNav.created_at).getTime()) / 60_000 : null;
   const markOverdue = markIsLivePrice && markAgeMin != null && markAgeMin > 15;
   const priceBasis = latestNav?.created_at

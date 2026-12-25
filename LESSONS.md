@@ -3535,6 +3535,14 @@ He was right twice over. I fixed the collision he pointed at and never scrolled 
 
 **Rule:** when a figure's method is fixed in the writer, grep the front end for every place that computes the same figure itself, and fix or remove each in the same change.
 
+### 9.44 (2026-12-25, health sweep) — "Is the market open?" reads the exchange calendar, not the clock; and the close is 1 PM on a half day
+
+**What happened:** On Christmas morning the live-quote feed (`lse-live`) answered `marketOpen: true` for any weekday between 9:30 and 4:05 ET: it never read a holiday list. On Thanksgiving and Christmas every stock page, the Watchlist and the S&P/Nasdaq/Dow/Russell tiles were told the market was live all day and labelled Wednesday's/Thursday's last print "Live". Separately, on the Dec 24 half day the stock page called NTAP's 2 PM print "Last trade" (its after-hours line began at 16:01), and the paper page's live/in-session tests also assumed a 4 PM close.
+
+**Fix:** `lse-live` carries the NYSE holiday and half-day lists (closed on holidays, 9:30-13:05 on half days; redeployed the same run); `sessionCloseHM()` in src/lib/freshnessClock.js gives 13:00 or 16:00, used by the stock page's quote label and the paper page's open/in-session tests. Checked on a local build: NTAP reads "After hours $206.76 +0.28%", the paper page still reads "Closing prices · Thu, Dec 24".
+
+**Rule:** any test of "market open", "in session" or "after hours" goes through the exchange calendar (holidays AND early closes). The front end and the edge function keep their lists in step; both are hand-baked through 2028 and refreshed together.
+
 ### 10.1 (2026-08-24) — If there is no trade, publish nothing. Never rename an empty note to get it past the gate.
 
 **What happened:** the Sunday gold note found a real, well-measured signal whose

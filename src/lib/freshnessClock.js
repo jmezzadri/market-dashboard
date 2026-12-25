@@ -535,3 +535,11 @@ export function isDeliberateSkip(row, nowMs = Date.now()) {
   const windowH = ((Number(row.expected_cadence_minutes) || 1440) / 60) * 1.5;
   return (nowMs - skipAt) / 3_600_000 <= windowH;
 }
+
+// The regular-session close for a New York calendar day, "HH:MM" ET: 13:00 on
+// the NYSE half days, 16:00 otherwise. A print after it is an after-hours
+// print (health sweep 2026-12-25: on the Dec 24 half day NTAP's 2 PM trade
+// read "Last trade" under the 1 PM close).
+export function sessionCloseHM(isoDay) {
+  return NYSE_EARLY_CLOSES.has(String(isoDay || "").slice(0, 10)) ? "13:00" : "16:00";
+}
