@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-28T00:05:35Z",
+  "generated_at": "2026-12-28T11:19:53Z",
   "window": {
     "from": "2026-12-21",
     "to": "2027-03-08"
   },
   "counts": {
-    "total": 98,
+    "total": 100,
     "tier1": 30
   },
   "sources": [
@@ -148,6 +148,17 @@
       "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
       "source": "FRED release calendar",
       "time_source": "published release policy"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "2:00 PM",
+      "name": "Fed minutes (FOMC)",
+      "short": "FOMC minutes",
+      "tier": 2,
+      "category": "Policy",
+      "blurb": "Minutes of the December 9 Federal Reserve meeting: how officials argued the decision and where they see rates going.",
+      "source": "Federal Reserve FOMC calendar",
+      "time_source": "published release policy (three weeks after the decision, computed)"
     },
     {
       "date": "2026-12-31",
@@ -896,6 +907,17 @@
       "blurb": "Manufacturing and trade inventories and sales.",
       "source": "FRED release calendar",
       "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-17",
+      "time_et": "2:00 PM",
+      "name": "Fed minutes (FOMC)",
+      "short": "FOMC minutes",
+      "tier": 2,
+      "category": "Policy",
+      "blurb": "Minutes of the January 27 Federal Reserve meeting: how officials argued the decision and where they see rates going.",
+      "source": "Federal Reserve FOMC calendar",
+      "time_source": "published release policy (three weeks after the decision, computed)"
     },
     {
       "date": "2027-02-18",
