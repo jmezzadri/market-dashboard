@@ -1,152 +1,153 @@
 {
+  "date": "2026-12-28",
+  "recap_session": "Thu Dec 24",
   "eyebrow": "Morning Brief",
-  "headline": "US-China truce extended to Jul 10, futures higher pre-market, stocks close 1:00pm ET today",
-  "stance": "Core PCE rose 0.2% in November and January hike bets held. Trading is thin ahead of the Christmas closure.",
+  "headline": "US strikes Cuba, S&P 500 futures -39 points overnight, Trump calls Fed 'most dangerous enemy'",
+  "stance": "US stock futures lower after the strike on Cuba and Trump's attack on the Fed. Year-end volume is thin, with December Fed minutes due this week.",
   "news": [
     {
-      "head": "Anthropic shares +10% Wednesday",
-      "body": "The stock is back at a $2 trillion valuation as analysts see more gains in 2027 (4:44pm ET Wednesday)."
+      "head": "Megaspeed charged in Singapore over Nvidia servers",
+      "body": "Prosecutors allege 576 Nvidia-powered servers worth $161.84M were proceeds of crime (11:04pm ET Sunday)."
     },
     {
-      "head": "SK Hynix puts $10bn into an AI fund",
-      "body": "The 2027 fund invests outside its core memory business, not in new chip plants (9:20pm ET)."
+      "head": "Nomura to sell crypto arm Laser Digital to Marex",
+      "body": "Marex Group agreed to buy the unit (3:34am ET)."
     },
     {
-      "head": "SpaceX catches two parts of one rocket",
-      "body": "Several analyst notes turned more bullish after the double catch (6:31pm ET Wednesday)."
+      "head": "Rocket Lab ends a record 2026",
+      "body": "The company is aiming for the first Neutron launch in 2027 (3:19am ET)."
     },
     {
-      "head": "Petrobras signs Brazil wind farm deal with EDF",
-      "body": "The wind farm is meant to cut power costs at its Transpetro unit (4:53am ET)."
-    }
-  ],
-  "implications": [
-    "The truce lowers tariff risk through July. The Jan 1 chip export deadline is the next risk for chip stocks.",
-    "Core PCE at a 3-year high keeps January hike bets in place, with the 10y above 5%."
-  ],
-  "watch": [
-    {
-      "head": "Jobless claims, 8:30 today",
-      "body": "Last weekly reading 181K, 4-week average 187K."
-    },
-    {
-      "head": "Half-day session today",
-      "body": "Stocks close at 1:00pm ET, the bond market at 2:00pm ET. US markets are closed Friday for Christmas."
-    },
-    {
-      "head": "Tokyo CPI, Christmas Day",
-      "body": "BOJ Governor Ueda said AI demand now shapes how fast the BOJ raises rates (10:57pm ET)."
+      "head": "BYD pushes back on Ford's Chinese EV warning",
+      "body": "BYD urged the US to open its market to Chinese carmakers (4:12am ET)."
     }
   ],
   "sections": [
     {
       "title": "Macro & Rates",
       "bullets": [
-        "US and China extended their trade truce to Jul 10 (5:12pm ET Wednesday). The Jan 1 chip deadline still stands.",
-        "Core PCE +0.2% in November, annual rate at a 3-year high. Fed still seen hiking in January (5:30pm ET).",
-        "Houthis claim hits on two Saudi oil refineries. Brent little changed after the claim (9:42pm ET)."
+        "US struck a military site in Cuba, Trump said (4:51am ET). He warned of a harsher response to any Cuban attack.",
+        "Trump called the Fed the country's 'most dangerous enemy' and demanded lower rates (9:29pm ET Sunday).",
+        "Crude little changed after an Iranian official said Vance proposed restarting direct talks (12:55am ET)."
       ],
-      "positioning": null,
+      "positioning": "",
       "single_name": null
     },
     {
       "title": "Equity Markets",
       "bullets": [
-        "Dow closed back above 50,000 Wednesday. S&P 500 turned positive for December.",
-        "US futures higher pre-market on chip stocks and the trade truce (4:45am ET).",
-        "Rare earth stocks gave back part of a 2-day rally after hours on the truce news (5:06pm ET)."
+        "S&P 500 futures -39 points overnight (1:22am ET). Still lower after the Cuba strike news (4:06am ET).",
+        "Europe opened steady: DAX +0.3%, CAC 40 +0.1%, Eurostoxx 50 flat (3:27am ET).",
+        "Chip export curbs on China will become law without Trump's signature (5:58pm ET Sunday)."
       ],
-      "positioning": null,
-      "single_name": {
-        "ticker": "AOUT",
-        "note": "On our insider screen since Dec 22, with an insider buy filed Dec 22. One insider-buying rule met. Stock above its 200-day line."
-      }
+      "positioning": "Speculators net long Nasdaq 100 futures 15.9% of open interest, Dec 21. That is the 93rd percentile of 3 years, up 44 points in a week.",
+      "single_name": null
     },
     {
       "title": "Credit & Liquidity",
       "bullets": [
-        "SOFR-OIS 3bp Dec 22, CP spread 18bp Dec 18. No sign of year-end funding stress with a week left.",
-        "Listed BDCs at 0.83x reported NAV, median, Wednesday's close. The market still prices a 17% discount to private credit marks."
+        "SOFR-OIS 5bp Dec 23, from 3bp Dec 22. Funding still orderly with four sessions left in 2026, including today.",
+        "RRP $0.8bn Thursday. There is almost no cash left in the facility to cushion a Dec 31 repo squeeze."
       ],
-      "positioning": null,
+      "positioning": "",
       "single_name": null
+    }
+  ],
+  "implications": [
+    "White House pressure on the Fed rises with the 10y above 5% for a second session. The December minutes are the Fed's next word.",
+    "The Nasdaq 100 futures long jumped in one week. Chip curbs becoming law add risk to that position into January."
+  ],
+  "watch": [
+    {
+      "head": "Advance goods trade, 8:30am today",
+      "body": "First estimate of the goods trade gap and inventories."
+    },
+    {
+      "head": "Fed December minutes, this week",
+      "body": "The main scheduled Fed event before January."
+    },
+    {
+      "head": "Jobless claims, Thursday Dec 31, 8:30am",
+      "body": "Last weekly reading 181K, 4-week average 184K."
+    },
+    {
+      "head": "Last trading day of 2026, Thursday Dec 31",
+      "body": "US markets closed Friday Jan 1 for New Year's Day."
     }
   ],
   "movers": [
     {
       "ticker": "VOGX",
-      "pct": 15.4,
-      "link": true
-    },
-    {
-      "ticker": "AOUT",
-      "pct": 7.4,
+      "pct": 11.1,
       "link": true
     },
     {
       "ticker": "ARQQ",
-      "pct": -6.8,
-      "link": true
-    },
-    {
-      "ticker": "CLF",
-      "pct": 4.4,
+      "pct": 9.2,
       "link": true
     },
     {
       "ticker": "MOBI",
-      "pct": -3.9,
+      "pct": 5.2,
+      "link": true
+    },
+    {
+      "ticker": "ANGX",
+      "pct": -4.5,
+      "link": true
+    },
+    {
+      "ticker": "AOUT",
+      "pct": -3.5,
       "link": true
     }
   ],
-  "date": "2026-12-24",
-  "recap_session": "Wed Dec 23",
-  "written_at": "2026-12-24T05:03:50-05:00",
+  "written_at": "2026-12-28T05:04:06-05:00",
   "metrics": [
     {
       "group": "Rates",
       "rows": [
         {
           "label": "2y",
-          "level": "4.86%",
-          "chg": "+1bp",
-          "dir": "up"
+          "level": "4.85%",
+          "chg": "-1bp",
+          "dir": "down"
         },
         {
           "label": "10y",
-          "level": "5.03%",
+          "level": "5.04%",
           "chg": "+1bp",
           "dir": "up"
         },
         {
           "label": "20y",
-          "level": "5.45%",
+          "level": "5.46%",
           "chg": "+1bp",
           "dir": "up"
         },
         {
           "label": "30y",
-          "level": "5.42%",
+          "level": "5.43%",
           "chg": "+1bp",
           "dir": "up"
         },
         {
           "label": "2s10s",
-          "level": "17bp",
-          "chg": "unch",
-          "dir": "flat"
+          "level": "19bp",
+          "chg": "+2bp",
+          "dir": "up"
         },
         {
           "label": "10y real",
-          "level": "2.86%",
-          "chg": "unch",
-          "dir": "flat"
+          "level": "2.87%",
+          "chg": "+1bp",
+          "dir": "up"
         },
         {
           "label": "10y B/E",
           "level": "2.17%",
-          "chg": "+1bp",
-          "dir": "up"
+          "chg": "unch",
+          "dir": "flat"
         },
         {
           "label": "Term prem",
@@ -157,8 +158,8 @@
         },
         {
           "label": "MOVE",
-          "level": "85.00",
-          "chg": "-1.90",
+          "level": "82.70",
+          "chg": "-2.40",
           "dir": "down"
         }
       ]
@@ -168,43 +169,43 @@
       "rows": [
         {
           "label": "S&P 500",
-          "level": "7,378.44",
-          "chg": "+0.82%",
+          "level": "7,430.93",
+          "chg": "+0.71%",
           "dir": "up"
         },
         {
           "label": "Nasdaq",
-          "level": "25,028.96",
-          "chg": "+1.14%",
+          "level": "25,187.15",
+          "chg": "+0.63%",
           "dir": "up"
         },
         {
           "label": "Dow",
-          "level": "50,106.46",
-          "chg": "+0.65%",
+          "level": "50,539.15",
+          "chg": "+0.86%",
           "dir": "up"
         },
         {
           "label": "VIX",
-          "level": "15.68",
-          "chg": "-1.67",
+          "level": "14.82",
+          "chg": "-0.86",
           "dir": "down"
         },
         {
           "label": "VIX 1m/3m",
-          "level": "0.818",
-          "chg": "-0.043",
+          "level": "0.792",
+          "chg": "-0.026",
           "dir": "down"
         },
         {
           "label": "SKEW",
-          "level": "154.80",
-          "chg": "+2.50",
-          "dir": "up"
+          "level": "152.40",
+          "chg": "-2.40",
+          "dir": "down"
         },
         {
           "label": "CAPE",
-          "level": "38.93",
+          "level": "39.21",
           "chg": null,
           "dir": "flat"
         }
@@ -215,30 +216,30 @@
       "rows": [
         {
           "label": "IG OAS",
-          "level": "97bp",
-          "chg": "+1bp",
-          "dir": "up",
-          "as_of": "Dec 22"
+          "level": "96bp",
+          "chg": "-1bp",
+          "dir": "down",
+          "as_of": "Dec 23"
         },
         {
           "label": "HY OAS",
-          "level": "358bp",
-          "chg": "+1bp",
-          "dir": "up",
-          "as_of": "Dec 22"
+          "level": "355bp",
+          "chg": "-3bp",
+          "dir": "down",
+          "as_of": "Dec 23"
         },
         {
           "label": "LQD/HYG",
-          "level": "1.352",
-          "chg": "unch",
-          "dir": "flat"
+          "level": "1.349",
+          "chg": "-0.003",
+          "dir": "down"
         },
         {
           "label": "SOFR-OIS",
-          "level": "3bp",
-          "chg": "unch",
-          "dir": "flat",
-          "as_of": "Dec 22"
+          "level": "5bp",
+          "chg": "+2bp",
+          "dir": "up",
+          "as_of": "Dec 23"
         },
         {
           "label": "CP spread",
@@ -249,9 +250,9 @@
         },
         {
           "label": "RRP",
-          "level": "$1.4bn",
-          "chg": "+1bn",
-          "dir": "up"
+          "level": "$0.8bn",
+          "chg": "-1bn",
+          "dir": "down"
         },
         {
           "label": "TGA",
@@ -267,59 +268,59 @@
       "rows": [
         {
           "label": "WTI",
-          "level": "$81.29",
-          "chg": "-3.62%",
+          "level": "$80.93",
+          "chg": "-0.44%",
           "dir": "down"
         },
         {
           "label": "Brent",
-          "level": "$90.65",
-          "chg": "-3.46%",
-          "dir": "down"
+          "level": "$90.80",
+          "chg": "+0.17%",
+          "dir": "up"
         },
         {
           "label": "Gold",
-          "level": "$3,618.60",
-          "chg": "+0.31%",
+          "level": "$3,646.70",
+          "chg": "+0.78%",
           "dir": "up"
         },
         {
           "label": "Copper",
-          "level": "$5.41",
-          "chg": "+0.42%",
+          "level": "$5.46",
+          "chg": "+0.81%",
           "dir": "up"
         },
         {
           "label": "DXY",
-          "level": "106.35",
-          "chg": "+0.23%",
-          "dir": "up"
+          "level": "106.06",
+          "chg": "-0.29%",
+          "dir": "down"
         },
         {
           "label": "USD/JPY",
-          "level": "161.77",
-          "chg": "+0.10%",
-          "dir": "up"
+          "level": "161.84",
+          "chg": "unch",
+          "dir": "flat"
         },
         {
           "label": "EUR/USD",
-          "level": "1.0679",
-          "chg": "-0.22%",
-          "dir": "down"
+          "level": "1.0696",
+          "chg": "unch",
+          "dir": "flat"
         }
       ]
     }
   ],
   "qt_book": {
-    "equity": 1102715.1,
-    "day": "+0.26%",
-    "since": "+10.27%",
+    "equity": 1111453.08,
+    "day": "+0.79%",
+    "since": "+11.15%",
     "since_date": "2026-09-01",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "bench": "S&P 500",
-    "bench_since": "-4.25%",
-    "excess": "+14.52pp",
+    "bench_since": "-3.50%",
+    "excess": "+14.64pp",
     "names": 20,
-    "line": "+10.27% since Sep 1 vs S&P 500 -4.25% · 20 names"
+    "line": "+11.15% since Sep 1 vs S&P 500 -3.50% · 20 names"
   }
 }
