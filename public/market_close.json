@@ -1,32 +1,32 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-28",
   "edition": "close",
   "label": "Market Close",
-  "written_at": "2026-12-24T18:42:39-05:00",
-  "headline": "S&P 500 +0.7% to 7,431, Dow +0.9% to 50,539, all 11 sectors up, WTI -0.4% to $80.93",
-  "stance": "All 11 S&P 500 sectors rose in the half-day session. Stocks pared gains before the 1:00pm close after Trump said he will sign the chip export bill.",
+  "written_at": "2026-12-28T18:43:08-05:00",
+  "headline": "S&P 500 -0.2% to 7,419, Nasdaq -0.4% to 25,091, WTI -1.0% to $80.12, MOVE +6.0 to 88.7",
+  "stance": "Tech led a modest decline as chip export curbs on China become law. Oil and gold fell despite the US strike on Cuba.",
   "trigger": null,
   "scorecard": [
     {
-      "call": "US futures higher pre-market on chip stocks and the trade truce (4:45am ET).",
-      "actual": "Held. S&P 500 +0.71%, Nasdaq +0.63%, Dow +0.86% at the 1:00pm close."
+      "call": "S&P 500 futures -39 points overnight, still lower after the Cuba strike (4:06am ET).",
+      "actual": "Held. S&P 500 -0.16% to 7,418.97 at the close. Dow -0.11%."
     },
     {
-      "call": "The Jan 1 chip export deadline is the next risk for chip stocks.",
-      "actual": "Trump told NBC he will sign the chip export controls bill (12:58pm ET). Stocks dipped into the close."
+      "call": "Chip curbs becoming law add risk to the Nasdaq 100 futures long.",
+      "actual": "Nasdaq -0.38% to 25,090.63 at the close, the weakest of the three major indexes."
     },
     {
-      "call": "Core PCE keeps January hike bets in place, with the 10y above 5%.",
-      "actual": "10y 5.04%, +1bp, at the close. 2y 4.85%, -1bp."
+      "call": "Crude little changed after Iran said Vance proposed direct talks (12:55am ET).",
+      "actual": "Wrong. WTI settled $80.12, -1.0%, after a brief spike on the Cuba strike (4:22pm ET)."
     }
   ],
   "sections": [
     {
       "title": "Macro & Rates",
       "bullets": [
-        "Oil fell after Trump ruled out immediate military action against Iran (1:38pm ET). WTI settled $80.93, -0.4%.",
-        "US diesel fell below $5 a gallon for the first time since July (2:37pm ET).",
-        "Mortgage rates rose further above 7% (3:41pm ET). Gold $3,647, +0.8%, at the close."
+        "Advance goods trade deficit $162.7B vs $147.2B expected (8:32am ET). Dallas Fed manufacturing -1.9 vs +5.0 expected (10:37am ET).",
+        "10y 5.04% and 2y 4.85%, both unchanged at the close. MOVE 88.7, +6.0.",
+        "Gold $3,607, -1.1%, at the close. Dollar index 106.43, +0.3%. Natural gas -15% on a mild weather outlook (12:39pm ET)."
       ],
       "positioning": null,
       "single_name": null
@@ -34,8 +34,9 @@
     {
       "title": "Equity Markets",
       "bullets": [
-        "Russell 2000 +0.5% to 2,701 at the close. VIX 14.82, -0.86.",
-        "Hedge fund exposure to chip stocks has halved from its 2026 peak (5:21pm ET)."
+        "Tech led the decline after Trump said the chip export bill becomes law unsigned (9:21am ET). Cruise lines fell on the Cuba strike (11:08am ET).",
+        "Russell 2000 -0.3% to 2,692 at the close. VIX 15.43, +0.61. VXN 21.02.",
+        "S&P 500 futures lower after the close (6:39pm ET)."
       ],
       "positioning": null,
       "single_name": null
@@ -43,7 +44,8 @@
     {
       "title": "Credit & Liquidity",
       "bullets": [
-        "HY OAS 355bp Wednesday, 3bp tighter. IG OAS 96bp, 1bp tighter."
+        "HY OAS 353bp Dec 24, 2bp tighter. IG OAS 96bp, unchanged.",
+        "SOFR-OIS 8bp in the latest reading, from 5bp Dec 23. Three sessions left in 2026 after today."
       ],
       "positioning": null,
       "single_name": null
@@ -51,34 +53,34 @@
   ],
   "items": [
     {
-      "head": "XPLR Infrastructure nearly doubled pre-market",
-      "body": "An Ares fund agreed to buy its public units for $11 each in cash (9:13am ET)."
+      "head": "Jensen Huang gifts Nvidia shares to his foundation",
+      "body": "Reported after the close (6:11pm ET). Nvidia $142.07 after hours at 6:42pm, +0.2% from the close."
     },
     {
-      "head": "Meta ordered to halt smart glasses sales",
-      "body": "A Dutch court ruled the glasses threaten privacy and ordered sales stopped in the Netherlands (9:33am ET)."
+      "head": "Block wins preliminary approval of $150M settlement",
+      "body": "A court approved the shareholder suit settlement (4:57pm ET). Block $74.59 after hours at 5:45pm, -0.3%."
     },
     {
-      "head": "Navient reported hit by a data breach",
-      "body": "The claim was reported after the close (5:31pm ET). No after-hours move is quoted."
+      "head": "Medical Properties Trust refinances $866M credit line",
+      "body": "The company closed the new credit facility (4:43pm ET). No after-hours move is quoted."
     }
   ],
   "watch": [
     {
-      "head": "US markets closed Friday for Christmas",
-      "body": "Stocks and bonds reopen Monday, Dec 28."
+      "head": "No major US data Tuesday, Dec 29",
+      "body": "The next scheduled release is the Fed's December minutes."
     },
     {
-      "head": "Japan open Friday for Christmas Day",
-      "body": "Tokyo inflation data is due there, per a 4:24pm ET report. US markets stay closed."
+      "head": "Fed December minutes, Dec 30, 2:00pm",
+      "body": "Minutes of the Dec 9 meeting. The Fed's next word before January."
     },
     {
-      "head": "Advance goods trade, Dec 28, 8:30am",
-      "body": "Includes wholesale and retail inventories. First US data after Christmas."
+      "head": "Jobless claims, Dec 31, 8:30am",
+      "body": "Last reading 181K, 4-week average 184K. Dec 31 is the last trading day of 2026."
     },
     {
-      "head": "Trump to sign the chip export bill",
-      "body": "No signing date given. The Jan 1 chip export deadline still stands."
+      "head": "Canada auto tariffs could rise to 50%, Jan 1",
+      "body": "Trump set the deadline in August, CNBC reported (8:00am ET)."
     }
   ]
 }
