@@ -1483,6 +1483,15 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
                 </div>
               ))}
             </div>
+            {/* NF17, 2026-12-28 weekly check: in the session the S&P row read
+                -0.44% while the banner read -0.60%. Both are right: the rows
+                here are the index funds (SPY, QQQ, DIA) at the book's own
+                10-minute mark, and the banner is the index itself, live. */}
+            <div className="pp-asof">
+              {markIsLivePrice
+                ? `Index rows use the index funds (SPY, QQQ, DIA) at the book’s ${fmtTimeET(latestNav.created_at)} mark, so in the session they can differ from the live index in the banner.`
+                : 'Index rows use the index funds (SPY, QQQ, DIA), measured at the same marks as the book.'}
+            </div>
             <div className="pp-subhead">MONTHLY RETURNS{monthly.keys.includes(todayMonth) ? ' · * MONTH TO DATE' : ''}</div>
             <div className="pp-months rd-num">
               {monthly.keys.map((k) => {

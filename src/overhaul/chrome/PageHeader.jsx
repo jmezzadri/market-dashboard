@@ -90,7 +90,7 @@ function AllFeedsPill() {
       }}
     >
       {status === 'green' ? (
-        <div style={{ color: 'var(--mt-ink-1)' }}>Every tracked feed across the whole site is within its freshness target.</div>
+        <div style={{ color: 'var(--mt-ink-1)' }}>Every tracked feed across the whole site is within its freshness target. Daily series (rates, credit, currencies, commodities) show the last close their source has published.</div>
       ) : status === 'untracked' ? (
         <>
           <div style={{ fontWeight: 'var(--fw-600)', color: 'var(--mt-ink-0)', marginBottom: 'var(--sp-4)' }}>
@@ -250,8 +250,13 @@ export default function PageHeader() {
     return newest > lastIso ? lastIso : newest;
   }, [level]);
   const wd = closeWeekday(newestAsOf);
+  // 2026-12-28 weekly check: in the session only the four US stock indexes
+  // (and Bitcoin) are live; rates, credit, FX and commodities are daily series
+  // that show the last close they published. "live prices" over a banner of
+  // "Thu close" tiles read as a contradiction, so the session text says which
+  // prices are live and which close the rest belong to.
   const prices = ms.open
-    ? 'live prices'
+    ? (wd ? `stock indexes live · other prices as of ${wd}'s close` : 'stock indexes live')
     : wd ? `prices as of ${wd}'s close` : null;
   const stateText = `US ${ms.label.charAt(0).toLowerCase()}${ms.label.slice(1)}`;
   const [weekday, ...rest] = today.split(', ');
