@@ -1743,6 +1743,16 @@ They are not the same series and they are nowhere near each other:
 
 **Applies to:** Lead Developer, every page that shows a return.
 
+### 4.81 (2026-12-28, health sweep) — A calendar that lists only the events it can scrape a date for drops the ones whose date is a rule
+
+**What happened:** On Mon Dec 28 the morning brief said the December Fed minutes were due that week, and the home page's Week Ahead, read from the same calendar feed, listed nothing between Thursday's jobless claims and the January ISM. The calendar builder carried the FOMC decision (parsed from the Board's calendar page) but had never carried the minutes: the Board posts a minutes release date only after the minutes are out, so there was nothing to scrape, and the event was simply absent. The brief's date guard reads the same feed, so a brief writing "FOMC minutes, Dec 30" would have been refused for a correct date.
+
+**Fix:** `fomc_minutes_events()` dates the minutes by the Board's standing policy — 2:00 PM ET three weeks after each decision, moved to the next business day on a federal holiday — counting decisions that fall before the window (December's meeting is outside a window that opens Dec 21; its minutes are not). Tier 2, so they show on the Week Ahead. Methodology's Release calendar paragraph says how the date is set.
+
+**Rule:** When a scheduled event's date is fixed by a published rule rather than a published list (minutes three weeks after a meeting, ISM on the 1st and 3rd business day, claims every Thursday), compute it from the rule. "No source lists the date" is not a reason for the event to be missing; it is a reason to derive it and say so in the event's time source.
+
+**Applies to:** Lead Developer — the econ calendar and anything that reads it.
+
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 
 **What happened:** Joe received 7–8 paper-trading emails in one day instead of 2: the morning workflow deliberately fires every 30 minutes as insurance against late scheduling, and order submission was rerun-safe — but every fire re-sent its email.

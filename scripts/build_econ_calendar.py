@@ -445,7 +445,7 @@ def build_fomc_events(start: dt.date, end: dt.date):
     Projections. The rate decision lands on the LAST day of the range at
     2:00 PM ET, so that is the date we schedule.
     """
-    events, problems = [], []
+    events, problems, decisions = [], [], []
     try:
         html = _get_text(FOMC_URL)
     except Exception as exc:  # noqa: BLE001
@@ -480,6 +480,7 @@ def build_fomc_events(start: dt.date, end: dt.date):
             except ValueError:
                 problems.append(f"FOMC row unparsed: {year} {month_name} {day_txt}")
                 continue
+            decisions.append(d)
             if not (start <= d <= end):
                 continue
             events.append(dict(
@@ -492,7 +493,40 @@ def build_fomc_events(start: dt.date, end: dt.date):
             ))
     if not events:
         problems.append("FOMC calendar parsed to zero meetings in window")
+    events += fomc_minutes_events(decisions, start, end)
     return events, problems
+
+
+def fomc_minutes_events(decisions, start: dt.date, end: dt.date):
+    """The minutes of each meeting, 2:00 PM ET three weeks after the decision.
+
+    2026-12-28 (health sweep): the calendar carried the FOMC decision but never
+    the minutes, so on Mon Dec 28 the morning brief said the December minutes
+    were due that week while the home page's Week Ahead listed nothing between
+    Thursday's claims and the January ISM. The Board's standing policy (stated
+    on its FOMC calendar page) is that minutes of a regularly scheduled meeting
+    are released three weeks after the policy decision, at 2:00 PM; a decision
+    on Wed Dec 9 2026 puts them on Wed Dec 30. Future release dates are not on
+    the page until they happen, so the date is computed, and a federal holiday
+    moves it to the next business day. Decisions before the window still count:
+    the December meeting is outside a window that starts Dec 21, its minutes
+    are not."""
+    out = []
+    for d in sorted(set(decisions)):
+        m = d + dt.timedelta(days=21)
+        while not is_business_day(m):
+            m += dt.timedelta(days=1)
+        if not (start <= m <= end):
+            continue
+        out.append(dict(
+            date=m.isoformat(), time_et="2:00 PM", name="Fed minutes (FOMC)", short="FOMC minutes",
+            tier=2, category="Policy",
+            blurb=(f"Minutes of the {d.strftime('%B')} {d.day} Federal Reserve meeting: how officials argued "
+                   "the decision and where they see rates going."),
+            source="Federal Reserve FOMC calendar",
+            time_source="published release policy (three weeks after the decision, computed)",
+        ))
+    return out
 
 
 # ── source 3: ISM, computed ────────────────────────────────────────────────
