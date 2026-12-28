@@ -1489,8 +1489,8 @@ export default function PaperPortfolioPage({ onOpenTicker }) {
                 10-minute mark, and the banner is the index itself, live. */}
             <div className="pp-asof">
               {markIsLivePrice
-                ? `Index rows use the index funds (SPY, QQQ, DIA) at the book’s ${fmtTimeET(latestNav.created_at)} mark, so in the session they can differ from the live index in the banner.`
-                : 'Index rows use the index funds (SPY, QQQ, DIA), measured at the same marks as the book.'}
+                ? `Index rows use the index funds (SPY, QQQ, DIA) priced at ${fmtTimeET(latestNav.created_at)}, the same moment as the portfolio value, so in the session they can differ from the live index in the banner.`
+                : 'Index rows use the index funds (SPY, QQQ, DIA), priced at the same moments as the portfolio value.'}
             </div>
             <div className="pp-subhead">MONTHLY RETURNS{monthly.keys.includes(todayMonth) ? ' · * MONTH TO DATE' : ''}</div>
             <div className="pp-months rd-num">

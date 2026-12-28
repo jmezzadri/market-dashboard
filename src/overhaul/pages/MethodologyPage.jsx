@@ -438,7 +438,7 @@ export default function MethodologyPage() {
               <b>Returns table.</b> Day, 1W, 1M and Since start for the same four lines, on the chart&rsquo;s
               window starts. An index&rsquo;s Day is its latest close (or latest snapshot price before the
               official close loads) over the prior official close. The index rows are the index funds (SPY, QQQ,
-              DIA) at the book&rsquo;s own marks, so in the session they trail the live index in the banner by up to
+              DIA) priced at the same moments as the portfolio value, so in the session they trail the live index in the banner by up to
               ten minutes; a note under the table says so. QQQ tracks the Nasdaq-100, not the Nasdaq
               Composite. Below it: one bar per month since the first day holding stock (current month marked *,
               month to date), drawn from a zero line across the middle: gains up, losses down, height in proportion
