@@ -108,6 +108,40 @@ export const TAPE = [
   ] },
 ];
 export const TAPE_ITEMS = TAPE.flatMap((g) => g.items);
+
+/* Full names for the hover line (NF21, 2026-12-28 weekly check: hovering VIX
+   or Brent showed nothing). The tile keeps its short label. */
+const FULL_NAME = {
+  spx_index: 'S&P 500 index', ndx_index: 'Nasdaq Composite index', dji_index: 'Dow Jones Industrial Average',
+  rut_index: 'Russell 2000 index', n225_index: 'Nikkei 225 index (Tokyo)', dax_index: 'DAX index (Frankfurt)',
+  vix: 'S&P 500 expected volatility (VIX)', move: 'Treasury expected volatility (MOVE)',
+  ust_2y: '2-year Treasury yield', ust_10y: '10-year Treasury yield', ust_30y: '30-year Treasury yield',
+  yield_curve: 'Gap between the 10-year and 2-year Treasury yields, in basis points',
+  hy_ig: 'Extra yield high-yield bonds pay over Treasuries, in basis points',
+  ig_oas: 'Extra yield investment-grade bonds pay over Treasuries, in basis points',
+  usd: 'US dollar index, against a basket of major currencies', fx_eur: 'Euro in US dollars', fx_jpy: 'Yen per US dollar', fx_gbp: 'Sterling in US dollars',
+  cmdty_oil: 'WTI crude oil, $ per barrel', cmdty_brent: 'Brent crude oil, $ per barrel',
+  cmdty_natgas: 'US natural gas, $ per million BTU of energy', cmdty_ttf: 'European natural gas, € per megawatt-hour',
+  cmdty_gasoline: 'Gasoline, $ per gallon', cmdty_heatoil: 'Diesel (heating oil), $ per gallon',
+  cmdty_gold: 'Gold, $ per ounce', cmdty_silver: 'Silver, $ per ounce', cmdty_platinum: 'Platinum, $ per ounce',
+  cmdty_copper: 'Copper, $ per pound', cmdty_uranium: 'Uranium oxide, $ per pound',
+  cmdty_corn: 'Corn, cents per bushel', cmdty_wheat: 'Wheat, cents per bushel', cmdty_soybeans: 'Soybeans, cents per bushel',
+  crypto_btc: 'Bitcoin in US dollars',
+};
+/* "live 10:02 am" -> "live at 10:02 am"; "Thu close" -> "at Thursday's close". */
+function stampWords(stamp, asOf) {
+  if (!stamp) return '';
+  const m = /^(\w{3}) close$/.exec(stamp);
+  if (m && asOf) {
+    const d = new Date(`${String(asOf).slice(0, 10)}T00:00:00Z`);
+    if (Number.isFinite(d.getTime())) {
+      const wd = d.toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' });
+      const md = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+      return `at ${wd}'s close (${md})`;
+    }
+  }
+  return stamp.replace(/^(live|delayed) /, '$1 at ');
+}
 const LIVE_SYMS = TAPE_ITEMS.filter((r) => r.live).map((r) => r.live);
 
 /* A tile whose latest change spans a futures contract roll is dropped —
@@ -156,6 +190,7 @@ function tapeTile(r, lv, liveQ, marketOpen, points) {
       pct: base != null ? ((live.price / base) - 1) * 100 : null,
       dd: base != null ? live.price - base : null,
       stamp: marketOpen === true || r.allHours ? stampLive(live.barTs, live.fetchedAt) : stampClose(live.barTs),
+      asOf: live.barTs,
     };
   }
   if (!lv) return null;
@@ -165,6 +200,7 @@ function tapeTile(r, lv, liveQ, marketOpen, points) {
     pct: prev > 0 && lv.dd != null ? (lv.dd / prev) * 100 : null,
     dd: lv.dd,
     stamp: stampClose(lv.asOf),
+    asOf: lv.asOf,
   };
 }
 
@@ -177,6 +213,7 @@ function tapeTile(r, lv, liveQ, marketOpen, points) {
      ready    value, change and the session the change belongs to. */
 function Tile({ r, t, loading, onOpen, ghost }) {
   let body;
+  let tip = FULL_NAME[r.key] || r.label;
   if (loading) {
     body = (
       <>
@@ -194,6 +231,7 @@ function Tile({ r, t, loading, onOpen, ghost }) {
   } else {
     const d = r.pct ? ddParts(t.pct, 2) : ddParts(t.dd, r.dec);
     const move = d.txt ? `${d.cls === 'up' ? '+' : '−'}${d.txt}${r.pct ? '%' : ''}` : (d.zero != null ? `${d.zero}${r.pct ? '%' : ''}` : '');
+    tip = `${tip}: ${fmt(t.value, r.dec)}${r.suffix || ''}${move ? `, ${move} ${stampWords(t.stamp, t.asOf)}` : ''}`;
     body = (
       <>
         <span className="rd-tile-v">{fmt(t.value, r.dec) + (r.suffix || '')}</span>
@@ -217,14 +255,15 @@ function Tile({ r, t, loading, onOpen, ghost }) {
   // "S&P" worked only when the first copy happened to be in view. It stays
   // out of the tab order and hidden from assistive tech (its strip is
   // aria-hidden); a pointer can still use it.
+  if (onOpen && !loading) tip = `${tip}. Click for the chart and detail.`;
   return onOpen && !loading ? (
-    <button type="button" className="rd-tile rd-tile--drill" onClick={onOpen}
+    <button type="button" className="rd-tile rd-tile--drill" onClick={onOpen} title={tip}
             tabIndex={ghost ? -1 : undefined}
             aria-label={ghost ? undefined : `${r.label} — open detail`}>
       {inner}
     </button>
   ) : (
-    <div className="rd-tile" aria-busy={loading ? 'true' : undefined}>{inner}</div>
+    <div className="rd-tile" title={loading ? undefined : tip} aria-busy={loading ? 'true' : undefined}>{inner}</div>
   );
 }
 
@@ -305,15 +344,24 @@ export default function MarketTape() {
     // scrolled past as a dash — except the live indexes, which can fill in
     // from the live feed a moment later.
     const loadingNow = !loaded && !failed;
+    // A live tile waits for the first live answer before it prints anything:
+    // drawn from the stored history first, Bitcoin showed Sunday's close
+    // ($49,237) and then jumped to the live price ($48.4k), and the indexes
+    // flashed Thursday's close in the session (2026-12-28 weekly check, NF16).
+    // If the live call fails, the stored close is shown as before.
+    const liveWaiting = live.marketOpen == null && !live.error;
     return TAPE
       .map((g) => ({
         group: g.group,
         items: g.items
           .filter((r) => loadingNow || tiles[r.key] || r.live)
-          .map((r) => ({ r, t: tiles[r.key], loading: loadingNow && !tiles[r.key] })),
+          .map((r) => {
+            const waiting = (loadingNow && !tiles[r.key]) || (!!r.live && liveWaiting);
+            return { r, t: waiting ? null : tiles[r.key], loading: waiting };
+          }),
       }))
       .filter((g) => g.items.length);
-  }, [level, hist, loaded, failed, live.bySymbol, live.marketOpen]);
+  }, [level, hist, loaded, failed, live.bySymbol, live.marketOpen, live.error]);
 
   /* The header search opens a banner instrument's pop-up by key
      (lib/tapeSearch.js, 2026-12-07). */
@@ -381,6 +429,29 @@ export default function MarketTape() {
     const pad = 48;
     if (rb.left < vb.left + pad) seekPx(rb.left - vb.left - pad, false);
     else if (rb.right > vb.right - pad) seekPx(rb.right - vb.right + pad, false);
+  };
+
+  /* When the reader presses pause, the strip settles so no tile is left half
+     under the right-hand fade beside the controls (NF14, 2026-12-28 weekly
+     check: the right-edge tile stayed cut off and was easy to mis-click). The
+     tile crossing the edge is shown whole if most of it is in view, and moved
+     out of view otherwise. Hovering does not move the strip: moving content
+     under a pointer is the mis-click this avoids. */
+  const settleEdge = () => {
+    const v = viewRef.current;
+    if (!v || !anim()) return;
+    const vb = v.getBoundingClientRect();
+    const fade = parseFloat(getComputedStyle(v).getPropertyValue('--rd-tape-fade')) || 0;
+    const edge = vb.right - fade;
+    const tiles = v.querySelectorAll('.rd-tile');
+    for (const el of tiles) {
+      const rb = el.getBoundingClientRect();
+      if (rb.left < edge && rb.right > edge) {
+        const inView = (edge - rb.left) / rb.width;
+        glide(inView >= 0.5 ? rb.right - edge : rb.left - edge);
+        return;
+      }
+    }
   };
 
   /* 2026-10-22: while the strip slides, the window must stay at scroll 0. A
@@ -504,7 +575,7 @@ export default function MarketTape() {
         <TapeControls
           userPaused={userPaused}
           heldPaused={paused && !userPaused}
-          onPause={() => setUserPaused((v) => !v)}
+          onPause={() => { if (!userPaused) requestAnimationFrame(settleEdge); setUserPaused((v) => !v); }}
           onBack={() => glide(-page())}
           onForward={() => glide(page())}
         />

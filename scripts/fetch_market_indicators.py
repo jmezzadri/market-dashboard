@@ -668,6 +668,26 @@ def hold_fx_prior_close(pts, stored, now=None):
     return pts[:-2] + [[pts[-2][0], on_file], pts[-1]]
 
 
+def fx_closed_day(date_s):
+    """2026-12-28 weekly check: spot FX does not trade on Christmas Day or New
+    Year's Day anywhere, nor at weekends, but the vendor still prints a bar
+    for Dec 25 that repeats Dec 24's close. Filed as a session, it made the
+    EUR/USD, yen and sterling tiles read "Fri close 0.00%" on Monday Dec 28
+    while Thursday's real move was hidden. Such a date is not a session."""
+    import datetime as _dtm
+    d = _dtm.date.fromisoformat(str(date_s)[:10])
+    return d.weekday() >= 5 or (d.month, d.day) in ((12, 25), (1, 1))
+
+
+def drop_fx_closed_days(pts):
+    """Remove FX points dated on a day the FX market was closed (fx_closed_day),
+    from the fresh pull and from the points already on file."""
+    kept = [p for p in pts if not fx_closed_day(p[0])]
+    if len(kept) != len(pts):
+        print(f"  fx: dropped {len(pts) - len(kept)} point(s) dated on a closed FX day")
+    return kept
+
+
 def fetch_uranium_spot():
     """Live spot U3O8 ($/lb) from Numerco via Yellow Cake plc's public endpoint.
     Not a Yahoo ticker — returns the single live spot value (updated daily); we
@@ -888,6 +908,8 @@ def run():
             # MKT_RESEED replaces with the clean daily pull (one-time, wipes any prior
             # coarse/monthly data); normal runs merge-preserve so depth never regresses.
             allpts = pts if os.environ.get("MKT_RESEED") else _merge_points(stored, pts)
+            if ticker.endswith("=X"):
+                allpts = drop_fx_closed_days(allpts)
             vals = [p[1] for p in allpts]
             freq = "D"
             thin = len(vals) < 60          # not enough history to rank yet
@@ -1022,6 +1044,11 @@ def selftest():
     z = zscore_latest(vals, WINDOW_DAYS)
     ok &= z > 1.5
     print(f"  {'OK' if z>1.5 else 'FAIL'} zscore(max) = {z:+.2f}")
+    fxp = drop_fx_closed_days([["2026-12-23", 1.0673], ["2026-12-24", 1.0696], ["2026-12-25", 1.0696],
+                               ["2026-12-28", 1.0701], ["2027-01-01", 1.07]])
+    good = [p[0] for p in fxp] == ["2026-12-23", "2026-12-24", "2026-12-28"]
+    ok &= good
+    print(f"  {'OK' if good else 'FAIL'} fx Christmas / New Year rows dropped: {[p[0] for p in fxp]}")
     # _stats_window: a dense daily window passes through; a sparse mixed one is
     # normalised to one point per month and is bounded by the 3-year cut.
     import datetime as _td

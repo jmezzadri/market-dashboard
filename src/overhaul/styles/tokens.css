@@ -2196,6 +2196,9 @@
   /* the market banner's own controls (back · pause/play · forward) */
   --ed-tape-ctl: 30px;
   --ed-tape-ctl-touch: var(--ed-tap);
+  /* width of the soft fade at each end of the sliding banner */
+  --ed-tape-fade: 48px;
+  --ed-tape-fade-phone: 24px;
   /* the redesign's touch target, 44px at EVERY width it is used. The skins'
      touch rules live in their own ≤860px blocks; --mt-tap is 0 above 430px
      (LESSONS 9.31), so "var(--mt-tap, 44px)" sized the header's menu and

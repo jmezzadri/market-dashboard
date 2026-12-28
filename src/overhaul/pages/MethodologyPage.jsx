@@ -437,7 +437,9 @@ export default function MethodologyPage() {
             <p className="me-body-p">
               <b>Returns table.</b> Day, 1W, 1M and Since start for the same four lines, on the chart&rsquo;s
               window starts. An index&rsquo;s Day is its latest close (or latest snapshot price before the
-              official close loads) over the prior official close. QQQ tracks the Nasdaq-100, not the Nasdaq
+              official close loads) over the prior official close. The index rows are the index funds (SPY, QQQ,
+              DIA) priced at the same moments as the portfolio value, so in the session they trail the live index in the banner by up to
+              ten minutes; a note under the table says so. QQQ tracks the Nasdaq-100, not the Nasdaq
               Composite. Below it: one bar per month since the first day holding stock (current month marked *,
               month to date), drawn from a zero line across the middle: gains up, losses down, height in proportion
               to the return, scaled to the largest month; best day, worst day and share of up days.
@@ -602,6 +604,13 @@ export default function MethodologyPage() {
               each ex-date; during the session today&rsquo;s S&amp;P point moves with SPY&rsquo;s live price.
             </p>
             <p className="me-body-p">
+              <b>Live price stamp.</b> In the session the line under a stock&rsquo;s live price carries the time of
+              its last trade (&ldquo;live 10:02 am&rdquo;), or <b>delayed</b> with that time when the quote trails
+              the clock by more than three minutes &mdash; the same rule as the price strip. The open, range and
+              volume boxes beside it are the last finished session&rsquo;s and are labelled with its date. The
+              dot at the top of the page grades the daily price history (closing prices), not the live price.
+            </p>
+            <p className="me-body-p">
               <b>Line under the price.</b> While the market is closed: the latest trade since the last close,
               labelled pre-market, after hours or last trade of the session, with its change. A quote older
               than the close shown is left out. Volumes are whole shares. The volume figure at the top and the
@@ -657,7 +666,16 @@ export default function MethodologyPage() {
               Everything else shows the weekday of its close (&ldquo;Fri close&rdquo;); a quote from an earlier
               New York day is labelled with that day. Bitcoin is live around the clock, measured from the last
               daily close at midnight UTC. Overseas closes, currencies and commodities show their last completed
-              close.
+              close. A live tile prints nothing until the first live quote arrives, so it never shows the stored
+              close first and then jumps. Hovering a tile shows its full name, value, move and the session the move
+              belongs to. Pressing pause settles the strip so no tile is left half under the fade beside the controls.
+            </p>
+            <p className="me-body-p">
+              <b>Status line.</b> The line under the top bar gives the date and the US market state. In the session
+              it reads <i>stock indexes live · other prices as of</i> the weekday of the last completed US close,
+              because rates, credit, currencies and commodities are daily series; outside the session it reads
+              <i> prices as of</i> that close. The feeds pill on the right grades every tracked feed against its
+              freshness target.
             </p>
             <p className="me-body-p">
               <b>Schedule.</b> The pipeline runs Tuesday to Saturday mornings, after Polygon&rsquo;s overnight
@@ -694,6 +712,8 @@ export default function MethodologyPage() {
               futures, currencies and the dollar index close at their 5 PM ET settlement, and a price from the
               next session is never filed as that day&rsquo;s close. At a futures expiry, the last ten days are
               read from the new front contract. Stock history is split-adjusted to today&rsquo;s share basis.
+              Currencies are not stored for Christmas Day or New Year&rsquo;s Day, when the currency market is
+              closed; the vendor&rsquo;s bar for those days only repeats the day before.
             </p>
 
             <div className="mt-eyebrow" id="sources" style={{ marginTop: 'var(--sp-34)', scrollMarginTop: 120 }}>Data sources &amp; vendors</div>

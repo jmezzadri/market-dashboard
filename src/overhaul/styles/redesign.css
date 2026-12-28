@@ -133,8 +133,9 @@ html[data-skin='terminal'], html[data-skin='terminal'] body, html[data-skin='ter
    at the right end are never faded out (2026-10-29). */
 .mt-overhaul .rd-tape-view {
   flex: 1 1 auto; min-width: 0; overflow: hidden; outline: 0; touch-action: pan-y;
-  -webkit-mask-image: linear-gradient(90deg, var(--ed-mask-clear), var(--ed-mask-solid) 48px, var(--ed-mask-solid) calc(100% - 48px), var(--ed-mask-clear));
-  mask-image: linear-gradient(90deg, var(--ed-mask-clear), var(--ed-mask-solid) 48px, var(--ed-mask-solid) calc(100% - 48px), var(--ed-mask-clear));
+  --rd-tape-fade: var(--ed-tape-fade);
+  -webkit-mask-image: linear-gradient(90deg, var(--ed-mask-clear), var(--ed-mask-solid) var(--rd-tape-fade), var(--ed-mask-solid) calc(100% - var(--rd-tape-fade)), var(--ed-mask-clear));
+  mask-image: linear-gradient(90deg, var(--ed-mask-clear), var(--ed-mask-solid) var(--rd-tape-fade), var(--ed-mask-solid) calc(100% - var(--rd-tape-fade)), var(--ed-mask-clear));
 }
 .mt-overhaul .rd-tape-track { display: flex; width: max-content; animation: rd-tape var(--ed-dur-tape) linear infinite; }
 /* Held still while a mouse is over it, a tile has keyboard focus, a finger is
@@ -277,7 +278,7 @@ html[data-skin='terminal'], html[data-skin='terminal'] body, html[data-skin='ter
   .mt-overhaul .rd-status-in, .mt-overhaul[data-skin='terminal'] .rd-status-in { flex-wrap: nowrap; justify-content: space-between; }
   .mt-overhaul .rd-feeds { margin-left: auto; }
   .mt-overhaul .rd-tape-track { animation-duration: var(--ed-dur-tape-phone); }
-  .mt-overhaul .rd-tape-view { -webkit-mask-image: linear-gradient(90deg, var(--ed-mask-clear), var(--ed-mask-solid) 24px, var(--ed-mask-solid) calc(100% - 24px), var(--ed-mask-clear)); mask-image: linear-gradient(90deg, var(--ed-mask-clear), var(--ed-mask-solid) 24px, var(--ed-mask-solid) calc(100% - 24px), var(--ed-mask-clear)); }
+  .mt-overhaul .rd-tape-view { --rd-tape-fade: var(--ed-tape-fade-phone); }
   /* touch widths: every banner control at full tap size (its own token —
      --mt-tap is 0 above 430px, LESSONS 9.31) */
   .mt-overhaul .rd-tape-ctl { padding: 0 var(--sp-4); }

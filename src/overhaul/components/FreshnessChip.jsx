@@ -106,6 +106,10 @@ export default function FreshnessChip({
   // label variant only: print the two clocks beside the dot — "Latest data
   // Oct 2026 · checked Nov 9, 6:09 AM". Detail pop-ups use it (2026-11-09).
   showDates = false,
+  // What the tooltip and screen-reader text call this feed. Defaults to
+  // "Data refresh"; the ticker page names its daily price history so it is
+  // not read as the stamp of the live price beside it (2026-12-28 check).
+  title = 'Data refresh',
 }) {
   const f = useFreshness(elementId, fallback);
   // Report this chip's on-screen grade to the site-wide header rollup, so the
@@ -294,7 +298,7 @@ export default function FreshnessChip({
       onFocus={onEnter}
       onBlur={onLeave}
       style={{ cursor: 'help', display: 'inline-flex', ...style }}
-      aria-label={`Data refresh: ${word} · latest data ${asOfExact} · last checked ${fetchedExact}`}
+      aria-label={`${title}: ${word} · latest data ${asOfExact} · last checked ${fetchedExact}`}
     >
       {inner}
       {hover && tipXY &&
@@ -328,7 +332,7 @@ export default function FreshnessChip({
                 before it reds); the reason line below names what fired when red. */}
             {/* Says what the chip is about (2026-10-29): when the data was last
                 refreshed — never whether an event has happened. */}
-            <div style={{ color: 'var(--mt-ink-0)', fontWeight: 'var(--fw-600)', marginBottom: 'var(--sp-4)' }}>Data refresh</div>
+            <div style={{ color: 'var(--mt-ink-0)', fontWeight: 'var(--fw-600)', marginBottom: 'var(--sp-4)' }}>{title}</div>
             <ol style={{ margin: 0, paddingLeft: 'var(--sp-18)', color: 'var(--mt-ink-2)', lineHeight: 1.6 }}>
               <li><span style={{ color: 'var(--mt-ink-1)' }}>Source:</span> {f?.sourceVendor || '—'}</li>
               <li><span style={{ color: 'var(--mt-ink-1)' }}>Frequency:</span> {f?.cadenceLabel || freqLabel(f?.cadence, f?.calendar)}{' '}· fetch ~{etLabel(f?.scheduledFetchET)} ET</li>

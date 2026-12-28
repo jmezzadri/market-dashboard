@@ -38,6 +38,7 @@ import { isAboutTicker, companyKeys } from '../lib/newsRelevance';
 import { shiftIso } from '../lib/calendarWindow';
 import { normSymbol } from '../../lib/symbol';
 import jsonOnce from '../lib/jsonOnce';
+import { stampLive } from '../lib/quoteStamp';
 
 function sma(rows, period) {
   const out = [];
@@ -659,7 +660,7 @@ export default function TickerPage() {
         <button type="button" className="mt-btn mt-btn--ghost" onClick={() => navigate(-1)}>
           ← Back
         </button>
-        <FreshnessChip elementId="market-prices_eod-daily" variant="label" />
+        <FreshnessChip elementId="market-prices_eod-daily" variant="label" title="Daily price history (closing prices)" />
       </div>
 
       {/* ── Tape: one dense strip — identity · price · live · range · reference ── */}
@@ -690,7 +691,10 @@ export default function TickerPage() {
               </div>
               <div className="tk-liveline num">
                 <FreshnessChip elementId="market-lse_intraday-live" variant="dot" />
-                <span className="tk-livelabel">Live</span>
+                {/* The quote's own time, and "delayed" when it trails the clock —
+                    the same stamp as the banner (NF29, 2026-12-28 weekly check:
+                    at 9:41 AM the SPY header said LIVE beside a 9:02 AM quote). */}
+                <span className="tk-livelabel">{stampLive(liveQ?.barTs, liveQ?.fetchedAt)}</span>
                 <span>{isIntraday ? <>vs prev close ${fmt(liveBase, 2)}</> : <>vs close{priceAsOf ? <> {fmtDateShort(priceAsOf)}</> : null} ${fmt(liveBase, 2)}</>}</span>
               </div>
             </>
