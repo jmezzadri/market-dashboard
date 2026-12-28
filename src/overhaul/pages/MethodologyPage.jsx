@@ -271,7 +271,9 @@ export default function MethodologyPage() {
               The actual figure shows only when FRED&rsquo;s vintage history shows it was first published that
               day; a central-bank decision only as read from the bank&rsquo;s own statement (Fed FOMC statement,
               ECB monetary policy decisions, Bank of England Monetary Policy Summary, Bank of Japan statement).
-              No consensus figures (no free source).
+              Fed minutes are dated by the Board&rsquo;s standing policy &mdash; 2:00 PM ET three weeks after
+              the decision, moved to the next business day on a federal holiday &mdash; because the Board posts a
+              release date only once the minutes are out. No consensus figures (no free source).
             </p>
           </div>
         </article>
