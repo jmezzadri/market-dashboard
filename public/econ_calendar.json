@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-29T03:06:27Z",
+  "generated_at": "2026-12-29T17:27:56Z",
   "window": {
     "from": "2026-12-22",
     "to": "2027-03-09"
   },
   "counts": {
-    "total": 103,
+    "total": 113,
     "tier1": 31
   },
   "sources": [
@@ -30,11 +30,6 @@
     "Consensus expectations are not shown \u2014 there is no free source for them (June 2026 decision: no paid vendor)."
   ],
   "problems": [
-    "release 14 (Consumer credit): no 2027 dates from FRED or the agency table",
-    "release 14 (Consumer credit): FRED returned no dates in the window",
-    "release 352 (Philadelphia Fed services survey): no 2027 dates from FRED or the agency table",
-    "release 3 (Foreign Treasury flows (TIC)): no 2027 dates from FRED or the agency table",
-    "release 3 (Foreign Treasury flows (TIC)): FRED returned no dates in the window",
     "NASS calendar parsed to zero rows across the window",
     "sovereign review calendar 2027 not on file \u2014 the agencies publish it in early December; add SOVEREIGN_REVIEWS[2027] from the S&P / Moody's / Fitch EU sovereign calendars"
   ],
@@ -293,6 +288,17 @@
       "time_source": "published release policy"
     },
     {
+      "date": "2027-01-08",
+      "time_et": "3:00 PM",
+      "name": "Consumer credit",
+      "short": "Credit",
+      "tier": 3,
+      "category": "Consumer",
+      "blurb": "Revolving and non-revolving household borrowing.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
       "date": "2027-01-12",
       "time_et": "6:00 AM",
       "name": "Small business optimism (NFIB)",
@@ -360,6 +366,17 @@
     },
     {
       "date": "2027-01-14",
+      "time_et": "8:30 AM",
+      "name": "Philadelphia Fed survey",
+      "short": "Philly",
+      "tier": 2,
+      "category": "Surveys",
+      "blurb": "Philadelphia Fed manufacturing outlook survey.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-14",
       "time_et": "4:30 PM",
       "name": "Fed balance sheet (H.4.1)",
       "short": "H.4.1",
@@ -421,6 +438,28 @@
       "tier": 3,
       "category": "Growth",
       "blurb": "Manufacturing and trade inventories and sales.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-19",
+      "time_et": "8:30 AM",
+      "name": "Philadelphia Fed services survey",
+      "short": "Philly Svc",
+      "tier": 3,
+      "category": "Surveys",
+      "blurb": "Philadelphia Fed non-manufacturing outlook survey.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-19",
+      "time_et": "4:00 PM",
+      "name": "Foreign Treasury flows (TIC)",
+      "short": "TIC",
+      "tier": 3,
+      "category": "Flows",
+      "blurb": "Cross-border purchases of US securities \u2014 who is funding the deficit.",
       "source": "FRED release calendar",
       "time_source": "published release policy"
     },
@@ -498,6 +537,17 @@
       "tier": 3,
       "category": "Growth",
       "blurb": "An 85-indicator composite of national economic activity.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-01-26",
+      "time_et": "8:30 AM",
+      "name": "Philadelphia Fed services survey",
+      "short": "Philly Svc",
+      "tier": 3,
+      "category": "Surveys",
+      "blurb": "Philadelphia Fed non-manufacturing outlook survey.",
       "source": "FRED release calendar",
       "time_source": "published release policy"
     },
@@ -744,6 +794,17 @@
       "time_source": "published release policy"
     },
     {
+      "date": "2027-02-05",
+      "time_et": "3:00 PM",
+      "name": "Consumer credit",
+      "short": "Credit",
+      "tier": 3,
+      "category": "Consumer",
+      "blurb": "Revolving and non-revolving household borrowing.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
       "date": "2027-02-09",
       "time_et": "6:00 AM",
       "name": "Small business optimism (NFIB)",
@@ -922,11 +983,33 @@
     {
       "date": "2027-02-18",
       "time_et": "8:30 AM",
+      "name": "Philadelphia Fed survey",
+      "short": "Philly",
+      "tier": 2,
+      "category": "Surveys",
+      "blurb": "Philadelphia Fed manufacturing outlook survey.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-18",
+      "time_et": "8:30 AM",
       "name": "Housing starts & permits",
       "short": "Starts",
       "tier": 2,
       "category": "Housing",
       "blurb": "New residential construction \u2014 starts, permits and completions.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-18",
+      "time_et": "4:00 PM",
+      "name": "Foreign Treasury flows (TIC)",
+      "short": "TIC",
+      "tier": 3,
+      "category": "Flows",
+      "blurb": "Cross-border purchases of US securities \u2014 who is funding the deficit.",
       "source": "FRED release calendar",
       "time_source": "published release policy"
     },
@@ -949,6 +1032,17 @@
       "tier": 3,
       "category": "Growth",
       "blurb": "An 85-indicator composite of national economic activity.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-02-23",
+      "time_et": "8:30 AM",
+      "name": "Philadelphia Fed services survey",
+      "short": "Philly Svc",
+      "tier": 3,
+      "category": "Surveys",
+      "blurb": "Philadelphia Fed non-manufacturing outlook survey.",
       "source": "FRED release calendar",
       "time_source": "published release policy"
     },
@@ -1125,6 +1219,17 @@
       "tier": 1,
       "category": "Labor",
       "blurb": "Nonfarm payrolls, the unemployment rate and average hourly earnings.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-03-05",
+      "time_et": "3:00 PM",
+      "name": "Consumer credit",
+      "short": "Credit",
+      "tier": 3,
+      "category": "Consumer",
+      "blurb": "Revolving and non-revolving household borrowing.",
       "source": "FRED release calendar",
       "time_source": "published release policy"
     },
