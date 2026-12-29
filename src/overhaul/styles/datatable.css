@@ -49,6 +49,7 @@
    data-tip tooltip drawn by the ::after below — every header tooltip on this
    control had been invisible since 2026-08-11. Headers are short; they do not
    need an ellipsis. */
+.dt-table thead th[data-col] { cursor: pointer; }
 .dt-th { cursor: pointer; display: inline-block; max-width: 100%; white-space: nowrap; vertical-align: bottom; }
 /* A two-word header in a column the table has scaled down wraps onto a second
    line instead of running into its neighbour (health sweep 2026-11-19: at

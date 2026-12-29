@@ -1753,6 +1753,18 @@ They are not the same series and they are nowhere near each other:
 
 **Applies to:** Lead Developer — the econ calendar and anything that reads it.
 
+### 4.82 (2026-12-29, health sweep) — A calendar name the grader does not know silently becomes "every hour counts"
+
+**What happened:** On Tue Dec 29 at 6 AM ET every page's header read "1 feed stale: Insider trading filings (SEC EDGAR)" while `pipeline_health` held the row green and the producer had run on schedule. The feed was fine: the SEC was closed Dec 24 and 25, so the newest filing date was Dec 23 and the Dec 28 filings had not been indexed yet. The manifest entry carried `data_calendar: "trading_days"` — a name `useFreshness` does not recognise — and no `release_calendar`, so both clocks fell back to `wall-clock`, and a Christmas week plus a weekend (135 wall-clock hours) beat the 120-hour data window. On a business-day calendar the same age is 63 hours.
+
+**Fix:** the entry now carries `data_calendar` and `release_calendar` `us-business-day`, the calendar its filings actually follow. Checked with the site's own `gradeTwoClock`: red on wall-clock, green on business days, and an ordinary Monday stays green either way.
+
+**Rule:** every manifest element's `data_calendar` and `release_calendar` must be one of `nyse-trading-day`, `us-business-day`, `wall-clock`. Any other spelling is not an error anywhere — it quietly grades on wall-clock and the feed goes red on the first long weekend. When a header pill names a feed whose producer is healthy, read the manifest entry's calendars before touching the producer.
+
+**Same run, copy:** the Paper Portfolio Weight tooltip still said "Every name targets 2.5% — one fortieth" (and the contribution tip used a 2.5% example) from the 40-name design; the book holds 20 at 5% (Methodology, "Book."). Copy that states a number the strategy sets is checked against Methodology whenever the strategy changes.
+
+**Applies to:** Lead Developer — the data manifest, the freshness grader, and the health sweep.
+
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 
 **What happened:** Joe received 7–8 paper-trading emails in one day instead of 2: the morning workflow deliberately fires every 30 minutes as insurance against late scheduling, and order submission was rerun-safe — but every fire re-sent its email.
