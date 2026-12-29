@@ -111,6 +111,7 @@ export default function DataTable({
   onLayoutChangeRef.current = onLayoutChange;
   const dragKey = useRef(null);
   const resizing = useRef(null);
+  const resizeEndedAt = useRef(0); // a resize that ends inside a heading must not also sort it
 
   // Restore a saved layout once, reconciled against the CURRENT column set —
   // a saved order from an older build must not hide a column added since.
@@ -251,6 +252,7 @@ export default function DataTable({
       document.removeEventListener('mousemove', move);
       document.removeEventListener('mouseup', up);
       resizing.current = null;
+      resizeEndedAt.current = Date.now();
       setLayout((prev) => { persist(prev); return prev; });
     };
     document.addEventListener('mousemove', move);
@@ -422,12 +424,16 @@ export default function DataTable({
                   onDragStart={(e) => onDragStart(e, c)}
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={(e) => onDrop(e, c)}
+                  // The whole heading cell sorts, not only its label (2026-12-29 sweep):
+                  // a right-aligned label sits at the far edge of a wide cell, and a
+                  // click on the empty part of the heading did nothing. The resize
+                  // grip keeps its own drag/double-click and never sorts.
+                  onClick={(e) => { if (e.target.closest('.dt-grip') || Date.now() - resizeEndedAt.current < 400) return; toggleSort(c, e.shiftKey); }}
                 >
                   <span
                     className="dt-th"
                     role="button"
                     tabIndex={0}
-                    onClick={(e) => toggleSort(c, e.shiftKey)}
                     onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleSort(c, e.shiftKey); } }}
                     {...(c.tip ? { 'data-tip': c.tip } : {})}
                   >

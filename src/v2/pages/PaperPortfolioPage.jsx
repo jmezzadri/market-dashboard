@@ -154,7 +154,7 @@ const upDown = (v) => (v == null ? INK : v >= 0 ? GOODBR : BADBR);
 /* ── plain-English explanations (tooltips + the visible legend) ───────── */
 const TIPS = {
   rank: 'Position in the strategy’s ranking at the last monthly scoring. 1 = highest-scoring name in the book.',
-  weight: 'This position’s share of the whole portfolio today. Every name targets 2.5% — one fortieth.',
+  weight: 'This position’s share of the whole portfolio today. Every name targets 5% — one twentieth — at each monthly rebalance, then drifts with its price.',
   value: 'What the position is worth at the latest mark.',
   cost: 'Average price actually paid at the broker, from the official fill records.',
   held: 'The day the book first held this name in its current run, from the daily position records. A name sold out and bought back later starts a new run. A gold date = bought on the day of the latest mark.',
@@ -176,7 +176,7 @@ const TIPS = {
   medvol: 'The middle holding’s price volatility at selection. The strategy caps this at 70% per name.',
   worst: 'The single worst calendar year in the period.',
   gross: 'Total market exposure as a share of equity. This book is long-only with no leverage, so gross and net are the same number.',
-  contrib: 'How much this position moved the WHOLE portfolio, in basis points of equity (1bp = 0.01%). A 2.5% position up 4% contributes ~10bp.',
+  contrib: 'How much this position moved the WHOLE portfolio, in basis points of equity (1bp = 0.01%). A 5% position up 4% contributes ~20bp.',
   dtl: 'Days to exit the position trading 20% of the stock’s average daily dollar volume — the standard liquidity yardstick. Under 0.1 = can be sold in minutes.',
   mcap: 'Total market value of the company’s shares. Mega ≥ $200B · Large $10–200B · Mid $2–10B · Small < $2B.',
   sector: 'GICS sector (top line) and GICS industry — the 74-industry level below sector — for each holding.',

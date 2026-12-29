@@ -4272,7 +4272,8 @@
    "refresh_trigger": "github-actions: scanner-insider_edgar-daily.yml",
    "freshness_sla_hours": 49,
    "data_max_age_hours": 120,
-   "data_calendar": "trading_days",
+   "data_calendar": "us-business-day",
+   "release_calendar": "us-business-day",
    "output_destination": "Supabase: insider_history_edgar",
    "producer_script": "trading-scanner/scanner/edgar_insider/ingest_form4.py",
    "consumer_surfaces": [
