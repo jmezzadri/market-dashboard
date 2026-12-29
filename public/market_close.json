@@ -1,32 +1,32 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "edition": "close",
   "label": "Market Close",
-  "written_at": "2026-12-28T18:43:08-05:00",
-  "headline": "S&P 500 -0.2% to 7,419, Nasdaq -0.4% to 25,091, WTI -1.0% to $80.12, MOVE +6.0 to 88.7",
-  "stance": "Tech led a modest decline as chip export curbs on China become law. Oil and gold fell despite the US strike on Cuba.",
+  "written_at": "2026-12-29T18:42:57-05:00",
+  "headline": "S&P 500 -0.3% to 7,393, Nasdaq 100 -0.6%, 10y +3bp to 5.07%, Brent -1.3%, API crude +8.5M bbl",
+  "stance": "Tech led a second straight decline as the 10y rose to 5.07%. Oil and gold fell despite more ship strikes near Hormuz.",
   "trigger": null,
   "scorecard": [
     {
-      "call": "S&P 500 futures -39 points overnight, still lower after the Cuba strike (4:06am ET).",
-      "actual": "Held. S&P 500 -0.16% to 7,418.97 at the close. Dow -0.11%."
+      "call": "Oil firmer after new Hormuz attacks. March Brent about $89, +1.2% (11:33pm ET).",
+      "actual": "Wrong. Brent $88.98 at the close, -1.3%. WTI fell for a fourth straight day (2:46pm ET)."
     },
     {
-      "call": "Chip curbs becoming law add risk to the Nasdaq 100 futures long.",
-      "actual": "Nasdaq -0.38% to 25,090.63 at the close, the weakest of the three major indexes."
+      "call": "Treasury yields higher after weak 2y and 5y auctions Monday.",
+      "actual": "Held. 10y 5.07% at the close, +3bp. 2y 4.85%, unchanged."
     },
     {
-      "call": "Crude little changed after Iran said Vance proposed direct talks (12:55am ET).",
-      "actual": "Wrong. WTI settled $80.12, -1.0%, after a brief spike on the Cuba strike (4:22pm ET)."
+      "call": "S&P 500 futures flat (4:53am ET) after all three major indexes fell Monday.",
+      "actual": "Lower. S&P 500 -0.34% to 7,393.40 at the close. Nasdaq 100 -0.61%, Dow -0.05%."
     }
   ],
   "sections": [
     {
       "title": "Macro & Rates",
       "bullets": [
-        "Advance goods trade deficit $162.7B vs $147.2B expected (8:32am ET). Dallas Fed manufacturing -1.9 vs +5.0 expected (10:37am ET).",
-        "10y 5.04% and 2y 4.85%, both unchanged at the close. MOVE 88.7, +6.0.",
-        "Gold $3,607, -1.1%, at the close. Dollar index 106.43, +0.3%. Natural gas -15% on a mild weather outlook (12:39pm ET)."
+        "API crude stocks +8.5M barrels in the week to Dec 25, against a 2.1M draw expected (4:55pm ET).",
+        "Trump is weighing a return to major combat with Iran (4:45pm ET). Brent closed below $90.",
+        "Gold fell through support as the dollar and Treasury yields rose (1:18pm ET)."
       ],
       "positioning": null,
       "single_name": null
@@ -34,9 +34,9 @@
     {
       "title": "Equity Markets",
       "bullets": [
-        "Tech led the decline after Trump said the chip export bill becomes law unsigned (9:21am ET). Cruise lines fell on the Cuba strike (11:08am ET).",
-        "Russell 2000 -0.3% to 2,692 at the close. VIX 15.43, +0.61. VXN 21.02.",
-        "S&P 500 futures lower after the close (6:39pm ET)."
+        "Tech hit the day's lows after House Democrats called AI chief executives to testify in February (11:31am ET).",
+        "Dow and S&P 500 logged their first death crosses since April 2025 (4:07pm ET).",
+        "US stock futures flat after the close (6:39pm ET)."
       ],
       "positioning": null,
       "single_name": null
@@ -44,8 +44,8 @@
     {
       "title": "Credit & Liquidity",
       "bullets": [
-        "HY OAS 353bp Dec 24, 2bp tighter. IG OAS 96bp, unchanged.",
-        "SOFR-OIS 8bp in the latest reading, from 5bp Dec 23. Three sessions left in 2026 after today."
+        "HY OAS 352bp Dec 28, 3bp tighter since Dec 23. IG OAS 96bp, unchanged.",
+        "SOFR-OIS 8bp Dec 28. Thursday Dec 31 is the year-end funding date."
       ],
       "positioning": null,
       "single_name": null
@@ -53,34 +53,30 @@
   ],
   "items": [
     {
-      "head": "Jensen Huang gifts Nvidia shares to his foundation",
-      "body": "Reported after the close (6:11pm ET). Nvidia $142.07 after hours at 6:42pm, +0.2% from the close."
+      "head": "Alphabet says attacker stole Gemini model code",
+      "body": "Disclosed in a filing after the close (4:08pm ET). An employee credential was used. No after-hours move is quoted."
     },
     {
-      "head": "Block wins preliminary approval of $150M settlement",
-      "body": "A court approved the shareholder suit settlement (4:57pm ET). Block $74.59 after hours at 5:45pm, -0.3%."
+      "head": "Moderna wins appeal, avoids $1.3B Arbutus payment",
+      "body": "Appeals court ruling reported at 1:32pm ET. Arbutus threatened a full-court review after the close (5:48pm ET)."
     },
     {
-      "head": "Medical Properties Trust refinances $866M credit line",
-      "body": "The company closed the new credit facility (4:43pm ET). No after-hours move is quoted."
+      "head": "Stock perpetual futures halted at Coinbase and Kalshi",
+      "body": "Reported after the close (5:42pm ET). Coinbase had offered the contracts for two weeks. No after-hours move is quoted."
     }
   ],
   "watch": [
     {
-      "head": "No major US data Tuesday, Dec 29",
-      "body": "The next scheduled release is the Fed's December minutes."
+      "head": "Fed minutes, Wednesday Dec 30, 2:00pm",
+      "body": "Minutes of the December 9 meeting. Markets are betting on a January hike (4:27pm ET)."
     },
     {
-      "head": "Fed December minutes, Dec 30, 2:00pm",
-      "body": "Minutes of the Dec 9 meeting. The Fed's next word before January."
+      "head": "Jobless claims, Thursday Dec 31, 8:30am",
+      "body": "Last weekly claims report of 2026. US markets closed Friday Jan 1."
     },
     {
-      "head": "Jobless claims, Dec 31, 8:30am",
-      "body": "Last reading 181K, 4-week average 184K. Dec 31 is the last trading day of 2026."
-    },
-    {
-      "head": "Canada auto tariffs could rise to 50%, Jan 1",
-      "body": "Trump set the deadline in August, CNBC reported (8:00am ET)."
+      "head": "ISM Manufacturing, Monday Jan 4, 10:00am",
+      "body": "First major data release of 2027. Last reading 55.4."
     }
   ]
 }
