@@ -970,7 +970,8 @@ export default function TickerPage() {
       <div className="tk-secondrow">
         {/* "No headlines" only once every news source has answered — while any
             is still loading the panel says it is loading (2026-10-29). */}
-        <NewsPanel items={mergedNews} loading={symbolNewsLoading || nameNews.loading} />
+        <NewsPanel items={mergedNews} loading={symbolNewsLoading || nameNews.loading}
+          failed={liveNews.failed && (nameNews.failed || !newsName)} />
         <CompanyPanel deep={deep} sector={sector} exchange={exchange} sharesOut={sharesOut} />
       </div>
       </div>
@@ -1021,25 +1022,39 @@ function mergeTickerNews(storedEvents, liveItems, sym, keys) {
 
 /* Live per-ticker news. Fetches /api/news-per-ticker on demand (only when the
    News tab is active) — no schedule, fresh on open. Best-effort: any failure
-   leaves the stored list intact. */
+   leaves the stored list intact.
+   2026-12-30 (health sweep, LESSONS 9.42): one failed read is not "no news".
+   /ticker/LUNR rendered "No recent headlines on file" while the endpoint held
+   three LUNR stories — a single non-200 (the Google News relay under load)
+   was taken as an empty answer. A failed read is now retried twice, and if
+   every attempt fails the panel says the headlines could not be loaded,
+   never that there are none. */
 function useLiveTickerNews(sym, company, enabled) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
-    if (!enabled || !sym) { setItems([]); setLoading(false); return undefined; }
+    if (!enabled || !sym) { setItems([]); setLoading(false); setFailed(false); return undefined; }
     let cancelled = false;
     setItems([]);
+    setFailed(false);
     setLoading(true);
     const params = new URLSearchParams({ ticker: sym });
     if (company) params.set('company', company);
-    fetch(`/api/news-per-ticker?${params.toString()}`)
-      .then((r) => (r.ok ? r.json() : { items: [] }))
-      .then((d) => { if (!cancelled) setItems(Array.isArray(d.items) ? d.items : []); })
-      .catch(() => { if (!cancelled) setItems([]); })
+    const url = `/api/news-per-ticker?${params.toString()}`;
+    const attempt = (n) => fetch(url)
+      .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+      .catch((e) => {
+        if (cancelled || n >= 2) throw e;
+        return new Promise((res) => setTimeout(res, 1200 * (n + 1))).then(() => attempt(n + 1));
+      });
+    attempt(0)
+      .then((d) => { if (!cancelled) setItems(Array.isArray(d && d.items) ? d.items : []); })
+      .catch(() => { if (!cancelled) { setItems([]); setFailed(true); } })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
   }, [sym, company, enabled]);
-  return { items, loading };
+  return { items, loading, failed };
 }
 
 /* ---------- performance / risk maths (stored daily history) ---------- */
@@ -1185,7 +1200,7 @@ function KvRow({ label, value, note, tip, tone = '', loading = false }) {
   );
 }
 
-function NewsPanel({ items, loading }) {
+function NewsPanel({ items, loading, failed }) {
   return (
     <article className="mt-card tk-panel tk-news">
       <div className="tk-panelhead">
@@ -1193,7 +1208,7 @@ function NewsPanel({ items, loading }) {
         <span className="tk-panelnote">Google News · newest first</span>
       </div>
       {!items.length ? (
-        <div className="tk-empty">{loading ? 'Loading headlines…' : 'No recent headlines on file for this ticker.'}</div>
+        <div className="tk-empty">{loading ? 'Loading headlines…' : failed ? 'Headlines could not be loaded just now. Reload the page to try again.' : 'No recent headlines on file for this ticker.'}</div>
       ) : (
         <ul className="tk-newslist">
           {items.slice(0, 14).map((r, i) => (
