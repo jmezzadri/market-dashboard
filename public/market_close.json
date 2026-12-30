@@ -1,32 +1,32 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "edition": "close",
   "label": "Market Close",
-  "written_at": "2026-12-29T18:42:57-05:00",
-  "headline": "S&P 500 -0.3% to 7,393, Nasdaq 100 -0.6%, 10y +3bp to 5.07%, Brent -1.3%, API crude +8.5M bbl",
-  "stance": "Tech led a second straight decline as the 10y rose to 5.07%. Oil and gold fell despite more ship strikes near Hormuz.",
+  "written_at": "2026-12-30T18:42:51-05:00",
+  "headline": "S&P 500 -0.8% after hawkish Fed minutes, 2y -2bp to 4.83%, WTI -2.4% on 5M bbl crude build",
+  "stance": "Stocks fell into the close after minutes showed almost all Fed officials favor more hikes. Crude dropped on a second large US inventory build.",
   "trigger": null,
   "scorecard": [
     {
-      "call": "Oil firmer after new Hormuz attacks. March Brent about $89, +1.2% (11:33pm ET).",
-      "actual": "Wrong. Brent $88.98 at the close, -1.3%. WTI fell for a fourth straight day (2:46pm ET)."
+      "call": "Treasury yields higher into the Fed minutes at 2:00pm.",
+      "actual": "Wrong at the front end. 2y 4.83% at the close, -2bp. 10y 5.06%, -1bp. 30y 5.47%, +1bp."
     },
     {
-      "call": "Treasury yields higher after weak 2y and 5y auctions Monday.",
-      "actual": "Held. 10y 5.07% at the close, +3bp. 2y 4.85%, unchanged."
+      "call": "Minutes showing broad support for a January hike would push the 2y higher.",
+      "actual": "Almost all officials saw further hikes as appropriate (2:05pm ET). The 2y still closed 2bp lower."
     },
     {
-      "call": "S&P 500 futures flat (4:53am ET) after all three major indexes fell Monday.",
-      "actual": "Lower. S&P 500 -0.34% to 7,393.40 at the close. Nasdaq 100 -0.61%, Dow -0.05%."
+      "call": "Crude lower overnight on a large US inventory build.",
+      "actual": "Held. EIA crude +4.96M barrels vs a 2.1M draw expected (10:39am ET). WTI $77.07 at the close, -2.4%."
     }
   ],
   "sections": [
     {
       "title": "Macro & Rates",
       "bullets": [
-        "API crude stocks +8.5M barrels in the week to Dec 25, against a 2.1M draw expected (4:55pm ET).",
-        "Trump is weighing a return to major combat with Iran (4:45pm ET). Brent closed below $90.",
-        "Gold fell through support as the dollar and Treasury yields rose (1:18pm ET)."
+        "Fed minutes: all officials backed the December 25bp hike. Almost all saw further hikes as appropriate (2:05pm ET).",
+        "Brent near $87 at the close, about -3% (4:14pm ET). EIA distillates +4.38M barrels, gasoline -0.46M.",
+        "Trump is weighing a return to major strikes on Iran within days (4:26pm ET)."
       ],
       "positioning": null,
       "single_name": null
@@ -34,9 +34,8 @@
     {
       "title": "Equity Markets",
       "bullets": [
-        "Tech hit the day's lows after House Democrats called AI chief executives to testify in February (11:31am ET).",
-        "Dow and S&P 500 logged their first death crosses since April 2025 (4:07pm ET).",
-        "US stock futures flat after the close (6:39pm ET)."
+        "Stocks fell sharply in the final hour after the minutes (3:15pm ET). Morning futures gains reversed.",
+        "US stock futures flat after the close (6:34pm ET). Thursday is the last trading day of 2026."
       ],
       "positioning": null,
       "single_name": null
@@ -44,8 +43,7 @@
     {
       "title": "Credit & Liquidity",
       "bullets": [
-        "HY OAS 352bp Dec 28, 3bp tighter since Dec 23. IG OAS 96bp, unchanged.",
-        "SOFR-OIS 8bp Dec 28. Thursday Dec 31 is the year-end funding date."
+        "Spread data runs through Dec 29, before the minutes. Thursday Dec 31 is the year-end funding date."
       ],
       "positioning": null,
       "single_name": null
@@ -53,30 +51,26 @@
   ],
   "items": [
     {
-      "head": "Alphabet says attacker stole Gemini model code",
-      "body": "Disclosed in a filing after the close (4:08pm ET). An employee credential was used. No after-hours move is quoted."
+      "head": "Snap to pay up to $500M to settle state AG cases",
+      "body": "Settlement with 38 state attorneys general over child social media use (5:21pm ET). No after-hours move is quoted."
     },
     {
-      "head": "Moderna wins appeal, avoids $1.3B Arbutus payment",
-      "body": "Appeals court ruling reported at 1:32pm ET. Arbutus threatened a full-court review after the close (5:48pm ET)."
-    },
-    {
-      "head": "Stock perpetual futures halted at Coinbase and Kalshi",
-      "body": "Reported after the close (5:42pm ET). Coinbase had offered the contracts for two weeks. No after-hours move is quoted."
+      "head": "Apollo's Black and Rowan waive board nomination rights",
+      "body": "Disclosed after the close (4:58pm ET). No after-hours move is quoted."
     }
   ],
   "watch": [
     {
-      "head": "Fed minutes, Wednesday Dec 30, 2:00pm",
-      "body": "Minutes of the December 9 meeting. Markets are betting on a January hike (4:27pm ET)."
+      "head": "China PMIs, Thursday Dec 31",
+      "body": "Released during the Asian session, the first read after the Fed minutes."
     },
     {
       "head": "Jobless claims, Thursday Dec 31, 8:30am",
-      "body": "Last weekly claims report of 2026. US markets closed Friday Jan 1."
+      "body": "Last weekly claims report of 2026. Prior week 181K."
     },
     {
       "head": "ISM Manufacturing, Monday Jan 4, 10:00am",
-      "body": "First major data release of 2027. Last reading 55.4."
+      "body": "First major release of 2027. Last reading 55.4. US markets closed Friday Jan 1."
     }
   ]
 }
