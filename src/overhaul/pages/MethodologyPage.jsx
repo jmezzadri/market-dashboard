@@ -310,7 +310,8 @@ export default function MethodologyPage() {
             </p>
             <p className="me-body-p">
               <b>Positioning rows.</b> Speculators&rsquo; net position from the CFTC, LONG or SHORT with its
-              size as a share of open interest (Credit: primary dealers&rsquo; net bond inventory in $bn from
+              size as a share of open interest, always in the market&rsquo;s main contract (the E-mini for the
+              S&amp;P 500, Nasdaq 100 and Russell 2000, never the micro contracts) (Credit: primary dealers&rsquo; net bond inventory in $bn from
               the New York Fed), and that net&rsquo;s percentile in its own 3 years, coloured the same way (red in the
               outer 10%, amber in the outer 25%, green otherwise). Clicking a row opens its
               chart. On a phone, one panel is open at a time.

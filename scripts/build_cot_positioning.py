@@ -72,7 +72,15 @@ MARKETS = [
     ("Rates", "Ultra Bond", "ULTRA U.S. TREASURY BOND"),
     ("Equities", "S&P 500", "E-MINI S&P 500"),
     ("Equities", "Nasdaq 100", "NASDAQ-100 STOCK INDEX (MINI)"),
-    ("Equities", "Russell 2000", "RUSSELL 2000"),
+    # 2026-12-30 (health sweep): the CFTC names the main small-cap contract
+    # "RUSSELL E-MINI" (code 239742, ~400K open interest). The old pattern
+    # "RUSSELL 2000" never matched it, so resolve() picked the MICRO E-MINI
+    # RUSSELL 2000 (239747, a retail contract) and the page showed micro
+    # traders' 70% net long — then LONG 6.2% after the December roll cut its
+    # open interest to 16K — while speculators in the real contract were
+    # 13% net SHORT. A pattern must match the market's main contract;
+    # assert_main_contract() below refuses a micro or mini-of-mini pick.
+    ("Equities", "Russell 2000", "RUSSELL E-MINI"),
     ("Equities", "VIX", "VIX FUTURES"),
     ("FX", "Dollar index", "U.S. DOLLAR INDEX"),
     ("FX", "Euro", "EURO FX"),
@@ -130,6 +138,13 @@ def resolve(pattern):
     latest = df[df["report_date_as_yyyy_mm_dd"] == df["report_date_as_yyyy_mm_dd"].max()]
     row = latest.sort_values("open_interest_all", ascending=False).iloc[0]
     return str(row["cftc_contract_market_code"]), row["market_and_exchange_names"]
+
+
+def assert_main_contract(disp, full):
+    """A positioning row reads the market's main contract, never a micro."""
+    if full and "MICRO" in str(full).upper():
+        raise RuntimeError(f"{disp}: pattern resolved to a micro contract ({full}); "
+                           "fix the MARKETS pattern so it matches the main contract")
 
 
 def netpct(df, l, s):
@@ -284,6 +299,7 @@ def run():
             code, full = resolve(pat)
             if not code:
                 print(f"  MISS {disp}"); continue
+            assert_main_contract(disp, full)
             m = build_market(disp, code, full, start)
             if not m:
                 print(f"  EMPTY {disp}"); continue
