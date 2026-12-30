@@ -1,103 +1,107 @@
 {
   "eyebrow": "Morning Brief",
-  "headline": "Tankers and a Qatari LNG carrier hit in Hormuz, March Brent +1.2%, S&P 500 futures flat",
-  "stance": "Oil firmer and Treasury yields higher after new Hormuz attacks and weak 2y and 5y auctions Monday. US futures flat into the Fed minutes.",
+  "headline": "Iran claims two more Hormuz tanker blasts, API crude build 8.5M barrels, Fed minutes 2:00pm",
+  "stance": "Treasury yields higher into the Fed minutes at 2:00pm today. Crude lower overnight on a large US inventory build, despite more tanker attacks.",
   "news": [
     {
-      "head": "IonQ, Aveanna Healthcare up ahead of S&P inclusions",
-      "body": "Both stocks rose pre-market before joining S&P indexes (4:48am ET)."
+      "head": "Oracle lines up to $15.7B from Broadcom for OpenAI chips",
+      "body": "Oracle could buy the custom chips and lease them to OpenAI, per a report (1:23am ET)."
     },
     {
-      "head": "Prince Alwaleed's firm sells $2B of global stocks",
-      "body": "Sale of global equity holdings reported at 5:00am ET."
+      "head": "SK Hynix to spend $7B on ASML equipment",
+      "body": "Spending aimed at raising AI memory chip output (4:45am ET). Chip shares fell in Seoul overnight."
     },
     {
-      "head": "Broadcom edges lower pre-market",
-      "body": "Shares closed Monday at $404.12, up 1.44% (5:00am ET)."
+      "head": "Stellantis to sell StarPlus Energy stake to Samsung SDI",
+      "body": "Stellantis exits its US battery joint venture stake (3:39am ET)."
     }
   ],
   "sections": [
     {
       "title": "Macro & Rates",
       "bullets": [
-        "Two tankers struck near Oman Monday evening, and a Qatari LNG carrier was hit overnight. March Brent about $89, +1.2% (11:33pm ET).",
-        "2y and 5y note auctions drew weaker-than-average demand Monday. Treasury yields higher overnight (4:23am ET).",
-        "Trump called the Cuba strike a 'complete success' and left further military action open (4:55am ET)."
+        "Iran's IRGC says two more tankers exploded near Hormuz overnight, both crossing without its approval (4:30am ET).",
+        "API: US crude stocks +8.5M barrels in the week to Dec 25 (Tuesday 5:19pm ET). Crude lower overnight (1:00am ET).",
+        "Spain December CPI +3.5% y/y vs +3.7% expected, prior +4.0% (3:00am ET)."
       ],
-      "positioning": "",
+      "positioning": null,
       "single_name": null
     },
     {
       "title": "Equity Markets",
       "bullets": [
-        "S&P 500 futures flat (4:53am ET) after all three major indexes fell Monday.",
-        "Europe opened higher: Eurostoxx +0.3%, DAX +0.3%, FTSE +0.3% (3:45am ET)."
+        "Dow and S&P 500 posted their first death crosses since April 2025 at Tuesday's close.",
+        "Nasdaq 100 futures modestly higher, Dow and S&P 500 futures near flat (5:00am ET).",
+        "Stoxx 600 on course for its strongest month since April (3:59am ET)."
       ],
-      "positioning": "",
-      "single_name": null
+      "positioning": "Speculators net long 15.9% of Nasdaq 100 futures open interest, the 93rd percentile of 3 years. New this week, as of Dec 21.",
+      "single_name": {
+        "ticker": "GRNT",
+        "note": "Granite Ridge Resources: two insider-buying rules fired, shares above the 200-day line. New to the screen today."
+      }
     },
     {
       "title": "Credit & Liquidity",
       "bullets": [
-        "SOFR-OIS 8bp Dec 25, from 5bp Dec 23. Thursday Dec 31 is the year-end funding date.",
-        "BDCs at 84% of NAV at Monday's close, a 16% discount for private-credit lenders."
+        "3m term SOFR 4.63% Tuesday vs overnight SOFR 4.22% Dec 28. The 41bp gap prices a higher Fed rate within 3 months.",
+        "Thursday Dec 31 is the year-end funding date. Overnight RRP usage $0.7bn Tuesday."
       ],
-      "positioning": "",
+      "positioning": null,
       "single_name": null
     }
   ],
   "implications": [
-    "Markets lean toward a January Fed hike. Weak 2y and 5y demand leaves front-end Treasuries exposed to hawkish minutes.",
-    "Oil can move sharply either way in thin trade. Attacks continue while Trump claims 'total control' of Hormuz."
+    "Minutes showing broad support for a January hike would push the 2y higher. 2s10s is 22bp.",
+    "Iran now claims the tanker attacks itself. Ships crossing Hormuz without its approval remain targets."
   ],
   "watch": [
     {
-      "head": "Fed minutes, Wednesday Dec 30, 2:00pm",
-      "body": "Minutes of the December 9 meeting. First read on support for a January hike."
+      "head": "Fed minutes, today 2:00pm",
+      "body": "Minutes of the December 9 meeting. How many officials backed a January hike."
     },
     {
       "head": "Jobless claims, Thursday Dec 31, 8:30am",
-      "body": "Final labor reading of 2026. US markets closed Friday Jan 1."
-    },
-    {
-      "head": "New Congress, next week",
-      "body": "Democrats plan to limit the president's war powers after the Cuba strike (4:45am ET)."
+      "body": "Last labor reading before the holiday. Prior week 181K."
     },
     {
       "head": "ISM Manufacturing, Monday Jan 4, 10:00am",
-      "body": "First major data release of 2027. Last reading 55.4."
+      "body": "Last reading 55.4."
+    },
+    {
+      "head": "Jobs report, Friday Jan 8, 8:30am",
+      "body": "November payrolls were -6K, unemployment 4.0%."
     }
   ],
   "movers": [
     {
-      "ticker": "ANGX",
-      "pct": 5.8,
-      "link": true
-    },
-    {
-      "ticker": "VOGX",
-      "pct": -5.1,
-      "link": true
-    },
-    {
       "ticker": "AEYE",
-      "pct": -2.7,
+      "pct": 7.1,
       "link": true
     },
     {
       "ticker": "NAT",
-      "pct": 2.4,
+      "pct": 5.0,
+      "link": true
+    },
+    {
+      "ticker": "TEN",
+      "pct": 3.5,
       "link": true
     },
     {
       "ticker": "ASYS",
-      "pct": -2.2,
+      "pct": 2.5,
+      "link": true
+    },
+    {
+      "ticker": "SVC",
+      "pct": 2.5,
       "link": true
     }
   ],
-  "date": "2026-12-29",
-  "recap_session": "Mon Dec 28",
-  "written_at": "2026-12-29T05:03:25-05:00",
+  "date": "2026-12-30",
+  "recap_session": "Tue Dec 29",
+  "written_at": "2026-12-30T05:03:36-05:00",
   "metrics": [
     {
       "group": "Rates",
@@ -110,51 +114,51 @@
         },
         {
           "label": "10y",
-          "level": "5.04%",
-          "chg": "unch",
-          "dir": "flat"
+          "level": "5.07%",
+          "chg": "+3bp",
+          "dir": "up"
         },
         {
           "label": "20y",
-          "level": "5.47%",
-          "chg": "+1bp",
+          "level": "5.49%",
+          "chg": "+2bp",
           "dir": "up"
         },
         {
           "label": "30y",
-          "level": "5.44%",
-          "chg": "+1bp",
+          "level": "5.46%",
+          "chg": "+2bp",
           "dir": "up"
         },
         {
           "label": "2s10s",
-          "level": "19bp",
-          "chg": "unch",
-          "dir": "flat"
+          "level": "22bp",
+          "chg": "+3bp",
+          "dir": "up"
         },
         {
           "label": "10y real",
-          "level": "2.87%",
-          "chg": "unch",
-          "dir": "flat"
+          "level": "2.89%",
+          "chg": "+2bp",
+          "dir": "up"
         },
         {
           "label": "10y B/E",
-          "level": "2.17%",
-          "chg": "unch",
-          "dir": "flat"
+          "level": "2.18%",
+          "chg": "+1bp",
+          "dir": "up"
         },
         {
           "label": "Term prem",
-          "level": "88bp",
-          "chg": "+1bp",
-          "dir": "up",
-          "as_of": "Dec 18"
+          "level": "90bp",
+          "chg": "unch",
+          "dir": "flat",
+          "as_of": "Dec 24"
         },
         {
           "label": "MOVE",
-          "level": "88.70",
-          "chg": "+6.00",
+          "level": "89.10",
+          "chg": "+0.40",
           "dir": "up"
         }
       ]
@@ -164,43 +168,43 @@
       "rows": [
         {
           "label": "S&P 500",
-          "level": "7,418.97",
-          "chg": "-0.16%",
+          "level": "7,393.40",
+          "chg": "-0.34%",
           "dir": "down"
         },
         {
           "label": "Nasdaq",
-          "level": "25,090.63",
-          "chg": "-0.38%",
+          "level": "24,936.33",
+          "chg": "-0.61%",
           "dir": "down"
         },
         {
           "label": "Dow",
-          "level": "50,481.92",
-          "chg": "-0.11%",
+          "level": "50,455.94",
+          "chg": "-0.05%",
           "dir": "down"
         },
         {
           "label": "VIX",
-          "level": "15.43",
-          "chg": "+0.61",
+          "level": "15.55",
+          "chg": "+0.12",
           "dir": "up"
         },
         {
           "label": "VIX 1m/3m",
-          "level": "0.846",
-          "chg": "+0.053",
-          "dir": "up"
+          "level": "0.843",
+          "chg": "-0.003",
+          "dir": "down"
         },
         {
           "label": "SKEW",
-          "level": "153.70",
-          "chg": "+1.30",
-          "dir": "up"
+          "level": "149.90",
+          "chg": "-3.80",
+          "dir": "down"
         },
         {
           "label": "CAPE",
-          "level": "39.14",
+          "level": "39.01",
           "chg": null,
           "dir": "flat"
         }
@@ -214,27 +218,27 @@
           "level": "96bp",
           "chg": "unch",
           "dir": "flat",
-          "as_of": "Dec 24"
+          "as_of": "Dec 28"
         },
         {
           "label": "HY OAS",
-          "level": "353bp",
-          "chg": "-2bp",
+          "level": "352bp",
+          "chg": "-1bp",
           "dir": "down",
-          "as_of": "Dec 24"
+          "as_of": "Dec 28"
         },
         {
           "label": "LQD/HYG",
-          "level": "1.349",
-          "chg": "unch",
-          "dir": "flat"
+          "level": "1.347",
+          "chg": "-0.002",
+          "dir": "down"
         },
         {
           "label": "SOFR-OIS",
           "level": "8bp",
           "chg": "unch",
           "dir": "flat",
-          "as_of": "Dec 25"
+          "as_of": "Dec 28"
         },
         {
           "label": "CP spread",
@@ -245,7 +249,7 @@
         },
         {
           "label": "RRP",
-          "level": "$0.8bn",
+          "level": "$0.7bn",
           "chg": "unch",
           "dir": "flat"
         },
@@ -263,59 +267,59 @@
       "rows": [
         {
           "label": "WTI",
-          "level": "$79.89",
-          "chg": "-1.29%",
-          "dir": "down"
-        },
-        {
-          "label": "Brent",
-          "level": "$90.15",
-          "chg": "-0.72%",
-          "dir": "down"
-        },
-        {
-          "label": "Gold",
-          "level": "$3,603.10",
+          "level": "$78.93",
           "chg": "-1.20%",
           "dir": "down"
         },
         {
+          "label": "Brent",
+          "level": "$89.37",
+          "chg": "-0.87%",
+          "dir": "down"
+        },
+        {
+          "label": "Gold",
+          "level": "$3,564.20",
+          "chg": "-1.08%",
+          "dir": "down"
+        },
+        {
           "label": "Copper",
-          "level": "$5.39",
-          "chg": "-1.10%",
+          "level": "$5.38",
+          "chg": "-0.32%",
           "dir": "down"
         },
         {
           "label": "DXY",
-          "level": "106.43",
-          "chg": "+0.35%",
+          "level": "106.79",
+          "chg": "+0.37%",
           "dir": "up"
         },
         {
           "label": "USD/JPY",
-          "level": "162.66",
-          "chg": "+0.46%",
+          "level": "162.70",
+          "chg": "+0.06%",
           "dir": "up"
         },
         {
           "label": "EUR/USD",
-          "level": "1.0675",
-          "chg": "-0.21%",
+          "level": "1.0629",
+          "chg": "-0.41%",
           "dir": "down"
         }
       ]
     }
   ],
   "qt_book": {
-    "equity": 1108659.23,
-    "day": "-0.25%",
-    "since": "+10.87%",
+    "equity": 1116807.91,
+    "day": "+0.74%",
+    "since": "+11.68%",
     "since_date": "2026-09-01",
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "bench": "S&P 500",
-    "bench_since": "-3.71%",
-    "excess": "+14.58pp",
+    "bench_since": "-4.01%",
+    "excess": "+15.69pp",
     "names": 20,
-    "line": "+10.87% since Sep 1 vs S&P 500 -3.71% · 20 names"
+    "line": "+11.68% since Sep 1 vs S&P 500 -4.01% · 20 names"
   }
 }
