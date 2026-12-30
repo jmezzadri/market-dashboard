@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-29T21:49:17Z",
+  "generated_at": "2026-12-30T01:25:41Z",
   "window": {
-    "from": "2026-12-22",
-    "to": "2027-03-09"
+    "from": "2026-12-23",
+    "to": "2027-03-10"
   },
   "counts": {
-    "total": 113,
-    "tier1": 31
+    "total": 115,
+    "tier1": 33
   },
   "sources": [
     "FRED release calendar (api.stlouisfed.org) \u2014 BLS, BEA, Census and Federal Reserve releases; the agencies' own published schedules for a new year FRED has not loaded yet",
@@ -31,22 +31,9 @@
   ],
   "problems": [
     "NASS calendar parsed to zero rows across the window",
-    "WASDE page fetch failed: HTTP Error 403: Forbidden",
-    "sovereign review calendar 2027 not on file \u2014 the agencies publish it in early December; add SOVEREIGN_REVIEWS[2027] from the S&P / Moody's / Fitch EU sovereign calendars",
-    "kept from the last build because the source returned nothing: WASDE (USDA) 2027-01-12, WASDE (USDA) 2027-02-10"
+    "sovereign review calendar 2027 not on file \u2014 the agencies publish it in early December; add SOVEREIGN_REVIEWS[2027] from the S&P / Moody's / Fitch EU sovereign calendars"
   ],
   "events": [
-    {
-      "date": "2026-12-22",
-      "time_et": "8:30 AM",
-      "name": "Philadelphia Fed services survey",
-      "short": "Philly Svc",
-      "tier": 3,
-      "category": "Surveys",
-      "blurb": "Philadelphia Fed non-manufacturing outlook survey.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
     {
       "date": "2026-12-23",
       "time_et": "8:30 AM",
@@ -1277,6 +1264,39 @@
       "category": "Housing",
       "blurb": "Closed sales of previously owned homes \u2014 the bulk of the housing market.",
       "source": "NAR statistical news release schedule",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-03-10",
+      "time_et": "8:30 AM",
+      "name": "Consumer prices (CPI)",
+      "short": "CPI",
+      "tier": 1,
+      "category": "Inflation",
+      "blurb": "Headline and core consumer inflation.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-03-10",
+      "time_et": "10:00 AM",
+      "name": "Wholesale inventories",
+      "short": "Wholesale",
+      "tier": 3,
+      "category": "Growth",
+      "blurb": "Wholesale-level sales and inventories \u2014 an input to the GDP inventory line.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-03-10",
+      "time_et": "12:00 PM",
+      "name": "WASDE (USDA)",
+      "short": "WASDE",
+      "tier": 1,
+      "category": "Agriculture",
+      "blurb": "USDA's World Agricultural Supply and Demand Estimates \u2014 the monthly balance-sheet update for the grain and oilseed markets, released at noon ET.",
+      "source": "USDA OCE WASDE schedule (usda.gov)",
       "time_source": "published release policy"
     }
   ]
