@@ -15,8 +15,8 @@
   "yield_regime": {
     "state": "Deflationary",
     "delta_y_3m_bp": -13.0,
-    "delta_y_3m_bp_live": -14.0,
-    "live_as_of": "2026-12-24",
+    "delta_y_3m_bp_live": -20.0,
+    "live_as_of": "2026-12-28",
     "delta_y_3m_percentile_5y": 0.234,
     "inflationary_threshold_bp": 37.0,
     "deflationary_threshold_bp": -8.0,
