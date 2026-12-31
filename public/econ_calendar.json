@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-30T21:17:02Z",
+  "generated_at": "2026-12-31T01:11:42Z",
   "window": {
-    "from": "2026-12-23",
-    "to": "2027-03-10"
+    "from": "2026-12-24",
+    "to": "2027-03-11"
   },
   "counts": {
-    "total": 115,
-    "tier1": 33
+    "total": 112,
+    "tier1": 31
   },
   "sources": [
     "FRED release calendar (api.stlouisfed.org) \u2014 BLS, BEA, Census and Federal Reserve releases; the agencies' own published schedules for a new year FRED has not loaded yet",
@@ -34,61 +34,6 @@
     "sovereign review calendar 2027 not on file \u2014 the agencies publish it in early December; add SOVEREIGN_REVIEWS[2027] from the S&P / Moody's / Fitch EU sovereign calendars"
   ],
   "events": [
-    {
-      "date": "2026-12-23",
-      "time_et": "8:30 AM",
-      "name": "Personal income & PCE prices",
-      "short": "PCE",
-      "tier": 1,
-      "category": "Inflation",
-      "blurb": "Household income and spending with the PCE price index, the Fed's preferred inflation gauge.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-23",
-      "time_et": "8:30 AM",
-      "name": "GDP",
-      "short": "GDP",
-      "tier": 1,
-      "category": "Growth",
-      "blurb": "Quarterly economic growth, in three successive estimates.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-23",
-      "time_et": "8:30 AM",
-      "name": "Durable goods orders",
-      "short": "Durables",
-      "tier": 2,
-      "category": "Growth",
-      "blurb": "Advance report on orders for long-lived manufactured goods \u2014 a proxy for capex intent.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-23",
-      "time_et": "8:30 AM",
-      "name": "Building permits (final)",
-      "short": "Permits",
-      "tier": 3,
-      "category": "Housing",
-      "blurb": "Final building-permit counts for the prior month.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
-    {
-      "date": "2026-12-23",
-      "time_et": "10:00 AM",
-      "name": "New home sales",
-      "short": "New homes",
-      "tier": 2,
-      "category": "Housing",
-      "blurb": "Contracts signed on newly built homes \u2014 the rate-sensitive edge of housing.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
     {
       "date": "2026-12-24",
       "time_et": "8:30 AM",
@@ -1297,6 +1242,28 @@
       "category": "Agriculture",
       "blurb": "USDA's World Agricultural Supply and Demand Estimates \u2014 the monthly balance-sheet update for the grain and oilseed markets, released at noon ET.",
       "source": "USDA OCE WASDE schedule (usda.gov)",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-03-11",
+      "time_et": "8:30 AM",
+      "name": "Jobless claims",
+      "short": "Claims",
+      "tier": 2,
+      "category": "Labor",
+      "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-03-11",
+      "time_et": "4:30 PM",
+      "name": "Fed balance sheet (H.4.1)",
+      "short": "H.4.1",
+      "tier": 3,
+      "category": "Liquidity",
+      "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
+      "source": "FRED release calendar",
       "time_source": "published release policy"
     }
   ]
