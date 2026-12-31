@@ -1,65 +1,39 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-31",
   "edition": "midday",
   "label": "Midday Update",
-  "written_at": "2026-12-18T11:35:01-05:00",
-  "headline": "S&P 500 +1.4% at 11:33, VIX 18.2, chip stocks -1.3%, Michigan sentiment 56.4 vs 55.7 forecast",
-  "stance": "The rally has moved beyond chip stocks, and the average S&P 500 stock is ahead of the index. Yields are little changed, even after hawkish Fed comments.",
+  "written_at": "2026-12-31T11:35:26-05:00",
+  "headline": "S&P -1.2%, 10y +12bp to 5.18%, Brent +6.7% on Iran strike report",
+  "stance": "Oil and the 10y jumped together on reports Trump may order new Iran strikes. S&P 500 down 1.2% at 11:34am, with US markets closed until Monday, Jan 4.",
   "trigger": {
     "gate": "Equities",
-    "detail": "S&P 500 7,297, +1.39% vs Thursday's close, at 11:33am ET. VIX 18.2, -10.5%, at 11:19am ET."
+    "detail": "S&P 7,244 at 11:34am, -1.20% vs Wednesday's close; VIX 18.6, +10.8%"
   },
   "scorecard": [
     {
-      "call": "S&P 500 futures -0.4%, Nasdaq 100 futures -0.6% (~4:15am ET).",
-      "actual": "Reversed. S&P 500 +1.4%, Nasdaq 100 +1.0% at 11:34am. The Nasdaq 100 opened 0.3% lower."
+      "call": "Stock futures lower into the last session of 2026",
+      "actual": "Right. S&P 500 -1.20% at 11:34am."
     },
     {
-      "call": "Micron about -5% pre-market despite an earnings beat.",
-      "actual": "A bigger fall than pre-market. Micron -8.7% at 11:34am."
+      "call": "10y above 5.1% overnight on hawkish Fed minutes",
+      "actual": "Right, and further: 10y 5.18% at 11:18am, +12bp on the day."
     },
     {
-      "call": "Dealers short gamma before today's expiry, which makes moves bigger in both directions.",
-      "actual": "S&P 500 opened flat at 7,199 and was 7,297 at 11:33am. How much is dealer hedging is not known."
+      "call": "Brent $89.02 at 4:28am on Iran strike reports",
+      "actual": "Higher: Brent $89.95 at 11:24am, +6.7% vs Wednesday's close."
     }
   ],
   "bullets": [
-    "The equal-weight S&P 500 is +1.7% at 11:33am. The Philadelphia semiconductor index is -1.3% at 11:34am, after leading Thursday's gains.",
-    "Sector funds at 11:34am: consumer discretionary +2.4%, energy +2.2%, staples +1.9%, financials +1.8%. Technology is +0.9%.",
-    "Michigan one-year inflation expectations were 3.5% at 10:00am, as forecast. The 10y yield was 4.98% at 11:18am, down 1bp from Thursday.",
-    "New York Fed President Williams said policy needs to be more restrictive (8:48am ET). Markets priced an 85% chance of a January hike at 6:55am.",
-    "Gold futures were $3,667, -1.8%, at 11:24am. The dollar index was +0.2% at 11:23am."
+    "Oil jumped 6% after a report that Trump is weighing major new strikes on Iran (10:12am ET).",
+    "10y on pace for its third-largest Dec 31 move on record (11:18am ET).",
+    "Jobless claims 188K vs 190K expected, 8:30am. Prior week revised to 182K.",
+    "Dollar on track for its best year since 2015 (11:07am ET). DXY 107.29 at 11:24am."
   ],
-  "items": [
-    {
-      "head": "Darden +7.1% at 11:33am after earnings",
-      "body": "Quarterly sales rose 6.0%. Same-store sales rose 3%."
-    },
-    {
-      "head": "Carnival +6.9% at 11:34am, dividend raised 33%",
-      "body": "Adjusted EPS was $0.24, forecast $0.25. That was 20% above the company's own guidance."
-    },
-    {
-      "head": "Nike -3.6% at 11:34am, a bigger fall than pre-market",
-      "body": "It was down about 2% before the open, after weak China sales."
-    },
-    {
-      "head": "Apple +2.7% at 11:34am",
-      "body": "Reports cite an expanded partnership to secure long-term memory chip supply."
-    }
-  ],
+  "items": [],
   "watch": [
     {
-      "head": "Quarterly options expiry, 4:00 close",
-      "body": "Expect heavy closing volume. Dealer hedging tied to the expiring options ends with them."
-    },
-    {
-      "head": "Nasdaq 100 index changes, at the close",
-      "body": "Funds that track the index trade the changes today. They take effect Monday."
-    },
-    {
-      "head": "PCE prices and GDP, Dec 23, 8:30am",
-      "body": "These are the next major releases for rates. The Chicago Fed activity index comes first, Monday at 8:30am."
+      "head": "Iran: any US strike decision over the long weekend",
+      "body": "Iran said it is ready for a return to war after reports Trump met security officials (7:29am ET)."
     }
   ]
 }
