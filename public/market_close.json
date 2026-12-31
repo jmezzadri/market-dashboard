@@ -2,8 +2,8 @@
   "date": "2026-12-31",
   "edition": "close",
   "label": "Market Close",
-  "written_at": "2026-12-31T18:42:48-05:00",
-  "headline": "S&P 500 -0.9%, 10y +14bp to 5.20%, Brent $90 on Iran strike reports, copper tariff",
+  "written_at": "2026-12-31T18:44:33-05:00",
+  "headline": "S&P 500 -0.9%, 10y +15bp to 5.21%, Brent $90 on Iran strike reports, copper tariff",
   "stance": "Oil, copper and Treasury yields rose on the last session of 2026, and the S&P 500 fell 0.9%. US markets are closed Friday.",
   "trigger": null,
   "scorecard": [
@@ -13,7 +13,7 @@
     },
     {
       "call": "10y above 5.1% overnight on hawkish Fed minutes (morning).",
-      "actual": "Right, and further. 10y 5.20% at the close, +14bp on the day."
+      "actual": "Right, and further. 10y 5.21% at the close, +15bp on the day."
     },
     {
       "call": "S&P 500 -1.2% at 11:34am (midday).",
