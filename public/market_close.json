@@ -1,32 +1,32 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "edition": "close",
   "label": "Market Close",
-  "written_at": "2026-12-30T18:42:51-05:00",
-  "headline": "S&P 500 -0.8% after hawkish Fed minutes, 2y -2bp to 4.83%, WTI -2.4% on 5M bbl crude build",
-  "stance": "Stocks fell into the close after minutes showed almost all Fed officials favor more hikes. Crude dropped on a second large US inventory build.",
+  "written_at": "2026-12-31T18:42:48-05:00",
+  "headline": "S&P 500 -0.9%, 10y +14bp to 5.20%, Brent $90 on Iran strike reports, copper tariff",
+  "stance": "Oil, copper and Treasury yields rose on the last session of 2026, and the S&P 500 fell 0.9%. US markets are closed Friday.",
   "trigger": null,
   "scorecard": [
     {
-      "call": "Treasury yields higher into the Fed minutes at 2:00pm.",
-      "actual": "Wrong at the front end. 2y 4.83% at the close, -2bp. 10y 5.06%, -1bp. 30y 5.47%, +1bp."
+      "call": "Stock futures lower into the last session of 2026 (morning).",
+      "actual": "Right. S&P 500 7,265.61 at the close, -0.9%. Nasdaq -1.0%, Dow -0.9%."
     },
     {
-      "call": "Minutes showing broad support for a January hike would push the 2y higher.",
-      "actual": "Almost all officials saw further hikes as appropriate (2:05pm ET). The 2y still closed 2bp lower."
+      "call": "10y above 5.1% overnight on hawkish Fed minutes (morning).",
+      "actual": "Right, and further. 10y 5.20% at the close, +14bp on the day."
     },
     {
-      "call": "Crude lower overnight on a large US inventory build.",
-      "actual": "Held. EIA crude +4.96M barrels vs a 2.1M draw expected (10:39am ET). WTI $77.07 at the close, -2.4%."
+      "call": "S&P 500 -1.2% at 11:34am (midday).",
+      "actual": "Losses narrowed, then widened in the final hour. S&P 500 closed -0.9%."
     }
   ],
   "sections": [
     {
       "title": "Macro & Rates",
       "bullets": [
-        "Fed minutes: all officials backed the December 25bp hike. Almost all saw further hikes as appropriate (2:05pm ET).",
-        "Brent near $87 at the close, about -3% (4:14pm ET). EIA distillates +4.38M barrels, gasoline -0.46M.",
-        "Trump is weighing a return to major strikes on Iran within days (4:26pm ET)."
+        "Brent $90.16 at the close. Oil had its biggest annual gain in 5 years on Iran strike reports (3:07pm ET).",
+        "Houthis laid mines in the southern Red Sea. The Saudi-led coalition has removed 26 so far (12:45pm ET).",
+        "Copper had its biggest jump since July 2025 on the 15% tariff (2:21pm ET). Canada auto tariffs raised to 35% (6:22pm ET)."
       ],
       "positioning": null,
       "single_name": null
@@ -34,8 +34,7 @@
     {
       "title": "Equity Markets",
       "bullets": [
-        "Stocks fell sharply in the final hour after the minutes (3:15pm ET). Morning futures gains reversed.",
-        "US stock futures flat after the close (6:34pm ET). Thursday is the last trading day of 2026."
+        "Stocks fell sharply in the final hour as bond yields rose (3:07pm ET)."
       ],
       "positioning": null,
       "single_name": null
@@ -43,34 +42,29 @@
     {
       "title": "Credit & Liquidity",
       "bullets": [
-        "Spread data runs through Dec 29, before the minutes. Thursday Dec 31 is the year-end funding date."
+        "Spread data runs through Dec 30. The year-end SOFR fixing publishes Monday, Jan 4."
       ],
       "positioning": null,
       "single_name": null
     }
   ],
-  "items": [
-    {
-      "head": "Snap to pay up to $500M to settle state AG cases",
-      "body": "Settlement with 38 state attorneys general over child social media use (5:21pm ET). No after-hours move is quoted."
-    },
-    {
-      "head": "Apollo's Black and Rowan waive board nomination rights",
-      "body": "Disclosed after the close (4:58pm ET). No after-hours move is quoted."
-    }
-  ],
+  "items": [],
   "watch": [
     {
-      "head": "China PMIs, Thursday Dec 31",
-      "body": "Released during the Asian session, the first read after the Fed minutes."
-    },
-    {
-      "head": "Jobless claims, Thursday Dec 31, 8:30am",
-      "body": "Last weekly claims report of 2026. Prior week 181K."
+      "head": "US markets closed Friday, Jan 1",
+      "body": "New Year's Day. Trading resumes Monday, Jan 4."
     },
     {
       "head": "ISM Manufacturing, Monday Jan 4, 10:00am",
-      "body": "First major release of 2027. Last reading 55.4. US markets closed Friday Jan 1."
+      "body": "Last reading 55.4. First major release of 2027."
+    },
+    {
+      "head": "JOLTS, Tuesday Jan 5, 10:00am",
+      "body": "Job openings, hires and quits."
+    },
+    {
+      "head": "Jobs report, Friday Jan 8, 8:30am",
+      "body": "November payrolls were -6K, unemployment 4.0%."
     }
   ]
 }
