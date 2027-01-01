@@ -276,17 +276,34 @@ def brent_front_fix(pts, fetcher=None, today=None):
     leg, as the larger move. Every one-session and one-week change inside the
     window must compare one contract with itself."""
     import datetime as _dtm
-    fetcher = fetcher or (lambda s: fetch(s)[0])
+    fetcher = fetcher or _named_bars
     today = today or _dtm.date.today()
     since = (today - _dtm.timedelta(days=BRENT_FRONT_DAYS)).isoformat()
     recent = [p for p in pts if str(p[0]) >= since]
     if not recent:
         return pts
-    sym = brent_front_symbol(max(str(p[0]) for p in recent))
+    newest = max(str(p[0]) for p in recent)
+    sym = brent_front_symbol(newest)
     front = {}
     try:
-        for bd, bv in fetcher(sym):
-            if str(bd) >= since:
+        got = fetcher(sym)
+        # 2027-01-01 (health sweep, LESSONS 4.83): a fetcher may also return
+        # the dates whose bar is the vendor's placeholder. On Dec 31 2026, the
+        # February contract's expiry day, Yahoo's BZG27.NYM bar was a copy of
+        # Dec 30 (open = high = low = close = 87.06, same volume) while March
+        # rose 7.1% and WTI 5.9%: the tape printed Brent +0.03% and the roll
+        # guard hid WTI, the true leg. When the front contract has no real
+        # bar on the newest date, the next contract - the one every quote
+        # already shows - is read for the whole window instead.
+        bars, flat = got if isinstance(got, tuple) else (got, set())
+        if newest in flat:
+            nxt = _next_brent_symbol(sym)
+            print(f"  brent front month: {sym} {newest} is a placeholder bar; reading {nxt} for the window")
+            sym = nxt
+            got = fetcher(sym)
+            bars, flat = got if isinstance(got, tuple) else (got, set())
+        for bd, bv in bars:
+            if str(bd) >= since and str(bd) not in flat:
                 front[str(bd)] = bv
     except Exception as e:  # noqa: BLE001 - keep the continuous series
         print(f"  brent front month: {sym} unavailable ({e}); continuous series kept")
@@ -299,6 +316,51 @@ def brent_front_fix(pts, fetcher=None, today=None):
             v = f
         out.append([d, v])
     return out
+
+
+def _next_brent_symbol(sym):
+    """BZG27.NYM -> BZH27.NYM (ICE Brent lists every month)."""
+    core, _, exch = sym.partition(".")
+    i = _FUT_MONTH_CODES.index(core[-3])
+    yy = int(core[-2:]) + (1 if i == 11 else 0)
+    return f"{core[:-3]}{_FUT_MONTH_CODES[(i + 1) % 12]}{yy % 100:02d}.{exch}"
+
+
+def placeholder_dates(q):
+    """Exchange-local dates whose Yahoo bar is a placeholder, not a session:
+    open = high = low = close and a volume of zero or the same as the bar
+    before (LESSONS 4.62 on stocks, 4.83 on an expiring Brent contract)."""
+    import datetime as _dtm
+    from zoneinfo import ZoneInfo as _zi
+    tz = _zi(q["meta"]["exchangeTimezoneName"])
+    qq = q["indicators"]["quote"][0]
+    out, prev_vol = set(), None
+    for i, t in enumerate(q["timestamp"]):
+        o, h, l, c, v = (qq.get(k, [None] * (i + 1))[i] for k in ("open", "high", "low", "close", "volume"))
+        if None not in (o, h, l, c) and o == h == l == c and (not v or v == prev_vol):
+            out.add(_dtm.datetime.fromtimestamp(t, tz).date().isoformat())
+        prev_vol = v
+    return out
+
+
+def _named_bars(sym):
+    """A named contract's completed daily bars plus its placeholder dates."""
+    import requests, time as _t
+    params = {"period1": int(_t.time()) - 30 * 86400, "period2": int(_t.time()) + 86400, "interval": "1d"}
+    last = None
+    for pause in (0, 3, 8):
+        if pause:
+            _t.sleep(pause)
+        try:
+            r = requests.get(f"{YH}/{sym}", params=params, headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
+            r.raise_for_status()
+            res = (r.json().get("chart") or {}).get("result")
+            if not res:
+                raise RuntimeError("no result")
+            return daily_bars(res[0]), placeholder_dates(res[0])
+        except Exception as e:  # noqa: BLE001
+            last = e
+    raise RuntimeError(f"{sym}: {last}")
 
 
 def index_cutoff(q, now_ts=None):
@@ -1258,6 +1320,23 @@ def selftest():
         return [["2026-11-27", 88.10], ["2026-11-30", 88.40], ["2026-12-01", 94.79]]
     _fx2 = brent_front_fix(_exp, fetcher=_g27, today=_dtb.date(2026, 12, 1))
     good &= _seen == ["BZG27.NYM"] and _fx2 == [["2026-11-27", 88.10], ["2026-11-30", 88.40], ["2026-12-01", 94.79]]
+    # Feb-27 expiry day (Thu Dec 31 2026, LESSONS 4.83): BZG27's Dec 31 bar is
+    # a placeholder copy of Dec 30, so the window is read from BZH27 and the
+    # Dec 31 change is March against March (+7.1%), not +0.03%.
+    _dec = [["2026-12-29", 89.37], ["2026-12-30", 87.03], ["2026-12-31", 90.33]]
+    _bk3 = {"BZG27.NYM": ([["2026-12-29", 89.37], ["2026-12-30", 87.03], ["2026-12-31", 87.06]], {"2026-12-31"}),
+            "BZH27.NYM": ([["2026-12-29", 87.18], ["2026-12-30", 84.32], ["2026-12-31", 90.33]], set())}
+    _seen3 = []
+    def _dec31(s):
+        _seen3.append(s)
+        return _bk3[s]
+    _fx3 = brent_front_fix(_dec, fetcher=_dec31, today=_dtb.date(2026, 12, 31))
+    good &= _seen3 == ["BZG27.NYM", "BZH27.NYM"] and _fx3 == [["2026-12-29", 87.18], ["2026-12-30", 84.32], ["2026-12-31", 90.33]]
+    good &= _next_brent_symbol("BZZ26.NYM") == "BZF27.NYM" and _next_brent_symbol("BZG27.NYM") == "BZH27.NYM"
+    _pq = {"meta": {"exchangeTimezoneName": "America/New_York"}, "timestamp": [1798606800, 1798693200],
+           "indicators": {"quote": [{"open": [88.95, 87.06], "high": [88.95, 87.06], "low": [86.87, 87.06],
+                                     "close": [87.03, 87.06], "volume": [928, 928]}]}}
+    good &= placeholder_dates(_pq) == {"2026-12-31"}
     ok &= good
     print(f"  {'OK' if good else 'FAIL'} brent front month: {syms}; fixed {_fix[-2:]}")
     # CME splice (2026-12-04): Dec 3 evening, ZC=F's newest bar was March
