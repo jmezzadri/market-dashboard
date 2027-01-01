@@ -1765,6 +1765,16 @@ They are not the same series and they are nowhere near each other:
 
 **Applies to:** Lead Developer — the data manifest, the freshness grader, and the health sweep.
 
+### 4.83 (2027-01-01, health sweep) — An expiring contract's last-day bar can be a copy of the day before; check it is a session before it wins
+
+**What happened:** Thu Dec 31 2026 was the February ICE Brent contract's expiry day. `brent_front_fix()` (4.61) correctly named BZG27 as front on that date and let its bars overwrite the continuous series, but Yahoo's BZG27.NYM bar for Dec 31 was a placeholder: open = high = low = close = 87.06 with the same volume as Dec 30. March (the contract every quote showed, BZ=F 90.33) rose 7.1% and WTI 5.9% on Iran strike reports. From the evening pass onward the tape and Macro Landscape showed Brent 87.06 +0.03%, the close edition said "Brent $90.16 at the close", and the 3-point Brent/WTI roll guard hid WTI — the true leg — as the larger move (4.61 rule 2, again).
+
+**Fix:** `placeholder_dates()` marks a vendor bar with four equal prices and zero or unchanged volume (the 4.62 stock rule, now for futures); `_named_bars()` returns it with the bars. When the front contract's newest-date bar is a placeholder, `brent_front_fix()` reads the next contract for the whole window, so the Dec 31 change is March against March (84.32 -> 90.33). Selftest case added from the real Dec 30/31 bars. Methodology "Closes" paragraph updated.
+
+**Rule:** (1) A named-contract correction is itself data: before it overwrites a vendor value, check its bar is a trading session. (2) On every futures expiry evening, compare each tape move with its siblings (Brent with WTI, products with crude); a roll guard that hides one leg means one of the two is wrong — find which before trusting the guard.
+
+**Applies to:** Lead Developer, every continuous-futures feed.
+
 ### 5.1 (2026-06-09) — Scheduled notification emails are once-per-day even when their workflow fires many times
 
 **What happened:** Joe received 7–8 paper-trading emails in one day instead of 2: the morning workflow deliberately fires every 30 minutes as insurance against late scheduling, and order submission was rerun-safe — but every fire re-sent its email.

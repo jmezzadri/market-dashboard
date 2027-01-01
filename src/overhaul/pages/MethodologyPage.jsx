@@ -712,7 +712,8 @@ export default function MethodologyPage() {
               <b>Closes.</b> Every job is safe to re-run, with backup runs. Only settled closes are stored:
               futures, currencies and the dollar index close at their 5 PM ET settlement, and a price from the
               next session is never filed as that day&rsquo;s close. At a futures expiry, the last ten days are
-              read from the new front contract. Stock history is split-adjusted to today&rsquo;s share basis.
+              read from the new front contract; on an expiry day when the vendor shows no real trading in the
+              expiring contract (its bar only repeats the day before), the next contract is read instead. Stock history is split-adjusted to today&rsquo;s share basis.
               Currencies are not stored for Christmas Day or New Year&rsquo;s Day, when the currency market is
               closed; the vendor&rsquo;s bar for those days only repeats the day before.
             </p>
