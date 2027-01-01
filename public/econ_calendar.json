@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-31T21:21:22Z",
+  "generated_at": "2027-01-01T01:29:57Z",
   "window": {
-    "from": "2026-12-24",
-    "to": "2027-03-11"
+    "from": "2026-12-25",
+    "to": "2027-03-12"
   },
   "counts": {
-    "total": 112,
-    "tier1": 31
+    "total": 113,
+    "tier1": 32
   },
   "sources": [
     "FRED release calendar (api.stlouisfed.org) \u2014 BLS, BEA, Census and Federal Reserve releases; the agencies' own published schedules for a new year FRED has not loaded yet",
@@ -34,17 +34,6 @@
     "sovereign review calendar 2027 not on file \u2014 the agencies publish it in early December; add SOVEREIGN_REVIEWS[2027] from the S&P / Moody's / Fitch EU sovereign calendars"
   ],
   "events": [
-    {
-      "date": "2026-12-24",
-      "time_et": "8:30 AM",
-      "name": "Jobless claims",
-      "short": "Claims",
-      "tier": 2,
-      "category": "Labor",
-      "blurb": "Weekly initial and continuing unemployment claims \u2014 the highest-frequency labor signal.",
-      "source": "FRED release calendar",
-      "time_source": "published release policy"
-    },
     {
       "date": "2026-12-28",
       "time_et": "8:30 AM",
@@ -1264,6 +1253,28 @@
       "category": "Liquidity",
       "blurb": "Federal Reserve assets, reserve balances and the Treasury General Account.",
       "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-03-12",
+      "time_et": "8:30 AM",
+      "name": "Producer prices (PPI)",
+      "short": "PPI",
+      "tier": 1,
+      "category": "Inflation",
+      "blurb": "Prices received by producers \u2014 the pipeline into consumer inflation.",
+      "source": "FRED release calendar",
+      "time_source": "published release policy"
+    },
+    {
+      "date": "2027-03-12",
+      "time_et": "10:00 AM",
+      "name": "Consumer sentiment (Michigan, preliminary)",
+      "short": "UMich prelim",
+      "tier": 2,
+      "category": "Surveys",
+      "blurb": "University of Michigan consumer sentiment, preliminary reading \u2014 the first look at household inflation expectations for the month.",
+      "source": "UMich release schedule",
       "time_source": "published release policy"
     }
   ]
