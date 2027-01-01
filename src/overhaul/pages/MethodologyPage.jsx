@@ -431,7 +431,8 @@ export default function MethodologyPage() {
               <b>Performance chart.</b> The book against the S&amp;P 500, Nasdaq 100 and Dow, measured on SPY,
               QQQ and DIA at the official daily close with their dividends added back on each ex-dividend date
               (the book is paid its own stocks&rsquo; dividends, so its benchmarks are too); each line can be switched off. Windows: 1W and 1M start
-              at the last close on or before seven days or one calendar month back; 3M three months; YTD the
+              at the last close on or before seven days or one calendar month back (from a month-end, the
+              previous month-end: Dec 31 looks back to Nov 30); 3M three months; YTD the
               last close of the prior year (or the start, in the first year); Since start the close before the
               book&rsquo;s first day. Every line is set to 100 at the window&rsquo;s first close.
             </p>

@@ -142,7 +142,7 @@ function buildColumns({ onRemove, onUpdate, paperDate, factorDate }) {
     // measured from its first close and marked † (health sweep 2026-11-16: SPCX
     // read "—" here while its own page showed "Since listing (Jun 12) -13.6%").
     num('ret_ytd', 'YTD', 'Price and returns', 'Price change since the last close of the previous calendar year. A stock listed this year, marked †, is measured from its first close.',
-      (v, r) => (n(v) == null ? DASH : <>{pct(v)}{r.f?.ytd_from ? <span className="wl-mut" title={`Listed this year: change since its first close on ${day(r.f.ytd_from)}`}>†</span> : null}</>),
+      (v, r) => (n(v) == null ? DASH : <>{pct(v)}{r.f?.ytd_from ? <span className="wl-mut" title={`Listed in ${String(r.f.ytd_from).slice(0, 4)}: change since its first close on ${day(r.f.ytd_from)}`}>†</span> : null}</>),
       { width: 72, cellClass: (r) => sign(r.f?.ret_ytd) }),
     signed('ret_1y', '1 year', 'Price and returns', 'Price change since the last close on or before the same date a year earlier. Dividends are not included.', { width: 76, hidden: true }),
 
@@ -524,7 +524,7 @@ export default function WatchlistPage() {
           )}
           {rows.some((r) => r.f?.ytd_from) && (
             <p className="wl-foot">
-              † Listed this year, so YTD is the change since the first close: {rows.filter((r) => r.f?.ytd_from).map((r) => `${r.ticker} since ${day(r.f.ytd_from)}`).join(', ')}.
+              † Listed in {String(rows.find((r) => r.f?.ytd_from).f.ytd_from).slice(0, 4)}, so YTD is the change since the first close: {rows.filter((r) => r.f?.ytd_from).map((r) => `${r.ticker} since ${day(r.f.ytd_from)}`).join(', ')}.
             </p>
           )}
         </div>
