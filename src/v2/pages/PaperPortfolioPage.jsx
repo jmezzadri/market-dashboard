@@ -334,7 +334,18 @@ function windowStart(dates, range) {
   } else {
     const d = new Date(`${last}T12:00:00Z`);
     if (range === '1w') d.setUTCDate(d.getUTCDate() - 7);
-    else d.setUTCMonth(d.getUTCMonth() - (range === '1m' ? 1 : 3));
+    else {
+      // 2027-01-01 (health sweep, LESSONS 9.45): setUTCMonth on Dec 31 made
+      // "Nov 31", which JavaScript rolls to Dec 1, so 1M ran from Dec 1 and
+      // read +6.15% beside a December bar of +6.6% (and the S&P row -1.80%
+      // against the stock pages' -1.1%). One month before a month-end is the
+      // same day or the last day of the earlier month, never a later date.
+      const day = d.getUTCDate();
+      d.setUTCDate(1);
+      d.setUTCMonth(d.getUTCMonth() - (range === '1m' ? 1 : 3));
+      const dim = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+      d.setUTCDate(Math.min(day, dim));
+    }
     cut = d.toISOString().slice(0, 10);
   }
   let k = 0;

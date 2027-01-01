@@ -3583,6 +3583,14 @@ He was right twice over. I fixed the collision he pointed at and never scrolled 
 
 **Rule:** any test of "market open", "in session" or "after hours" goes through the exchange calendar (holidays AND early closes). The front end and the edge function keep their lists in step; both are hand-baked through 2028 and refreshed together.
 
+### 9.45 (2027-01-01, health sweep) — "One month before Dec 31" is Nov 30, not Dec 1: JavaScript rolls a day that does not exist forward
+
+**What happened:** On /paper the Returns table read Book 1M +6.15% beside a December monthly bar of +6.6%, and S&P 500 1M -1.80% while every stock page's S&P 1 month read -1.1%. `windowStart()` built the 1M cut with `setUTCMonth(month - 1)` on Dec 31, which makes "Nov 31"; JavaScript rolls that to Dec 1, so the window began at Dec 1's close and skipped the first session of December. The same happens on every 31st (and Mar 29-31 for 1M, any 31st for 3M).
+
+**Fix:** the month step is taken from day 1 and the day is then clamped to the target month's length. Checked on a local build: Book 1M +6.58% (= December +6.6%), S&P 1M -0.98% (SPY with the Dec 18 dividend; the index is -1.08%). Methodology "Performance chart" paragraph names the month-end rule.
+
+**Rule:** never subtract months with `setMonth`/`setUTCMonth` on a date after the 28th without clamping. Any "N months back" helper is tested on Dec 31, Mar 31 and a mid-month date before it ships. A period return that disagrees with the monthly bar for the same month on the same page is a window bug until proven otherwise.
+
 ### 10.1 (2026-08-24) — If there is no trade, publish nothing. Never rename an empty note to get it past the gate.
 
 **What happened:** the Sunday gold note found a real, well-measured signal whose
